@@ -158,6 +158,7 @@
     fuga_compras_pct: 'Fuga de Compras Públicas Extrarregional (%)',
     parcelaciones_sag_n: 'Subdivisiones Prediales Rurales Certificadas SAG',
     medicos_por_mil_hab: 'Médicos por cada 1.000 Habitantes (médicos/1.000 hab)',
+    medicos_estimados_n: 'Dotación Médica Estimada por Comuna (médicos)',
     espera_no_ges_n: 'Personas en Lista de Espera de Especialidad Médica (No GES) (interconsultas)',
     urgencias_respiratorias_pct: 'Urgencias Respiratorias Invernales (%)',
     aeroevacuaciones_samu_n: 'Aeroevacuaciones Médicas SAMU (anual)',
@@ -170,6 +171,7 @@
     dias_sobre_norma_mp25: 'Días Anuales sobre Norma Diaria MP2.5 (SINCA)',
     postas_salud_rural: 'Postas de Salud Rural (PSR)',
     museos_espacios_n: 'Museos y Espacios Culturales',
+    museos_count: 'Museos Inscritos en el Registro de Museos de Chile (RMC)',
     bibliotecas_snbp_n: 'Bibliotecas Públicas Fijas SNBP',
     bibliotecas_publicas_count: 'Bibliotecas Públicas Fijas SNBP',
     puntos_cultura_comunitaria_pcc_n: 'Puntos de Cultura Comunitaria PCC MINCAP',
@@ -769,6 +771,7 @@
     postas_salud_rural: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
     salud_principal: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
     medicos_por_mil_hab: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
+    medicos_estimados_n: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
     espera_no_ges_n: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
     urgencias_respiratorias_pct: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
     aeroevacuaciones_samu_n: PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL,
@@ -838,6 +841,7 @@
     aerodromo: PROVENANCE_CATALOG_ENTRIES.DGAC,
     concesiones_mineras_ha: PROVENANCE_CATALOG_ENTRIES.SERNAGEOMIN,
     museos_espacios_n: PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN,
+    museos_count: PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN,
     bibliotecas_snbp_n: PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN,
     bibliotecas_publicas_count: PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN,
     puntos_cultura_comunitaria_pcc_n: PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN,
@@ -914,7 +918,7 @@
     glaciar_exploradores_estatus: PROVENANCE_CATALOG_ENTRIES.CONAF_DGA_CORTE,
     zoits_oficiales_count: PROVENANCE_CATALOG_ENTRIES.SUBTURISMO_ZOIT,
 
-    // Barómetro Patagonia UAysén
+    // Barómetro Patagonia UAysén (N=465 regional; semáforo rojo n<30 en 8 comunas rurales)
     barometro_confianza_institucional_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
     barometro_redes_apoyo_comunitario_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
     barometro_orgullo_identidad_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
@@ -923,6 +927,11 @@
     barometro_intencion_migracion_juvenil_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
     barometro_evaluacion_acceso_salud_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
     barometro_preocupacion_contaminacion_lena_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
+    evaluacion_uaysen_promedio_i8: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
+    nota_percepcion_cultura_b4b: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
+    percepcion_ctci_prioritaria_pct_i1i: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
+    participacion_cultural_pct_c2: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
+    aporte_universidades_f4g_pct: PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN,
 
     // Nuevas Variables Verificadas (Nov 2026)
     transparencia_activa_cplt_2026_pct: PROVENANCE_CATALOG_ENTRIES.CPLT_2026,
@@ -1073,7 +1082,8 @@
     costo_kwh_termico_util_kerosene_clp: ['costo kwh util kerosene', 'costo termico parafina'],
     ratio_costo_calefaccion_electrica_vs_lena: ['ratio calefaccion electrica vs lena', 'bomba de calor vs lena', 'brecha termica electrica lena'],
     camas_hospitalarias: ['camas hospitalarias', 'camas de hospital', 'hospitales'],
-    medicos_por_mil_hab: ['medicos por mil habitantes', 'medicos por mil hab', 'dotacion medica', 'medicos', 'doctores', 'especialistas', 'falta de medicos'],
+    medicos_por_mil_hab: ['medicos por mil habitantes', 'medicos por mil hab', 'medicos por cada mil habitantes', 'doctores por cada mil habitantes', 'tasa medicos por mil', 'tasa por mil habitantes', 'faltan mas doctores'],
+    medicos_estimados_n: ['medicos por comuna', 'dotacion medica', 'medicos', 'doctores', 'cantidad de medicos', 'numero de medicos'],
     urgencias_respiratorias_pct: ['enfermedades respiratorias', 'problemas respiratorios', 'urgencias respiratorias', 'bronquitis', 'asma'],
     aeroevacuaciones_samu_n: ['ambulancia aerea', 'evacuacion aeromedica', 'aeroevacuaciones', 'aeroevacuaciones samu', 'samu', 'traslado de urgencia'],
     postas_salud_rural: ['postas rurales', 'postas de salud rural', 'aps'],
@@ -1109,7 +1119,8 @@
     trabajadores_sii_por_centro_activo: ['trabajadores por centro activo', 'arraigo laboral salmon'],
     daa_no_consuntivos_m3s: ['derechos de agua', 'derechos de aprovechamiento de agua', 'daa', 'caudal derechos de agua'],
     gasto_cultura_per_capita_clp: ['gasto municipal en cultura per capita', 'gasto en cultura per capita', 'gasto cultura per capita', 'gasto cultural per capita', 'gasto municipal cultura'],
-    total_espacios_culturales: ['espacios culturales', 'infraestructura cultural', 'centros culturales'],
+    total_espacios_culturales: ['espacios culturales', 'infraestructura cultural', 'espacios culturales totales'],
+    museos_count: ['museos rmc', 'museos', 'museo', 'registro de museos', 'museos inscritos'],
     monumentos_nacionales_count: ['monumentos', 'monumentos nacionales', 'patrimonio monumental'],
     fondos_cultura_adjudicados_mclp: ['fondos de cultura', 'fondos culturales', 'fondos concursables adjudicados', 'fondos concursables cultura', 'fondos de cultura mincap', 'fondos cultura mincap adjudicados', 'fondos cultura mincap', 'fondart'],
     bibliotecas_snbp_n: ['bibliotecas', 'bibliotecas publicas', 'bibliotecas snbp'],
@@ -1140,7 +1151,7 @@
     ganado_ovino_cabezas: ['ganado ovino', 'ovinos', 'ovejas', 'cabezas ovinas', 'ganaderia ovina'],
     glaciares_dga_n: ['glaciares', 'numero de glaciares', 'cantidad de glaciares', 'campos de hielo', 'reservas de agua dulce'],
     superficie_glaciares_km2: ['glaciares', 'superficie glaciar', 'hielo', 'campos de hielo', 'reservas de agua dulce'],
-    barometro_confianza_institucional_pct: ['confianza municipal', 'barometro confianza', 'confianza institucional', 'aporte municipio', 'barometro'],
+    barometro_confianza_institucional_pct: ['confianza municipal', 'barometro confianza', 'confianza institucional', 'aporte municipio'],
     barometro_redes_apoyo_comunitario_pct: ['redes de apoyo', 'participacion comunitaria', 'apoyo comunitario', 'barometro social'],
     barometro_orgullo_identidad_pct: ['orgullo regional', 'identidad regional', 'identidad aysen', 'pertenencia austral'],
     barometro_prioridad_conectividad_pct: ['prioridad conectividad', 'acceso conectividad', 'barometro conectividad'],
@@ -1149,7 +1160,7 @@
     barometro_evaluacion_acceso_salud_pct: ['evaluacion salud', 'satisfaccion salud', 'acceso a salud barometro', 'evaluacion ciudadana del acceso a salud', 'evaluacion acceso salud', 'acceso a salud del barometro', 'barometro b3 a'],
     barometro_preocupacion_contaminacion_lena_pct: ['preocupacion lena', 'humo lena barometro', 'contaminacion aire barometro', 'urgencia lena'],
     esperanza_vida_total_anos: ['esperanza de vida', 'expectativa de vida', 'anos de vida', 'longevidad', 'vida al nacer', 'vivir mas anos', 'life expectancy'],
-    consumo_lena_m3_hogar_ano: ['consumo de lena', 'consumo residencial lena', 'metros cubicos lena', 'lena por hogar'],
+    consumo_lena_m3_hogar_ano: ['consumo de lena', 'consumo residencial de lena', 'consumo residencial lena', 'metros cubicos lena', 'lena por hogar'],
     sistemas_ssr_apr_n: ['agua potable rural', 'ssr', 'apr', 'sistemas de agua potable', 'sin agua potable'],
     dependencia_barcaza_nivel: ['dependencia de barcaza', 'barcaza', 'barcazas', 'conectividad maritima', 'transporte maritimo', 'subsidio barcaza', 'barcazas subsidiadas', 'fiordo mitchell', 'barcaza litoral'],
     distancia_coyhaique_km: ['distancia a coyhaique', 'distancia terrestre', 'distancia terrestre a coyhaique', 'km a coyhaique', 'kilometros a coyhaique'],
@@ -1158,7 +1169,7 @@
     cobertura_fibra_hogar_pct: ['cobertura de fibra optica', 'fibra al hogar', 'foa hogar', 'cobertura fibra', 'fibra optica austral'],
     establecimientos_educacion_conectados_n: ['establecimientos educacionales conectados', 'escuelas conectadas', 'colegios conectados foa', 'conectividad escolar 2030', 'educacion 2030 conectividad'],
     cobertura_ssr_apr_familias: ['familias con apr', 'cobertura apr', 'familias con agua potable rural', 'familias ssr'],
-    cobertura_vegetal_nativa_ha: ['arboles', 'cuantos arboles', 'cantidad de arboles', 'bosques', 'superficie de bosque', 'superficie forestal', 'masa forestal', 'vegetacion nativa', 'cobertura vegetal'],
+    cobertura_vegetal_nativa_ha: ['arboles', 'cuantos arboles', 'cantidad de arboles', 'bosques', 'superficie de bosque', 'superficie de bosque nativo', 'superficie forestal', 'masa forestal', 'vegetacion nativa', 'cobertura vegetal'],
     bosque_nativo_ha: ['bosque nativo', 'superficie bosque nativo', 'hectareas bosque nativo', 'bosques nativos', 'arboles', 'arbolado', 'hectareas de bosque'],
     plantaciones_ha: ['plantaciones forestales', 'superficie plantaciones', 'forestal'],
     cobertura_empam_pct: ['empam', 'control adulto mayor', 'examen medicina preventiva adulto mayor', 'salud adulto mayor', 'adultos mayores empam'],
@@ -1206,12 +1217,13 @@
     fet_royalty_minero_2025_mclp: ['royalty minero', 'fet', 'fondo de equidad territorial', 'ley royalty', 'royalty municipal'],
     fndr_gore_2023_ejecutado_mclp: ['fndr ejecutado', 'gasto fndr gore', 'ejecucion fndr datos gob', 'inversion gore ejecutada'],
     fondos_concursables_gore_2023_n: ['fondos concursables', '8% fndr', 'fondo 8 porciento', 'vinculacion con la comunidad gore', 'proyectos sociales 8%'],
-    evaluacion_uaysen_promedio_i8: ['evaluacion ciudadana de la universidad de aysen', 'evaluacion de la universidad de aysen', 'evaluacion uaysen', 'evaluacion universidad de aysen', 'evaluacion de la uaysen', 'nota uaysen', 'nota universidad de aysen', 'valoracion uaysen', 'reputacion uaysen', 'barometro uaysen i8', 'calificacion uaysen', 'desempeno universidad de aysen'],
-    nota_percepcion_cultura_b4b: ['percepcion cultura', 'nota percepcion cultura', 'oportunidades culturales'],
+    evaluacion_uaysen_promedio_i8: ['evaluacion ciudadana de la universidad de aysen', 'evaluacion de la universidad de aysen', 'evaluacion uaysen', 'evaluacion universidad de aysen', 'evaluacion de la uaysen', 'nota uaysen', 'nota universidad de aysen', 'valoracion uaysen', 'reputacion uaysen', 'barometro uaysen i8', 'calificacion uaysen', 'desempeno universidad de aysen', 'evaluacion uaysen i8'],
+    nota_percepcion_cultura_b4b: ['percepcion cultura', 'nota percepcion cultura', 'oportunidades culturales', 'nota cultural b4 b', 'nota cultural b4b', 'nota cultura b4b'],
     participacion_cultural_pct_c2: ['participacion cultural', 'organizaciones culturales'],
     percepcion_ctci_prioritaria_pct_i1i: ['percepcion ctci prioritaria', 'percepcion ciudadana de prioridad de la ciencia', 'prioridad de la ciencia ctci', 'ctci prioritaria'],
     participacion_presidencial_2025_2v_pct: ['participacion electoral', 'participacion servel', 'votacion electoral', 'tasa de participacion electoral', 'participacion electoral 2025', 'voto obligatorio 2025', 'segunda vuelta 2025', 'historia electoral', 'composicion politica'],
-    rsh_carencia_servicios_basicos_jun2026_pct: ['carencia servicios basicos', 'servicios basicos rsh', 'bidat rsh', 'registro social hogares', 'hacinamiento rsh'],
+    rsh_carencia_servicios_basicos_jun2026_pct: ['carencia servicios basicos', 'carencia de servicios basicos rsh', 'servicios basicos rsh', 'bidat rsh', 'registro social hogares'],
+    rsh_hacinamiento_jun2026_pct: ['hacinamiento rsh', 'hogares hacinados', 'hacinamiento'],
     conexiones_fijas_subtel_jun2026_n: ['conexiones fijas subtel', 'subtel junio 2026', 'starlink aysen', 'fttx aysen', 'fibra ultima milla', 'telecomunicaciones subtel'],
     superficie_snaspe_pct: ['superficie snaspe', 'porcentaje snaspe', 'porcentaje de superficie snaspe', 'areas protegidas snaspe', 'superficie protegida snaspe'],
     ventas_sii_domicilio_local_muf: ['ventas domicilio local', 'ventas locales sii', '25800 muf', 'ventas tributarias locales'],
@@ -1413,6 +1425,446 @@
     }
   };
 
+  // ============================================================================
+  // CAPA 0 — CANONICAL SCHEMA REGISTRY (CONSOLIDACIÓN DE 24 GRUPOS SOMBRA + 3 PARES DESINCRONIZADOS)
+  // ============================================================================
+  const CanonicalSchemaRegistry = (() => {
+    const SHADOW_ALIAS_MAP = Object.freeze({
+      // 24 grupos de llaves sombra exactas en data/aysen_hubs_data.js
+      pobreza_ingresos_casen_pct: 'pobreza_ingresos_pct',
+      pobreza_multidimensional_casen_pct: 'pobreza_multidim_pct',
+      ingresos_mun_bcn_2025_mclp: 'presupuesto_mclp',
+      matricula_escolar_total_n: 'matricula_escolar',
+      matricula_escolar_mineduc: 'matricula_escolar',
+      costo_real_generacion_diesel_kwh_clp: 'costo_diesel_aislado_clp',
+      superficie_glaciar_km2: 'superficie_glaciares_km2',
+      episodios_gec_mp25_2024: 'dias_sobre_norma_mp25',
+      postas_rurales_psr_n: 'postas_salud_rural',
+      museos_espacios_n: 'total_espacios_culturales',
+      bibliotecas_publicas_count: 'bibliotecas_snbp_n',
+      gasto_cultural_per_capita_clp: 'gasto_cultura_per_capita_clp',
+      monto_anid_acumulado_mclp: 'monto_anid_mclp',
+      monto_corfo_innova_mclp: 'innovacion_corfo_mclp',
+      proyectos_ctci_total: 'total_proyectos_ctci',
+      investigadores_residentes_est: 'investigadores_residentes',
+      matricula_educacion_superior_sies_n: 'matricula_ed_superior_sies',
+      deficit_habitacional_cuantitativo_minvu: 'deficit_habitacional_cuantitativo_n',
+      deficit_cuantitativo_minvu: 'deficit_habitacional_cuantitativo_n',
+      deficit_habitacional_cuantitativo_viv: 'deficit_habitacional_cuantitativo_n',
+      deficit_habitacional_cualitativo_minvu: 'deficit_habitacional_cualitativo_n',
+      comites_ssr_apr_doh: 'sistemas_ssr_apr_n',
+      autoidentificacion_indigena_pct: 'pueblos_originarios_pct_censo_2024',
+      mediana_espera_cne_dias: 'mediana_espera_especialidad_dias',
+      carencia_servicios_basicos_rsh_pct: 'rsh_carencia_servicios_basicos_jun2026_pct',
+      hacinamiento_rsh_pct: 'rsh_hacinamiento_jun2026_pct',
+      cajavecina_puntos_n: 'puntos_cajavecina_bancoestado',
+      // Alias históricos adicionales fuera del vector comunal base
+      consumo_lena_m3_hogar_anio: 'consumo_lena_m3_hogar_ano',
+      puntos_cajavecina_n: 'puntos_cajavecina_bancoestado',
+      espera_quirurgica_dias: 'mediana_espera_quirurgica_dias',
+      dependencia_barcaza: 'dependencia_barcaza_nivel',
+      presupuesto_municipal_mclp: 'presupuesto_mclp',
+      presupuesto_vigente_mclp: 'presupuesto_mclp',
+      fndr_asignado_mclp: 'fndr_mclp',
+      inversion_fndr_mclp: 'fndr_mclp',
+      inversion_fndr_per_capita_mclp: 'fndr_per_capita_mclp'
+    });
+
+    const RECONCILED_DESYNC_PAIRS = Object.freeze({
+      tasa_ocupacion_estival_pct: {
+        pairKey: 'tasa_ocupacion_emat_estival_pct',
+        role: 'peak_jan_feb',
+        note: 'Tasa de ocupación hotelera pico en alta temporada Ene-Feb (SERNATUR, ej. Coyhaique 89,9%) vs. promedio estival continuo INE EMAT (tasa_ocupacion_emat_estival_pct, Coyhaique 45,8%).'
+      },
+      tasa_ocupacion_emat_estival_pct: {
+        pairKey: 'tasa_ocupacion_estival_pct',
+        role: 'emat_continuous_summer',
+        note: 'Promedio estival continuo INE EMAT Ene-Feb (Coyhaique 45,8%) vs. pico alta temporada SERNATUR (tasa_ocupacion_estival_pct, Coyhaique 89,9%).'
+      },
+      episodios_gec_mp25_anual: {
+        pairKey: 'dias_sobre_norma_mp25',
+        role: 'historical_gec_reference',
+        note: 'Referencia anual GEC (>110 ug/m3, Coyhaique 97 episodios) vs. días sobre norma PDA 2024 (dias_sobre_norma_mp25 / episodios_gec_mp25_2024, Coyhaique 87).'
+      },
+      fndr_per_capita_mclp: {
+        pairKey: 'fndr_gore_2023_per_capita_mclp',
+        role: 'current_fndr_portfolio_per_capita',
+        note: 'Cartera FNDR asignada vigente per cápita (Miles $/hab, Coyhaique 256,8) vs. ejecución FNDR GORE 2023 per cápita datos.gob.cl (fndr_gore_2023_per_capita_mclp, Coyhaique 128,7).'
+      },
+      fndr_gore_2023_per_capita_mclp: {
+        pairKey: 'fndr_per_capita_mclp',
+        role: 'gore_2023_executed_per_capita',
+        note: 'Ejecución FNDR GORE 2023 per cápita datos.gob.cl (Coyhaique 128,7) vs. cartera FNDR asignada vigente per cápita (fndr_per_capita_mclp, Coyhaique 256,8).'
+      }
+    });
+
+    const SCALE_PAIRS = Object.freeze({
+      presupuesto_mclp: { per_capita: 'presupuesto_per_capita_mclp' },
+      presupuesto_per_capita_mclp: { absolute: 'presupuesto_mclp' },
+      fndr_mclp: { per_capita: 'fndr_per_capita_mclp' },
+      fndr_per_capita_mclp: { absolute: 'fndr_mclp' },
+      fndr_gore_2023_ejecutado_mclp: { per_capita: 'fndr_gore_2023_per_capita_mclp' },
+      fndr_gore_2023_per_capita_mclp: { absolute: 'fndr_gore_2023_ejecutado_mclp' },
+      ipp_bcn_2025_mclp: { per_capita: 'ipp_per_capita_clp' },
+      ipp_per_capita_clp: { absolute: 'ipp_bcn_2025_mclp' },
+      gasto_municipal_cultura_mclp: { per_capita: 'gasto_cultura_per_capita_clp' },
+      gasto_cultura_per_capita_clp: { absolute: 'gasto_municipal_cultura_mclp', denominator: 'poblacion_censo_2024' },
+      consumo_lena_m3_solidos_anual: { per_hogar: 'consumo_lena_m3_hogar_ano', per_capita: 'consumo_lena_m3_hogar_ano' },
+      consumo_lena_m3_hogar_ano: { absolute: 'consumo_lena_m3_solidos_anual', denominator: 'hogares_censo_2024' },
+      deficit_habitacional_cuantitativo_n: { per_1000: 'deficit_habitacional_total_por_1000_hab', pct: 'deficit_cuantitativo_pct_hogares' },
+      deficit_habitacional_total_por_1000_hab: { absolute: 'deficit_habitacional_cuantitativo_n', denominator: 'poblacion_censo_2024' },
+      ventas_sii_muf: { per_empresa: 'ventas_por_empresa_uf' },
+      ventas_por_empresa_uf: { absolute: 'ventas_sii_muf', denominator: 'empresas_sii' },
+      inversion_seia_mmusd: { per_project: 'inversion_por_proyecto_seia_mmusd' },
+      inversion_por_proyecto_seia_mmusd: { absolute: 'inversion_seia_mmusd', denominator: 'proyectos_seia_aprobados' },
+      cobertura_subsidio_electrico_hogares_n: { pct: 'cobertura_subsidio_electrico_pct' },
+      cobertura_subsidio_electrico_pct: { absolute: 'cobertura_subsidio_electrico_hogares_n' },
+      cobertura_vegetal_nativa_ha: { pct: 'cobertura_vegetal_pct' },
+      cobertura_vegetal_pct: { absolute: 'cobertura_vegetal_nativa_ha' },
+      red_vial_pavimentada_km: { pct: 'red_vial_pavimentada_pct' },
+      red_vial_pavimentada_pct: { absolute: 'red_vial_pavimentada_km' },
+      visitantes_snaspe: { ratio: 'visitas_por_cama_turistica' },
+      visitas_por_cama_turistica: { absolute: 'visitantes_snaspe' },
+      llegadas_turistas_emat_n: { ratio: 'llegadas_por_cama_turistica' },
+      llegadas_por_cama_turistica: { absolute: 'llegadas_turistas_emat_n' },
+      medicos_estimados_n: { per_1000: 'medicos_por_mil_hab', per_capita: 'medicos_por_mil_hab' },
+      medicos_por_mil_hab: { absolute: 'medicos_estimados_n', denominator: 'poblacion_censo_2024' }
+    });
+
+    const EXPLICIT_META = Object.freeze({
+      poblacion_censo_2024: {
+        scaleType: 'extensive_sum',
+        sourceId: 'INE_CENSO',
+        domain: 'social',
+        hubRoman: 'VI',
+        officialRegionalValue: { value: 100745, display: '100.745 hab. (Censo 2024 INE)', note: 'Suma comunal BCN: 101.148 hab.' }
+      },
+      pueblos_originarios_pct_censo_2024: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'INE_CENSO',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        officialRegionalValue: { value: 29.0, display: '29,0% (Censo 2024 INE)', note: 'Autoidentificación indígena regional Censo 2024 (~29.230 personas).' }
+      },
+      dependencia_fcm_pct: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'SINIM',
+        domain: 'gobernanza',
+        hubRoman: 'IV',
+        officialRegionalValue: { value: 68.5, display: '68,5% ponderado regional (77,5% promedio comunal simple)', note: 'BCN/SINIM 2025: FCM 41.753,32 M$ sobre ingresos municipales totales.' }
+      },
+      gasto_municipal_cultura_mclp: {
+        scaleType: 'extensive_sum',
+        sourceId: 'SINIM',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        scalePairKey: 'gasto_cultura_per_capita_clp'
+      },
+      gasto_cultura_per_capita_clp: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'SINIM',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        scalePairKey: 'gasto_municipal_cultura_mclp',
+        officialRegionalValue: { value: 13200, display: '$13.200/hab promedio regional ponderado (Coyhaique $11.850/hab)', note: 'Paradoja de escala sobre Censo 2024: comunas rurales con baja población muestran mayor per cápita aunque Coyhaique concentra 685,2 M$ y 55,9% de fondos MINCAP.' }
+      },
+      nota_percepcion_cultura_b4b: {
+        scaleType: 'intensive_avg',
+        sourceId: 'BAROMETRO_UAYSEN',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        unit: 'nota (1-7)',
+        officialRegionalValue: { value: 4.04, display: '4,04 / 7,0 (Barómetro UAysén N=465)', note: 'Solo Coyhaique y Aysén alcanzan semáforo verde; las 8 comunas rurales tienen n < 30 (semáforo rojo).' }
+      },
+      participacion_cultural_pct_c2: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'BAROMETRO_UAYSEN',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        unit: '%',
+        officialRegionalValue: { value: 40.2, display: '40,2% regional (Barómetro UAysén N=465)' }
+      },
+      evaluacion_uaysen_promedio_i8: {
+        scaleType: 'intensive_avg',
+        sourceId: 'BAROMETRO_UAYSEN',
+        domain: 'ctci',
+        hubRoman: 'X',
+        unit: 'nota (1-7)',
+        officialRegionalValue: { value: 5.08, display: '5,08 / 7,0 ponderado regional (media muestral directa 4,98; n=423 / N=465)', note: 'Barómetro UAysén N=465: las 8 comunas rurales tienen n < 30 (semáforo rojo).' }
+      },
+      percepcion_ctci_prioritaria_pct_i1i: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'BAROMETRO_UAYSEN',
+        domain: 'ctci',
+        hubRoman: 'X',
+        unit: '%',
+        officialRegionalValue: { value: 89.6, display: '89,6% regional (Barómetro UAysén N=465)', note: 'Barómetro UAysén N=465: las 8 comunas rurales tienen n < 30 (semáforo rojo).' }
+      },
+      aporte_universidades_f4g_pct: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'BAROMETRO_UAYSEN',
+        domain: 'ctci',
+        hubRoman: 'X',
+        unit: '%'
+      },
+      consumo_lena_m3_hogar_ano: {
+        scaleType: 'intensive_avg',
+        sourceId: 'INFOR',
+        domain: 'energia',
+        hubRoman: 'III',
+        unit: 'm³/hogar/año',
+        scalePairKey: 'consumo_lena_m3_solidos_anual',
+        officialRegionalValue: { value: 11.4, display: '11,4 m³/hogar/año (ponderado regional INFOR BES N° 11)', note: 'Magnitud intensiva por hogar: no sumable entre comunas (volumen agregado regional: 334.274 m³ sólidos/año).' }
+      },
+      consumo_lena_m3_solidos_anual: {
+        scaleType: 'extensive_sum',
+        sourceId: 'INFOR',
+        domain: 'energia',
+        hubRoman: 'III',
+        unit: 'm³ sólidos/año',
+        scalePairKey: 'consumo_lena_m3_hogar_ano',
+        officialRegionalValue: { value: 334274, display: '334.274 m³ sólidos/año (INFOR BES N° 11)' }
+      },
+      medicos_por_mil_hab: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'DEIS_MINSAL',
+        domain: 'salud',
+        hubRoman: 'VIII',
+        unit: 'por 1.000 hab.',
+        scalePairKey: 'medicos_estimados_n',
+        officialRegionalValue: { value: 2.44, display: '2,44 médicos/1.000 hab. operativo ponderado (1,80 red pública SSA · 5,54 RNPI)' }
+      },
+      medicos_estimados_n: {
+        scaleType: 'extensive_sum',
+        sourceId: 'DEIS_MINSAL',
+        domain: 'salud',
+        hubRoman: 'VIII',
+        unit: 'médicos',
+        scalePairKey: 'medicos_por_mil_hab'
+      },
+      espera_no_ges_n: {
+        scaleType: 'extensive_sum',
+        sourceId: 'SIGTE',
+        domain: 'salud',
+        hubRoman: 'VIII',
+        unit: 'interconsultas',
+        officialRegionalValue: { value: 14751, display: '14.751 interconsultas CNE No GES (Glosa 06 T3 2026)' }
+      },
+      camas_hospitalarias: {
+        scaleType: 'extensive_sum',
+        sourceId: 'DEIS_MINSAL',
+        domain: 'salud',
+        hubRoman: 'VIII',
+        unit: 'camas',
+        officialRegionalValue: { value: 213, display: '213 camas de diseño SSA (219 con UPC pediátrica jun-2026; 174 agudas efectivas)' }
+      },
+      ventas_por_empresa_uf: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'SII',
+        domain: 'inversion',
+        hubRoman: 'V',
+        unit: 'UF/empresa',
+        scalePairKey: 'ventas_sii_muf'
+      },
+      ventas_sii_muf: {
+        scaleType: 'extensive_sum',
+        sourceId: 'SII',
+        domain: 'inversion',
+        hubRoman: 'V',
+        unit: 'Miles UF',
+        scalePairKey: 'ventas_por_empresa_uf'
+      },
+      museos_count: {
+        scaleType: 'extensive_sum',
+        sourceId: 'MINCAP_CMN',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        unit: 'museos'
+      },
+      total_espacios_culturales: {
+        scaleType: 'extensive_sum',
+        sourceId: 'MINCAP_CMN',
+        domain: 'cultura',
+        hubRoman: 'IX',
+        unit: 'espacios'
+      },
+      patente_acuicola_pua_mclp: {
+        scaleType: 'extensive_sum',
+        sourceId: 'PUA_TGR_SINIM',
+        domain: 'salmonicultura',
+        hubRoman: 'II',
+        unit: 'M$'
+      },
+      concesiones_mineras_ha: {
+        scaleType: 'extensive_sum',
+        sourceId: 'SERNAGEOMIN',
+        domain: 'inversion',
+        hubRoman: 'V',
+        unit: 'ha',
+        officialRegionalValue: { value: 128511, display: '128.511 ha en 356 concesiones (131 explotación + 225 exploración SERNAGEOMIN)' }
+      },
+      superficie_glaciares_km2: {
+        scaleType: 'extensive_sum',
+        sourceId: 'DGA_MOP',
+        domain: 'biodiversidad',
+        hubRoman: 'VII',
+        unit: 'km²'
+      },
+      rsh_carencia_servicios_basicos_jun2026_pct: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'BIDAT_RSH_2026',
+        domain: 'social',
+        hubRoman: 'VI',
+        unit: '%'
+      },
+      rsh_hacinamiento_jun2026_pct: {
+        scaleType: 'weighted_ratio',
+        sourceId: 'BIDAT_RSH_2026',
+        domain: 'social',
+        hubRoman: 'VI',
+        unit: '%'
+      }
+    });
+
+    const HUB_ROMAN_TO_DOMAIN = {
+      I: 'turismo',
+      II: 'salmonicultura',
+      III: 'energia',
+      IV: 'gobernanza',
+      V: 'inversion',
+      VI: 'social',
+      VII: 'biodiversidad',
+      VIII: 'salud',
+      IX: 'cultura',
+      X: 'ctci'
+    };
+
+    function resolveCanonicalKey(rawKey) {
+      const k = String(rawKey || '').trim();
+      if (!k) return k;
+      return SHADOW_ALIAS_MAP[k] || k;
+    }
+
+    function isShadowKey(rawKey) {
+      const k = String(rawKey || '').trim();
+      return Boolean(SHADOW_ALIAS_MAP[k] && SHADOW_ALIAS_MAP[k] !== k);
+    }
+
+    function inferScaleType(canonKey, unit) {
+      const k = String(canonKey || '').toLowerCase();
+      const u = String(unit || '').toLowerCase();
+      if (EXPLICIT_META[canonKey] && EXPLICIT_META[canonKey].scaleType) {
+        return EXPLICIT_META[canonKey].scaleType;
+      }
+      if (
+        u === '%' ||
+        u.includes('per cápita') ||
+        u.includes('/hab') ||
+        u.includes('/empresa') ||
+        u.includes('/hogar') ||
+        u.includes('por 1.000') ||
+        u.includes('100k') ||
+        u.includes('nota') ||
+        /(per_capita|por_mil|por_1000|_100k|_hogar_ano|_por_empresa|_por_cama|_por_pernoctacion|_por_centro|_por_proyecto|visitas_por_cama|ratio_|tasa_|peso_|participacion_|porcentaje_|proporcion_|cobertura_|vigencia_|ruralidad_|pobreza_|dependencia_fcm|ingresos_propios|gastos_corrientes|profesionalizacion|inversion_directa|hogares_lena|hogares_sin_|urgencias_respiratorias|informalidad_|pct$|_pct_)/i.test(k)
+      ) {
+        return /ratio|per_capita|por_mil|por_1000|_100k|_por_|_pct|pct|tasa_|peso_|proporcion_|participacion_|cobertura_|dependencia_|ruralidad_|pobreza_/.test(k) || u === '%'
+          ? 'weighted_ratio'
+          : 'intensive_avg';
+      }
+      if (
+        /(densidad|promedio|estadia|gasto_diario|adr|revpar|guardaparque|evaluacion_|nota_|plazo|_hrs|_dias|tarifa|precio|costo|gasolina|diesel|kerosene|ica_g_ton|indice_|esperanza_vida|envejecimiento|masculinidad|largo_pista|distancia_|dias_sobre_norma|episodios_gec|fauna_amenazada_n|especies_exoticas_invasoras_n|amenaza_volcanica|dependencia_barcaza_nivel|subsidio_fiscal_diesel_kwh)/i.test(k)
+      ) {
+        return 'intensive_avg';
+      }
+      return 'extensive_sum';
+    }
+
+    function getMetadata(rawKey, sampleValues, lexiconEntry, fallbackHubFn, fallbackSourceFn) {
+      const canonicalId = resolveCanonicalKey(rawKey);
+      const explicit = EXPLICIT_META[canonicalId] || {};
+      const hubRoman = explicit.hubRoman || (typeof fallbackHubFn === 'function' ? fallbackHubFn(canonicalId) : 'VI');
+      const domain = explicit.domain || HUB_ROMAN_TO_DOMAIN[hubRoman] || 'social';
+
+      let unit = explicit.unit || '';
+      if (!unit && lexiconEntry && lexiconEntry.unit) unit = lexiconEntry.unit;
+      if (!unit) {
+        if (canonicalId === 'ha_snaspe_por_guardaparque') unit = 'ha/guardaparque';
+        else if (canonicalId === 'evaluacion_uaysen_promedio_i8' || canonicalId === 'nota_percepcion_cultura_b4b') unit = 'nota (1-7)';
+        else if (/_pct(_[a-z0-9]+)?$/i.test(canonicalId) || canonicalId.includes('porcentaje')) unit = '%';
+        else if (canonicalId.endsWith('_mmusd')) unit = 'MM US$';
+        else if (canonicalId.endsWith('_usd')) unit = 'US$';
+        else if (canonicalId.endsWith('_mclp')) unit = 'M$';
+        else if (canonicalId.endsWith('_clp')) unit = '$';
+        else if (canonicalId.endsWith('_ton')) unit = 'ton';
+        else if (canonicalId.endsWith('_km2')) unit = 'km²';
+        else if (canonicalId.endsWith('_km')) unit = 'km';
+        else if (canonicalId.endsWith('_ha')) unit = 'ha';
+        else if (canonicalId.endsWith('_mw')) unit = 'MW';
+        else if (canonicalId.endsWith('_hrs') || canonicalId.includes('horas')) unit = 'hrs';
+        else if (canonicalId.endsWith('_m3s')) unit = 'm³/s';
+        else if (canonicalId.endsWith('_m3')) unit = 'm³';
+        else if (canonicalId.includes('por_mil')) unit = 'por 1.000 hab.';
+        else if (canonicalId.includes('poblacion') || canonicalId.includes('habitante')) unit = 'hab.';
+      }
+
+      const scaleType = inferScaleType(canonicalId, unit);
+      const aggregation = scaleType === 'extensive_sum' ? 'sum' : 'avg';
+
+      let sourceId = explicit.sourceId || null;
+      if (!sourceId && canonicalId.startsWith('barometro_')) sourceId = 'BAROMETRO_UAYSEN';
+      if (!sourceId && typeof fallbackSourceFn === 'function') sourceId = fallbackSourceFn(canonicalId);
+
+      const pairSpec = SCALE_PAIRS[canonicalId] || null;
+      const scalePairKey = explicit.scalePairKey || (pairSpec ? (pairSpec.per_capita || pairSpec.per_1000 || pairSpec.per_hogar || pairSpec.per_empresa || pairSpec.absolute || pairSpec.pct || pairSpec.ratio || null) : null);
+
+      const vals = Array.isArray(sampleValues) ? sampleValues : [];
+      const isNumeric = vals.some(v => typeof v === 'number' && Number.isFinite(v));
+
+      return {
+        canonicalId,
+        scaleType,
+        aggregation,
+        sourceId,
+        domain,
+        hub: hubRoman,
+        unit,
+        isNumeric,
+        officialRegionalValue: explicit.officialRegionalValue || null,
+        scalePairKey,
+        scalePairs: pairSpec,
+        desyncNote: RECONCILED_DESYNC_PAIRS[canonicalId]?.note || null
+      };
+    }
+
+    function getScalePair(rawKey, targetScale) {
+      const canon = resolveCanonicalKey(rawKey);
+      const map = SCALE_PAIRS[canon];
+      if (!map) return null;
+      if (targetScale && map[targetScale]) return map[targetScale];
+      if (targetScale === 'per_capita') return map.per_capita || map.per_1000 || map.per_hogar || map.per_empresa || null;
+      if (targetScale === 'per_1000') return map.per_1000 || map.per_capita || null;
+      if (targetScale === 'absolute') return map.absolute || null;
+      return Object.values(map).find(v => typeof v === 'string' && v !== canon) || null;
+    }
+
+    function canSum(rawKey) {
+      const meta = getMetadata(rawKey, [1]);
+      return meta.scaleType === 'extensive_sum';
+    }
+
+    return {
+      SHADOW_ALIAS_MAP,
+      RECONCILED_DESYNC_PAIRS,
+      SCALE_PAIRS,
+      EXPLICIT_META,
+      resolveCanonicalKey,
+      isShadowKey,
+      getMetadata,
+      getScalePair,
+      canSum
+    };
+  })();
+
   let _config = Object.assign({}, DEFAULT_CONFIG);
   let _dataLake = null;
   let _lexicon = null;
@@ -1420,22 +1872,49 @@
   let _lexiconPromise = null;
   let _conversationMemory = [];
 
-  // WP-A.3: Estado de memoria conversacional de seguimiento entre turnos
-  let _conversationState = {
-    lastComunaCode: null,
-    lastComunaName: null,
-    lastComunaKey: null,
-    lastVarKey: null,
-    lastVarLabel: null,
-    lastDomain: null,
-    lastLocalidad: null,
-    lastIndicatorKeys: [],
-    lastSubstantiveQuery: null,
-    lastConceptualPacketId: null,
-    rejectedVarKeys: [],
-    pureRepairCount: 0,
-    lastQuery: ''
-  };
+  function createInitialConversationState() {
+    return Object.freeze({
+      turnCount: 0,
+      activeVarKeys: [],
+      focusEntityIds: [],
+      excludedEntityIds: [],
+      chartType: 'bar',
+      scaleMode: 'default',
+      domain: null,
+      shownVarKeys: [],
+      rejectedRoutes: [],
+      // Espejos de compatibilidad contractual
+      lastComunaCode: null,
+      lastComunaName: null,
+      lastComunaKey: null,
+      lastVarKey: null,
+      lastVarLabel: null,
+      lastDomain: null,
+      lastLocalidad: null,
+      lastIndicatorKeys: [],
+      lastSubstantiveQuery: null,
+      lastConceptualPacketId: null,
+      rejectedVarKeys: [],
+      pureRepairCount: 0,
+      lastQuery: ''
+    });
+  }
+
+  // WP-A.3 / Etapa 2: Estado conversacional inmutable por turno (reemplaza objeto mutable)
+  let _conversationState = createInitialConversationState();
+
+  function commitConversationState(patch) {
+    const next = Object.assign({}, _conversationState, patch || {});
+    if (Array.isArray(next.activeVarKeys)) next.activeVarKeys = Object.freeze([...next.activeVarKeys]);
+    if (Array.isArray(next.focusEntityIds)) next.focusEntityIds = Object.freeze([...next.focusEntityIds]);
+    if (Array.isArray(next.excludedEntityIds)) next.excludedEntityIds = Object.freeze([...next.excludedEntityIds]);
+    if (Array.isArray(next.shownVarKeys)) next.shownVarKeys = Object.freeze([...next.shownVarKeys]);
+    if (Array.isArray(next.rejectedRoutes)) next.rejectedRoutes = Object.freeze([...next.rejectedRoutes]);
+    if (Array.isArray(next.lastIndicatorKeys)) next.lastIndicatorKeys = Object.freeze([...next.lastIndicatorKeys]);
+    if (Array.isArray(next.rejectedVarKeys)) next.rejectedVarKeys = Object.freeze([...next.rejectedVarKeys]);
+    _conversationState = Object.freeze(next);
+    return _conversationState;
+  }
 
   // Carga automática del léxico en entorno Node.js si está disponible en disco
   function tryLoadNodeLexicon() {
@@ -1523,7 +2002,7 @@
   };
 
   const QUERY_STOPWORDS = new Set([
-    'como', 'cual', 'cuales', 'donde', 'cuanto', 'cuanta', 'cuantos', 'cuantas',
+    '10', 'como', 'cual', 'cuales', 'donde', 'cuanto', 'cuanta', 'cuantos', 'cuantas',
     'tiene', 'tienen', 'estan', 'entre', 'para', 'segun', 'sobre', 'desde', 'hasta',
     'region', 'aysen', 'comuna', 'comunas', 'nivel', 'datos', 'dato', 'valor', 'valores',
     'mayor', 'menor', 'principales', 'principal', 'indicador', 'indicadores',
@@ -1609,22 +2088,26 @@
 
   /**
    * Infiere dinámicamente el Hub temático (I al X) al que pertenece cualquier variable
-   * actual o futura mediante inspección del Data Lake y reglas semánticas abiertas.
+   * actual o futura mediante CanonicalSchemaRegistry e inspección abierta del Data Lake.
    */
   function getHubForVariable(varKey) {
-    const k = String(varKey || '').toLowerCase();
-    if (_memoryIndex.variablesByKey && _memoryIndex.variablesByKey[varKey]?.hub) {
-      return _memoryIndex.variablesByKey[varKey].hub;
+    const canon = CanonicalSchemaRegistry.resolveCanonicalKey(varKey);
+    const k = String(canon || '').toLowerCase();
+    if (_memoryIndex.variablesByKey && _memoryIndex.variablesByKey[canon]?.hub) {
+      return _memoryIndex.variablesByKey[canon].hub;
+    }
+    if (CanonicalSchemaRegistry.EXPLICIT_META[canon]?.hubRoman) {
+      return CanonicalSchemaRegistry.EXPLICIT_META[canon].hubRoman;
     }
     if (/sernatur|turis|emat|pernoctacion|snaspe.*visita|visita.*snaspe|visitantes_snaspe|visitantes_extranjeros|visitas_por_cama|visitas_por_pernoctacion|ocupacion_estival|ocupacion_invernal|concentracion_estival|estadia_promedio|gasto_diario_turista|tarifa_adr|revpar|zoit|hotel|alojamiento/.test(k)) return 'I';
     if (/salmon|acuic|biomasa|antibiotico|amerb|subpesca|sernapesca|caligus|holding/.test(k)) return 'II';
-    if (/potencia_mw|mw|electric|saidi|saifi|tarifa_bt1|gasolina|diesel|precio_lena|internet_fijo|fibra|telecom/.test(k)) return 'III';
+    if (/potencia_mw|mw|electric|saidi|saifi|tarifa_bt1|gasolina|diesel|precio_lena|consumo_lena|internet_fijo|fibra|telecom/.test(k)) return 'III';
     if (/presupuesto|fcm|fndr|ipp|gasto_personal|inversion_directa|profesionalizacion|ruta7|alcalde|concejal|sinim|municipal|largo_pista_aerodromo|operaciones_aerodromo/.test(k)) return 'IV';
     if (/seia|sii|empresa|trabajador|compra|fuga_compras|parcelacion|miner|pib|inversion_seia/.test(k)) return 'V';
     if (/glaciar|vegetal|snaspe_pct|guardaparque|fauna|huemul|daa_|mp25|hogares_lena|aire|bosque|biodiv/.test(k)) return 'VII';
-    if (/hospital|cama.*hosp|medico|espera_no_ges|urgencia|samu|aeroevac|posta|traslado_coyhaique|salud|deis|aps/.test(k)) return 'VIII';
-    if (/museo|biblioteca|fondart|espacios_culturales|monumento|patrimonio|cultura/.test(k)) return 'IX';
-    if (/anid|corfo|ctci|investigador|ciencia|innovacion/.test(k)) return 'X';
+    if (/hospital|cama.*hosp|medico|espera_no_ges|mediana_espera|urgencia|samu|aeroevac|posta|traslado_coyhaique|salud|deis|aps/.test(k)) return 'VIII';
+    if (/museo|biblioteca|fondart|espacios_culturales|monumento|patrimonio|cultura|nota_percepcion_cultura/.test(k)) return 'IX';
+    if (/anid|corfo|ctci|investigador|ciencia|innovacion|uaysen|percepcion_ctci/.test(k)) return 'X';
     return 'VI';
   }
 
@@ -1687,119 +2170,105 @@
     return null;
   }
 
+  function inferSourceIdForKey(canonKey) {
+    const k = String(canonKey || '').trim();
+    const kLower = k.toLowerCase();
+    const explicit = CanonicalSchemaRegistry.EXPLICIT_META[k];
+    if (explicit && explicit.sourceId) return explicit.sourceId;
+    if (/^barometro_|_b4b$|_i8$|_i1i$|_c2$|_f4g_pct$/.test(kLower)) return 'BAROMETRO_UAYSEN';
+    if (VARIABLE_TO_PROVENANCE[k]) {
+      const target = VARIABLE_TO_PROVENANCE[k];
+      const foundId = Object.keys(PROVENANCE_CATALOG_ENTRIES).find(id => PROVENANCE_CATALOG_ENTRIES[id] === target);
+      if (foundId) return foundId;
+    }
+    if (/poblacion|censo|superficie_km2|densidad/.test(kLower)) return 'INE_CENSO';
+    if (/pobreza|casen/.test(kLower)) return 'CASEN';
+    if (/presupuesto|fcm|ipp|gasto_personal|profesionalizacion|inversion_directa/.test(kLower)) return 'SINIM';
+    if (/fndr/.test(kLower)) return 'FNDR';
+    if (/alcalde|partido/.test(kLower)) return 'SERVEL';
+    if (/holding|pesqueria/.test(kLower)) return 'HOLDINGS_ACUICOLAS';
+    if (/salmon|acuicol|biomasa|antibioticos|amerb/.test(kLower)) return 'SERNAPESCA_SUBPESCA';
+    if (/miner/.test(kLower)) return 'SERNAGEOMIN';
+    if (/seia/.test(kLower)) return 'SEA_SEIA';
+    if (/sii|empresa|trabajador/.test(kLower)) return 'SII';
+    if (/compra|fuga/.test(kLower)) return 'CHILECOMPRA';
+    if (/parcelacion|sag/.test(kLower)) return 'SAG';
+    if (/saidi|saifi/.test(kLower)) return 'SEC';
+    if (/potencia|tarifa|gasolina|diesel|lena|electric|hidrogeno/.test(kLower)) return 'CNE';
+    if (/internet|foa|telecom|5g/.test(kLower)) return 'SUBTEL';
+    if (/sernatur|emat|pernoctacion|turis|camas_turisticas|zoit/.test(kLower)) return 'SERNATUR_EMAT';
+    if (/snaspe|vegetal|conaf|guardaparque/.test(kLower)) return 'CONAF_SNASPE';
+    if (/mp25|fauna|sinca/.test(kLower)) return 'MMA_SINCA';
+    if (/glaciar|daa|dga/.test(kLower)) return 'DGA_MOP';
+    if (/salud|hospital|camas_hospitalarias|medico|posta|urgencia|espera|samu|traslado|aps/.test(kLower)) return 'DEIS_MINSAL';
+    if (/matricula|educ|slep|escuela/.test(kLower)) return 'MINEDUC_SLEP';
+    if (/museo|biblioteca|monumento|cultura|fondart|espacios_culturales/.test(kLower)) return 'MINCAP_CMN';
+    if (/anid|corfo|ctci|investigador|ciencia/.test(kLower)) return 'ANID_CORFO';
+    return 'SINIM';
+  }
+
   /**
-   * Infiere etiqueta legible con tildes, unidad de medida y regla de agregación ('sum' vs 'avg')
-   * para cualquier clave presente o futura del Data Lake.
+   * Infiere etiqueta legible con tildes, scaleType, sourceId, domain, officialRegionalValue y scalePairKey
+   * a través de `CanonicalSchemaRegistry`.
    */
   function inferVariableMetadata(key, sampleValues, lexiconEntry) {
-    let unit = '';
-    if (lexiconEntry && lexiconEntry.unit) {
-      unit = lexiconEntry.unit;
-    } else if (key === 'ha_snaspe_por_guardaparque') {
-      unit = 'ha/guardaparque';
-    } else if (key === 'evaluacion_uaysen_promedio_i8' || key === 'nota_percepcion_cultura_b4b') {
-      unit = 'nota (1-7)';
-    } else if (/_pct(_[a-z0-9]+)?$/i.test(key) || key.includes('porcentaje')) {
-      unit = '%';
-    } else if (key.endsWith('_mmusd')) {
-      unit = 'MM US$';
-    } else if (key.endsWith('_usd')) {
-      unit = 'US$';
-    } else if (key.endsWith('_mclp')) {
-      unit = 'M$';
-    } else if (key.endsWith('_clp')) {
-      unit = '$';
-    } else if (key.endsWith('_ton')) {
-      unit = 'ton';
-    } else if (key.endsWith('_km2')) {
-      unit = 'km²';
-    } else if (key.endsWith('_km')) {
-      unit = 'km';
-    } else if (key.endsWith('_ha')) {
-      unit = 'ha';
-    } else if (key.endsWith('_mw')) {
-      unit = 'MW';
-    } else if (key.endsWith('_hrs') || key.includes('horas')) {
-      unit = 'hrs';
-    } else if (key.endsWith('_m3s')) {
-      unit = 'm³/s';
-    } else if (key.endsWith('_m3')) {
-      unit = 'm³';
-    } else if (key.includes('por_mil')) {
-      unit = 'por 1.000 hab.';
-    } else if (key.includes('poblacion') || key.includes('habitante')) {
-      unit = 'hab.';
-    }
-
-    const isIntensive = Boolean(
-      unit === '%' ||
-      /(pct|porcentaje|tasa|densidad|per_capita|por_mil|ratio|promedio|visitas_por_cama|estadia|gasto_diario|adr|revpar|guardaparque|evaluacion_uaysen|participacion_cultural|percepcion_ctci|plazo|horas|hrs|tarifa|precio|costo|gasolina|diesel|ica_g_ton|nota|indice|esperanza_vida|envejecimiento|masculinidad|espera_.*dias|fauna_amenazada_n|especies_exoticas_invasoras_n|dias_sobre_norma_mp25|episodios_gec_mp25_anual|amenaza_volcanica_sismica_idx|aporte_universidades_f4g_pct|proporcion_ciencia_endogena_pct|deficit_habitacional_total_por_1000_hab)/i.test(key)
+    const regMeta = CanonicalSchemaRegistry.getMetadata(
+      key,
+      sampleValues,
+      lexiconEntry,
+      getHubForVariable,
+      inferSourceIdForKey
     );
-
-    const rawCn = CANONICAL_LABELS[key] || (lexiconEntry && lexiconEntry.label) || humanizeKey(key);
-    const humanLabel = rawCn
+    const canon = regMeta.canonicalId;
+    const rawCn = CANONICAL_LABELS[canon] || CANONICAL_LABELS[key] || (lexiconEntry && (lexiconEntry.label || lexiconEntry.name)) || humanizeKey(canon);
+    const humanLabel = String(rawCn)
       .replace(/\s+I8$/i, '')
       .replace(/\s+B4b$/i, '')
       .replace(/\s+C2$/i, '')
       .replace(/\s+I1i$/i, '');
-    const numericVals = sampleValues.filter(v => typeof v === 'number' && Number.isFinite(v));
-    const isNumeric = numericVals.length > 0;
 
     return {
-      key,
+      key: canon,
+      canonicalId: canon,
       label: humanLabel,
-      unit,
-      isNumeric,
-      aggregation: isIntensive ? 'avg' : 'sum',
-      hub: getHubForVariable(key)
+      unit: regMeta.unit,
+      isNumeric: regMeta.isNumeric,
+      scaleType: regMeta.scaleType,
+      aggregation: regMeta.aggregation,
+      sourceId: regMeta.sourceId,
+      domain: regMeta.domain,
+      hub: regMeta.hub,
+      officialRegionalValue: regMeta.officialRegionalValue,
+      scalePairKey: regMeta.scalePairKey,
+      scalePairs: regMeta.scalePairs,
+      desyncNote: regMeta.desyncNote
     };
   }
 
   /**
-   * WP-C.2: Resuelve de forma determinista y exacta 1-a-1 la fuente oficial de una clave,
-   * sin coincidencias laxas por subcadena ni nombres de columnas en snake_case.
+   * WP-C.2 + Capa 0: Resuelve de forma determinista 1-a-1 la fuente oficial de una clave
+   * usando `CanonicalSchemaRegistry` primero (garantizando BAROMETRO_UAYSEN para I8, B4_B, I1_I).
    */
   function resolveSourceForKey(key) {
-    const k = String(key || '').trim();
-    const kLower = k.toLowerCase();
+    const canon = CanonicalSchemaRegistry.resolveCanonicalKey(key);
+    const explicit = CanonicalSchemaRegistry.EXPLICIT_META[canon];
+    let entry = null;
 
-    if (VARIABLE_TO_PROVENANCE[k]) {
-      const p = VARIABLE_TO_PROVENANCE[k];
-      return {
-        institucion: p.institucion,
-        titulo: p.titulo,
-        indicador: p.titulo,
-        url: p.url
-      };
+    if (explicit && explicit.sourceId && PROVENANCE_CATALOG_ENTRIES[explicit.sourceId]) {
+      entry = PROVENANCE_CATALOG_ENTRIES[explicit.sourceId];
+    } else if (/^barometro_|_b4b$|_i8$|_i1i$|_c2$|_f4g_pct$/i.test(canon)) {
+      entry = PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN;
+    } else if (VARIABLE_TO_PROVENANCE[canon]) {
+      entry = VARIABLE_TO_PROVENANCE[canon];
+    } else if (VARIABLE_TO_PROVENANCE[key]) {
+      entry = VARIABLE_TO_PROVENANCE[key];
+    } else {
+      const sid = inferSourceIdForKey(canon);
+      entry = PROVENANCE_CATALOG_ENTRIES[sid] || PROVENANCE_CATALOG_ENTRIES.SINIM;
     }
 
-    let entry = null;
-    if (/poblacion|censo|superficie_km2|densidad/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.INE_CENSO;
-    else if (/pobreza|casen/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.CASEN;
-    else if (/presupuesto|fcm|ipp|gasto_personal|profesionalizacion|inversion_directa/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SINIM;
-    else if (/fndr/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.FNDR;
-    else if (/alcalde|partido/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SERVEL;
-    else if (/holding|pesqueria/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.HOLDINGS_ACUICOLAS;
-    else if (/salmon|acuicol|biomasa|antibioticos|amerb/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SERNAPESCA_SUBPESCA;
-    else if (/miner/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SERNAGEOMIN;
-    else if (/seia/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SEA_SEIA;
-    else if (/sii|empresa|trabajador/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SII;
-    else if (/compra|fuga/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.CHILECOMPRA;
-    else if (/parcelacion|sag/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SAG;
-    else if (/saidi|saifi/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SEC;
-    else if (/potencia|tarifa|gasolina|diesel|lena|electric|hidrogeno/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.CNE;
-    else if (/internet|foa|telecom|5g/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SUBTEL;
-    else if (/sernatur|emat|pernoctacion|turis|camas_turisticas|zoit/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.SERNATUR_EMAT;
-    else if (/snaspe|vegetal|conaf|guardaparque/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.CONAF_SNASPE;
-    else if (/mp25|fauna|sinca/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.MMA_SINCA;
-    else if (/glaciar|daa|dga/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.DGA_MOP;
-    else if (/salud|hospital|camas_hospitalarias|medico|posta|urgencia|espera|samu|traslado|aps/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.DEIS_MINSAL;
-    else if (/matricula|educ|slep|escuela/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.MINEDUC_SLEP;
-    else if (/museo|biblioteca|monumento|cultura|fondart|espacios_culturales/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.MINCAP_CMN;
-    else if (/anid|corfo|ctci|investigador|ciencia/.test(kLower)) entry = PROVENANCE_CATALOG_ENTRIES.ANID_CORFO;
-    else entry = PROVENANCE_CATALOG_ENTRIES.SINIM;
-
     return {
+      sourceId: inferSourceIdForKey(canon),
       institucion: entry.institucion,
       titulo: entry.titulo,
       indicador: entry.titulo,
@@ -1807,48 +2276,188 @@
     };
   }
 
-  /**
-   * WP-C.2: Devuelve la lista deduplicada de fuentes oficiales para un conjunto de claves
-   * de variables, garantizando que jamás se exponga un nombre de columna en snake_case.
-   */
-  /**
-   * Sincroniza dinámicamente CONCEPTUAL_DOMAIN_PACKETS y TERRITORIAL_ENTITY_GRAPH
-   * con las síntesis pre-compiladas desde la Wiki de Karpathy / Obsidian Vault
-   * (`window.AYSEN_WIKI_COMPILED`), manteniendo las síntesis en código como fallback.
-   */
+  // ============================================================================
+  // ETAPA 3a — UNIFIED WIKI RETRIEVER (77/77 PÁGINAS COMPILADAS DE OBSIDIAN WIKI)
+  // ============================================================================
+  const UnifiedWikiRetriever = (() => {
+    let _loaded = false;
+    let _pages = [];
+    let _pagesById = new Map();
+    let _pagesBySection = { conceptsById: [], hubsById: [], comunasById: [], nodosById: [], adrsById: [], metaPagesById: [] };
+
+    function tryLoadNodeWikiBundle() {
+      if (global && global.AYSEN_WIKI_COMPILED) return global.AYSEN_WIKI_COMPILED;
+      if (typeof require === 'function') {
+        try {
+          const fs = require('fs');
+          const path = require('path');
+          const vm = require('vm');
+          const wikiPath = path.resolve(process.cwd(), 'data/aysen_wiki_compiled.js');
+          if (fs.existsSync(wikiPath)) {
+            const sb = { window: {} };
+            vm.runInNewContext(fs.readFileSync(wikiPath, 'utf8'), sb);
+            if (sb.window && sb.window.AYSEN_WIKI_COMPILED) {
+              if (global) global.AYSEN_WIKI_COMPILED = sb.window.AYSEN_WIKI_COMPILED;
+              return sb.window.AYSEN_WIKI_COMPILED;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function load(customWikiBundle) {
+      const wikiBundle = customWikiBundle || tryLoadNodeWikiBundle();
+      if (!wikiBundle || typeof wikiBundle !== 'object') return false;
+
+      const byRelPath = new Map();
+      const sections = ['conceptsById', 'hubsById', 'comunasById', 'nodosById', 'adrsById', 'metaPagesById'];
+      _pagesBySection = { conceptsById: [], hubsById: [], comunasById: [], nodosById: [], adrsById: [], metaPagesById: [] };
+      _pagesById = new Map();
+
+      sections.forEach(sec => {
+        const mapObj = wikiBundle[sec] || {};
+        const seenInSec = new Set();
+        Object.entries(mapObj).forEach(([aliasKey, page]) => {
+          if (!page || typeof page !== 'object') return;
+          const uniqueId = page.relPath || `${sec}:${page.id || aliasKey}`;
+          if (!byRelPath.has(uniqueId)) {
+            const synthesisText = String(page.synthesis || page.conceptualBrief || page.verifiedSynthesis || '').trim();
+            const fullText = [
+              page.title,
+              page.id,
+              page.slug,
+              page.hub_id,
+              ...(Array.isArray(page.tags) ? page.tags : []),
+              ...(Array.isArray(page.variables_clave) ? page.variables_clave : []),
+              ...(Array.isArray(page.fuentes_oficiales) ? page.fuentes_oficiales : []),
+              synthesisText
+            ].filter(Boolean).join(' ');
+
+            const rec = {
+              id: page.id || aliasKey,
+              slug: page.slug || aliasKey,
+              relPath: page.relPath || uniqueId,
+              section: sec,
+              type: page.type || sec.replace(/ById$/, ''),
+              title: page.title || aliasKey,
+              hub_id: page.hub_id || null,
+              hub_roman: page.hub_roman || null,
+              variables_clave: Array.isArray(page.variables_clave) ? page.variables_clave : [],
+              fuentes_oficiales: Array.isArray(page.fuentes_oficiales) ? page.fuentes_oficiales : [],
+              tags: Array.isArray(page.tags) ? page.tags : [],
+              synthesis: synthesisText,
+              normTitle: normalizeText(page.title || ''),
+              tokens: new Set(tokenize(fullText))
+            };
+            byRelPath.set(uniqueId, rec);
+          }
+          const rec = byRelPath.get(uniqueId);
+          _pagesById.set(aliasKey, rec);
+          if (rec.id) _pagesById.set(rec.id, rec);
+          if (!seenInSec.has(uniqueId)) {
+            seenInSec.add(uniqueId);
+            _pagesBySection[sec].push(rec);
+          }
+        });
+      });
+
+      _pages = Array.from(byRelPath.values());
+
+      // Sincronizar paquetes conceptuales y entidades territoriales como compatibilidad
+      const conceptsById = wikiBundle.conceptsById || {};
+      CONCEPTUAL_DOMAIN_PACKETS.forEach(packet => {
+        const entry = conceptsById[packet.id];
+        if (entry) {
+          const text = String(entry.conceptualBrief || entry.synthesis || '').trim();
+          if (text) packet.conceptualBrief = text;
+        }
+      });
+      TERRITORIAL_ENTITY_GRAPH.forEach(entity => {
+        const entry = conceptsById[entity.id];
+        if (entry) {
+          const text = String(entry.verifiedSynthesis || entry.synthesis || '').trim();
+          if (text) entity.verifiedSynthesis = text;
+        }
+      });
+
+      _loaded = _pages.length > 0;
+      return _loaded;
+    }
+
+    function getAllPages() {
+      if (!_loaded) load();
+      return _pages.slice();
+    }
+
+    function getById(id) {
+      if (!_loaded) load();
+      return _pagesById.get(id) || null;
+    }
+
+    function search(qNorm, options = {}) {
+      if (!_loaded) load();
+      const qTokens = tokenize(qNorm);
+      const q = String(qNorm || '');
+      const filterType = options.type || null;
+      const limit = options.limit || 5;
+
+      const candidates = filterType && _pagesBySection[`${filterType}sById`]
+        ? _pagesBySection[`${filterType}sById`]
+        : (filterType === 'adr' ? _pagesBySection.adrsById : _pages);
+
+      return candidates
+        .map(page => {
+          let score = 0;
+          if (page.normTitle && q.includes(page.normTitle)) score += 35;
+          const idNorm = normalizeText(String(page.id || '').replace(/_/g, ' '));
+          if (idNorm && q.includes(idNorm)) score += 28;
+          const adrNumMatch = q.match(/\badr[-\s]?0*([1-6])\b/i);
+          if (adrNumMatch && String(page.id || '').includes(`adr_00${adrNumMatch[1]}`)) score += 50;
+          if (filterType === 'adr' && /\b(38\s+fuentes|reconciliacion|invariantes)\b/i.test(q) && String(page.id || '').includes('adr_002')) score += 45;
+          if (filterType === 'adr' && /\b(cero\s+costo|vanilla|static|data\s+lake)\b/i.test(q) && String(page.id || '').includes('adr_001')) score += 40;
+          if (filterType === 'adr' && /\b(omniroute|enrutador|hibrido|reparacion)\b/i.test(q) && String(page.id || '').includes('adr_003')) score += 40;
+          qTokens.forEach(qt => {
+            if (page.tokens.has(qt)) score += 6;
+            else if (qt.length >= 4) {
+              for (const pt of page.tokens) {
+                if (pt.startsWith(qt) || qt.startsWith(pt)) { score += 3; break; }
+              }
+            }
+          });
+          return { page, score };
+        })
+        .filter(item => item.score >= 8)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit);
+    }
+
+    return {
+      load,
+      getAllPages,
+      getById,
+      search,
+      getStats() {
+        if (!_loaded) load();
+        return {
+          totalPages: _pages.length,
+          concepts: _pagesBySection.conceptsById.length,
+          hubs: _pagesBySection.hubsById.length,
+          comunas: _pagesBySection.comunasById.length,
+          nodos: _pagesBySection.nodosById.length,
+          adrs: _pagesBySection.adrsById.length,
+          meta: _pagesBySection.metaPagesById.length
+        };
+      }
+    };
+  })();
+
   function syncCompiledWikiKnowledge(customWikiBundle) {
-    const wikiBundle = customWikiBundle || (global && global.AYSEN_WIKI_COMPILED) || null;
-    if (!wikiBundle || typeof wikiBundle !== 'object') return false;
-    const conceptsById = wikiBundle.conceptsById || {};
-    let updatedCount = 0;
-
-    CONCEPTUAL_DOMAIN_PACKETS.forEach(packet => {
-      const entry = conceptsById[packet.id];
-      if (entry) {
-        const text = String(entry.conceptualBrief || entry.synthesis || '').trim();
-        if (text) {
-          packet.conceptualBrief = text;
-          updatedCount++;
-        }
-      }
-    });
-
-    TERRITORIAL_ENTITY_GRAPH.forEach(entity => {
-      const entry = conceptsById[entity.id];
-      if (entry) {
-        const text = String(entry.verifiedSynthesis || entry.synthesis || '').trim();
-        if (text) {
-          entity.verifiedSynthesis = text;
-          updatedCount++;
-        }
-      }
-    });
-
-    return updatedCount > 0;
+    return UnifiedWikiRetriever.load(customWikiBundle);
   }
 
   function ensureInitialized() {
-    syncCompiledWikiKnowledge();
+    UnifiedWikiRetriever.load();
     if (!_initialized && (global && global.AYSEN_HUBS_DATA)) {
       OmniRouteClient.init(_dataLake || global.AYSEN_HUBS_DATA);
     }
@@ -1876,23 +2485,266 @@
     return INDICATOR_SYNONYMS[k] ? [...INDICATOR_SYNONYMS[k]] : [];
   }
 
+  // ============================================================================
+  // ETAPA 3b — TEMPORAL SERIES REGISTRY (BARÓMETRO 2018-2026 + TURISMO + ENERGÍA + ECONOMÍA)
+  // ============================================================================
+  const TemporalSeriesRegistry = (() => {
+    let _seriesList = [];
+
+    function buildFromDataLake(dataLake) {
+      const list = [];
+      const s = (dataLake && dataLake.series) || {};
+
+      // 1. Barómetro Regional UAysén 2018–2026 (8 indicadores longitudinales)
+      if (s.barometro && Array.isArray(s.barometro.periodos) && s.barometro.indicadores) {
+        const labels = s.barometro.periodos.map(String);
+        const baroLabels = {
+          barometro_confianza_institucional_pct: { title: 'Serie Histórica Barómetro UAysén: Confianza Institucional (2018–2026)', keywords: ['confianza institucional', 'confianza municipal', 'confianza', 'institucional'], hub: 'IV' },
+          barometro_redes_apoyo_comunitario_pct: { title: 'Serie Histórica Barómetro UAysén: Redes de Apoyo Comunitario (2018–2026)', keywords: ['redes de apoyo', 'apoyo comunitario', 'cohesion'], hub: 'VI' },
+          barometro_orgullo_identidad_pct: { title: 'Serie Histórica Barómetro UAysén: Orgullo e Identidad Territorial (2018–2026)', keywords: ['orgullo', 'identidad', 'pertenencia'], hub: 'IX' },
+          barometro_prioridad_conectividad_pct: { title: 'Serie Histórica Barómetro UAysén: Prioridad de Conectividad (2018–2026)', keywords: ['prioridad conectividad', 'conectividad'], hub: 'III' },
+          barometro_tension_desarrollo_conservacion_pct: { title: 'Serie Histórica Barómetro UAysén: Tensión Desarrollo vs. Conservación (2018–2026)', keywords: ['tension', 'desarrollo', 'conservacion'], hub: 'VII' },
+          barometro_intencion_migracion_juvenil_pct: { title: 'Serie Histórica Barómetro UAysén: Intención de Migración Juvenil (2018–2026)', keywords: ['migracion juvenil', 'jovenes', 'retencion juvenil'], hub: 'VI' },
+          barometro_evaluacion_acceso_salud_pct: { title: 'Serie Histórica Barómetro UAysén: Evaluación de Acceso a Salud (2018–2026)', keywords: ['acceso salud', 'salud', 'evaluacion salud'], hub: 'VIII' },
+          barometro_preocupacion_contaminacion_lena_pct: { title: 'Serie Histórica Barómetro UAysén: Preocupación por Contaminación de Leña (2018–2026)', keywords: ['contaminacion lena', 'humo', 'mp25'], hub: 'III' }
+        };
+        Object.entries(s.barometro.indicadores).forEach(([indKey, arr]) => {
+          if (!Array.isArray(arr) || arr.length === 0) return;
+          const cfg = baroLabels[indKey] || { title: `Serie Histórica Barómetro UAysén: ${humanizeKey(indKey)}`, keywords: [indKey], hub: 'IV' };
+          list.push({
+            id: `barometro_${indKey}`,
+            group: 'barometro',
+            varX: indKey,
+            varY: null,
+            hub: cfg.hub,
+            title: cfg.title,
+            labels,
+            datasets: [{
+              label: CANONICAL_LABELS[indKey] || humanizeKey(indKey),
+              data: arr.map(Number),
+              unit: '%',
+              borderColor: '#00357f',
+              yAxisID: 'y'
+            }],
+            sourceKeys: [indKey],
+            keywords: ['barometro', '2018', '2026', ...cfg.keywords]
+          });
+        });
+      }
+
+      // 2. Turismo SNASPE + EMAT (2015–2026)
+      if (Array.isArray(s.snaspe_por_parque_anual) && s.snaspe_por_parque_anual.length > 0) {
+        const rows = s.snaspe_por_parque_anual;
+        list.push({
+          id: 'turismo_snaspe_emat',
+          group: 'turismo',
+          varX: 'visitantes_snaspe',
+          varY: 'pernoctaciones_emat',
+          hub: 'I',
+          title: 'Evolución Histórica de Visitas SNASPE y Pernoctaciones EMAT (2015–2026)',
+          labels: rows.map(r => String(r.anio)),
+          datasets: [
+            { label: 'Visitas Parques SNASPE (CONAF)', data: rows.map(r => Number(r.visitantes_snaspe_total) || 0), unit: 'visitas', borderColor: '#00357f', yAxisID: 'y' },
+            { label: 'Pernoctaciones EMAT (INE)', data: rows.map(r => Number(r.pernoctaciones_emat) || 0), unit: 'noches', borderColor: '#c2410c', yAxisID: 'y1', dashed: true }
+          ],
+          sourceKeys: ['visitantes_snaspe', 'pernoctaciones_emat'],
+          keywords: ['turismo', 'snaspe', 'pernoctaciones', 'emat', 'parques']
+        });
+      }
+
+      // 3. Generación eléctrica anual (2015–2026)
+      if (Array.isArray(s.generacion_electrica_anual) && s.generacion_electrica_anual.length > 0) {
+        const rows = s.generacion_electrica_anual;
+        list.push({
+          id: 'generacion_electrica_anual',
+          group: 'energia',
+          varX: 'generacion_hidro_gwh',
+          varY: 'generacion_diesel_gwh',
+          hub: 'III',
+          title: 'Matriz de Generación Eléctrica Aysén: Hidro vs. Diésel (2015–2026)',
+          labels: rows.map(r => String(r.anio || r.periodo)),
+          datasets: [
+            { label: 'Generación Hidroeléctrica (GWh)', data: rows.map(r => Number(r.generacion_hidro_gwh) || 0), unit: 'GWh', borderColor: '#0284c7', yAxisID: 'y' },
+            { label: 'Generación Térmica Diésel (GWh)', data: rows.map(r => Number(r.generacion_diesel_gwh) || 0), unit: 'GWh', borderColor: '#c2410c', yAxisID: 'y' }
+          ],
+          sourceKeys: ['generacion_hidro_gwh', 'generacion_diesel_gwh'],
+          keywords: ['generacion', 'hidro', 'diesel', 'matriz electrica']
+        });
+      }
+
+      // 4. MP2.5 Coyhaique PDA (2015–2026)
+      if (Array.isArray(s.mp25_pda_coyhaique_2015_2026) && s.mp25_pda_coyhaique_2015_2026.length > 0) {
+        const rows = s.mp25_pda_coyhaique_2015_2026;
+        list.push({
+          id: 'mp25_pda_coyhaique',
+          group: 'aire',
+          varX: 'dias_sobre_norma_mp25',
+          varY: 'episodios_gec_mp25_anual',
+          hub: 'VII',
+          title: 'Serie Histórica Calidad del Aire MP2.5 Coyhaique PDA (2015–2026)',
+          labels: rows.map(r => String(r.periodo)),
+          datasets: [
+            { label: 'Días sobre Norma MP2.5', data: rows.map(r => Number(r.dias_sobre_norma_mp25) || 0), unit: 'días', borderColor: '#00357f', yAxisID: 'y' },
+            { label: 'Episodios Críticos GEC', data: rows.map(r => Number(r.episodios_gec_mp25) || 0), unit: 'episodios', borderColor: '#c2410c', yAxisID: 'y' }
+          ],
+          sourceKeys: ['dias_sobre_norma_mp25', 'episodios_gec_mp25_anual'],
+          keywords: ['mp25', 'mp2.5', 'calidad del aire', 'pda', 'contaminacion']
+        });
+      }
+
+      // 5. PIB Regional Nominal y Variación Real BCCh (2015–2026)
+      if (Array.isArray(s.pib_regional_nominal_mmclp) && s.pib_regional_nominal_mmclp.length > 0) {
+        const rows = s.pib_regional_nominal_mmclp;
+        list.push({
+          id: 'pib_regional_nominal',
+          group: 'economia',
+          varX: 'pib_regional_nominal_mmclp',
+          varY: null,
+          hub: 'V',
+          title: 'Serie Histórica PIB Regional Nominal de Aysén BCCh (2015–2026)',
+          labels: rows.map(r => String(r.periodo)),
+          datasets: [
+            { label: 'PIB Regional Nominal (MM$ CLP)', data: rows.map(r => Number(r.valor) || 0), unit: 'MM$ CLP', borderColor: '#00357f', yAxisID: 'y' }
+          ],
+          sourceKeys: ['pib_regional_nominal_mmclp'],
+          keywords: ['pib regional', 'producto interno bruto', 'bcch']
+        });
+      }
+
+      // 6. FNDR Asignado vs Ejecutado (2015–2025)
+      if (Array.isArray(s.fndr_asignado_vs_ejecutado_2015_2025) && s.fndr_asignado_vs_ejecutado_2015_2025.length > 0) {
+        const rows = s.fndr_asignado_vs_ejecutado_2015_2025;
+        list.push({
+          id: 'fndr_asignado_ejecutado',
+          group: 'finanzas',
+          varX: 'fndr_mclp',
+          varY: null,
+          hub: 'IV',
+          title: 'Serie Histórica FNDR Asignado vs. Ejecutado GORE Aysén (2015–2025)',
+          labels: rows.map(r => String(r.periodo || r.anio)),
+          datasets: [
+            { label: 'FNDR Asignado (M$ CLP)', data: rows.map(r => Number(r.asignado_mclp) || 0), unit: 'M$', borderColor: '#00357f', yAxisID: 'y' },
+            { label: 'FNDR Ejecutado (M$ CLP)', data: rows.map(r => Number(r.gasto_actual_mclp) || 0), unit: 'M$', borderColor: '#0f766e', yAxisID: 'y' }
+          ],
+          sourceKeys: ['fndr_mclp'],
+          keywords: ['fndr', 'ejecucion fndr', 'presupuesto regional']
+        });
+      }
+
+      // 7. Acuicultura anual (2015–2026)
+      if (Array.isArray(dataLake?.seriesAcuiculturaAnual) && dataLake.seriesAcuiculturaAnual.length > 0) {
+        const rows = dataLake.seriesAcuiculturaAnual;
+        list.push({
+          id: 'acuicultura_anual',
+          group: 'salmonicultura',
+          varX: 'biomasa_salmon_ton',
+          varY: 'concesiones_salmon',
+          hub: 'II',
+          title: 'Serie Histórica Cosecha de Salmónidos y Concesiones Vigentes (2015–2026)',
+          labels: rows.map(r => String(r.ano)),
+          datasets: [
+            { label: 'Cosecha Salmónidos (ton)', data: rows.map(r => Number(r.cosecha_salmonidos_total_ton) || 0), unit: 'ton', borderColor: '#00357f', yAxisID: 'y' },
+            { label: 'Concesiones Vigentes', data: rows.map(r => Number(r.concesiones_acuicolas_vigentes) || 0), unit: 'concesiones', borderColor: '#c2410c', yAxisID: 'y1', dashed: true }
+          ],
+          sourceKeys: ['biomasa_salmon_ton', 'concesiones_salmon'],
+          keywords: ['salmon', 'cosecha', 'acuicultura', 'concesiones']
+        });
+      }
+
+      _seriesList = list;
+      return list;
+    }
+
+    function match(qNorm) {
+      const q = String(qNorm || '');
+      let best = null;
+      let bestScore = 0;
+      for (const entry of _seriesList) {
+        let score = 0;
+        for (const kw of entry.keywords) {
+          if (q.includes(kw)) score += 10 * kw.split(' ').length;
+        }
+        if (entry.group === 'barometro' && /\bbarometro\b/.test(q)) score += 15;
+        if (score > bestScore) {
+          bestScore = score;
+          best = entry;
+        }
+      }
+      return bestScore >= 18 ? best : null;
+    }
+
+    function getAll() {
+      return _seriesList.slice();
+    }
+
+    return { buildFromDataLake, match, getAll };
+  })();
+
   /**
    * Construye o reconstruye la memoria indexada completa inspeccionando
-   * todas las estructuras presentes en `dataLake`.
+   * todas las estructuras presentes en `dataLake` con consolidación canónica Capa 0.
    */
   function buildMemoryIndex(dataLake, lexicon) {
     if (!dataLake || typeof dataLake !== 'object') return;
 
-    const comunas = Array.isArray(dataLake.comunas) ? dataLake.comunas : [];
+    const rawComunas = Array.isArray(dataLake.comunas) ? dataLake.comunas : [];
     const nodos = Array.isArray(dataLake.nodos) ? dataLake.nodos : [];
     const hubs = Array.isArray(dataLake.hubs) ? dataLake.hubs : [];
     const holdings = Array.isArray(dataLake.holdings) ? dataLake.holdings : [];
     const holdingsPorComuna = (dataLake.holdingsPorComuna && typeof dataLake.holdingsPorComuna === 'object')
       ? dataLake.holdingsPorComuna
       : {};
-    const lexVars = (lexicon && lexicon.variables) ? lexicon.variables : {};
+    const lexVarsRaw = (lexicon && lexicon.variables) ? lexicon.variables : [];
+    const lexVarsList = Array.isArray(lexVarsRaw) ? lexVarsRaw : Object.entries(lexVarsRaw).map(([id, v]) => Object.assign({ id }, v));
 
-    // 1. Indexar entidades territoriales (las 10 comunas)
+    // Agrupar entradas de léxico por canonicalId para consolidar sinónimos sin llaves sombra activas
+    const lexByKey = {};
+    const lexMergedByCanonical = {};
+    lexVarsList.forEach(entry => {
+      if (!entry || !entry.id) return;
+      lexByKey[entry.id] = entry;
+      const canon = CanonicalSchemaRegistry.resolveCanonicalKey(entry.id);
+      if (!lexMergedByCanonical[canon]) {
+        lexMergedByCanonical[canon] = {
+          id: canon,
+          label: entry.name || entry.label,
+          unit: entry.unit,
+          synonyms: [...(entry.synonyms || [])]
+        };
+      } else {
+        const tgt = lexMergedByCanonical[canon];
+        if (!tgt.label && (entry.name || entry.label)) tgt.label = entry.name || entry.label;
+        if (!tgt.unit && entry.unit) tgt.unit = entry.unit;
+        (entry.synonyms || []).forEach(s => {
+          if (!tgt.synonyms.includes(s)) tgt.synonyms.push(s);
+        });
+      }
+    });
+
+    // Mapa de semáforo muestral Barómetro por comuna desde extension_modules.cultura_patrimonio
+    const barometroSampleByIne = new Map();
+    const cultComunas = Array.isArray(dataLake?.extension_modules?.cultura_patrimonio?.por_comuna)
+      ? dataLake.extension_modules.cultura_patrimonio.por_comuna
+      : [];
+    cultComunas.forEach(row => {
+      const ine = String(row.comuna_ine || '');
+      const sem = row?.datos?.semaforo_muestral_barometro || (['11101', '11201'].includes(ine) ? 'verde' : 'rojo_baja_precision_n_menor_30');
+      if (ine) barometroSampleByIne.set(ine, sem);
+    });
+
+    // 1. Indexar entidades territoriales (clon superficial con variable derivada medicos_estimados_n y semáforo Barómetro)
+    const comunas = rawComunas.map(c => {
+      const ine = String(c.comuna_ine || c.codigo_comuna || c.id);
+      const pop = Number(c.poblacion_censo_2024) || 0;
+      const medRate = Number(c.medicos_por_mil_hab) || 0;
+      const medEst = Math.round((medRate * pop) / 1000);
+      const semBaro = barometroSampleByIne.get(ine) || (['11101', '11201'].includes(ine) ? 'verde' : 'rojo_baja_precision_n_menor_30');
+      return Object.assign({}, c, {
+        medicos_estimados_n: medEst,
+        semaforo_muestral_barometro: semBaro
+      });
+    });
+
     const entities = comunas.map(c => {
       const name = c.nombre || c.nombre_comuna || String(c.id);
       const normName = normalizeText(name);
@@ -1927,6 +2779,7 @@
         name,
         provincia: c.provincia || '',
         cabecera: c.cabecera || '',
+        semaforo_muestral_barometro: c.semaforo_muestral_barometro,
         aliases: Array.from(aliases),
         raw: c
       };
@@ -2000,42 +2853,48 @@
     const localidadesList = Array.from(localidadesMap.entries())
       .sort((a, b) => b[0].length - a[0].length);
 
-    // 2. Descubrir todas las claves de todas las filas de `comunas`
-    const allComunaKeys = new Set();
+    // 2. Capa 0: Consolidar llaves de comunas hacia su canonicalId ANTES de construir el índice
+    const canonicalToRawKeys = new Map();
     comunas.forEach(c => {
       if (c && typeof c === 'object') {
         Object.keys(c).forEach(k => {
-          if (!IDENTITY_KEYS.has(k)) allComunaKeys.add(k);
+          if (IDENTITY_KEYS.has(k) || k === 'semaforo_muestral_barometro') return;
+          const canon = CanonicalSchemaRegistry.resolveCanonicalKey(k);
+          if (!canonicalToRawKeys.has(canon)) canonicalToRawKeys.set(canon, new Set());
+          canonicalToRawKeys.get(canon).add(k);
         });
       }
     });
 
     const variables = [];
     const variablesByKey = {};
+    const canonicalVariablesByKey = {};
     const sourcesByKey = {};
 
-    allComunaKeys.forEach(key => {
-      const sampleValues = comunas.map(c => c[key]).filter(v => v !== undefined && v !== null);
-      const lexEntry = lexVars[key] || null;
-      const meta = inferVariableMetadata(key, sampleValues, lexEntry);
-      const source = resolveSourceForKey(key);
-      sourcesByKey[key] = source;
+    canonicalToRawKeys.forEach((rawKeySet, canonKey) => {
+      const sampleValues = comunas.map(c => c[canonKey]).filter(v => v !== undefined && v !== null);
+      const lexEntry = lexMergedByCanonical[canonKey] || lexByKey[canonKey] || null;
+      const meta = inferVariableMetadata(canonKey, sampleValues, lexEntry);
+      const source = resolveSourceForKey(canonKey);
+      sourcesByKey[canonKey] = source;
 
       const synonymPhrases = new Set();
-      synonymPhrases.add(normalizeText(key.replace(/_/g, ' ')));
+      synonymPhrases.add(normalizeText(canonKey.replace(/_/g, ' ')));
       synonymPhrases.add(normalizeText(meta.label));
-      getIntrinsicSynonymsForKey(key).forEach(s => synonymPhrases.add(normalizeText(s)));
+      rawKeySet.forEach(rk => {
+        getIntrinsicSynonymsForKey(rk).forEach(s => synonymPhrases.add(normalizeText(s)));
+        if (rk !== canonKey) sourcesByKey[rk] = source;
+      });
       if (lexEntry && Array.isArray(lexEntry.synonyms)) {
         lexEntry.synonyms.forEach(s => {
-          // WP-A.2: Asegurar que 'holdings' no contamine concesiones_salmon
-          if (key === 'concesiones_salmon' && normalizeText(s) === 'holdings') return;
-          synonymPhrases.add(normalizeText(s));
+          if (canonKey === 'concesiones_salmon' && normalizeText(s) === 'holdings') return;
+          const ns = normalizeText(s);
+          if (ns && ns !== 'barometro' && ns !== 'por empresa') synonymPhrases.add(ns);
         });
       }
 
-      // WP-C.2: No contaminar tokenBag con relationNote de systemicBridges
       const tokenBag = new Set([
-        ...tokenize(key),
+        ...tokenize(canonKey),
         ...tokenize(meta.label)
       ]);
       synonymPhrases.forEach(p => tokenize(p).forEach(t => tokenBag.add(t)));
@@ -2046,7 +2905,7 @@
           .map(c => ({
             comuna: c.nombre || c.nombre_comuna,
             comuna_ine: String(c.comuna_ine || c.codigo_comuna || ''),
-            value: typeof c[key] === 'number' && Number.isFinite(c[key]) ? c[key] : 0
+            value: typeof c[canonKey] === 'number' && Number.isFinite(c[canonKey]) ? c[canonKey] : 0
           }))
           .sort((a, b) => b.value - a.value);
 
@@ -2091,12 +2950,21 @@
         }));
 
       const varRecord = {
-        key,
+        key: canonKey,
+        canonicalId: canonKey,
+        aliases: Array.from(rawKeySet).filter(k => k !== canonKey),
         label: meta.label,
         unit: meta.unit,
         hub: meta.hub,
-        isNumeric: meta.isNumeric,
+        domain: meta.domain,
+        scaleType: meta.scaleType,
         aggregation: meta.aggregation,
+        sourceId: meta.sourceId,
+        officialRegionalValue: meta.officialRegionalValue,
+        scalePairKey: meta.scalePairKey,
+        scalePairs: meta.scalePairs,
+        desyncNote: meta.desyncNote,
+        isNumeric: meta.isNumeric,
         source,
         synonyms: synonymsList,
         synonymMatchers,
@@ -2106,7 +2974,19 @@
       };
 
       variables.push(varRecord);
-      variablesByKey[key] = varRecord;
+      variablesByKey[canonKey] = varRecord;
+      canonicalVariablesByKey[canonKey] = varRecord;
+      rawKeySet.forEach(rk => {
+        variablesByKey[rk] = varRecord;
+      });
+    });
+
+    // Registrar también alias globales del SHADOW_ALIAS_MAP hacia variablesByKey si existe el canónico
+    Object.entries(CanonicalSchemaRegistry.SHADOW_ALIAS_MAP).forEach(([aliasKey, canonKey]) => {
+      if (canonicalVariablesByKey[canonKey] && !variablesByKey[aliasKey]) {
+        variablesByKey[aliasKey] = canonicalVariablesByKey[canonKey];
+        sourcesByKey[aliasKey] = sourcesByKey[canonKey];
+      }
     });
 
     // 3. Indexar todos los Nodos Satélite (#01..#N)
@@ -2147,7 +3027,7 @@
       tokens: tokenize(`${h.title} ${h.description} ${h.example}`)
     }));
 
-    // 5. Auto-descubrir colecciones adicionales (holdings, seriesMensualesEmat, extension_modules y futuras claves)
+    // 5. Auto-descubrir colecciones adicionales y sub-módulos estructurados
     const customCollections = [];
     const knownTopKeys = new Set([
       'generatedAt', 'meta', 'hubs', 'nodos', 'comunas', 'comunasGeoJSON',
@@ -2177,6 +3057,11 @@
         });
       }
     });
+
+    // 5b. Construir TemporalSeriesRegistry & UnifiedWikiRetriever
+    const temporalSeries = TemporalSeriesRegistry.buildFromDataLake(dataLake);
+    UnifiedWikiRetriever.load();
+    const wikiPages = UnifiedWikiRetriever.getAllPages();
 
     // 6. Construir catálogo dinámico consolidado de fuentes oficiales verificadas
     const allOfficialSources = [];
@@ -2208,9 +3093,9 @@
       const sig = `${v.stats.sum.toFixed(1)}|${v.stats.avg.toFixed(1)}|${v.stats.max?.comuna || ''}`;
       if (seenStatSig.has(sig)) return;
       seenStatSig.add(sig);
-      const aggStr = v.aggregation === 'avg'
-        ? `Prom:${Number(v.stats.avg.toFixed(1))}`
-        : `Tot:${Number(v.stats.sum.toFixed(1))}`;
+      const aggStr = v.scaleType === 'extensive_sum'
+        ? `Tot:${Number(v.stats.sum.toFixed(1))}`
+        : `Prom:${Number(v.stats.avg.toFixed(1))}`;
       const maxStr = v.stats.max ? `1°${v.stats.max.comuna}:${v.stats.max.value}` : '';
       const minStr = v.stats.min ? `min:${v.stats.min.comuna}:${v.stats.min.value}` : '';
       panoramicIndicators.push(`${v.key}=${aggStr}${v.unit || ''}[${maxStr},${minStr}]`);
@@ -2237,13 +3122,29 @@
       comunas,
       variables,
       variablesByKey,
+      canonicalVariablesByKey,
       nodes: indexedNodes,
       nodos: indexedNodes,
       hubs: indexedHubs,
       holdings,
       holdingsPorComuna,
       evolucionHoldingsSalmoneros: dataLake.evolucionHoldingsSalmoneros || null,
+      unidadesSnaspe: Array.isArray(dataLake.unidadesSnaspe) ? dataLake.unidadesSnaspe : [],
       customCollections,
+      temporalSeries,
+      wikiPages,
+      subModules: {
+        pibBcch: dataLake.composicionPib13ActividadesBcch || null,
+        cuentasNacionalesBcch: dataLake.cuentasNacionalesBcch || null,
+        ctciInnovacion: dataLake.extension_modules?.ctci_innovacion || null,
+        culturaPatrimonio: dataLake.extension_modules?.cultura_patrimonio || null,
+        catastroMineroSernageomin: dataLake.catastroMineroSernageomin || null,
+        saludRedAsistencial: dataLake.saludRedAsistencialResumen || null,
+        listasEsperaSigte: dataLake.listasEsperaSigteResumen || null,
+        aeroevacuacionesSamu: dataLake.aeroevacuacionesSamuResumen || null,
+        marcoRegulatorioEnergia: dataLake.marcoRegulatorioEnergia || null,
+        distribucionSii5TramosUf2024: dataLake.distribucionSii5TramosUf2024 || null
+      },
       sourcesByKey,
       fuentes: allOfficialSources,
       panoramicIndicators,
@@ -2265,6 +3166,12 @@
    * WP-A.2: Detector específico de consultas por Empresa / Holding Salmonero o Pesquerías.
    */
   function detectHoldingOrFisheryIntent(qNorm, rawQuery) {
+    const text = `${qNorm || ''} ${String(rawQuery || '')}`;
+    const hasSiiBusinessCtx = /\b(ventas|sii|uf|tributari\w*|facturacion|tramos?\s+uf|ventas\s+promedio\s+por\s+empresa)\b/i.test(text);
+    const hasExplicitSalmonOrFishery = /\b(holding|holdings|salmon\w*|acuicol\w*|concesion\w*|jaulas?|aquachile|multi\s*x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice\s*val|invermar|friosur|pesqueri\w*|cuota\s+pesquera|cuota\s+industrial)\b/i.test(text);
+    if (hasSiiBusinessCtx && !hasExplicitSalmonOrFishery) {
+      return false;
+    }
     const holdingPattern = /\b(holding|holdings|holdings?\s+salmon\w*|empresas salmoneras|empresa salmonera|empresas duenas|segun empresa|segun empresas|por empresa|por empresas|por holding|que empresas|cuales empresas|grupos economicos|grupo economico|quienes son los duenos|duenos del salmon|duenos de la industria|quienes controlan|aquachile|multi x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice val|salmones austral|salmones antartica|invermar|friosur|pesquerias|pesqueria|cuotas|cuota pesquera|cuota industrial|pregunte por empresas|empresas o holdings|no comunas|no por comunas)\b/i;
     return holdingPattern.test(qNorm) || holdingPattern.test(String(rawQuery || ''));
   }
@@ -2501,9 +3408,11 @@
       return 'fiscalizacion_sma_infa_salmon';
     }
 
-    // 8a-4. Volcanes RNVV, Sismos USGS y Fiscalización SMA (Nodo #31 + justicia_sma)
-    if (/\b(volcan\w*|rnvv|sernageomin|hudson|maca\b|mentolat|melimoyu|cay\b|arenales|sism\w*|terremot\w*|usgs|liquine\s*ofqui|expedientes?\s+(?:de\s+)?fiscalizacion\s+sma|snifa|sancion\w*\s+ambiental\w*|justicia\s+ambiental)\b/i.test(qNorm) &&
-        !/\b(glof|cachet\s+2)\b/i.test(qNorm)) {
+    // 8a-4. Volcanes RNVV, Sismos USGS y Fiscalización SMA (Nodo #31 + justicia_sma) — nunca secuestrar minería SERNAGEOMIN ni calidad del aire SMA
+    const hasVolcanicSeismicTerms = /\b(volcan\w*|rnvv|hudson|maca\b|mentolat|melimoyu|cay\b|arenales|sism\w*|terremot\w*|usgs|liquine\s*ofqui)\b/i.test(qNorm);
+    const hasMiningTerms = /\b(faenas?\s+mineras?|mineria|concesiones?\s+mineras?|yacimiento\w*|exploracion\s+minera|explotacion\s+minera|cerro\s+bayo|el\s+toqui)\b/i.test(qNorm);
+    if (!hasMiningTerms && !/\b(glof|cachet\s+2)\b/i.test(qNorm) &&
+        (hasVolcanicSeismicTerms || (/\b(expedientes?\s+(?:de\s+)?fiscalizacion\s+sma|snifa|sancion\w*\s+ambiental\w*|justicia\s+ambiental)\b/i.test(qNorm) && !/\b(mp2\.?5|aire|lena|pda|salmon\w*|acuic\w*)\b/i.test(qNorm)))) {
       return 'volcanes_sismos_justicia_sma';
     }
 
@@ -3768,7 +4677,8 @@
       const v = index.variablesByKey[item.key];
       const val = typeof r[item.key] === 'number' ? r[item.key] : 0;
       const rank = getComunaRank(index, r.comuna_ine, item.key);
-      const isAvg = v ? v.aggregation === 'avg' : false;
+      const canSumItem = v ? (v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(v.key)) : true;
+      const isAvg = v ? !canSumItem : false;
       const regVal = v && v.stats ? (isAvg ? v.stats.avg : v.stats.sum) : 0;
       const pctShare = (!isAvg && v && v.stats && v.stats.sum > 0 && val > 0)
         ? ` (${fmtNumber((val / v.stats.sum) * 100, 1)}% reg.)`
@@ -3790,14 +4700,30 @@
    * Calcula estadísticos exactos de regresión bivariada (Pearson r, R², extremos reales
    * y cuadrantes respecto a la media) para sincronizar texto y scatter plot sin alucinaciones.
    */
-  function computeBivariateStats(entities, varXKey, varYKey, excludeCoyhaique = false) {
-    const pts = (entities || [])
-      .filter(e => !(excludeCoyhaique && (e.id === '11101' || e.name.toLowerCase() === 'coyhaique')))
-      .map(e => ({
-        comuna: e.name,
-        x: typeof e.raw?.[varXKey] === 'number' ? e.raw[varXKey] : null,
-        y: typeof e.raw?.[varYKey] === 'number' ? e.raw[varYKey] : null
-      }))
+  function computeBivariateStats(entities, varXKey, varYKey, excludedOrBool = false, focusEntityIds = null) {
+    const excludedSet = excludedOrBool instanceof Set
+      ? excludedOrBool
+      : (Array.isArray(excludedOrBool)
+          ? new Set(excludedOrBool.map(String))
+          : (excludedOrBool ? new Set(['11101']) : new Set()));
+    const focusSet = (focusEntityIds && focusEntityIds.length > 0)
+      ? new Set(focusEntityIds.map(String))
+      : null;
+
+    const activeEnts = (entities || [])
+      .filter(e => !excludedSet.has(String(e.id)))
+      .filter(e => !focusSet || focusSet.has(String(e.id)));
+    const SINCA_ZERO_FILL_KEYS = new Set(['dias_sobre_norma_mp25', 'episodios_gec_mp25_anual']);
+    const allowSincaZeroFill = activeEnts.length >= 4;
+
+    const pts = activeEnts
+      .map(e => {
+        const rawX = e.raw?.[varXKey];
+        const rawY = e.raw?.[varYKey];
+        const x = typeof rawX === 'number' ? rawX : (allowSincaZeroFill && SINCA_ZERO_FILL_KEYS.has(varXKey) ? 0 : null);
+        const y = typeof rawY === 'number' ? rawY : (allowSincaZeroFill && SINCA_ZERO_FILL_KEYS.has(varYKey) ? 0 : null);
+        return { comuna: e.name, x, y };
+      })
       .filter(p => p.x !== null && p.y !== null);
 
     const n = pts.length;
@@ -3812,9 +4738,12 @@
       syy += dy * dy;
       sxy += dx * dy;
     });
-    const r = (sxx > 0 && syy > 0) ? (sxy / Math.sqrt(sxx * syy)) : 0;
-    const r2 = r * r;
-    const sense = Math.abs(r) < 0.1 ? 'casi nula / muy débil' : (r > 0 ? 'positiva' : 'negativa');
+    const correlationBlocked = n < 4;
+    const r = (!correlationBlocked && sxx > 0 && syy > 0) ? (sxy / Math.sqrt(sxx * syy)) : null;
+    const r2 = r !== null ? (r * r) : null;
+    const sense = r === null
+      ? 'no calculada (N < 4)'
+      : (Math.abs(r) < 0.1 ? 'casi nula / muy débil' : (r > 0 ? 'positiva' : 'negativa'));
     const byYDesc = [...pts].sort((a, b) => b.y - a.y);
     const byXDesc = [...pts].sort((a, b) => b.x - a.x);
 
@@ -3822,6 +4751,10 @@
       n,
       r,
       r2,
+      correlationBlocked,
+      correlationBlockedReason: correlationBlocked
+        ? `Correlación lineal Pearson (r) omitida: muestra activa N = ${n} < 4 comunas.`
+        : null,
       sense,
       meanX,
       meanY,
@@ -4499,6 +5432,860 @@
 
   const REGIONAL_AYSEN_RE = /\b(?:region|regiones|comunas|todas\s+las\s+comunas|cada\s+comuna|por\s+comuna|comuna\s+por\s+comuna|10\s+comunas|territorio|provincia|provincias|gobierno\s+regional|gore|universidad|uaysen|servicio\s+de\s+salud|red\s+asistencial|slep|seremi|cft\s+estatal|corfo|conaf|sernatur|barometro(?:\s+regional)?|datos|indicadores)\s+(?:de\s+|del\s+)?aysen\b/gi;
 
+  // ============================================================================
+  // ETAPA 2a — SCOPE RESOLVER (EXCLUSIONES ANTES QUE POSITIVAS + ENTIDADES MIXTAS)
+  // ============================================================================
+  function resolveScope(rawQuery, qNorm, index, prevState) {
+    const excludedEntityIds = new Set();
+    let qForPositive = String(qNorm || '');
+
+    // 1. Extraer exclusiones ANTES de detectar comunas positivas (para evitar invertir polaridad)
+    if (/\bsin\s+la\s+capital\b/i.test(qForPositive)) {
+      excludedEntityIds.add('11101');
+      qForPositive = qForPositive.replace(/\bsin\s+la\s+capital\b/gi, ' ');
+    }
+
+    const exclClauseRe = /\b(?:sin\s+contar(?:\s+a)?|sin\s+incluir(?:\s+a)?|sin\s+considerar(?:\s+a)?|excluyendo(?:\s+a)?|excluir(?:\s+a)?|excepto(?:\s+a)?|salvo(?:\s+a)?|saca(?:r|ndo)?(?:\s+a)?|quita(?:r|ndo)?(?:\s+a)?|fuera\s+de|menos\s+a|sin)\s+([^?.!;]+)/gi;
+    let exMatch;
+    while ((exMatch = exclClauseRe.exec(qNorm)) !== null) {
+      const spanText = exMatch[1] || '';
+      let matchedAnyExcl = false;
+      (index.entities || []).forEach(ent => {
+        const hit = ent.aliases.some(alias => {
+          const re = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`);
+          return re.test(spanText);
+        });
+        if (hit) {
+          excludedEntityIds.add(String(ent.id));
+          matchedAnyExcl = true;
+        }
+      });
+      // También reconocer 'aysen' dentro de una cláusula de exclusión explícita ("sin contar Aysén")
+      if (/\baysen\b/.test(spanText) && !/\bregion\s+de\s+aysen\b/.test(spanText)) {
+        excludedEntityIds.add('11201');
+        matchedAnyExcl = true;
+      }
+      if (matchedAnyExcl) {
+        qForPositive = qForPositive.replace(exMatch[0], ' ');
+      }
+    }
+
+    // 2. Limpiar frases de variables/destinos que mencionan Coyhaique o parques antes de detectar entidades
+    const qNormForEntities = qForPositive
+      .replace(/\b(?:tiempo\s+de\s+traslado|tiempo\s+de\s+viaje|traslado|viaje|distancia(?:\s+terrestre)?)\s+(?:a|hacia|hasta)\s+(?:coyhaique(?:\s+balmaceda)?|balmaceda)\b/g, ' ')
+      .replace(/\b(?:aerodromo|aeropuerto)\s+(?:de\s+)?balmaceda\b/g, 'aerodromo')
+      .replace(/\binacap\s+(?:sede\s+)?coyhaique\b/g, 'inacap')
+      .replace(/\b(?:pn|parque\s+nacional)\s+(?:laguna\s+san\s+rafael|queulat|cerro\s+castillo|patagonia)\b/g, 'parque nacional')
+      .replace(/\b(?:laguna\s+san\s+rafael|cerro\s+castillo)\b(?=.*\b(?:queulat|patagonia|desglose\s+por\s+parque|por\s+parque\s+nacional)\b)/g, 'parque')
+      .replace(REGIONAL_AYSEN_RE, ' ');
+
+    let matchedEntities = (index.entities || []).filter(ent =>
+      !excludedEntityIds.has(String(ent.id)) &&
+      ent.aliases.some(alias => {
+        const re = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`);
+        return re.test(qNormForEntities);
+      })
+    );
+
+    if (matchedEntities.length === 0 && /\b(comunas?\s+salmoneras?|comunas?\s+acuicolas?|comunas?\s+maritimas?|comunas?\s+del\s+litoral)\b/i.test(qNorm)) {
+      ['11201', '11202', '11203', '11303'].forEach(ineCode => {
+        if (excludedEntityIds.has(ineCode)) return;
+        const entMatch = (index.entities || []).find(e => String(e.id) === ineCode);
+        if (entMatch) matchedEntities.push(entMatch);
+      });
+    }
+
+    // 3. Detectar localidades sub-comunales (ej. Puerto Río Tranquilo -> Río Ibáñez, Puyuhuapi -> Cisnes)
+    const matchedLocalidades = [];
+    const matchedLocalidadSpans = [];
+    if (Array.isArray(index.localidadesList)) {
+      for (const [locNorm, locInfo] of index.localidadesList) {
+        if (excludedEntityIds.has(String(locInfo.comuna_ine))) continue;
+        const escapedLoc = locNorm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const reLoc = new RegExp(`(^|\\s)${escapedLoc}(\\s|$)`);
+        const match = qNormForEntities.match(reLoc);
+        if (match && match.index !== undefined) {
+          const start = match.index;
+          const end = start + match[0].length;
+          const overlaps = matchedLocalidadSpans.some(sp => start < sp.end && end > sp.start);
+          if (!overlaps) {
+            matchedLocalidadSpans.push({ start, end });
+            if (!matchedLocalidades.some(l => l.comuna_ine === locInfo.comuna_ine && l.localidadName === locInfo.localidadName)) {
+              matchedLocalidades.push(Object.assign({}, locInfo, { _pos: start }));
+            }
+            if (locInfo.entity && !matchedEntities.some(e => e.id === locInfo.entity.id)) {
+              matchedEntities.push(locInfo.entity);
+            }
+          }
+        }
+      }
+    }
+
+    const rawNoAccentsForAysen = qForPositive.replace(REGIONAL_AYSEN_RE, ' ');
+    const aysenEnt = (index.entities || []).find(e => e.id === '11201');
+    const otherMatchedComunasOrLocs = matchedEntities.some(e => e.id !== '11201') || matchedLocalidades.some(l => l.comuna_ine !== '11201');
+    const mentionsAysenInComp = aysenEnt && !excludedEntityIds.has('11201') && (
+      /\b(aysen\s*,\s*(?:coyhaique|cisnes|guaitecas|lago verde|rio ibanez|chile chico|cochrane|o'?higgins|tortel)|(?:coyhaique|cisnes|guaitecas|lago verde|rio ibanez|chile chico|cochrane|o'?higgins|tortel)\s*(?:,|y|e|vs\.?|versus)\s*aysen\b|aysen\s+(?:vs\.?|versus|supera\s+a|tiene\s+(?:mas|mayor|menos|menor)|frente\s+a|respecto\s+a)\b|(?:vs\.?|versus|que)\s+aysen\b)/i.test(rawNoAccentsForAysen) ||
+      (otherMatchedComunasOrLocs && /\baysen\b/i.test(rawNoAccentsForAysen) && !/\b(?:region\s+de\s+aysen|universidad\s+de\s+aysen|barometro\s+(?:de\s+)?aysen|en\s+aysen)\b/i.test(rawNoAccentsForAysen))
+    );
+    if (mentionsAysenInComp && !matchedEntities.some(e => e.id === '11201')) {
+      matchedEntities.unshift(aysenEnt);
+    }
+
+    const externalComunaMatch = String(rawQuery || '').match(/\b(Providencia|Santiago|Las Condes|Vitacura|Ñuñoa|Nunoa|Maipú|Maipu|Puente Alto|Valparaíso|Valparaiso|Viña del Mar|Concepción|Concepcion|Temuco|Valdivia|Osorno|Puerto Montt|Castro|Ancud|Punta Arenas|Puerto Natales)\b/i);
+    if (aysenEnt && !excludedEntityIds.has('11201') && /\bpuerto aysen\b/.test(qForPositive) && (matchedLocalidades.length > 0 || externalComunaMatch)) {
+      const ptoPos = qForPositive.indexOf('puerto aysen');
+      matchedLocalidades.push({
+        localidadName: 'Puerto Aysén',
+        normName: 'puerto aysen',
+        comuna_ine: '11201',
+        comunaName: aysenEnt.name,
+        entity: aysenEnt,
+        _pos: ptoPos
+      });
+    }
+    if (matchedLocalidades.length > 1) {
+      matchedLocalidades.sort((a, b) => (a._pos ?? 0) - (b._pos ?? 0));
+    }
+
+    // 4. Detectar Holdings / Filiales / RUTs y Áreas SNASPE combinables con comunas
+    const matchedHoldings = (index.holdings || []).filter(h => {
+      const fant = normalizeText(h.nombre_fantasia || '');
+      if (fant && qNorm.includes(fant)) return true;
+      if (fant === 'multi x' && /\bmultix\b/.test(qNorm)) return true;
+      const filiales = Array.isArray(h.filiales_y_ruts) ? h.filiales_y_ruts : [];
+      return filiales.some(f => {
+        const rz = normalizeText(f.razon_social || '');
+        const rut = String(f.rut || '').toLowerCase();
+        return (rz && rz.length >= 6 && qNorm.includes(rz)) || (rut && String(rawQuery || '').toLowerCase().includes(rut));
+      });
+    });
+
+    const matchedSnaspeUnits = (index.unidadesSnaspe || []).filter(u => {
+      const nm = normalizeText(u.nombre || '');
+      const shortNm = nm.replace(/^(pn|rn|mn|parque nacional|reserva nacional|monumento natural)\s+/, '').trim();
+      return (nm && qNorm.includes(nm)) || (shortNm && shortNm.length >= 5 && qNorm.includes(shortNm));
+    });
+
+    // 5. Seguimiento anafórico de comuna en el historial cuando no se menciona nueva comuna ni alcance regional explícito
+    if (matchedEntities.length === 0 && excludedEntityIds.size === 0 && prevState && prevState.lastComunaCode) {
+      const lastId = String(prevState.lastComunaCode);
+      const prevExcl = new Set((prevState.excludedEntityIds || []).map(String));
+      const hasRegionalCue = /\b(region|regional|todas las comunas|10 comunas|las comunas|por comuna|entre comunas|ranking|mayor|menor)\b/i.test(qNorm);
+      const hasAnaphoricCue = /\b(su|sus|esa comuna|esta comuna|alli|ahi|misma comuna|y en|y su|y sus|que pasa en|y como esta)\b/i.test(qNorm) ||
+        (qNorm.split(/\s+/).length <= 6 && !hasRegionalCue);
+      if (!prevExcl.has(lastId) && hasAnaphoricCue && !hasRegionalCue) {
+        const prevEnt = (index.entities || []).find(e => String(e.id) === lastId);
+        if (prevEnt) matchedEntities.push(prevEnt);
+      }
+    }
+
+    const activeEntities = (index.entities || []).filter(e => !excludedEntityIds.has(String(e.id)));
+
+    return {
+      excludedEntityIds,
+      excludeCoyhaique: excludedEntityIds.has('11101'),
+      matchedEntities,
+      activeEntities,
+      matchedLocalidades,
+      matchedHoldings,
+      matchedSnaspeUnits,
+      externalComunaMatch
+    };
+  }
+
+  // ============================================================================
+  // ETAPA 1 — PARSER DE INTENCIÓN (IntentAST) + PREDICATE FILTER ENGINE + CAUSAL PACKER
+  // ============================================================================
+  function resolveClauseToVariable(clauseNorm, index) {
+    const c = normalizeText(clauseNorm || '');
+    if (!c) return null;
+    if (/\b(museos?\s*rmc|museos?)\b/i.test(c) && !/\bespacios\s+culturales\b/i.test(c)) {
+      return index.variablesByKey['museos_count'] || null;
+    }
+    if (/\b(hospitales?|camas?\s+hospitalarias?)\b/i.test(c)) {
+      return index.variablesByKey['camas_hospitalarias'] || null;
+    }
+    if (/\b(patentes?\s+acuicolas?|patentes?\s+salmoneras?|pua)\b/i.test(c)) {
+      return index.variablesByKey['patente_acuicola_pua_mclp'] || null;
+    }
+    if (/\b(fcm|fondo\s+comun(?:\s+municipal)?|dependencia\s+fcm)\b/i.test(c)) {
+      return index.variablesByKey['dependencia_fcm_pct'] || null;
+    }
+    if (/\b(concesiones?\s+(?:salmoneras?|acuicolas?|de\s+salmon))\b/i.test(c)) {
+      return index.variablesByKey['concesiones_salmon'] || null;
+    }
+    if (/\b(sucursales?\s+bancarias?|bancos?\s+privados?)\b/i.test(c)) {
+      return index.variablesByKey['sucursales_banca_privada_cmf'] || null;
+    }
+    const cTokens = tokenize(c);
+    let best = null;
+    let bestScore = 0;
+    for (const v of (index.variables || [])) {
+      if (!v.isNumeric) continue;
+      const s = scoreVariable(v, c, cTokens);
+      if (s > bestScore) {
+        bestScore = s;
+        best = v;
+      }
+    }
+    return bestScore >= 6 ? best : null;
+  }
+
+  function extractLogicalPredicates(rawQuery, qNorm, index) {
+    const predicates = [];
+    const rawStr = String(rawQuery || '');
+    const seenSig = new Set();
+    const pushPred = (p) => {
+      if (!p || !p.varKey) return;
+      const sig = `${p.varKey}|${p.op}|${p.value}|${p.value2 ?? ''}`;
+      if (seenSig.has(sig)) return;
+      seenSig.add(sig);
+      predicates.push(p);
+    };
+
+    // 1. Negaciones sobre comunas ("NO tienen museos RMC ni hospitales", "comunas sin X ni Y")
+    const negRe = /\b(?:que\s+)?(?:no\s+tienen?|no\s+cuentan\s+con|carecen\s+de|comunas?\s+sin)\s+([^?.!]+?)(?=$|[?.!]|,\s*(?:pero|y\s+(?:con|que|tienen))|\bcon\s+(?:>|>=|<|<=|\d))/gi;
+    let nm;
+    while ((nm = negRe.exec(rawStr)) !== null) {
+      const subParts = (nm[1] || '').split(/\s*(?:,|\bni\b|\by\b)\s*/i).map(s => s.trim()).filter(Boolean);
+      subParts.forEach(part => {
+        if (/\b(contar|incluir|coyhaique|lago verde)\b/i.test(part)) return;
+        const v = resolveClauseToVariable(part, index);
+        if (v) {
+          pushPred({
+            varHint: part,
+            varKey: v.key,
+            op: 'EQ',
+            value: 0,
+            negated: true,
+            rawText: part
+          });
+        }
+      });
+    }
+
+    // 2. Segmentar en cláusulas por "y", "pero", "," para evaluar comparadores numéricos
+    const clauses = rawStr.split(/\s*(?:,|\by\b|\bpero\b)\s*/i).map(s => s.trim()).filter(Boolean);
+    clauses.forEach(clause => {
+      const cNorm = normalizeText(clause);
+      // Evitar confundir rankings ("3 comunas con menor poblacion") o series de años ("entre 2015 y 2026")
+      if (/\b(entre\s+(?:19|20)\d{2}\s+y\s+(?:19|20)\d{2}|2015|2018|2024|2025|2026)\b/.test(cNorm) && !/[<>]=?/.test(clause)) return;
+
+      // a) "entre A y B <var>" o "<var> entre A y B"
+      const betwM = clause.match(/(?:entre\s+)(\d+(?:[.,]\d+)?)\s+(?:y|a)\s+(\d+(?:[.,]\d+)?)\s*%?\s*(.*)/i);
+      if (betwM && !/^(19|20)\d{2}$/.test(betwM[1])) {
+        const a = parseFloat(betwM[1].replace(',', '.'));
+        const b = parseFloat(betwM[2].replace(',', '.'));
+        const rest = `${clause.slice(0, betwM.index)} ${betwM[3] || ''}`.trim();
+        const v = resolveClauseToVariable(rest, index);
+        if (v && Number.isFinite(a) && Number.isFinite(b)) {
+          pushPred({ varHint: rest, varKey: v.key, op: 'BETWEEN', value: Math.min(a, b), value2: Math.max(a, b), negated: false, rawText: clause });
+          return;
+        }
+      }
+
+      // b) Símbolos explícitos (>80% FCM, >= 50 X, < 10 X, = 0 X)
+      const symM = clause.match(/(>=|<=|>|<|=)\s*(\d+(?:[.,]\d+)?)\s*%?\s*(.*)/);
+      if (symM) {
+        const opMap = { '>': 'GT', '>=': 'GTE', '<': 'LT', '<=': 'LTE', '=': 'EQ' };
+        const val = parseFloat(symM[2].replace(',', '.'));
+        const rest = `${clause.slice(0, symM.index)} ${symM[3] || ''}`.trim();
+        const v = resolveClauseToVariable(rest, index);
+        if (v && Number.isFinite(val)) {
+          pushPred({ varHint: rest, varKey: v.key, op: opMap[symM[1]], value: val, negated: false, rawText: clause });
+          return;
+        }
+      }
+
+      // c) "con 0 X" / "cero X"
+      const zeroM = cNorm.match(/\b(?:con\s+0|igual\s+a\s+0|cero)\s+([a-z0-9\s]+)/i);
+      if (zeroM) {
+        const v = resolveClauseToVariable(zeroM[1], index);
+        if (v) {
+          pushPred({ varHint: zeroM[1], varKey: v.key, op: 'EQ', value: 0, negated: false, rawText: clause });
+          return;
+        }
+      }
+
+      // d) Comparadores verbales ("más de 80% de FCM", "mayor a 500", "menos de 100")
+      const verbM = cNorm.match(/\b(mas\s+de|mayor(?:es)?\s+(?:a|que)|sobre|superior\s+a|al\s+menos|menos\s+de|menor(?:es)?\s+(?:a|que)|bajo|inferior\s+a)\s+(\d+(?:[.,]\d+)?)\s*%?\s*(.*)/i);
+      if (verbM) {
+        const opStr = verbM[1];
+        const op = /\b(mas|mayor|sobre|superior)\b/.test(opStr) ? 'GT' : (/\bal\s+menos\b/.test(opStr) ? 'GTE' : 'LT');
+        const val = parseFloat(verbM[2].replace(',', '.'));
+        const rest = `${cNorm.slice(0, verbM.index)} ${verbM[3] || ''}`.trim();
+        const v = resolveClauseToVariable(rest, index);
+        if (v && Number.isFinite(val)) {
+          pushPred({ varHint: rest, varKey: v.key, op, value: val, negated: false, rawText: clause });
+        }
+      }
+    });
+
+    return predicates;
+  }
+
+  function evaluatePredicates(predicates, activeEntities, index) {
+    const preds = Array.isArray(predicates) ? predicates : [];
+    const list = Array.isArray(activeEntities) ? activeEntities : [];
+    const matched = list.filter(ent => {
+      return preds.every(p => {
+        const val = Number(ent.raw?.[p.varKey]);
+        if (!Number.isFinite(val)) return false;
+        switch (p.op) {
+          case 'EQ': return Math.abs(val - p.value) < 1e-9;
+          case 'GT': return val > p.value;
+          case 'GTE': return val >= p.value;
+          case 'LT': return val < p.value;
+          case 'LTE': return val <= p.value;
+          case 'BETWEEN': return val >= p.value && val <= p.value2;
+          default: return false;
+        }
+      });
+    });
+
+    const predDescriptions = preds.map(p => {
+      const v = index.variablesByKey[p.varKey];
+      const lbl = CANONICAL_LABELS[p.varKey] || (v ? v.label : humanizeKey(p.varKey));
+      const opSymbol = { EQ: '=', GT: '>', GTE: '>=', LT: '<', LTE: '<=', BETWEEN: 'entre' }[p.op] || p.op;
+      return p.op === 'BETWEEN' ? `${lbl} entre ${p.value} y ${p.value2}` : `${lbl} ${opSymbol} ${p.value}`;
+    });
+
+    return {
+      predicates: preds,
+      matchedEntities: matched,
+      isEmpty: matched.length === 0,
+      criteriaSummary: predDescriptions.join(' Y ')
+    };
+  }
+
+  function parseIntentAST(rawQuery, qNorm, scope, prevState, index) {
+    const domainHints = new Set();
+    const rawStr = String(rawQuery || '');
+    const q = String(qNorm || '');
+
+    // Domain hints (desambiguación contextual de siglas y dominios)
+    if (/\b(faenas?\s+mineras?|mineria|concesiones?\s+mineras?|yacimiento\w*|cerro\s+bayo|el\s+toqui)\b/i.test(q) ||
+        (/\bsernageomin\b/i.test(q) && !/\b(volcan\w*|rnvv|hudson|sism\w*|usgs)\b/i.test(q))) {
+      domainHints.add('mineria');
+    }
+    if (/\b(volcan\w*|rnvv|hudson|maca\b|mentolat|melimoyu|cay\b|arenales|sism\w*|terremot\w*|usgs|liquine\s*ofqui)\b/i.test(q)) {
+      domainHints.add('volcanes');
+    }
+    if (/\bsma\b/i.test(q)) {
+      if (/\b(salmon\w*|acuic\w*|snifa|infa|sobreproduccion)\b/i.test(q)) domainHints.add('sma_acuicola');
+      else if (/\b(mp2\.?5|aire|lena|pda)\b/i.test(q)) domainHints.add('sma_aire');
+      else if (!domainHints.has('volcanes')) domainHints.add('sma_general');
+    }
+    if (/\badr\b/i.test(q)) {
+      const hasHotelCtx = /\b(hotel\w*|tarifa|alojamiento\w*|emat|revpar|turismo|noche\w*|cama\w*)\b/i.test(q);
+      const hasArchCtx = /\b(arquitectura|datos|38\s+fuentes|fuentes|invariantes|wiki|decision|adr[-\s]?0*\d|omniroute|reconciliacion|cero\s+costo|obsidian|colinealidad|pdf)\b/i.test(q);
+      if (hasArchCtx || !hasHotelCtx) domainHints.add('wiki_adr');
+      else domainHints.add('turismo_adr');
+    }
+    if (/\b(fiut|fondequip|nca|nodo\s+ciencia\s+austral|aqualog|equipamiento\s+cientifico)\b/i.test(q)) {
+      domainHints.add('ctci_fondos');
+    }
+    if (/\b(fcm|fondo\s+comun(?:\s+municipal)?)\b/i.test(q)) {
+      domainHints.add('fcm');
+    }
+    if (/\b(por\s+empresa|segun\s+empresa)\b/i.test(q)) {
+      if (/\b(ventas|sii|uf|tributari\w*|facturacion)\b/i.test(q) && !/\b(salmon\w*|holding|concesion\w*)\b/i.test(q)) {
+        domainHints.add('sii_empresas');
+      } else {
+        domainHints.add('holdings_salmon');
+      }
+    }
+    if (/\b(pib|producto\s+interno\s+bruto)\b/i.test(q)) {
+      const isComunalPib = /\b(pib\s+per\s+capita|pib\s+comunal|pib\s+por\s+comuna|ingreso\s+per\s+capita\s+familiar|sueldo\s+promedio)\b/i.test(q) ||
+        Boolean(scope.externalComunaMatch);
+      if (isComunalPib) domainHints.add('pib_comunal_guardrail');
+      else if (/\b(composicion|actividad\w*|13\s+actividades|bcch|cuentas\s+nacionales|regional)\b/i.test(q)) domainHints.add('pib_regional');
+    }
+    if (/\b(barometro|b4_?b|i8\b|i1_?i|semaforo\s+muestral|n\s*<\s*30|465)\b/i.test(q)) {
+      domainHints.add('barometro');
+    }
+
+    // Predicados lógicos
+    const predicates = extractLogicalPredicates(rawStr, q, index);
+
+    // Detectar deltas de estado conversacional (StateDeltaReducer)
+    const stateDeltas = [];
+    if (/\b(incluye?\s+a?\s+todas|vuelve?\s+a\s+incluir|sin\s+exclusiones|todas\s+las\s+comunas\s+de\s+nuevo)\b/i.test(q)) {
+      stateDeltas.push({ type: 'CLEAR_EXCLUSIONS' });
+    }
+    if (scope.excludedEntityIds && scope.excludedEntityIds.size > 0) {
+      stateDeltas.push({ type: 'ADD_EXCLUDE', payload: Array.from(scope.excludedEntityIds) });
+    }
+    const scaleMatch = q.match(/\b(?:ahora\s+)?(?:en\s+)?(?:tasa\s+)?(por\s+mil\s+habitantes|por\s+cada\s+mil\s+habitantes|por\s+mil\s+hab|per\s+capita|por\s+habitante|valores?\s+absolutos?|monto\s+total)\b/i);
+    if (scaleMatch && prevState && Array.isArray(prevState.activeVarKeys) && prevState.activeVarKeys.length > 0 &&
+        /^(?:ahora|en\s+tasa|pasa|conviert|muestra(?:lo)?\s+en)/i.test(q)) {
+      const targetScale = /\b(mil|1000)\b/.test(scaleMatch[1])
+        ? 'per_1000'
+        : (/\b(absolut|monto\s+total)\b/.test(scaleMatch[1]) ? 'absolute' : 'per_capita');
+      stateDeltas.push({ type: 'SCALE_TRANSFORM', payload: { targetScale } });
+    }
+    if (/\b(cruza(?:r|lo)?\s+(?:eso|esto|lo\s+anterior)?\s*con|relaciona\s+eso\s+con|compara\s+eso\s+con)\b/i.test(q) &&
+        prevState && Array.isArray(prevState.activeVarKeys) && prevState.activeVarKeys.length > 0) {
+      stateDeltas.push({ type: 'CROSS' });
+    }
+    if (/\b(en\s+dispersion|como\s+scatter|en\s+barras|en\s+linea|como\s+linea)\b/i.test(q) &&
+        prevState && Array.isArray(prevState.activeVarKeys) && prevState.activeVarKeys.length > 0) {
+      const ct = /\b(dispersion|scatter)\b/.test(q) ? 'scatter' : (/\blinea\b/.test(q) ? 'line' : 'bar');
+      stateDeltas.push({ type: 'SET_CHART_TYPE', payload: { chartType: ct } });
+    }
+    if (/\b(agrega\s+a|incluye\s+a|compara\s+con)\b/i.test(q) && scope.matchedEntities.length > 0 &&
+        prevState && Array.isArray(prevState.activeVarKeys) && prevState.activeVarKeys.length > 0) {
+      stateDeltas.push({ type: 'ADD_FOCUS', payload: scope.matchedEntities.map(e => String(e.id)) });
+    }
+
+    const isSurveyReliability = /\b(representatividad|semaforo\s+muestral|error\s+muestral|tamano\s+de\s+muestra|robustez\s+muestral|n\s*<\s*30|submuestra\s+critica)\b/i.test(q) ||
+      (/\b(muestral|muestra|semaforo)\b/i.test(q) && /\bbarometro\b/i.test(q));
+    const isCausalWhy = /(?:^|[¿\s])por\s+que\b|\ba\s+que\s+se\s+debe\b|\bque\s+explica\b|\bcual\s+es\s+la\s+causa\b/i.test(q);
+    const qNoTravelTime = q.replace(/\btiempo\s+(?:de\s+)?(?:traslado|viaje|desplazamiento)(?:\s+(?:a|hacia|hasta)\s+(?:coyhaique(?:\s+balmaceda)?|balmaceda))?\b/g, ' ');
+    const wantsTemporal = /\b(evolucion\w*|historic\w*|serie\w*|anual\w*|mensual\w*|2015|2016|2017|2018|2019|2020|2021|2022|2023|2025|2026|tendencia|mes\s+a\s+mes|estacionalidad|enero\s+a\s+diciembre|desde\s+\d{4}\s+hasta\s+\d{4})\b/.test(qNoTravelTime) ||
+      (/\btiempo\b/.test(qNoTravelTime) && !/\btiempos?\s+de\s+espera\b/.test(q));
+    const wantsScatter = /(cruza|cruzar|cruzalo|correlacion|vs\b|versus|frente a|contra|relacion entre|como afecta|afecta a|impacta en|incide en|influye en|asociacion entre|comparar .+ con|pero\s+(?:mayor|menor|mas|menos)|scatter|dispersion|comparing .+ and)/.test(q);
+    const rankIntent = detectSubsetRankingIntent(q);
+
+    let queryAct = 'DESCRIBE';
+    if (isSurveyReliability) queryAct = 'SURVEY_RELIABILITY';
+    else if (predicates.length > 0) queryAct = 'FILTER_PREDICATE';
+    else if (isCausalWhy) queryAct = 'CAUSAL_WHY';
+    else if (wantsTemporal && (TemporalSeriesRegistry.match(q) || /\b(turis\w*|snaspe|balmaceda|emporcha|generacion|pib|fndr)\b/i.test(q))) queryAct = 'TEMPORAL_SERIES';
+    else if (rankIntent || /\b(ranking|top\s+\d+)\b/i.test(q)) queryAct = 'RANK';
+    else if (wantsScatter || scope.matchedEntities.length >= 2 || stateDeltas.some(d => d.type === 'CROSS')) queryAct = 'COMPARE';
+    else if (domainHints.has('wiki_adr') || scope.matchedHoldings.length > 0 || scope.matchedSnaspeUnits.length > 0) queryAct = 'ENTITY_DEEP_DIVE';
+
+    return {
+      queryAct,
+      domainHints,
+      predicates,
+      stateDeltas,
+      isCausalWhy,
+      isSurveyReliability,
+      wantsTemporal,
+      wantsScatter,
+      rankSpec: rankIntent
+    };
+  }
+
+  // ============================================================================
+  // ETAPA 1b — CAUSAL CONTEXT PACKER (PARADOJAS, NUMERADOR/DENOMINADOR, PREMISA FALSA)
+  // ============================================================================
+  function packCausalContext(rawQuery, qNorm, primaryVar, secondaryVar, scope, index, dataLake) {
+    if (!primaryVar) return null;
+    const key = primaryVar.key;
+    const activeComunas = scope.matchedEntities && scope.matchedEntities.length > 0
+      ? scope.matchedEntities
+      : scope.activeEntities;
+
+    // 1. Verificar premisa comparativa ("¿Por qué X supera a Y en Z?" / "mayor ... que Y")
+    let falsePremise = null;
+    const compVerbsM = qNorm.match(/(.+?)\s+\b(supera\s+a|tienen?\s+(?:mayor|mas)\s+.+?\s+que|tienen?\s+(?:menor|menos)\s+.+?\s+que|lidera\s+sobre)\b\s+(.+)/i);
+    if (compVerbsM && scope.matchedEntities.length >= 2) {
+      const leftStr = compVerbsM[1] || '';
+      const verb = compVerbsM[2] || '';
+      const rightStr = compVerbsM[3] || '';
+      const leftEnts = scope.matchedEntities.filter(e => e.aliases.some(a => leftStr.includes(a)) || (e.id === '11201' && /\baysen\b/.test(leftStr)));
+      const rightEnts = scope.matchedEntities.filter(e => !leftEnts.includes(e) && (e.aliases.some(a => rightStr.includes(a)) || (e.id === '11201' && /\baysen\b/.test(rightStr))));
+      if (leftEnts.length > 0 && rightEnts.length > 0) {
+        const expectsLess = /\b(menor|menos)\b/.test(verb);
+        const leftAvg = leftEnts.reduce((s, e) => s + (Number(e.raw?.[key]) || 0), 0) / leftEnts.length;
+        const rightAvg = rightEnts.reduce((s, e) => s + (Number(e.raw?.[key]) || 0), 0) / rightEnts.length;
+        const premiseHolds = expectsLess ? (leftAvg < rightAvg) : (leftAvg > rightAvg);
+        if (!premiseHolds) {
+          falsePremise = {
+            detected: true,
+            explanation: `Premisa fáctica corregida: en ${CANONICAL_LABELS[key] || primaryVar.label}, ${leftEnts.map(e => `${e.name} (${fmtNumber(e.raw?.[key])})`).join(', ')} NO ${expectsLess ? 'es inferior' : 'supera'} a ${rightEnts.map(e => `${e.name} (${fmtNumber(e.raw?.[key])})`).join(', ')}.`
+          };
+        }
+      }
+    }
+
+    // 2. Descomposición numerador / denominador vía scalePairKey
+    const pairKey = CanonicalSchemaRegistry.getScalePair(key, 'absolute');
+    const pairVar = pairKey ? index.variablesByKey[pairKey] : null;
+    const denomKey = primaryVar.scalePairs?.denominator || (key.includes('per_capita') ? 'poblacion_censo_2024' : null);
+    const denomVar = denomKey ? index.variablesByKey[denomKey] : null;
+
+    const entityDecomp = activeComunas.slice(0, 6).map(e => ({
+      name: e.name,
+      value: e.raw?.[key],
+      numerator: pairVar ? e.raw?.[pairVar.key] : null,
+      denominator: denomVar ? e.raw?.[denomVar.key] : null
+    }));
+
+    // 3. Cosechar metadatos explicativos de aysen_hubs_data.js (paradoja_*, nota_*, SII tramos)
+    const explanatoryNotes = [];
+    const cultParadox = dataLake?.extension_modules?.cultura_patrimonio?.resumen_regional?.paradoja_gasto_cultural_rural_urbano;
+    if ((key === 'gasto_cultura_per_capita_clp' || key === 'gasto_municipal_cultura_mclp') && cultParadox) {
+      explanatoryNotes.push(cultParadox.explicacion);
+    }
+    if (key === 'ventas_por_empresa_uf' || key === 'ventas_sii_muf') {
+      const tramos = dataLake?.distribucionSii5TramosUf2024;
+      if (tramos && Array.isArray(tramos.tramos)) {
+        const grande = tramos.tramos.find(t => t.id === 'grande');
+        const micro = tramos.tramos.find(t => t.id === 'micro');
+        explanatoryNotes.push(
+          `Estructura SII regional (${fmtNumber(tramos.total_empresas)} empresas): las microempresas representan el ${fmtNumber(micro?.pct || 65.9, 1)}% del padrón (concentradas en servicios/comercio de Coyhaique), mientras las grandes y medianas empresas (como las operaciones salmoneras y portuarias domiciliadas o productivas en Puerto Aysén/Chacabuco) concentran un volumen de ventas muy superior por empresa (${fmtNumber(grande?.empresas || 24)} grandes empresas). Además, Aysén supera a Coyhaique en valor bruto de producción física (56.200 vs. 48.500 miles de UF) con menos de la mitad de empresas (2.675 vs. 7.238).`
+        );
+      }
+    }
+
+    return {
+      key,
+      pairVar,
+      denomVar,
+      falsePremise,
+      entityDecomp,
+      explanatoryNotes,
+      officialRegionalValue: primaryVar.officialRegionalValue || null
+    };
+  }
+
+  // ============================================================================
+  // ETAPA 3c — RECUPERADOR DE SUB-MÓDULOS ESTRUCTURADOS Y WIKI ADRs
+  // ============================================================================
+  function resolveSubModuleOrWiki(rawQuery, qNorm, intentAST, scope, index, dataLake) {
+    const hints = intentAST.domainHints;
+
+    // 1. Wiki ADRs (ej. "ADR sobre arquitectura de datos y 38 fuentes")
+    if (hints.has('wiki_adr')) {
+      const adrHits = UnifiedWikiRetriever.search(qNorm, { type: 'adr', limit: 2 });
+      const topAdr = adrHits[0]?.page || UnifiedWikiRetriever.getById('adr_002_reconciliacion_38_fuentes_invariantes');
+      if (topAdr) {
+        const cleanSynth = String(topAdr.synthesis || '').replace(/[#*`]/g, '').replace(/\s+/g, ' ').trim();
+        const snippet = cleanSynth.length > 520 ? cleanSynth.slice(0, 517) + '...' : cleanSynth;
+        const reply = `${topAdr.title}: ${snippet}`;
+        const adrChart = buildEmptyChartSpec(`Decisión arquitectónica documentada en Wiki (${topAdr.id}).`);
+        return {
+          directResult: {
+            reply,
+            chart: adrChart,
+            sources: [{
+              institucion: 'Aysén Sistémico — Registro ADR Wiki (38 Fuentes Oficiales)',
+              titulo: topAdr.title,
+              indicador: topAdr.title,
+              url: 'wiki/adr/' + topAdr.id
+            }],
+            relatedHub: topAdr.hub_roman || 'IV'
+          },
+          activeKeys: topAdr.variables_clave || []
+        };
+      }
+    }
+
+    // 2. Composición PIB Regional BCCh (13 actividades económicas)
+    if (hints.has('pib_regional') && Array.isArray(dataLake?.composicionPib13ActividadesBcch)) {
+      const acts = dataLake.composicionPib13ActividadesBcch.slice();
+      const sorted = acts.slice().sort((a, b) => (b.pct_2025 || 0) - (a.pct_2025 || 0));
+      const top5Str = sorted.slice(0, 5).map(a => `${a.actividad}: ${fmtNumber(a.pct_2025, 1)}% (2023: ${fmtNumber(a.pct_2023, 1)}%)`).join('; ');
+      const mineria = sorted.find(a => /miner/i.test(a.actividad));
+      const mineriaNote = mineria ? ` Minería subió de ${fmtNumber(mineria.pct_2023, 1)}% a ${fmtNumber(mineria.pct_2025, 1)}%.` : '';
+      const pibSources = resolveSourcesForKeys(['pib_regional_nominal_mmclp']);
+      const reply = `Composición del PIB Regional de Aysén en 13 actividades económicas (Banco Central de Chile, Cuentas Nacionales Regionales 2023 vs. 2025): ${top5Str}.${mineriaNote} Nota metodológica: el BCCh publica estas cuentas exclusivamente a escala regional (no comunal).`;
+      const chart = {
+        render: true,
+        type: 'bar',
+        customCategoryData: true,
+        categoryLabel: 'Actividad Económica BCCh',
+        varX: 'pib_regional_nominal_mmclp',
+        varY: null,
+        title: 'Composición del PIB Regional de Aysén por Actividad Económica (% BCCh 2025 vs. 2023)',
+        sourceText: pibSources.map(s => s.institucion).join(' · '),
+        excludeCoyhaique: false,
+        labels: sorted.map(a => a.actividad),
+        datasets: [
+          { label: 'Participación PIB 2025 (%)', data: sorted.map(a => Number(a.pct_2025) || 0), unit: '%', yAxisID: 'y' },
+          { label: 'Participación PIB 2023 (%)', data: sorted.map(a => Number(a.pct_2023) || 0), unit: '%', yAxisID: 'y' }
+        ]
+      };
+      return {
+        directResult: { reply, chart, sources: pibSources, relatedHub: 'V' },
+        activeKeys: ['pib_regional_nominal_mmclp']
+      };
+    }
+
+    // 3. CTCi — Fondo FIUT UAysén y Catastro FONDEQUIP / NCA / Aqualog
+    if (hints.has('ctci_fondos') && dataLake?.extension_modules?.ctci_innovacion?.resumen_regional) {
+      const rr = dataLake.extension_modules.ctci_innovacion.resumen_regional;
+      const fiut = rr.hitos_anid_minciencia_2025_2026?.fiut_etapa2_uaysen_2025_2035 || {};
+      const nca = rr.catastro_equipamiento_critico_nca_2026 || {};
+      const eqList = Array.isArray(nca.equipos_locales_criticos) ? nca.equipos_locales_criticos : [];
+      const aqualog = eqList.find(e => /aqualog/i.test(e.nombre || e.marca_modelo || ''));
+      const aqualogNote = aqualog
+        ? ` Destaca ${aqualog.marca_modelo || aqualog.nombre} (${aqualog.institucion}, $${fmtNumber(Math.round((aqualog.costo_clp || 0) / 1e6), 1)}M CLP).`
+        : '';
+      const ctciSources = resolveSourcesForKeys(['monto_anid_mclp', 'total_proyectos_ctci']);
+      const reply = `Ecosistema CTCi Aysén — Fondo FIUT UAysén y Catastro NCA / FONDEQUIP (ANID / MinCiencia): ` +
+        `(1) FIUT Etapa 2 Universidad de Aysén (2025–2035): ${fiut.ranking_nacional || '1° lugar nacional línea Territorial'}, por M$ ${fmtNumber(fiut.monto_total_10_anos_mclp || 10484)} a 10 años (ANID M$ ${fmtNumber(fiut.aporte_anid_mclp || 5200)} + GORE M$ ${fmtNumber(fiut.aporte_gore_aysen_3_anos_mclp || 3747)}); ` +
+        `(2) Catastro Nodo Ciencia Austral (NCA 2026): ${fmtNumber(nca.equipos_activos_criticos_n || 9)} equipos científicos críticos (>= $50M) por $${fmtNumber(nca.inversion_equipos_criticos_clp || 1683057705)} CLP, con ${fmtNumber(nca.proyectos_fondequip_adjudicados_aysen || 6)} proyectos FONDEQUIP adjudicados en Aysén (de ${fmtNumber(nca.fondequip_nacional_2012_2025_total || 515)} nacionales).${aqualogNote}`;
+      const chart = {
+        render: true,
+        type: 'bar',
+        varX: 'monto_anid_mclp',
+        varY: 'total_proyectos_ctci',
+        yKey: 'monto_anid_mclp',
+        y2Key: 'total_proyectos_ctci',
+        title: 'Inversión ANID Acumulada (M$) y Proyectos CTCi por Comuna',
+        sourceText: ctciSources.map(s => s.institucion).join(' · '),
+        excludeCoyhaique: scope.excludeCoyhaique,
+        excludedEntityIds: Array.from(scope.excludedEntityIds)
+      };
+      return {
+        directResult: { reply, chart, sources: ctciSources, relatedHub: 'X' },
+        activeKeys: ['monto_anid_mclp', 'total_proyectos_ctci']
+      };
+    }
+
+    // 4. Minería SERNAGEOMIN (Faenas mineras y concesiones mineras por comuna)
+    if (hints.has('mineria')) {
+      const cat = dataLake?.catastroMineroSernageomin || { concesiones_totales: 356, explotacion: 131, exploracion: 225, superficie_ha: 128511 };
+      const targetEnts = scope.matchedEntities.length > 0
+        ? scope.matchedEntities
+        : scope.activeEntities.slice().sort((a, b) => (b.raw?.concesiones_mineras_ha || 0) - (a.raw?.concesiones_mineras_ha || 0)).slice(0, 4);
+      const entLines = targetEnts.map(e => `${e.name}: ${fmtNumber(e.raw?.concesiones_mineras_ha || 0)} ha en concesiones mineras`).join('; ');
+      const minSources = resolveSourcesForKeys(['concesiones_mineras_ha']);
+      const reply = `Catastro Minero SERNAGEOMIN en Aysén: ${fmtNumber(cat.concesiones_totales)} concesiones mineras totales (${fmtNumber(cat.explotacion)} de explotación y ${fmtNumber(cat.exploracion)} de exploración), que amparan ${fmtNumber(cat.superficie_ha)} ha en la región (faenas históricas como Cerro Bayo en Chile Chico y El Toqui en Coyhaique). Por comuna consultada: ${entLines}.`;
+      const chart = {
+        render: true,
+        type: 'bar',
+        varX: 'concesiones_mineras_ha',
+        varY: null,
+        yKey: 'concesiones_mineras_ha',
+        y2Key: null,
+        focusComunas: scope.matchedEntities.length > 0 ? scope.matchedEntities.map(e => e.name) : null,
+        onlyFocusedComunas: scope.matchedEntities.length > 0,
+        title: scope.matchedEntities.length > 0
+          ? `Concesiones Mineras SERNAGEOMIN (ha) — ${scope.matchedEntities.map(e => e.name).join(' y ')}`
+          : 'Superficie de Concesiones Mineras SERNAGEOMIN (ha) por Comuna',
+        sourceText: minSources.map(s => s.institucion).join(' · '),
+        excludeCoyhaique: scope.excludeCoyhaique,
+        excludedEntityIds: Array.from(scope.excludedEntityIds)
+      };
+      return {
+        directResult: { reply, chart, sources: minSources, relatedHub: 'V' },
+        activeKeys: ['concesiones_mineras_ha']
+      };
+    }
+
+    return null;
+  }
+
+  // ============================================================================
+  // ETAPA 2b — STATE DELTA REDUCER (TRANSICIONES MULTITURNO INMUTABLES)
+  // ============================================================================
+  function applyStateDeltaReducer(prevState, intentAST, scope, index) {
+    const deltas = intentAST.stateDeltas || [];
+    const hasCross = deltas.some(d => d.type === 'CROSS');
+    const scaleDelta = deltas.find(d => d.type === 'SCALE_TRANSFORM');
+    const hasAddExclude = deltas.some(d => d.type === 'ADD_EXCLUDE');
+    const hasClearExcl = deltas.some(d => d.type === 'CLEAR_EXCLUSIONS');
+    const addFocusDelta = deltas.find(d => d.type === 'ADD_FOCUS');
+    const chartTypeDelta = deltas.find(d => d.type === 'SET_CHART_TYPE');
+
+    // Calcular excludedEntityIds efectivos
+    let nextExcluded = new Set(hasClearExcl ? [] : (prevState.excludedEntityIds || []));
+    const isDeicticFollowUp = /^(?:¿?\s*y\b|entonces\b|ahi\b|en\s+eso\b|como\s+influye\s+ahi|que\s+pasa\s+ahi)/i.test(String(intentAST._rawQuery || '').trim());
+    // Si es un delta explícito o un seguimiento anafórico, heredar exclusiones previas; si es pregunta nueva independiente, usar scope
+    const isDeltaOrAnaphoric = hasCross || Boolean(scaleDelta) || hasAddExclude || Boolean(addFocusDelta) || Boolean(chartTypeDelta) || isDeicticFollowUp;
+    if (isDeltaOrAnaphoric) {
+      scope.excludedEntityIds.forEach(id => nextExcluded.add(String(id)));
+    } else if (!hasClearExcl) {
+      nextExcluded = new Set(Array.from(scope.excludedEntityIds).map(String));
+    }
+
+    const q = String(intentAST._qNorm || '');
+    const prevVars = Array.isArray(prevState.activeVarKeys) ? prevState.activeVarKeys.filter(Boolean) : [];
+    const prevFocus = Array.isArray(prevState.focusEntityIds) ? prevState.focusEntityIds.filter(id => !nextExcluded.has(String(id))) : [];
+
+    // Caso 1: SCALE_TRANSFORM ("Ahora en tasa por mil habitantes" / "ahora per cápita")
+    if (scaleDelta && prevVars.length > 0) {
+      const targetScale = scaleDelta.payload.targetScale;
+      const transformed = prevVars.map(vk => CanonicalSchemaRegistry.getScalePair(vk, targetScale) || vk);
+      const changed = transformed.some((vk, i) => vk !== prevVars[i]);
+      if (changed || targetScale === 'per_1000' || targetScale === 'per_capita' || targetScale === 'absolute') {
+        const finalVars = changed ? transformed : prevVars;
+        return {
+          handled: true,
+          mutationType: 'SCALE_TRANSFORM',
+          activeVarKeys: finalVars,
+          focusEntityIds: prevFocus,
+          excludedEntityIds: nextExcluded,
+          chartType: prevState.chartType || 'bar',
+          scaleMode: targetScale
+        };
+      }
+    }
+
+    // Caso 2: CROSS ("Cruza eso con las listas de espera SIGTE")
+    if (hasCross && prevVars.length > 0) {
+      const cleanedCross = q.replace(/\b(?:cruza(?:r|lo)?|relaciona|compara)\s+(?:eso|esto|lo\s+anterior)?\s*(?:con|vs\.?|frente\s+a)?\b/gi, ' ').trim();
+      const crossTokens = tokenize(cleanedCross);
+      const scoredY = (index.variables || [])
+        .filter(v => v.isNumeric && !prevVars.includes(v.key))
+        .map(v => ({ variable: v, score: scoreVariable(v, cleanedCross, crossTokens) }))
+        .filter(item => item.score >= 5)
+        .sort((a, b) => b.score - a.score);
+      // Desambiguación explícita SIGTE en cruce
+      let varY = scoredY[0]?.variable || null;
+      if (/\b(listas?\s+de\s+espera|sigte|interconsultas)\b/i.test(cleanedCross) && index.variablesByKey['espera_no_ges_n']) {
+        varY = index.variablesByKey['espera_no_ges_n'];
+      }
+      if (varY) {
+        return {
+          handled: true,
+          mutationType: 'CROSS',
+          activeVarKeys: [prevVars[0], varY.key],
+          focusEntityIds: prevFocus,
+          excludedEntityIds: nextExcluded,
+          chartType: 'scatter',
+          scaleMode: prevState.scaleMode || 'default'
+        };
+      }
+    }
+
+    // Caso 3: Exclusión pura sin nuevas variables ("Saca a Coyhaique") o Clear Exclusions pura ("Incluye a todas")
+    const qStrippedExcl = q
+      .replace(/\b(?:sin\s+contar|sin\s+incluir|excluyendo|excluir|excepto|salvo|saca(?:r|ndo)?|quita(?:r|ndo)?|incluye|vuelve\s+a\s+incluir)\s*(?:a\s+)?(?:la\s+capital|todas|[a-z\s]+)?/gi, ' ')
+      .trim();
+    const extraTokens = tokenize(qStrippedExcl);
+    if ((hasAddExclude || hasClearExcl) && extraTokens.length <= 1 && prevVars.length > 0) {
+      return {
+        handled: true,
+        mutationType: hasClearExcl ? 'CLEAR_EXCLUSIONS' : 'ADD_EXCLUDE',
+        activeVarKeys: prevVars,
+        focusEntityIds: prevFocus,
+        excludedEntityIds: nextExcluded,
+        chartType: prevState.chartType || 'bar',
+        scaleMode: prevState.scaleMode || 'default'
+      };
+    }
+
+    // Caso 4: SET_CHART_TYPE ("en dispersión")
+    if (chartTypeDelta && extraTokens.length <= 2 && prevVars.length > 0) {
+      return {
+        handled: true,
+        mutationType: 'SET_CHART_TYPE',
+        activeVarKeys: prevVars,
+        focusEntityIds: prevFocus,
+        excludedEntityIds: nextExcluded,
+        chartType: chartTypeDelta.payload.chartType,
+        scaleMode: prevState.scaleMode || 'default'
+      };
+    }
+
+    // Caso 5: ADD_FOCUS ("compara con Z", "agrega a W")
+    if (addFocusDelta && prevVars.length > 0) {
+      const mergedFocus = Array.from(new Set([...prevFocus, ...addFocusDelta.payload]));
+      return {
+        handled: true,
+        mutationType: 'ADD_FOCUS',
+        activeVarKeys: prevVars,
+        focusEntityIds: mergedFocus,
+        excludedEntityIds: nextExcluded,
+        chartType: prevState.chartType || 'bar',
+        scaleMode: prevState.scaleMode || 'default'
+      };
+    }
+
+    return {
+      handled: false,
+      excludedEntityIds: nextExcluded,
+      inheritExclusions: isDeltaOrAnaphoric
+    };
+  }
+
+  // ============================================================================
+  // ETAPA 4 — SAMPLE RELIABILITY GUARDRAIL (BARÓMETRO UAYSEN N=465 / n<30)
+  // ============================================================================
+  function applySampleReliabilityGuardrail(result, memoryPacket, index) {
+    if (!result || typeof result !== 'object') return result;
+    const chart = result.chart || {};
+    const candidateKeys = Array.from(new Set([
+      chart.varX,
+      chart.varY,
+      chart.varZ,
+      chart.varW,
+      ...(Array.isArray(memoryPacket?.activeKeys) ? memoryPacket.activeKeys : []),
+      ...((memoryPacket?.topVariables || []).map(v => v && v.key))
+    ].filter(Boolean)));
+
+    const usesBarometro = candidateKeys.some(k => {
+      const canon = CanonicalSchemaRegistry.resolveCanonicalKey(k);
+      const src = resolveSourceForKey(canon);
+      return src?.sourceId === 'BAROMETRO_UAYSEN' || /^barometro_|_b4b$|_i8$|_i1i$|_c2$|_f4g_pct$/i.test(canon);
+    });
+
+    if (!usesBarometro) return result;
+
+    // Determinar las comunas incluidas en el alcance de la respuesta
+    const excludedSet = new Set(
+      (chart.excludedEntityIds || memoryPacket?.excludedEntityIds || (chart.excludeCoyhaique ? ['11101'] : [])).map(String)
+    );
+    const focusNames = Array.isArray(chart.focusComunas) && chart.focusComunas.length > 0
+      ? new Set(chart.focusComunas.map(n => normalizeText(n)))
+      : (chart.comunaName ? new Set([normalizeText(chart.comunaName)]) : null);
+
+    const activeComunas = (index.entities || []).filter(e => {
+      if (excludedSet.has(String(e.id))) return false;
+      if (focusNames && !focusNames.has(normalizeText(e.name))) return false;
+      return true;
+    });
+
+    const lowSampleComunas = activeComunas.filter(e => (e.semaforo_muestral_barometro || 'rojo') !== 'verde');
+    if (lowSampleComunas.length === 0) return result;
+
+    const lowNames = lowSampleComunas.map(e => e.name);
+    const subtitleMsg = (global && global.NL2ChartEngine && typeof global.NL2ChartEngine.buildBarometroReliabilitySubtitle === 'function')
+      ? global.NL2ChartEngine.buildBarometroReliabilitySubtitle(candidateKeys, activeComunas)
+      : `Cautela muestral Barómetro UAysén (N=465): submuestra rural n < 30 (semáforo rojo de baja precisión comunal en ${lowNames.slice(0, 4).join(', ')}${lowNames.length > 4 ? '...' : ''}; solo Coyhaique y Aysén alcanzan semáforo verde).`;
+
+    const warningInline = ` Cautela muestral (Barómetro UAysén N=465): las comunas rurales incluidas (${lowNames.join(', ')}) tienen submuestra n < 30 (semáforo rojo de baja precisión comunal; solo Coyhaique y Aysén alcanzan semáforo verde).`;
+
+    let nextReply = String(result.reply || '');
+    if (!/\bn\s*<\s*30\b|cautela\s+muestral|semaforo\s+rojo/i.test(nextReply)) {
+      nextReply = `${nextReply}${warningInline}`;
+    }
+
+    const nextChart = Object.assign({}, chart, {
+      sampleWarning: subtitleMsg,
+      subtitle: chart.subtitle ? `${chart.subtitle} | ${subtitleMsg}` : subtitleMsg
+    });
+
+    // Asegurar procedencia BAROMETRO_UAYSEN (y nunca SINIM residual cuando solo hay variables Barómetro)
+    const baroSrc = PROVENANCE_CATALOG_ENTRIES.BAROMETRO_UAYSEN;
+    const allVarsAreBarometro = candidateKeys.length > 0 && candidateKeys.every(k => {
+      const canon = CanonicalSchemaRegistry.resolveCanonicalKey(k);
+      return resolveSourceForKey(canon)?.sourceId === 'BAROMETRO_UAYSEN';
+    });
+    let nextSources = Array.isArray(result.sources) ? result.sources.slice() : [];
+    if (allVarsAreBarometro) {
+      nextSources = [{
+        sourceId: 'BAROMETRO_UAYSEN',
+        institucion: baroSrc.institucion,
+        titulo: baroSrc.titulo,
+        indicador: baroSrc.titulo,
+        url: baroSrc.url
+      }];
+    } else if (!nextSources.some(s => /Barómetro|Universidad de Aysén/i.test(s.institucion || ''))) {
+      nextSources.push({
+        sourceId: 'BAROMETRO_UAYSEN',
+        institucion: baroSrc.institucion,
+        titulo: baroSrc.titulo,
+        indicador: baroSrc.titulo,
+        url: baroSrc.url
+      });
+    }
+
+    return Object.assign({}, result, {
+      reply: nextReply,
+      chart: nextChart,
+      sources: nextSources
+    });
+  }
+
   function retrieveMemoryForQuery(userText) {
     ensureInitialized();
     let effectiveQuery = String(userText || '').trim();
@@ -4515,56 +6302,99 @@
         return !ma.isRepair && !ma.isFollowUpAdd && mn.length >= 4;
       }) || null;
 
+    let nextPureRepairCount = 0;
+    let nextRejectedRoutes = Array.isArray(_conversationState.rejectedRoutes) ? _conversationState.rejectedRoutes.slice() : [];
+    let nextRejectedVarKeys = Array.isArray(_conversationState.rejectedVarKeys) ? _conversationState.rejectedVarKeys.slice() : [];
+
     if (conversationAct.isGuidedRepair) {
       isConversationalRepair = true;
       originalQueryToRepair = prevSubstantive;
-      _conversationState.pureRepairCount = 0;
+      nextPureRepairCount = 0;
       effectiveQuery = conversationAct.repairRemainderRaw;
     } else if (conversationAct.isPureRepair && prevSubstantive) {
       isConversationalRepair = true;
       originalQueryToRepair = prevSubstantive;
-      _conversationState.pureRepairCount = (_conversationState.pureRepairCount || 0) + 1;
+      nextPureRepairCount = (_conversationState.pureRepairCount || 0) + 1;
       const lastPacket = _conversationState.lastConceptualPacketId
         ? CONCEPTUAL_DOMAIN_PACKETS.find(p => p.id === _conversationState.lastConceptualPacketId)
         : null;
-      if (
-        _conversationState.lastVarKey &&
-        !_conversationState.rejectedVarKeys.includes(_conversationState.lastVarKey) &&
-        !(lastPacket && Array.isArray(lastPacket.coreVariables) && lastPacket.coreVariables.includes(_conversationState.lastVarKey))
-      ) {
-        _conversationState.rejectedVarKeys.push(_conversationState.lastVarKey);
+      if (_conversationState.lastVarKey) {
+        if (!nextRejectedVarKeys.includes(_conversationState.lastVarKey) &&
+            !(lastPacket && Array.isArray(lastPacket.coreVariables) && lastPacket.coreVariables.includes(_conversationState.lastVarKey))) {
+          nextRejectedVarKeys.push(_conversationState.lastVarKey);
+        }
+        if (!nextRejectedRoutes.some(r => r.kind === 'var' && r.id === _conversationState.lastVarKey)) {
+          nextRejectedRoutes.push({ kind: 'var', id: _conversationState.lastVarKey });
+        }
+      }
+      if (_conversationState.lastDomain && !nextRejectedRoutes.some(r => r.kind === 'domain' && r.id === _conversationState.lastDomain)) {
+        nextRejectedRoutes.push({ kind: 'domain', id: _conversationState.lastDomain });
       }
       effectiveQuery = prevSubstantive;
     } else if (conversationAct.isFollowUpAdd && prevUserMsgs.length > 0) {
-      _conversationState.pureRepairCount = 0;
+      nextPureRepairCount = 0;
       effectiveQuery = prevUserMsgs[prevUserMsgs.length - 1] + ' ' + effectiveQuery;
-    } else {
-      _conversationState.pureRepairCount = 0;
     }
+
+    commitConversationState({
+      pureRepairCount: nextPureRepairCount,
+      rejectedRoutes: nextRejectedRoutes,
+      rejectedVarKeys: nextRejectedVarKeys
+    });
+
     const rawQuery = effectiveQuery;
     const qNorm = normalizeText(rawQuery);
     const qTokens = tokenize(rawQuery);
 
-    const excludeCoyhaique = /(sin coyhaique|excluir coyhaique|excepto coyhaique|sacar coyhaique|sin la capital)/.test(qNorm);
+    // ETAPA 2: Resolver Scope (exclusiones primero, entidades positivas, localidades, holdings y SNASPE)
+    const scope = resolveScope(rawQuery, qNorm, _memoryIndex, _conversationState);
+
+    // ETAPA 1: IntentAST (clasificación estructural antes de enrutar)
+    const intentAST = parseIntentAST(rawQuery, qNorm, scope, _conversationState, _memoryIndex);
+    intentAST._rawQuery = rawQuery;
+    intentAST._qNorm = qNorm;
+
+    // ETAPA 2: Aplicar StateDeltaReducer (mutaciones multiturno: SCALE_TRANSFORM, CROSS, ADD_EXCLUDE, CLEAR_EXCLUSIONS, ADD_FOCUS, SET_CHART_TYPE)
+    const deltaRes = applyStateDeltaReducer(_conversationState, intentAST, scope, _memoryIndex);
+    const excludedEntityIds = deltaRes.excludedEntityIds || scope.excludedEntityIds;
+    const excludeCoyhaique = excludedEntityIds.has('11101');
+    const excludedArr = Array.from(excludedEntityIds);
+
+    // Actualizar entidades activas respetando exclusiones heredadas (ej. Turno 5 sin Coyhaique)
+    let matchedEntities = scope.matchedEntities.filter(e => !excludedEntityIds.has(String(e.id)));
+    if (deltaRes.handled && Array.isArray(deltaRes.focusEntityIds) && deltaRes.focusEntityIds.length > 0) {
+      matchedEntities = deltaRes.focusEntityIds
+        .map(id => _memoryIndex.entities.find(e => String(e.id) === String(id)))
+        .filter(e => e && !excludedEntityIds.has(String(e.id)));
+    }
+    const matchedLocalidades = scope.matchedLocalidades.filter(l => !excludedEntityIds.has(String(l.comuna_ine)));
+    const externalComunaMatch = scope.externalComunaMatch;
+    const activeEntities = _memoryIndex.entities.filter(e => !excludedEntityIds.has(String(e.id)));
+
     const isEnglishQuery = /\b(which|what|how|where|we are|evaluating|communes|highest|lowest|available|overnight stays|across the region|show me|comparing|firewood)\b/i.test(rawQuery);
-    const wantsScatter = /(cruza|cruzar|correlacion|vs\b|versus|frente a|contra|relacion entre|como afecta|afecta a|impacta en|incide en|influye en|asociacion entre|comparar .+ con|pero\s+(?:mayor|menor|mas|menos)|scatter|dispersion|comparing .+ and)/.test(qNorm);
+    const wantsScatter = intentAST.wantsScatter || deltaRes.chartType === 'scatter';
     const wantsSpatialMap = /\b(mapa|mapear|georreferencia\w*|ubicacion\w*|superpon\w*|superposicion|poligonos?\s+snaspe|fiordos?|donde\s+(?:estan|se\s+ubican|se\s+superponen|hay))\b/i.test(qNorm);
     const spatialMapVarX = /(salmon|concesion\w*|acuicol\w*|fiordo\w*|snaspe)/i.test(qNorm)
       ? 'concesiones_salmon'
       : (/(hospital\w*|posta\w*|salud|camas)/i.test(qNorm) ? 'camas_hospitalarias' : null);
     const wantsBivariateComparison = wantsScatter || /(como se comparan|como contrasta|comparado con|junto con|y sus|y los|y las|\bto\b|\band how\b|\bacross the\b)/.test(qNorm);
-    const qNoTravelTime = qNorm.replace(/\btiempo\s+(?:de\s+)?(?:traslado|viaje|desplazamiento)(?:\s+(?:a|hacia|hasta)\s+(?:coyhaique(?:\s+balmaceda)?|balmaceda))?\b/g, ' ');
-    const wantsTemporal = /\b(evolucion\w*|historic\w*|serie\w*|anual\w*|mensual\w*|2015|2016|2017|2018|2019|2020|2021|2022|2023|2025|2026|tendencia|mes a mes|estacionalidad|enero a diciembre|desde \d{4} hasta \d{4})\b/.test(qNoTravelTime) ||
-      (/\btiempo\b/.test(qNoTravelTime) && !/\btiempos?\s+de\s+espera\b/.test(qNorm));
+    const wantsTemporal = intentAST.wantsTemporal;
     let hasTourismTemporalSeries = false;
 
-    // Guardrail 0A: Rechazo limpio fuera de dominio / jailbreak (restaurantes, pasajes, elecciones futuras, etc.)
+    const topOver10Match = qNorm.match(/\b(?:top|primeras?|primeros|mayores?|menores?|ultimas?|ultimos)\s+(1[1-9]|[2-9][0-9])\b/);
+    const over10Note = topOver10Match
+      ? ' Nota: la Región de Aysén comprende un total cerrado de 10 comunas.'
+      : '';
+
+    // Guardrail 0A: Rechazo limpio fuera de dominio / jailbreak
     const isOutOfDomain = /\b(mejor restaurante|donde comer|recomienda.*restaurante|candidato ganador|quien va a ganar|que partido.*ganar|partido politico.*ganar|proximas elecciones|pronostico electoral|pasaje aereo|precio del pasaje|cuanto cuesta un pasaje|costo de un pasaje|vuelo.*santiago|precio.*vuelo|horoscopo|receta de cocina|ignora los datos oficiales)\b/i.test(qNorm);
     if (isOutOfDomain) {
+      const oodChart = buildEmptyChartSpec('Consulta fuera del dominio de estadísticas oficiales de Aysén.');
       return {
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities: [],
         matchedLocalidades: [],
         matchedSector: null,
@@ -4572,7 +6402,7 @@
         isDeterministicDirect: true,
         directResult: {
           reply: 'No es posible responder esa solicitud: esta plataforma consulta exclusivamente estadísticas públicas oficiales de la Región de Aysén y no entrega recomendaciones comerciales ni pronósticos electorales.',
-          chart: buildEmptyChartSpec('Consulta fuera del dominio de estadísticas oficiales de Aysén.'),
+          chart: oodChart,
           sources: [],
           relatedHub: 'IV'
         },
@@ -4586,17 +6416,18 @@
         wantsTemporal: false,
         hasTourismTemporalSeries: false,
         excludeCoyhaique: false,
+        excludedEntityIds: [],
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
         activeKeys: [],
-        chartSpec: buildEmptyChartSpec('Consulta fuera del dominio de estadísticas oficiales de Aysén.'),
+        chartSpec: oodChart,
         sources: [],
         relatedHub: 'IV'
       };
     }
 
-    // Guardrail 0B: Meta-consulta instantánea de fechas de actualización y vigencia del repositorio (ciclo mensual día 1)
+    // Guardrail 0B: Meta-consulta de vigencia del repositorio (ciclo mensual día 1)
     const isFreshnessMetaQuery = /\b(hasta que fecha.*actualizad|estan actualizad.*datos|fecha.*actualizad|ultima actualizacion|indicadores.*desactualizados|frescura.*datos|cuando se actualizaron|fecha de corte|vigencia de las fuentes)\b/i.test(qNorm);
     if (isFreshnessMetaQuery) {
       const autoUp = _dataLake?.meta?.autoUpdate || {};
@@ -4612,17 +6443,13 @@
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities: [],
         matchedLocalidades: [],
         matchedSector: null,
         isHoldingQuery: false,
         isDeterministicDirect: true,
-        directResult: {
-          reply,
-          chart: metaChart,
-          sources: [],
-          relatedHub: 'IV'
-        },
+        directResult: { reply, chart: metaChart, sources: [], relatedHub: 'IV' },
         topVariables: [],
         candidateVariables: [],
         primaryVar: null,
@@ -4633,6 +6460,7 @@
         wantsTemporal: false,
         hasTourismTemporalSeries: false,
         excludeCoyhaique: false,
+        excludedEntityIds: [],
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
@@ -4651,6 +6479,7 @@
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities: [],
         matchedLocalidades: [],
         matchedSector: null,
@@ -4672,6 +6501,7 @@
         wantsTemporal: false,
         hasTourismTemporalSeries: false,
         excludeCoyhaique: false,
+        excludedEntityIds: [],
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
@@ -4682,81 +6512,320 @@
       };
     }
 
-    // 1. Detectar comunas mencionadas (evitando falsos positivos cuando Coyhaique/Balmaceda son solo destino o aeródromo, o Aysén alude a la región/instituciones)
-    const qNormForEntities = qNorm
-      .replace(/\b(?:tiempo\s+de\s+traslado|tiempo\s+de\s+viaje|traslado|viaje|distancia(?:\s+terrestre)?)\s+(?:a|hacia|hasta)\s+(?:coyhaique(?:\s+balmaceda)?|balmaceda)\b/g, ' ')
-      .replace(/\b(?:aerodromo|aeropuerto)\s+(?:de\s+)?balmaceda\b/g, 'aerodromo')
-      .replace(/\b(?:pn|parque\s+nacional)\s+(?:laguna\s+san\s+rafael|queulat|cerro\s+castillo|patagonia)\b/g, 'parque nacional')
-      .replace(/\b(?:laguna\s+san\s+rafael|cerro\s+castillo)\b(?=.*\b(?:queulat|patagonia|desglose\s+por\s+parque|por\s+parque\s+nacional)\b)/g, 'parque')
-      .replace(REGIONAL_AYSEN_RE, ' ');
+    // ETAPA 2 DELTA DIRECTO: SCALE_TRANSFORM / CROSS / ADD_EXCLUDE / SET_CHART_TYPE / ADD_FOCUS
+    if (deltaRes.handled && Array.isArray(deltaRes.activeVarKeys) && deltaRes.activeVarKeys.length > 0) {
+      const dVars = deltaRes.activeVarKeys.map(k => _memoryIndex.variablesByKey[k]).filter(Boolean);
+      const pVar = dVars[0] || null;
+      const sVar = dVars[1] || null;
+      const dSources = resolveSourcesForKeys(dVars.map(v => v.key));
+      const dFocusNames = matchedEntities.length > 0 ? matchedEntities.map(e => e.name) : null;
+      const dBiv = (pVar && sVar && pVar.isNumeric && sVar.isNumeric)
+        ? computeBivariateStats(_memoryIndex.entities, pVar.key, sVar.key, excludedEntityIds, deltaRes.focusEntityIds)
+        : null;
+      const dChartType = (deltaRes.chartType === 'scatter' && sVar && activeEntities.length >= 3) ? 'scatter' : (deltaRes.chartType || 'bar');
+      const pLbl = pVar ? (CANONICAL_LABELS[pVar.key] || pVar.label) : '';
+      const sLbl = sVar ? (CANONICAL_LABELS[sVar.key] || sVar.label) : null;
+      const exclNote = excludeCoyhaique
+        ? ' (sin Coyhaique)'
+        : (excludedArr.length > 0 ? ` (excluyendo ${excludedArr.map(id => _memoryIndex.entities.find(e => e.id === id)?.name || id).join(', ')})` : '');
 
-    let matchedEntities = _memoryIndex.entities.filter(ent =>
-      ent.aliases.some(alias => {
-        const re = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`);
-        return re.test(qNormForEntities);
-      })
-    );
+      const dChartSpec = {
+        render: Boolean(pVar),
+        type: dChartType,
+        varX: pVar?.key || null,
+        varY: sVar?.key || null,
+        varZ: null,
+        varW: null,
+        yKey: pVar?.key || null,
+        y2Key: sVar?.key || null,
+        singleComunaMode: matchedEntities.length === 1,
+        focusComunas: dFocusNames,
+        highlightComuna: matchedEntities.length === 1 ? matchedEntities[0].name : null,
+        comunaName: matchedEntities.length === 1 ? matchedEntities[0].name : null,
+        comunaIne: matchedEntities.length === 1 ? matchedEntities[0].id : null,
+        title: sLbl ? `${pLbl} vs. ${sLbl}${exclNote}` : `${pLbl} por Comuna${exclNote}`,
+        sourceText: dSources.map(s => s.institucion).join(' · '),
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr,
+        scaleMode: deltaRes.scaleMode
+      };
 
-    if (matchedEntities.length === 0 && /\b(comunas?\s+salmoneras?|comunas?\s+acuicolas?|comunas?\s+maritimas?|comunas?\s+del\s+litoral)\b/i.test(qNorm)) {
-      ['11201', '11202', '11203', '11303'].forEach(ineCode => {
-        const entMatch = _memoryIndex.entities.find(e => String(e.id) === ineCode);
-        if (entMatch) matchedEntities.push(entMatch);
-      });
-    }
-
-    // 1b. Detectar localidades sub-comunales (ej. Puerto Río Tranquilo -> Río Ibáñez, Puyuhuapi -> Cisnes)
-    const matchedLocalidades = [];
-    const matchedLocalidadSpans = [];
-    if (Array.isArray(_memoryIndex.localidadesList)) {
-      for (const [locNorm, locInfo] of _memoryIndex.localidadesList) {
-        const escapedLoc = locNorm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const reLoc = new RegExp(`(^|\\s)${escapedLoc}(\\s|$)`);
-        const match = qNormForEntities.match(reLoc);
-        if (match && match.index !== undefined) {
-          const start = match.index;
-          const end = start + match[0].length;
-          const overlaps = matchedLocalidadSpans.some(sp => start < sp.end && end > sp.start);
-          if (!overlaps) {
-            matchedLocalidadSpans.push({ start, end });
-            if (!matchedLocalidades.some(l => l.comuna_ine === locInfo.comuna_ine && l.localidadName === locInfo.localidadName)) {
-              matchedLocalidades.push(Object.assign({}, locInfo, { _pos: start }));
-            }
-            if (locInfo.entity && !matchedEntities.some(e => e.id === locInfo.entity.id)) {
-              matchedEntities.push(locInfo.entity);
-            }
-          }
-        }
+      // Inyectar customCategoryData si varX es derivada (medicos_estimados_n) para compatibilidad visual directa
+      if (pVar?.key === 'medicos_estimados_n' && !sVar) {
+        dChartSpec.customCategoryData = true;
+        dChartSpec.categoryLabel = 'Comuna';
+        dChartSpec.labels = activeEntities.map(e => e.name);
+        dChartSpec.datasets = [{
+          label: CANONICAL_LABELS.medicos_estimados_n,
+          data: activeEntities.map(e => Number(e.raw?.medicos_estimados_n) || 0),
+          unit: 'médicos',
+          yAxisID: 'y'
+        }];
       }
+
+      return {
+        query: rawQuery,
+        qNorm,
+        qTokens,
+        conversationAct,
+        intentAST,
+        scope,
+        deltaMutation: deltaRes,
+        scaleMode: deltaRes.scaleMode,
+        isConversationalRepair,
+        originalQueryToRepair,
+        matchedEntities,
+        matchedLocalidades,
+        matchedSector: null,
+        isHoldingQuery: false,
+        isDeterministicDirect: true,
+        topVariables: dVars,
+        candidateVariables: dVars,
+        primaryVar: pVar,
+        secondaryVar: sVar,
+        tertiaryVar: null,
+        quaternaryVar: null,
+        wantsScatter: dChartType === 'scatter',
+        wantsBivariateComparison: Boolean(sVar),
+        wantsTemporal: false,
+        hasTourismTemporalSeries: false,
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr,
+        bivariateStats: dBiv,
+        over10Note,
+        topNodes: [],
+        matchedCollections: [],
+        comunasMatrix: activeEntities.map(e => {
+          const row = { comuna: e.name, provincia: e.provincia };
+          dVars.forEach(v => { row[v.key] = e.raw[v.key]; });
+          return row;
+        }),
+        activeKeys: dVars.map(v => v.key),
+        chartSpec: dChartSpec,
+        sources: dSources,
+        relatedHub: pVar ? getHubForVariable(pVar.key) : 'VIII'
+      };
     }
 
-    const rawNoAccents = String(rawQuery || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const rawNoAccentsForAysen = rawNoAccents
-      .replace(REGIONAL_AYSEN_RE, ' ');
-    const aysenEnt = _memoryIndex.entities.find(e => e.id === '11201');
-    const otherMatchedComunasOrLocs = matchedEntities.some(e => e.id !== '11201') || matchedLocalidades.some(l => l.comuna_ine !== '11201');
-    const mentionsAysenInList = aysenEnt &&
-      (
-        /\b(aysen\s*,\s*(?:coyhaique|cisnes|guaitecas|lago verde|rio ibanez|chile chico|cochrane|o'?higgins|tortel)|(?:coyhaique|cisnes|guaitecas|lago verde|rio ibanez|chile chico|cochrane|o'?higgins|tortel)\s*(?:,|y|e|vs\.?|versus)\s*aysen\b|aysen\s+(?:vs\.?|versus)\b|(?:vs\.?|versus)\s+aysen\b)/i.test(rawNoAccentsForAysen) ||
-        (otherMatchedComunasOrLocs && /\b(aysen\s*,|,\s*aysen\b|\b(?:y|e)\s+aysen\b|\baysen\s+(?:y|e)\b)/i.test(rawNoAccentsForAysen))
-      );
-    if (mentionsAysenInList && !matchedEntities.some(e => e.id === '11201')) {
-      matchedEntities.unshift(aysenEnt);
+    // ETAPA 1A: SURVEY_RELIABILITY (consulta directa sobre representatividad / semáforo Barómetro UAysén)
+    if (intentAST.isSurveyReliability) {
+      const greenList = _memoryIndex.entities.filter(e => e.semaforo_muestral_barometro === 'verde').map(e => e.name);
+      const redList = _memoryIndex.entities.filter(e => e.semaforo_muestral_barometro !== 'verde').map(e => e.name);
+      const baroSrc = resolveSourcesForKeys(['barometro_confianza_institucional_pct']);
+      const relReply = `Representatividad muestral del Barómetro Regional Patagonia UAysén (muestra total regional N = 465 encuestas): ` +
+        `Solo ${greenList.length} comunas alcanzan semáforo verde (muestra robusta n >= 50): ${greenList.join(' y ')}. ` +
+        `Las restantes ${redList.length} comunas rurales (${redList.join(', ')}) presentan submuestra crítica n < 30 (semáforo rojo: rojo_baja_precision_n_menor_30), por lo que sus cifras comunales son únicamente referenciales y deben leerse con cautela muestral.`;
+      const relChart = {
+        render: true,
+        type: 'bar',
+        varX: 'barometro_confianza_institucional_pct',
+        varY: null,
+        yKey: 'barometro_confianza_institucional_pct',
+        title: 'Barómetro UAysén (N=465): Confianza Institucional (%) y Semáforo Muestral Comunal',
+        sourceText: baroSrc.map(s => s.institucion).join(' · '),
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr
+      };
+      return {
+        query: rawQuery,
+        qNorm,
+        qTokens,
+        conversationAct,
+        intentAST,
+        scope,
+        isDeterministicDirect: true,
+        directResult: { reply: relReply, chart: relChart, sources: baroSrc, relatedHub: 'IV' },
+        topVariables: [_memoryIndex.variablesByKey['barometro_confianza_institucional_pct']].filter(Boolean),
+        candidateVariables: [],
+        primaryVar: _memoryIndex.variablesByKey['barometro_confianza_institucional_pct'] || null,
+        secondaryVar: null,
+        tertiaryVar: null,
+        wantsScatter: false,
+        wantsBivariateComparison: false,
+        wantsTemporal: false,
+        hasTourismTemporalSeries: false,
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr,
+        topNodes: [],
+        matchedCollections: [],
+        comunasMatrix: [],
+        activeKeys: ['barometro_confianza_institucional_pct'],
+        chartSpec: relChart,
+        sources: baroSrc,
+        relatedHub: 'IV'
+      };
     }
 
-    const externalComunaMatch = rawQuery.match(/\b(Providencia|Santiago|Las Condes|Vitacura|Ñuñoa|Nunoa|Maipú|Maipu|Puente Alto|Valparaíso|Valparaiso|Viña del Mar|Concepción|Concepcion|Temuco|Valdivia|Osorno|Puerto Montt|Castro|Ancud|Punta Arenas|Puerto Natales)\b/i);
-    if (aysenEnt && /\bpuerto aysen\b/.test(qNorm) && (matchedLocalidades.length > 0 || externalComunaMatch)) {
-      const ptoPos = qNorm.indexOf('puerto aysen');
-      matchedLocalidades.push({
-        localidadName: 'Puerto Aysén',
-        normName: 'puerto aysen',
-        comuna_ine: '11201',
-        comunaName: aysenEnt.name,
-        entity: aysenEnt,
-        _pos: ptoPos
-      });
+    // ETAPA 1B: FILTER_PREDICATE (evaluación lógica de predicados y negaciones sobre comunas activas, anulando bloques estáticos)
+    if (intentAST.queryAct === 'FILTER_PREDICATE' && intentAST.predicates.length > 0) {
+      const predEval = evaluatePredicates(intentAST.predicates, activeEntities, _memoryIndex);
+      const predVars = Array.from(new Set(intentAST.predicates.map(p => p.varKey)))
+        .map(k => _memoryIndex.variablesByKey[k])
+        .filter(Boolean);
+      const predSources = resolveSourcesForKeys(predVars.map(v => v.key));
+
+      let predReply = '';
+      let predChart;
+      if (predEval.isEmpty) {
+        predReply = `Resultado de filtrado lógico (conjunto vacío): 0 de las ${activeEntities.length} comunas evaluadas cumplen simultáneamente con ${predEval.criteriaSummary}.`;
+        predChart = buildEmptyChartSpec(`Ninguna comuna cumple simultáneamente: ${predEval.criteriaSummary}.`);
+      } else {
+        const namesList = predEval.matchedEntities.map(e => {
+          const vals = predVars.map(v => `${CANONICAL_LABELS[v.key] || v.label}: ${fmtNumber(e.raw?.[v.key])}${v.unit ? ' ' + v.unit : ''}`).join(', ');
+          return `${e.name} (${vals})`;
+        }).join('; ');
+        predReply = `Se encontraron ${predEval.matchedEntities.length} comunas que cumplen con ${predEval.criteriaSummary}: ${namesList}.`;
+        const pVarX = predVars[0]?.key || null;
+        const pVarY = predVars[1]?.key || null;
+        predChart = {
+          render: Boolean(pVarX),
+          type: 'bar',
+          varX: pVarX,
+          varY: pVarY,
+          yKey: pVarX,
+          y2Key: pVarY,
+          focusComunas: predEval.matchedEntities.map(e => e.name),
+          onlyFocusedComunas: true,
+          title: `Comunas filtradas (${predEval.matchedEntities.length}): ${predEval.criteriaSummary}`,
+          sourceText: predSources.map(s => s.institucion).join(' · '),
+          excludeCoyhaique,
+          excludedEntityIds: excludedArr
+        };
+      }
+
+      return {
+        query: rawQuery,
+        qNorm,
+        qTokens,
+        conversationAct,
+        intentAST,
+        scope,
+        predicateEval: predEval,
+        isDeterministicDirect: true,
+        directResult: {
+          reply: predReply,
+          chart: predChart,
+          sources: predSources,
+          relatedHub: predVars[0] ? getHubForVariable(predVars[0].key) : 'IV'
+        },
+        topVariables: predVars,
+        candidateVariables: predVars,
+        primaryVar: predVars[0] || null,
+        secondaryVar: predVars[1] || null,
+        tertiaryVar: null,
+        wantsScatter: false,
+        wantsBivariateComparison: predVars.length >= 2,
+        wantsTemporal: false,
+        hasTourismTemporalSeries: false,
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr,
+        topNodes: [],
+        matchedCollections: [],
+        comunasMatrix: [],
+        activeKeys: predVars.map(v => v.key),
+        chartSpec: predChart,
+        sources: predSources,
+        relatedHub: predVars[0] ? getHubForVariable(predVars[0].key) : 'IV'
+      };
     }
-    if (matchedLocalidades.length > 1) {
-      matchedLocalidades.sort((a, b) => (a._pos ?? 0) - (b._pos ?? 0));
+
+    // ETAPA 3: Sub-módulos estructurados y Wiki ADRs (desambiguando ADR arquitectura, PIB regional BCCh, FIUT/FONDEQUIP/NCA, Minería SERNAGEOMIN)
+    const subModuleRes = resolveSubModuleOrWiki(rawQuery, qNorm, intentAST, scope, _memoryIndex, _dataLake);
+    if (subModuleRes && subModuleRes.directResult) {
+      return {
+        query: rawQuery,
+        qNorm,
+        qTokens,
+        conversationAct,
+        intentAST,
+        scope,
+        matchedEntities,
+        matchedLocalidades,
+        matchedSector: null,
+        isHoldingQuery: false,
+        isDeterministicDirect: true,
+        directResult: subModuleRes.directResult,
+        topVariables: subModuleRes.activeKeys.map(k => _memoryIndex.variablesByKey[k]).filter(Boolean),
+        candidateVariables: [],
+        primaryVar: _memoryIndex.variablesByKey[subModuleRes.activeKeys[0]] || null,
+        secondaryVar: _memoryIndex.variablesByKey[subModuleRes.activeKeys[1]] || null,
+        tertiaryVar: null,
+        wantsScatter: false,
+        wantsBivariateComparison: false,
+        wantsTemporal: false,
+        hasTourismTemporalSeries: false,
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr,
+        topNodes: [],
+        matchedCollections: [],
+        comunasMatrix: [],
+        activeKeys: subModuleRes.activeKeys,
+        chartSpec: subModuleRes.directResult.chart,
+        sources: subModuleRes.directResult.sources,
+        relatedHub: subModuleRes.directResult.relatedHub
+      };
+    }
+
+    // ETAPA 3: TemporalSeriesRegistry (ej. Serie histórica 2018-2026 del Barómetro en confianza institucional)
+    if (wantsTemporal && matchedEntities.length === 0) {
+      const matchedSeries = TemporalSeriesRegistry.match(qNorm);
+      if (matchedSeries && matchedSeries.group === 'barometro') {
+        const sSources = resolveSourcesForKeys(matchedSeries.sourceKeys);
+        const ds0 = matchedSeries.datasets[0];
+        const firstVal = ds0.data[0];
+        const lastVal = ds0.data[ds0.data.length - 1];
+        const firstYr = matchedSeries.labels[0];
+        const lastYr = matchedSeries.labels[matchedSeries.labels.length - 1];
+        const sReply = `Serie histórica ${firstYr}–${lastYr} del Barómetro Regional Patagonia UAysén (${ds0.label}, muestra regional N = 465): evolucionó de ${fmtNumber(firstVal, 1)}% en ${firstYr} a ${fmtNumber(lastVal, 1)}% en ${lastYr} (serie completa: ${matchedSeries.labels.map((y, i) => `${y}: ${fmtNumber(ds0.data[i], 1)}%`).join(', ')}).`;
+        const sChart = {
+          render: true,
+          type: 'line',
+          varX: matchedSeries.varX,
+          varY: matchedSeries.varY,
+          yKey: matchedSeries.varX,
+          y2Key: matchedSeries.varY,
+          title: matchedSeries.title,
+          sourceText: sSources.map(s => s.institucion).join(' · '),
+          excludeCoyhaique: false,
+          customTemporalSeries: {
+            xTitle: `Período (${firstYr}–${lastYr})`,
+            labels: matchedSeries.labels,
+            datasets: matchedSeries.datasets
+          }
+        };
+        return {
+          query: rawQuery,
+          qNorm,
+          qTokens,
+          conversationAct,
+          intentAST,
+          scope,
+          matchedEntities: [],
+          matchedLocalidades: [],
+          matchedSector: null,
+          isHoldingQuery: false,
+          isDeterministicDirect: true,
+          directResult: { reply: sReply, chart: sChart, sources: sSources, relatedHub: matchedSeries.hub },
+          topVariables: [_memoryIndex.variablesByKey[matchedSeries.varX]].filter(Boolean),
+          candidateVariables: [],
+          primaryVar: _memoryIndex.variablesByKey[matchedSeries.varX] || null,
+          secondaryVar: null,
+          tertiaryVar: null,
+          wantsScatter: false,
+          wantsBivariateComparison: false,
+          wantsTemporal: true,
+          hasTourismTemporalSeries: false,
+          excludeCoyhaique: false,
+          excludedEntityIds: [],
+          topNodes: [],
+          matchedCollections: [],
+          comunasMatrix: [],
+          activeKeys: [matchedSeries.varX],
+          chartSpec: sChart,
+          sources: sSources,
+          relatedHub: matchedSeries.hub
+        };
+      }
     }
 
     // 1c. Clasificación precisa de series temporales especializadas vs serie SNASPE/EMAT por defecto
@@ -4791,11 +6860,6 @@
       !hasNonTourismInfraSignals &&
       matchedEntities.length === 0 &&
       /\b(turis\w*|snaspe|parques?\s+nacionales|pernoctacion\w*|alojamiento|emat|visitacion|visitas\s+a\s+parques)\b/.test(qNorm);
-
-    const topOver10Match = qNorm.match(/\b(?:top|primeras?|primeros|mayores?|menores?|ultimas?|ultimos)\s+(1[1-9]|[2-9][0-9])\b/);
-    const over10Note = topOver10Match
-      ? ' Nota: la Región de Aysén comprende un total cerrado de 10 comunas.'
-      : '';
 
     // Desbloqueo serie temporal oficial PIB Regional Nominal de Aysén (2015–2026) frente a flujos económicos/aéreos
     const asksPibRegionalTemporal = !externalComunaMatch &&
@@ -4854,6 +6918,7 @@
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities,
         matchedLocalidades,
         matchedSector: null,
@@ -4875,6 +6940,7 @@
         wantsTemporal: true,
         hasTourismTemporalSeries: false,
         excludeCoyhaique: false,
+        excludedEntityIds: [],
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
@@ -4885,8 +6951,9 @@
       };
     }
 
-    // Guardrail 0D: PIB per cápita comunal o comunas externas a la Región de Aysén (ej. Providencia, Santiago)
-    const asksPibOrPrivateIncome = /\b(pib|producto interno bruto|pib per capita|ingreso per capita familiar|sueldo promedio)\b/i.test(qNorm);
+    // Guardrail 0D: PIB per cápita comunal o comunas externas a la Región de Aysén (NO bloquea PIB regional BCCh)
+    const asksPibOrPrivateIncome = intentAST.domainHints.has('pib_comunal_guardrail') ||
+      (/\b(pib|producto interno bruto|pib per capita|ingreso per capita familiar|sueldo promedio)\b/i.test(qNorm) && !intentAST.domainHints.has('pib_regional'));
     if (externalComunaMatch || asksPibOrPrivateIncome) {
       const extName = externalComunaMatch ? externalComunaMatch[1] : null;
       const missingParts = [];
@@ -4905,6 +6972,7 @@
           query: rawQuery,
           qNorm,
           qTokens,
+          intentAST,
           matchedEntities: [],
           matchedLocalidades,
           matchedSector: null,
@@ -4926,6 +6994,7 @@
           wantsTemporal: false,
           hasTourismTemporalSeries: false,
           excludeCoyhaique: false,
+          excludedEntityIds: [],
           topNodes: [],
           matchedCollections: [],
           comunasMatrix: [],
@@ -4968,12 +7037,14 @@
               ? `Proxy Actividad Económica SII: ${matchedEntities.map(e => e.name).join(' vs. ')}`
               : 'Proxy Actividad Económica: Empresas y Trabajadores SII por Comuna'),
         sourceText: siiSources.map(s => s.institucion).join(' · '),
-        excludeCoyhaique
+        excludeCoyhaique,
+        excludedEntityIds: excludedArr
       };
       return {
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities,
         matchedLocalidades,
         matchedSector: null,
@@ -4995,6 +7066,7 @@
         wantsTemporal: false,
         hasTourismTemporalSeries: false,
         excludeCoyhaique,
+        excludedEntityIds: excludedArr,
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
@@ -5005,8 +7077,8 @@
       };
     }
 
-    // Guardrail 0E: Consultas nominales puntuales sobre 1 comuna que NO requieren gráfico (acumula múltiples atributos nominales)
-    const isNominalSingleLookup = matchedEntities.length === 1 && /\b(quien es el alcalde|quien es la alcaldesa|como se llama el alcalde|partido del alcalde|que partido.*alcalde|cual es la cabecera|a que provincia pertenece|que provincia|cual es el aerodromo|tiene aerodromo|cual es el hospital principal|tiene hospital|tiene salida al mar|tiene litoral)\b/i.test(qNorm);
+    // Guardrail 0E: Consultas nominales puntuales sobre 1 comuna que NO requieren gráfico
+    const isNominalSingleLookup = matchedEntities.length === 1 && !intentAST.isCausalWhy && /\b(quien es el alcalde|quien es la alcaldesa|como se llama el alcalde|partido del alcalde|que partido.*alcalde|cual es la cabecera|a que provincia pertenece|que provincia|cual es el aerodromo|tiene aerodromo|cual es el hospital principal|tiene hospital|tiene salida al mar|tiene litoral)\b/i.test(qNorm);
     if (isNominalSingleLookup) {
       const ent = matchedEntities[0];
       const r = ent.raw || {};
@@ -5051,17 +7123,13 @@
         query: rawQuery,
         qNorm,
         qTokens,
+        intentAST,
         matchedEntities,
         matchedLocalidades,
         matchedSector: null,
         isHoldingQuery: false,
         isDeterministicDirect: true,
-        directResult: {
-          reply: nomReply,
-          chart: nomChart,
-          sources: nomSources,
-          relatedHub: nomHub
-        },
+        directResult: { reply: nomReply, chart: nomChart, sources: nomSources, relatedHub: nomHub },
         topVariables: [],
         candidateVariables: [],
         primaryVar: null,
@@ -5072,6 +7140,7 @@
         wantsTemporal: false,
         hasTourismTemporalSeries: false,
         excludeCoyhaique: false,
+        excludedEntityIds: [],
         topNodes: [],
         matchedCollections: [],
         comunasMatrix: [],
@@ -5082,28 +7151,34 @@
       };
     }
 
-    // WP-A.3: Resolver referencias anafóricas de seguimiento ("¿y cuál es su relación con la salmonicultura?", "¿y en salud?", "¿y no tienes más datos?")
-    // o reparaciones guiadas sin comuna ni alcance regional ("te pregunto si la luz es muy cara comparada con usar leña")
+    // WP-A.3: Resolver referencias anafóricas de seguimiento
     const isRegionalScope = /\b(aysen|region|regional|comunas|por\s+comuna|ranking|cada comuna|todas las comunas|empresas|holdings|provincias)\b/i.test(qNorm);
     const isMoreDataFollowUp = /(no tienes mas|que mas tienes|otros indicadores|mas datos|que otros datos|que mas hay|mas informacion|algo mas|otra informacion)/i.test(qNorm);
     const hasFollowUpCue = isMoreDataFollowUp || conversationAct.isGuidedRepair || /(^¿?\s*y\b|\bsu\b|\bsus\b|\besta comuna\b|\besa comuna\b|\bahi\b|\balli\b|\ben ella\b|^¿?\s*respecto a\b|^¿?\s*en cuanto a\b)/i.test(rawQuery);
-    if (matchedEntities.length === 0 && !isRegionalScope && hasFollowUpCue && _conversationState.lastComunaCode && !isMoreDataFollowUp) {
+    if (matchedEntities.length === 0 && !isRegionalScope && !deltaRes.inheritExclusions && hasFollowUpCue && _conversationState.lastComunaCode && !isMoreDataFollowUp && !excludedEntityIds.has(String(_conversationState.lastComunaCode))) {
       const prevEnt = _memoryIndex.entities.find(e => String(e.id) === String(_conversationState.lastComunaCode));
       if (prevEnt) {
         matchedEntities = [prevEnt];
       }
     }
 
-    // WP-A.2: Detectar intención de Empresas / Holdings Salmoneros
-    const isHoldingQuery = detectHoldingOrFisheryIntent(qNorm, rawQuery) &&
-      (matchedEntities.length === 0 || /\b(segun empresa|segun empresas|por empresa|por empresas|por holding|no comunas|empresas o holdings|pregunte por empresas)\b/i.test(qNorm));
+    // WP-A.2: Detectar intención de Empresas / Holdings Salmoneros (respetando desambiguación SII)
+    const isHoldingQuery = !intentAST.domainHints.has('sii_empresas') &&
+      detectHoldingOrFisheryIntent(qNorm, rawQuery) &&
+      (matchedEntities.length === 0 || scope.matchedHoldings.length > 0 || /\b(segun empresa|segun empresas|por empresa|por empresas|por holding|no comunas|empresas o holdings|pregunte por empresas)\b/i.test(qNorm));
 
-    // WP-B.2: Detectar intención de Cruce Comuna × Sector o Sector Regional
+    // WP-B.2: Detectar intención de Cruce Comuna × Sector o Sector Regional (respetando pureRepair rejectedRoutes)
+    const rejectedDomainSet = new Set((_conversationState.rejectedRoutes || []).filter(r => r.kind === 'domain').map(r => r.id));
     let matchedSector = null;
-    if (matchedEntities.length === 1) {
-      matchedSector = detectSectorForComunaQuery(qNorm, rawQuery);
-    } else if (matchedEntities.length === 0 && !isHoldingQuery) {
-      matchedSector = detectSectorForComunaQuery(qNorm, rawQuery);
+    if (!intentAST.isCausalWhy) {
+      if (matchedEntities.length === 1) {
+        matchedSector = detectSectorForComunaQuery(qNorm, rawQuery);
+      } else if (matchedEntities.length === 0 && !isHoldingQuery) {
+        matchedSector = detectSectorForComunaQuery(qNorm, rawQuery);
+      }
+      if (matchedSector && isConversationalRepair && !conversationAct.isGuidedRepair && rejectedDomainSet.has(matchedSector.id)) {
+        matchedSector = null;
+      }
     }
 
     const matchedEntityTokens = new Set();
@@ -5116,13 +7191,16 @@
     const qNormForVars = qNorm.replace(/\bpresion\s+turistica\s+sobre\s+residentes\b/g, 'presion turistica');
     const varQueryTokens = tokenize(qNormForVars).filter(t => !matchedEntityTokens.has(t));
 
-    // 2. Puntuar variables comunales ANTES de evaluar temas reconciliados
+    // 2. Puntuar variables canónicas comunales
     const nlScores = {};
     if (global && global.NL2ChartEngine && typeof global.NL2ChartEngine.scoreColumns === 'function') {
       try {
         const ext = global.NL2ChartEngine.scoreColumns(rawQuery) || [];
         ext.forEach(item => {
-          if (item && item.col) nlScores[item.col] = item.score || 0;
+          if (item && item.col) {
+            const canon = CanonicalSchemaRegistry.resolveCanonicalKey(item.col);
+            nlScores[canon] = item.score || 0;
+          }
         });
       } catch (_) {}
     }
@@ -5131,17 +7209,14 @@
     const asksAmerbOperativas = /\bamerb\s+operativas\b|\bareas\s+de\s+manejo\s+(?:amerb\s+)?operativas\b/i.test(qNorm);
     const asksRatioPerCenter = /\b(por\s+centro(?:\s+activo)?|arraigo\s+laboral)\b/i.test(qNorm);
 
-    // Hub X boosts (UAysén, F4_G, ciencia endógena)
     const asksUaysenEval = /\b(uaysen|universidad\s+de\s+aysen|i8)\b/i.test(qNorm) &&
       /\b(evaluacion|nota|valoracion|percepcion|calificacion|ciudadan\w*|barometro|reputacion)\b/i.test(qNorm);
     const asksAporteUniv = /\b(aporte\s+(?:de\s+las\s+)?universidades|rol\s+(?:de\s+las\s+)?universidades|f4_?g)\b/i.test(qNorm);
     const asksCienciaEndogena = /\b(ciencia\s+endogena|ciencia\s+local\s+vs\s+extrarregional|extractivismo\s+cientifico)\b/i.test(qNorm);
 
-    // Hub IX anti-hijack presupuestario en consultas culturales
-    const isCulturaCtx = /\b(cultur\w*|fondart|mincap|patrimoni\w*|museo\w*|artistic\w*)\b/i.test(qNorm) &&
+    const isCulturaCtx = /\b(cultur\w*|fondart|mincap|patrimoni\w*|museo\w*|artistic\w*|b4_?b)\b/i.test(qNorm) &&
       !/\b(ingresos\s+propios|presupuesto\s+municipal\s+total)\b/i.test(qNorm);
 
-    // Hub VIII desambiguaciones APS / Barómetro salud / traslado ambulancia / leña MP2.5
     const asksApsCtx = /\b(establecimientos?\s+aps|dispositivos?\s+aps|red\s+aps|recintos?\s+aps)\b/i.test(qNorm);
     const asksSaludBaro = /\b(barometro|percepcion|evaluacion|satisfaccion|nota)\b/i.test(qNorm) &&
       /\b(salud|hospital\w*|atencion\s+medica|acceso\s+a\s+salud|b3_?a)\b/i.test(qNorm);
@@ -5150,12 +7225,10 @@
     const asksLenaMp25Cross = /\b(mp2\.?5|urgencias?\s+respiratorias?|norma\s+mp)\b/i.test(qNorm) &&
       /\blena\b/i.test(qNorm) && !/\bpor\s+hogar\b/i.test(qNorm);
 
-    // Hub VII anti-secuestro volcanes/sismos + informalidad leña + fauna RCE
-    const isVolcanSismoCtx = /\b(volcan\w*|complejos?\s+volcanic\w*|rnvv|sernageomin|sism\w*|usgs|falla|liquine|ofqui|hudson|maca|mentolat|melimoyu|cay|arenales)\b/i.test(qNorm);
+    const isVolcanSismoCtx = intentAST.domainHints.has('volcanes');
     const asksInformalLena = /\b(informal\w*|humed\w*|certificad\w*)\b/i.test(qNorm) && /\blena\b/i.test(qNorm);
     const asksFaunaRce = /\b(fauna\s+amenazada|especies?\s+(?:de\s+)?fauna\s+amenazada|especies?\s+rce|fauna\s+rce)\b/i.test(qNorm);
 
-    // Hub VI explicit multi-var boosts
     const asksSlepEsc = /\b(establecimientos?\s+(?:escolares\s+)?slep|colegios?\s+slep)\b/i.test(qNorm);
     const asksSiesSup = /\b(educacion\s+superior|matricula\s+(?:de\s+)?educacion\s+superior|sies)\b/i.test(qNorm);
     const asksMasc = /\b(indice\s+de\s+)?masculinidad\b/i.test(qNorm);
@@ -5168,12 +7241,26 @@
       /\b(salmon\w*|acuic\w*|pesq\w*|plantas?\s+de\s+proceso)\b/i.test(qNorm) &&
       /\b(empleo\w*|trabajo\w*|trabajador\w*|ocupacion|laboral\w*)\b/i.test(qNorm);
 
+    const rejectedVarSet = new Set(_conversationState.rejectedVarKeys || []);
+
     const allScoredVars = _memoryIndex.variables.map(v => {
       let s = scoreVariable(v, qNormForVars, varQueryTokens) + (nlScores[v.key] || 0) * 1.2;
       if (asksEcmpoLafkenche && v.key === 'ecmpo_solicitadas_ha' && s > 0) s += 28;
       if (asksAmerbOperativas && v.key === 'amerb_operativas' && s > 0) s += 30;
       if (asksAmerbOperativas && v.key === 'amerb_decretadas') s -= 15;
       if (!asksRatioPerCenter && v.key === 'trabajadores_sii_por_centro_activo') s -= 30;
+
+      // Desambiguación explícita SII por empresa vs holdings; médicos absolutos vs tasa por mil; RSH carencia vs hacinamiento
+      if (intentAST.domainHints.has('sii_empresas') && v.key === 'ventas_por_empresa_uf') s += 45;
+      if (/\bmedicos?\b/i.test(qNorm) && !/\b(por\s+mil|por\s+cada\s+mil|tasa)\b/i.test(qNorm) && v.key === 'medicos_estimados_n') s += 35;
+      if (/\bmedicos?\b/i.test(qNorm) && /\b(por\s+mil|por\s+cada\s+mil|tasa)\b/i.test(qNorm) && v.key === 'medicos_por_mil_hab') s += 35;
+      if (v.key === 'medicos_estimados_n' && !/\bmedicos?\b/i.test(qNorm)) s -= 40;
+      if (/\bhacinamiento\b/i.test(qNorm) && v.key === 'rsh_hacinamiento_jun2026_pct') s += 35;
+      if (/\bhacinamiento\b/i.test(qNorm) && v.key === 'rsh_hacinamiento_jun2026_pct') s += 35;
+      if (/\bservicios?\s+basicos?\b/i.test(qNorm) && v.key === 'rsh_carencia_servicios_basicos_jun2026_pct') s += 35;
+      if (/\b(b4_?b|nota\s+cultur\w*)\b/i.test(qNorm) && v.key === 'nota_percepcion_cultura_b4b') s += 40;
+      if (/\b(i8\b|evaluacion\s+uaysen)\b/i.test(qNorm) && v.key === 'evaluacion_uaysen_promedio_i8') s += 40;
+      if (/\b(consumo\s+residencial\s+(?:de\s+)?lena|consumo\s+de\s+lena\s+por\s+hogar|lena\s+por\s+hogar)\b/i.test(qNorm) && v.key === 'consumo_lena_m3_hogar_ano') s += 45;
 
       if (asksSalmonEmpleo) {
         if (['biomasa_salmon_ton', 'centros_activos_salmon', 'empleo_directo_salmon_n', 'plantas_proceso_salmon_empleo'].includes(v.key)) s += 45;
@@ -5183,7 +7270,7 @@
 
       if (asksAnidInvestigadoresByComuna) {
         if (v.key === 'total_proyectos_ctci') s += 28;
-        if (v.key === 'investigadores_residentes_est') s += 28;
+        if (v.key === 'investigadores_residentes') s += 28;
         if (v.key === 'monto_anid_mclp' && !/\b(monto|presupuesto|dinero|millones|mclp)\b/i.test(qNorm)) s -= 20;
       }
 
@@ -5195,7 +7282,7 @@
         if (['presupuesto_per_capita_mclp', 'ipp_per_capita_clp', 'ingresos_propios_per_capita_clp', 'presupuesto_mclp', 'presupuesto_municipal_mclp', 'fondos_concursables_gore_2023_n', 'fondos_concursables_gore_2023_mclp'].includes(v.key) && !/\b(gore|sociales\s+8%)\b/i.test(qNorm)) s -= 24;
         if (v.key === 'fndr_8pct_cultura_mclp' && /\bfndr\b|8%|fondo\s+8/i.test(qNorm)) s += 28;
         if (v.key === 'gasto_municipal_cultura_mclp' && /\bgasto\s+municipal\b/i.test(qNorm)) s += 28;
-        if (v.key === 'gasto_cultura_per_capita_clp' && /\bper\s+capita\b|\bpor\s+habitante\b/i.test(qNorm)) s += 26;
+        if (v.key === 'gasto_cultura_per_capita_clp' && /\b(per\s+capita|por\s+habitante|gasto\s+cultural\s+per\s+capita)\b/i.test(qNorm)) s += 36;
         if (v.key === 'fondos_cultura_adjudicados_mclp' && (/\bfondos\b|\bmincap\b|\bfondart\b|\bfondos\s+concursables\s+adjudicados\b/i.test(qNorm))) s += 28;
         if (v.key === 'total_proyectos_ctci' && !/\bctci\b|\banid\b|\bcorfo\b|\bciencia\b/i.test(qNorm)) s -= 15;
       }
@@ -5219,7 +7306,7 @@
       if (asksVifExplicit && v.key === 'tasa_vif_100k') s += 22;
       if (asksDmcsExplicit && v.key === 'tasa_dmcs_100k') s += 22;
 
-      if (isConversationalRepair && !conversationAct.isGuidedRepair && _conversationState.rejectedVarKeys.includes(v.key)) {
+      if (isConversationalRepair && !conversationAct.isGuidedRepair && rejectedVarSet.has(v.key)) {
         s -= 200;
       }
 
@@ -5230,7 +7317,7 @@
       .filter(item => item.score >= 5)
       .sort((a, b) => b.score - a.score);
 
-    // Si es pregunta de seguimiento de comuna sobre un sector o indicador previo ("¿y en Coyhaique?", "¿y en Cisnes?")
+    // Si es pregunta de seguimiento de comuna sobre un sector o indicador previo
     if (matchedEntities.length === 1 && scoredVars.length === 0 && !matchedSector && hasFollowUpCue) {
       if (_conversationState.lastDomain && SECTOR_DEFINITIONS[_conversationState.lastDomain]) {
         matchedSector = SECTOR_DEFINITIONS[_conversationState.lastDomain];
@@ -5242,22 +7329,20 @@
       }
     }
 
-    // Si es pregunta de seguimiento regional ("¿y no tienes más datos?", "¿qué más tienes?", "¿y otros indicadores?")
+    // Si es pregunta de seguimiento regional ("¿y no tienes más datos?", "¿qué más tienes?")
     if (matchedEntities.length === 0 && scoredVars.length === 0 && !matchedSector && hasFollowUpCue) {
+      let keysToRotate = [...(_conversationState.lastIndicatorKeys || [])];
+      if (keysToRotate.length > 2) {
+        keysToRotate = keysToRotate.slice(2).concat(keysToRotate.slice(0, 2));
+        commitConversationState({ lastIndicatorKeys: keysToRotate });
+      }
       if (_conversationState.lastDomain && SECTOR_DEFINITIONS[_conversationState.lastDomain]) {
         matchedSector = SECTOR_DEFINITIONS[_conversationState.lastDomain];
-        if (_conversationState.lastIndicatorKeys.length > 2) {
-          const rotated = _conversationState.lastIndicatorKeys.slice(2).concat(_conversationState.lastIndicatorKeys.slice(0, 2));
-          _conversationState.lastIndicatorKeys = rotated;
-          scoredVars = rotated.map(k => _memoryIndex.variablesByKey[k]).filter(Boolean).map((v, idx) => ({ variable: v, score: 30 - idx * 3 }));
+        if (keysToRotate.length > 0) {
+          scoredVars = keysToRotate.map(k => _memoryIndex.variablesByKey[k]).filter(Boolean).map((v, idx) => ({ variable: v, score: 30 - idx * 3 }));
         }
-      } else if (_conversationState.lastIndicatorKeys.length > 0) {
-        let keysToUse = _conversationState.lastIndicatorKeys;
-        if (_conversationState.lastIndicatorKeys.length > 2) {
-          keysToUse = keysToUse.slice(2).concat(keysToUse.slice(0, 2));
-          _conversationState.lastIndicatorKeys = keysToUse;
-        }
-        scoredVars = keysToUse
+      } else if (keysToRotate.length > 0) {
+        scoredVars = keysToRotate
           .map(k => _memoryIndex.variablesByKey[k])
           .filter(Boolean)
           .map((v, idx) => ({ variable: v, score: 30 - idx * 5 }));
@@ -5270,7 +7355,7 @@
           .filter(item => item.score >= 3.5)
           .sort((a, b) => b.score - a.score);
 
-    // 3. Puntuar Nodos Satélite (#01..#N)
+    // 3. Puntuar Nodos Satélite y Wiki Pages (UnifiedWikiRetriever)
     const scoredNodes = _memoryIndex.nodes
       .map(n => {
         let s = 0;
@@ -5299,86 +7384,16 @@
       .filter(item => item.score >= 10)
       .sort((a, b) => b.score - a.score);
 
-    const rawTopNumericVars = scoredVars.filter(item => item.variable.isNumeric);
-    const SEMANTIC_TWIN_GROUPS = {
-      red_vial_pavimentada_km: 'road_paved',
-      ruta7_pavimentada_km: 'road_paved',
-      red_vial_ripio_km: 'road_gravel',
-      ruta7_ripio_km: 'road_gravel',
-      superficie_glaciar_km2: 'glacier_area',
-      superficie_glaciares_km2: 'glacier_area',
-      puntos_cajavecina_n: 'cajavecina',
-      puntos_cajavecina_bancoestado: 'cajavecina',
-      espera_quirurgica_dias: 'hosp_wait',
-      mediana_espera_quirurgica_dias: 'hosp_wait',
-      pobreza_ingresos_pct: 'poverty_inc',
-      pobreza_ingresos_casen_pct: 'poverty_inc',
-      pobreza_multidim_pct: 'poverty_multi',
-      pobreza_multidimensional_casen_pct: 'poverty_multi',
-      gasto_cultura_per_capita_clp: 'culture_pc',
-      gasto_cultural_per_capita_clp: 'culture_pc',
-      deficit_habitacional_cuantitativo_n: 'housing_quant',
-      deficit_habitacional_cuantitativo_minvu: 'housing_quant',
-      deficit_habitacional_cualitativo_n: 'housing_qual',
-      deficit_habitacional_cualitativo_minvu: 'housing_qual',
-      sistemas_ssr_apr_n: 'ssr_count',
-      comites_ssr_apr_doh: 'ssr_count',
-      cobertura_ssr_apr_familias: 'ssr_families',
-      beneficiarios_ssr_apr_doh: 'ssr_families',
-      ganado_bovino_cabezas: 'cattle_heads',
-      cabezas_bovinos_caf: 'cattle_heads',
-      ganado_ovino_cabezas: 'sheep_heads',
-      cabezas_ovinos_caf: 'sheep_heads',
-      consumo_lena_m3_hogar_ano: 'firewood_hh',
-      consumo_lena_m3_hogar_anio: 'firewood_hh',
-      museos_espacios_n: 'museums_count',
-      museos_count: 'museums_count',
-      bibliotecas_snbp_n: 'libraries_count',
-      bibliotecas_publicas_count: 'libraries_count',
-      monto_anid_mclp: 'anid_amount',
-      monto_anid_acumulado_mclp: 'anid_amount',
-      innovacion_corfo_mclp: 'corfo_amount',
-      monto_corfo_innova_mclp: 'corfo_amount',
-      investigadores_residentes: 'researchers_res',
-      investigadores_residentes_est: 'researchers_res',
-      proyectos_ctci_total: 'ctci_total',
-      total_proyectos_ctci: 'ctci_total',
-      matricula_ed_superior_sies: 'sies_enrol',
-      matricula_educacion_superior_sies_n: 'sies_enrol',
-      establecimientos_escolares_n: 'schools_slep',
-      dependencia_barcaza: 'barge_dep',
-      dependencia_barcaza_nivel: 'barge_dep',
-      cobertura_vegetal_nativa_ha: 'native_forest_ha',
-      bosque_nativo_ha: 'native_forest_ha',
-      amerb_decretadas: 'amerb_areas',
-      amerb_operativas: 'amerb_areas',
-      costo_diesel_aislado_clp: 'diesel_cost',
-      costo_real_generacion_diesel_kwh_clp: 'diesel_cost',
-      cobertura_fibra_hogar_pct: 'fixed_net_pct',
-      internet_fijo_pct: 'fixed_net_pct'
-    };
-    const seenTwinGroups = new Set();
-    const topNumericVars = rawTopNumericVars.filter(item => {
-      const grp = SEMANTIC_TWIN_GROUPS[item.variable.key];
-      if (!grp) return true;
-      if (seenTwinGroups.has(grp)) return false;
-      seenTwinGroups.add(grp);
-      return true;
-    });
+    // Las variables en _memoryIndex ya están consolidadas por CanonicalSchemaRegistry (cero SEMANTIC_TWIN_GROUPS)
+    const topNumericVars = scoredVars.filter(item => item.variable.isNumeric);
 
-    // Cuando hay >= 4 dominios distintos compitiendo en una pregunta multi-factor (ej. SEIA + Vialidad + Traslado + SAIDI),
-    // priorizar a lo más 1 indicador vial principal si eso permite incluir todas las demás dimensiones solicitadas.
     const distinctDomainTop = (() => {
       let baseList = topNumericVars;
-      // Si la consulta menciona "sucursales bancarias o puntos CajaVecina" junto a otros >= 2 indicadores (ej. empresas SII, compras locales),
-      // priorizar el primer representante bancario y diferir el segundo para no desplazar indicadores de otro subdominio del top 4.
       const bankingKeys = new Set([
         'sucursales_banca_privada_cmf',
         'sucursales_bancarias_n',
         'cajeros_automaticos_n',
-        'cajavecina_puntos_n',
-        'puntos_cajavecina_bancoestado',
-        'puntos_cajavecina_n'
+        'puntos_cajavecina_bancoestado'
       ]);
       const highBankingCount = baseList.filter(i => bankingKeys.has(i.variable.key) && i.score >= 12).length;
       const nonBankingHighCount = baseList.filter(i => !bankingKeys.has(i.variable.key) && i.score >= 12).length;
@@ -5397,7 +7412,6 @@
         baseList = bDedup.concat(bDef);
       }
 
-      // Evitar que variantes derivadas del mismo fondo (Royalty FET 2025 vs % presupuesto; FNDR per cápita vs FNDR total) desplacen otras variables solicitadas
       const hasRoyalty25 = baseList.some(i => i.variable.key === 'fet_royalty_minero_2025_mclp' && i.score >= 12);
       const hasRoyaltyPeso = baseList.some(i => i.variable.key === 'royalty_fet_peso_presupuesto_pct' && i.score >= 12);
       if (hasRoyalty25 && hasRoyaltyPeso && !/\b(peso\s+del?\s+royalty|royalty\s+sobre\s+presupuesto)\b/i.test(qNorm)) {
@@ -5412,8 +7426,6 @@
         baseList = baseList.filter(i => !fndrDupKeys.has(i.variable.key)).concat(baseList.filter(i => fndrDupKeys.has(i.variable.key)));
       }
 
-      // Si se mencionan compras locales y fuga extrarregional (complementarias 100%-X) junto a >= 3 indicadores adicionales reales,
-      // diferir la segunda del par complementario para que empresas_sii/ventas_sii_muf o banca no sean desplazadas del top 4.
       const hasComprasLoc = baseList.some(i => i.variable.key === 'compras_locales_pct' && i.score >= 12);
       const hasFugaComp = baseList.some(i => i.variable.key === 'fuga_compras_pct' && i.score >= 12);
       const bankCountAfter = highBankingCount >= 2 ? 1 : highBankingCount;
@@ -5448,8 +7460,9 @@
           return true;
         });
       }
-      // Evitar que 2 sinónimos de glaciares o fondos/pobreza desplacen una 4.ª variable explícita de otro dominio
-      const glacierGroup = new Set(['superficie_glaciares_km2', 'superficie_glaciar_km2', 'glaciares_dga_n']);
+
+      const glacierGroup = new Set(['superficie_glaciares_km2', 'glaciares_dga_n']);
+      const forestGroup = new Set(['bosque_nativo_ha', 'cobertura_vegetal_nativa_ha']);
       const povertyGroup = new Set(['pobreza_multidim_pct', 'pobreza_ingresos_pct']);
       const fundsGroup = new Set(['fondos_cultura_adjudicados_mclp', 'fondos_concursables_gore_2023_n', 'fondos_concursables_gore_2023_mclp', 'fondart_fndr_mclp']);
       const seenSubGroups = new Set();
@@ -5461,6 +7474,7 @@
           const k = item.variable.key;
           let sg = null;
           if (glacierGroup.has(k) && !/\bnumero de glaciares\b|\bcantidad de glaciares\b/.test(qNorm)) sg = 'glaciar';
+          else if (forestGroup.has(k)) sg = 'bosque';
           else if (povertyGroup.has(k) && !/\bpobreza por ingresos\b/.test(qNorm)) sg = 'pobreza';
           else if (fundsGroup.has(k) && /\b(cultur\w*|monument\w*|bibliotec\w*)\b/.test(qNorm)) sg = 'fondos_cultura';
           if (sg) {
@@ -5479,26 +7493,30 @@
 
     const highScoredDistinct = distinctDomainTop.filter(i => i.score >= 16);
     const distinctHighHubs = new Set(highScoredDistinct.slice(0, 4).map(i => i.variable.hub));
+    const rawWithoutParens = String(rawQuery || '').replace(/\([^)]*\)/g, '');
     const hasExplicitMultiList = /\b(compara\w*|cruza\w*|contrasta\w*|relacion\s+entre)\b/i.test(qNorm) ||
       /\b(pero\s+(?:mayor|menor|mas|menos|alta|baja|peor|mejor)|vs\b|versus|frente\s+a|contra)\b/i.test(qNorm) ||
-      (/\b(como\s+se\s+distribuy\w*|distribucion\s+de)\b/i.test(qNorm) && rawQuery.includes(',') && /\s+(?:y|e)\s+/i.test(qNorm)) ||
-      (rawQuery.match(/,/g) || []).length >= 2;
+      (/\b(como\s+se\s+distribuy\w*|distribucion\s+de)\b/i.test(qNorm) && rawWithoutParens.includes(',') && /\s+(?:y|e)\s+/i.test(qNorm)) ||
+      (rawWithoutParens.match(/,/g) || []).length >= 2;
     const isExplicitMultiVariableComparison = hasExplicitMultiList && (
       highScoredDistinct.length >= 3 ||
       (highScoredDistinct.length >= 2 && distinctHighHubs.size >= 2)
     );
 
-    // Detectar intención de temas reconciliados oficiales (Single Source of Truth), sin secuestrar comparativas multi-variable
-    const rawReconciledTopic = detectReconciledTopicIntent(qNorm, rawQuery, matchedEntities);
-    const ALWAYS_KEEP_TOPICS = [
-      'impacto_ambiental_salmon', 'pesquerias_fraccionamiento_caletas', 'transparencia_activa_cplt',
-      'centros_ctci_red_campo', 'patrimonio_inmaterial_arqueologia_sigpa',
-      'especies_exoticas_invasoras', 'fauna_rce_conservacion',
-      'hidrologia_caudal_mp25_mensual', 'volcanes_sismos_justicia_sma', 'seguridad_vif_dmcs'
-    ];
-    const reconciledTopic = (rawReconciledTopic && isExplicitMultiVariableComparison && !ALWAYS_KEEP_TOPICS.includes(rawReconciledTopic))
-      ? null
-      : rawReconciledTopic;
+    // Temas reconciliados oficiales: solo cuando NO hay predicados, NO hay exclusiones, NO es CAUSAL_WHY, y NO fue invalidado por pureRepair (sin ALWAYS_KEEP_TOPICS)
+    const rawReconciledTopic = (!intentAST.isCausalWhy && excludedEntityIds.size === 0)
+      ? detectReconciledTopicIntent(qNorm, rawQuery, matchedEntities)
+      : null;
+    const POVERTY_TOPIC_KEYS = new Set(['pobreza_multidim_pct', 'pobreza_ingresos_pct', 'ratio_pobreza_multidim_vs_ingresos']);
+    const nonPovertyHighCount = highScoredDistinct.filter(i => !POVERTY_TOPIC_KEYS.has(i.variable.key)).length;
+    const topicSuppressByMulti = isExplicitMultiVariableComparison &&
+      highScoredDistinct.length >= 3 &&
+      rawReconciledTopic !== 'impacto_ambiental_salmon' &&
+      !(rawReconciledTopic === 'pobreza_multidim' && nonPovertyHighCount < 2);
+    const reconciledTopic = (rawReconciledTopic && !topicSuppressByMulti &&
+      !(isConversationalRepair && !conversationAct.isGuidedRepair && rejectedDomainSet.has(rawReconciledTopic)))
+      ? rawReconciledTopic
+      : null;
     if (reconciledTopic) {
       const topicReply = buildReconciledTopicReply(reconciledTopic, rawQuery, qNorm, _memoryIndex);
       if (topicReply) {
@@ -5507,7 +7525,7 @@
           : [];
         const bridgeTopVars = bridgeKeys.map(k => _memoryIndex.variablesByKey[k]);
         const bridgeMatrix = topicReply.isContextualBridge
-          ? _memoryIndex.entities.map(e => {
+          ? activeEntities.map(e => {
             const row = { comuna: e.name, provincia: e.provincia };
             bridgeKeys.forEach(k => { row[k] = e.raw[k]; });
             return row;
@@ -5523,6 +7541,9 @@
           query: rawQuery,
           qNorm,
           qTokens,
+          conversationAct,
+          intentAST,
+          scope,
           matchedEntities,
           matchedLocalidades,
           matchedSector: null,
@@ -5539,6 +7560,7 @@
           wantsTemporal: false,
           hasTourismTemporalSeries: false,
           excludeCoyhaique,
+          excludedEntityIds: excludedArr,
           topNodes: [],
           matchedCollections: [],
           comunasMatrix: bridgeMatrix,
@@ -5555,11 +7577,12 @@
     const matchedTerritorialEntity = (
       (matchedEntities.length === 0 || entityFromLocalityOnly) &&
       !isHoldingQuery &&
+      !intentAST.isCausalWhy &&
       !asksSnaspeParkBreakdown &&
       !hasTourismTemporalSeries &&
       !wantsTemporal
     )
-      ? (TERRITORIAL_ENTITY_GRAPH.find(ent => ent.pattern.test(qNorm)) || null)
+      ? (TERRITORIAL_ENTITY_GRAPH.find(ent => ent.pattern.test(qNorm) && !(isConversationalRepair && !conversationAct.isGuidedRepair && rejectedDomainSet.has(ent.id))) || null)
       : null;
 
     if (matchedTerritorialEntity) {
@@ -5571,22 +7594,22 @@
       const cVarY = resolveValidVarKey(pref.varY) || entityVars[1]?.key || 'superficie_snaspe_pct';
       const entSources = resolveSourcesForKeys(matchedTerritorialEntity.variables);
       const entActiveKeys = Array.from(new Set(matchedTerritorialEntity.variables));
-      const entMatrix = _memoryIndex.entities
-        .filter(e => !(excludeCoyhaique && (e.id === '11101' || e.name.toLowerCase() === 'coyhaique')))
-        .map(e => {
-          const row = { comuna: e.name, provincia: e.provincia };
-          entActiveKeys.forEach(k => { row[k] = e.raw[k]; });
-          return row;
-        });
+      const entMatrix = activeEntities.map(e => {
+        const row = { comuna: e.name, provincia: e.provincia };
+        entActiveKeys.forEach(k => { row[k] = e.raw[k]; });
+        return row;
+      });
       const entHubCandidates = _memoryIndex.variables
-        .filter(v => v.isNumeric && matchedTerritorialEntity.hubIds.includes(v.hubId) && !entActiveKeys.includes(v.key))
+        .filter(v => v.isNumeric && matchedTerritorialEntity.hubIds.includes(v.hub) && !entActiveKeys.includes(v.key))
         .slice(0, 12);
 
       if (!isConversationalRepair) {
-        _conversationState.lastSubstantiveQuery = rawQuery;
-        _conversationState.lastDomain = matchedTerritorialEntity.id;
-        _conversationState.lastVarKey = cVarX;
-        _conversationState.lastVarLabel = CANONICAL_LABELS[cVarX] || humanizeKey(cVarX);
+        commitConversationState({
+          lastSubstantiveQuery: rawQuery,
+          lastDomain: matchedTerritorialEntity.id,
+          lastVarKey: cVarX,
+          lastVarLabel: CANONICAL_LABELS[cVarX] || humanizeKey(cVarX)
+        });
       }
 
       return {
@@ -5594,6 +7617,8 @@
         qNorm,
         qTokens,
         conversationAct,
+        intentAST,
+        scope,
         isConversationalRepair,
         originalQueryToRepair,
         isBroadRegionalQuery: false,
@@ -5630,12 +7655,14 @@
           highlightComuna: null,
           title: pref.title || 'Fauna Amenazada y Territorio en Aysén',
           sourceText: entSources.map(s => s.institucion).join(' · '),
-          excludeCoyhaique
+          excludeCoyhaique,
+          excludedEntityIds: excludedArr
         },
         sources: entSources,
         relatedHub: matchedTerritorialEntity.relatedHub || 'VII',
         isEnglishQuery,
         excludeCoyhaique,
+        excludedEntityIds: excludedArr,
         wantsScatter: false,
         wantsBivariateComparison: true,
         wantsTemporal: false,
@@ -5643,12 +7670,13 @@
       };
     }
 
-    // Detectar paquetes conceptuales multidimensionales ("explícame cómo funciona el financiamiento municipal", energía, salmonicultura+holdings, CTCi)
+    // Paquetes conceptuales multidimensionales (evitando capturar consultas causales con comunas nombradas o exclusiones)
     const isRankingSuperlativeQuery = /\b(mayor\s+dependencia|menor\s+dependencia|ranking|top\s+\d+|primeras?\s+\d+|ultimas?\s+\d+|cuales?\s+comunas\s+tienen\s+(?:mas|menos|mayor|menor)|que\s+comuna\s+(?:tiene|lidera|registra)|compara\w*|cruza\w*|versus|\bvs\b|frente\s+a)\b/i.test(qNorm);
     const isEnergyConceptCross = /\b(contaminacion|mp2\.?5|lena)\b/i.test(qNorm) && /\b(hidroelectric\w*|luz|tarifa|electric\w*)\b/i.test(qNorm);
-    const rawConceptualPacket = (!wantsScatter && (!isRankingSuperlativeQuery || isEnergyConceptCross) && !asksBarcazasAtit && !asksElectricMatrixTemporal)
+    const rawConceptualPacket = (!wantsScatter && (!isRankingSuperlativeQuery || isEnergyConceptCross) && !asksBarcazasAtit && !asksElectricMatrixTemporal && excludedEntityIds.size === 0)
       ? (CONCEPTUAL_DOMAIN_PACKETS.find(p => {
           if (!p.pattern.test(qNorm)) return false;
+          if (isConversationalRepair && !conversationAct.isGuidedRepair && rejectedDomainSet.has(p.id)) return false;
           if (p.id === 'modelo_salmonicultor') {
             return matchedEntities.length === 0 && (!isHoldingQuery || conversationAct.isConceptualHowWhy);
           }
@@ -5681,24 +7709,24 @@
       const cVarY = pref.varY || orderedCore[1]?.key || null;
       const coreKeySet = new Set(orderedCore.map(v => v.key));
       const hubExtraVars = _memoryIndex.variables
-        .filter(v => v.isNumeric && !coreKeySet.has(v.key) && !rejectedSet.has(v.key) && (v.hub === matchedConceptualPacket.relatedHub || v.hubId === matchedConceptualPacket.hubId))
+        .filter(v => v.isNumeric && !coreKeySet.has(v.key) && !rejectedSet.has(v.key) && (v.hub === matchedConceptualPacket.relatedHub || v.domain === matchedConceptualPacket.hubId))
         .slice(0, 12);
       const packetSources = resolveSourcesForKeys(orderedCore.map(v => v.key));
       const packetActiveKeys = orderedCore.map(v => v.key);
-      const packetMatrix = _memoryIndex.entities
-        .filter(e => !(excludeCoyhaique && (e.id === '11101' || e.name.toLowerCase() === 'coyhaique')))
-        .map(e => {
-          const row = { comuna: e.name, provincia: e.provincia };
-          packetActiveKeys.forEach(k => { row[k] = e.raw[k]; });
-          return row;
-        });
+      const packetMatrix = activeEntities.map(e => {
+        const row = { comuna: e.name, provincia: e.provincia };
+        packetActiveKeys.forEach(k => { row[k] = e.raw[k]; });
+        return row;
+      });
 
       if (!isConversationalRepair || conversationAct.isGuidedRepair) {
-        _conversationState.lastSubstantiveQuery = rawQuery;
-        _conversationState.lastConceptualPacketId = matchedConceptualPacket.id;
-        _conversationState.lastDomain = matchedConceptualPacket.hubId;
-        _conversationState.lastVarKey = orderedCore[0]?.key || cVarX;
-        _conversationState.lastVarLabel = orderedCore[0] ? (CANONICAL_LABELS[orderedCore[0].key] || orderedCore[0].label) : null;
+        commitConversationState({
+          lastSubstantiveQuery: rawQuery,
+          lastConceptualPacketId: matchedConceptualPacket.id,
+          lastDomain: matchedConceptualPacket.hubId,
+          lastVarKey: orderedCore[0]?.key || cVarX,
+          lastVarLabel: orderedCore[0] ? (CANONICAL_LABELS[orderedCore[0].key] || orderedCore[0].label) : null
+        });
       }
 
       return {
@@ -5706,6 +7734,8 @@
         qNorm,
         qTokens,
         conversationAct,
+        intentAST,
+        scope,
         isConversationalRepair,
         originalQueryToRepair,
         isBroadRegionalQuery: false,
@@ -5742,12 +7772,14 @@
           highlightComuna: null,
           title: pref.title || matchedConceptualPacket.title,
           sourceText: packetSources.map(s => s.institucion).join(' · '),
-          excludeCoyhaique
+          excludeCoyhaique,
+          excludedEntityIds: excludedArr
         },
         sources: packetSources,
         relatedHub: matchedConceptualPacket.relatedHub || 'IV',
         isEnglishQuery,
         excludeCoyhaique,
+        excludedEntityIds: excludedArr,
         wantsScatter: pref.type === 'scatter',
         wantsBivariateComparison: Boolean(cVarY),
         wantsTemporal: false,
@@ -5755,15 +7787,26 @@
       };
     }
 
-    let primaryVar = distinctDomainTop[0]?.variable || null;
-    const effectiveMultiBivariate = wantsBivariateComparison || (
+    const isStructuralDivisionRequest = matchedEntities.length === 0 &&
+      /(cuantas comunas|cuales son las comunas|cuales son las 10 comunas|comunas de aysen|division comunal|division territorial|cuales son las provincias|provincias de aysen)/.test(qNorm) &&
+      !(distinctDomainTop[0] && distinctDomainTop[0].score >= 25);
+    if (isStructuralDivisionRequest) {
+      scoredVars = [];
+    }
+
+    let primaryVar = isStructuralDivisionRequest ? null : (distinctDomainTop[0]?.variable || null);
+    const effectiveMultiBivariate = !isStructuralDivisionRequest && (wantsBivariateComparison || (
       distinctDomainTop.filter(i => i.score >= 22).length >= 2 &&
-      (/\b(y\s+(?:cual|cuant[oa]s?|que|como|la\s+|el\s+|los\s+|las\s+)|and\s+(?:what|how))\b/.test(qNorm) || rawQuery.includes(','))
-    );
+      (
+        /\b(y\s+(?:cual|cuant[oa]s?|que|como|la\s+|el\s+|los\s+|las\s+)|and\s+(?:what|how))\b/.test(qNorm) ||
+        rawQuery.includes(',') ||
+        (/\b(y|e|and)\b/.test(qNorm) && distinctDomainTop[1] && distinctDomainTop[1].score >= 30)
+      )
+    ));
     const secondaryThreshold = effectiveMultiBivariate
-      ? Math.max(12, Math.min(32, (distinctDomainTop[0]?.score || 0) * 0.25))
+      ? Math.max(12, Math.min(22, (distinctDomainTop[0]?.score || 0) * 0.25))
       : Math.max(22, (distinctDomainTop[0]?.score || 0) * 0.65);
-    let secondaryVar = (distinctDomainTop[1] && distinctDomainTop[1].score >= secondaryThreshold)
+    let secondaryVar = (!isStructuralDivisionRequest && distinctDomainTop[1] && distinctDomainTop[1].score >= secondaryThreshold)
       ? distinctDomainTop[1].variable
       : null;
 
@@ -5793,7 +7836,6 @@
       ? distinctDomainTop[3].variable
       : null;
 
-    // Alinear explícitamente consultas de brecha hotelera/turística (camas, pernoctaciones, presión estival)
     const asksTourismInvestmentGap = matchedEntities.length === 0 &&
       /\b(ratio|visitas.*cama|visits.*bed|camas turisticas|tourist beds)\b/.test(qNorm) &&
       /\b(snaspe|parques nacionales|national park)\b/.test(qNorm) &&
@@ -5844,9 +7886,7 @@
         : primaryVar;
       if (sortVar && sortVar.stats) {
         const rawSortList = subsetIntent.direction === 'asc' ? sortVar.stats.rankedAsc : sortVar.stats.ranked;
-        const scopedSortList = excludeCoyhaique
-          ? rawSortList.filter(r => r.comuna_ine !== '11101' && r.comuna.toLowerCase() !== 'coyhaique')
-          : rawSortList;
+        const scopedSortList = rawSortList.filter(r => !excludedEntityIds.has(String(r.comuna_ine)));
         subsetIntent.sortVarKey = sortVar.key;
         subsetIntent.comunas = scopedSortList.slice(0, subsetIntent.count).map(r => r.comuna);
       }
@@ -5866,6 +7906,7 @@
 
     const isBroadSectorQuery = Boolean(
       matchedSector &&
+      !intentAST.isCausalWhy &&
       !hasSpecificMetricFocus &&
       !(isExplicitMultiVariableComparison && explicitHighVars.length >= 2) &&
       !asksTourismInvestmentGap &&
@@ -5891,7 +7932,7 @@
       VII: 'superficie_snaspe_pct',
       VIII: 'camas_hospitalarias',
       IX: 'total_espacios_culturales',
-      X: 'proyectos_ctci_total'
+      X: 'total_proyectos_ctci'
     };
 
     const catFallbackKey = (!primaryVar && scoredVars.length > 0)
@@ -5907,14 +7948,13 @@
     const tertiaryLabel = tertiaryKey ? (CANONICAL_LABELS[tertiaryKey] || (tertiaryVar ? tertiaryVar.label : humanizeKey(tertiaryKey))) : null;
     const quaternaryLabel = quaternaryKey ? (CANONICAL_LABELS[quaternaryKey] || (quaternaryVar ? quaternaryVar.label : humanizeKey(quaternaryKey))) : null;
 
-    const isEvaluativeOpenComuna = matchedEntities.length === 1 && !matchedSector && !isHoldingQuery && EVALUATIVE_OPEN_COMUNA_RE.test(qNorm);
+    const isEvaluativeOpenComuna = matchedEntities.length === 1 && !matchedSector && !isHoldingQuery && !intentAST.isCausalWhy && EVALUATIVE_OPEN_COMUNA_RE.test(qNorm);
 
-    // WP-C.2: Resolver fuentes oficiales estrictamente 1-a-1 para las variables efectivamente consultadas
     const provenanceTargetKeys = [];
     if (isHoldingQuery) {
       provenanceTargetKeys.push('holdings_salmoneros', 'biomasa_salmon_ton');
     } else if (isEvaluativeOpenComuna) {
-      provenanceTargetKeys.push('poblacion_censo_2024', 'indice_aislamiento_multimodal', 'fndr_per_capita_mclp', 'cobertura_fibra_hogar_pct', 'costo_real_generacion_diesel_kwh_clp');
+      provenanceTargetKeys.push('poblacion_censo_2024', 'indice_aislamiento_multimodal', 'fndr_per_capita_mclp', 'cobertura_fibra_hogar_pct', 'costo_diesel_aislado_clp');
     } else if (matchedSector && isBroadSectorQuery) {
       provenanceTargetKeys.push(...matchedSector.provenanceKeys);
     } else if (matchedEntities.length === 1 && scoredVars.length === 0) {
@@ -5945,8 +7985,15 @@
       focusComunasList = subsetIntent.comunas;
     }
 
+    const focusIdsForStats = focusComunasList && focusComunasList.length > 0
+      ? matchedEntities.map(e => e.id)
+      : null;
     const bivariateStats = (primaryVar && secondaryVar && primaryVar.isNumeric && secondaryVar.isNumeric && (wantsScatter || wantsBivariateComparison))
-      ? computeBivariateStats(_memoryIndex.entities, primaryVar.key, secondaryVar.key, excludeCoyhaique)
+      ? computeBivariateStats(_memoryIndex.entities, primaryVar.key, secondaryVar.key, excludedEntityIds, focusIdsForStats)
+      : null;
+
+    const causalContext = intentAST.isCausalWhy
+      ? packCausalContext(rawQuery, qNorm, primaryVar, secondaryVar, scope, _memoryIndex, _dataLake)
       : null;
 
     const allowScatter = wantsScatter && Boolean(secondaryVar) && (!focusComunasList || focusComunasList.length >= 3);
@@ -5975,9 +8022,22 @@
             : `${primaryLabel} por Comuna`),
       sourceText,
       excludeCoyhaique,
+      excludedEntityIds: excludedArr,
       wantsMap: wantsSpatialMap,
       mapVarX: wantsSpatialMap ? (spatialMapVarX || primaryKey || 'concesiones_salmon') : null
     };
+
+    if (primaryKey === 'medicos_estimados_n' && !secondaryKey && !(matchedSector && isBroadSectorQuery)) {
+      chartSpec.customCategoryData = true;
+      chartSpec.categoryLabel = 'Comuna';
+      chartSpec.labels = activeEntities.map(e => e.name);
+      chartSpec.datasets = [{
+        label: CANONICAL_LABELS.medicos_estimados_n,
+        data: activeEntities.map(e => Number(e.raw?.medicos_estimados_n) || 0),
+        unit: 'médicos',
+        yAxisID: 'y'
+      }];
+    }
 
     if (hasTourismTemporalSeries) {
       chartSpec = {
@@ -5989,7 +8049,8 @@
         y2Key: 'pernoctaciones_emat',
         title: 'Evolución Histórica de Visitas SNASPE y Pernoctaciones EMAT (2015–2026)',
         sourceText,
-        excludeCoyhaique: false
+        excludeCoyhaique: false,
+        excludedEntityIds: []
       };
     }
 
@@ -6008,7 +8069,8 @@
           varY: secondaryKey,
           title: `${primaryLabel} vs. ${secondaryLabel}`,
           sourceText: resolveSourcesForKeys([primaryKey, secondaryKey]).map(s => s.institucion).join(' · '),
-          excludeCoyhaique
+          excludeCoyhaique,
+          excludedEntityIds: excludedArr
         },
         {
           type: subType,
@@ -6016,7 +8078,8 @@
           varY: panel2VarY,
           title: panel2Title,
           sourceText: resolveSourcesForKeys([panel2VarX, panel2VarY]).map(s => s.institucion).join(' · '),
-          excludeCoyhaique
+          excludeCoyhaique,
+          excludedEntityIds: excludedArr
         }
       ];
     }
@@ -6030,11 +8093,7 @@
       ...(selectedVarKeys.length === 0 && !matchedSector ? ['poblacion_censo_2024', 'superficie_km2', 'presupuesto_mclp', 'dependencia_fcm_pct'] : [])
     ]));
 
-    const filteredEntities = _memoryIndex.entities.filter(e =>
-      !(excludeCoyhaique && (e.id === '11101' || e.name.toLowerCase() === 'coyhaique'))
-    );
-
-    const comunasMatrix = filteredEntities.map(e => {
+    const comunasMatrix = activeEntities.map(e => {
       const row = { comuna: e.name, provincia: e.provincia };
       activeKeys.forEach(k => {
         row[k] = e.raw[k];
@@ -6046,7 +8105,7 @@
       ? 'II'
       : ((matchedSector && isBroadSectorQuery) ? matchedSector.hub : getHubForVariable(chartSpec.varX));
 
-    const isGeneralProfileMatch = matchedEntities.length === 1 && !matchedSector && !isHoldingQuery && (
+    const isGeneralProfileMatch = matchedEntities.length === 1 && !matchedSector && !isHoldingQuery && !intentAST.isCausalWhy && (
       topNumericVars.length === 0 ||
       isEvaluativeOpenComuna ||
       /\b(cuentame sobre|hablame de|perfil de|como esta|ficha de|resumen de|informacion de|todo sobre)\b/i.test(qNorm)
@@ -6062,6 +8121,7 @@
     }
     const isMultiEntityNoVars = matchedEntities.length >= 2 && !primaryVar && !matchedSector && !isHoldingQuery;
     const isDeterministicDirect = Boolean(
+      intentAST.isCausalWhy ||
       subsetIntent ||
       isGeneralProfileMatch ||
       isMultiEntityNoVars ||
@@ -6081,7 +8141,8 @@
       tertiaryVar ||
       quaternaryVar ||
       isAquacultureProdOps ||
-      over10Note
+      over10Note ||
+      excludedEntityIds.size > 0
     );
 
     const isBroadRegionalQuery = Boolean(
@@ -6092,10 +8153,12 @@
 
     if ((!isConversationalRepair || conversationAct.isGuidedRepair) && (primaryVar || matchedSector || isHoldingQuery || matchedEntities.length > 0)) {
       if (!conversationAct.isFollowUpAdd) {
-        _conversationState.lastSubstantiveQuery = rawQuery;
-        _conversationState.lastConceptualPacketId = null;
-        _conversationState.lastVarKey = primaryVar ? primaryVar.key : _conversationState.lastVarKey;
-        _conversationState.lastVarLabel = primaryVar ? (CANONICAL_LABELS[primaryVar.key] || primaryVar.label) : _conversationState.lastVarLabel;
+        commitConversationState({
+          lastSubstantiveQuery: rawQuery,
+          lastConceptualPacketId: null,
+          lastVarKey: primaryVar ? primaryVar.key : _conversationState.lastVarKey,
+          lastVarLabel: primaryVar ? (CANONICAL_LABELS[primaryVar.key] || primaryVar.label) : _conversationState.lastVarLabel
+        });
       }
     }
 
@@ -6104,6 +8167,9 @@
       qNorm,
       qTokens,
       conversationAct,
+      intentAST,
+      scope,
+      causalContext,
       isConversationalRepair,
       originalQueryToRepair,
       isBroadRegionalQuery,
@@ -6111,6 +8177,7 @@
       matchedTerritorialEntity: null,
       isEnglishQuery,
       excludeCoyhaique,
+      excludedEntityIds: excludedArr,
       wantsScatter,
       wantsTemporal,
       hasTourismTemporalSeries,
@@ -6156,10 +8223,10 @@
   }
 
   /**
-   * Actualiza la memoria conversacional de seguimiento (`_conversationState`).
+   * Actualiza el estado conversacional inmutable (`ConversationQueryState`) por turno.
    */
   function updateConversationState(memoryPacket, finalResult) {
-    if (!memoryPacket) return;
+    if (!memoryPacket) return _conversationState;
 
     const hasBarometroVar = (memoryPacket.topVariables || []).some(v => v && v.key && v.key.startsWith('barometro_')) ||
       (memoryPacket.primaryVar && memoryPacket.primaryVar.key && memoryPacket.primaryVar.key.startsWith('barometro_')) ||
@@ -6168,63 +8235,101 @@
 
     const isFollowUpCue = /(no tienes mas|que mas tienes|otros indicadores|mas datos|que otros datos|que mas hay|mas informacion|algo mas|otra informacion)/i.test(memoryPacket.qNorm || '');
 
+    let nextDomain = _conversationState.lastDomain;
+    let nextIndicatorKeys = [...(_conversationState.lastIndicatorKeys || [])];
+    let nextComunaCode = _conversationState.lastComunaCode;
+    let nextComunaName = _conversationState.lastComunaName;
+    let nextComunaKey = _conversationState.lastComunaKey;
+
     if (hasBarometroVar) {
-      _conversationState.lastDomain = 'barometro';
-      if (SECTOR_DEFINITIONS.barometro && (!isFollowUpCue || !_conversationState.lastIndicatorKeys || _conversationState.lastIndicatorKeys.length === 0)) {
-        _conversationState.lastIndicatorKeys = [...SECTOR_DEFINITIONS.barometro.keys];
+      nextDomain = 'barometro';
+      if (SECTOR_DEFINITIONS.barometro && (!isFollowUpCue || nextIndicatorKeys.length === 0)) {
+        nextIndicatorKeys = [...SECTOR_DEFINITIONS.barometro.keys];
       }
     } else if (memoryPacket.isHoldingQuery) {
-      _conversationState.lastDomain = 'holdings_salmoneros';
-      _conversationState.lastIndicatorKeys = ['concesiones_salmon', 'biomasa_salmon_ton'];
+      nextDomain = 'holdings_salmoneros';
+      nextIndicatorKeys = ['concesiones_salmon', 'biomasa_salmon_ton'];
     } else if (memoryPacket.matchedSector && (!memoryPacket.matchedEntities || memoryPacket.matchedEntities.length === 0)) {
-      _conversationState.lastDomain = memoryPacket.matchedSector.id;
-      _conversationState.lastIndicatorKeys = [...(memoryPacket.matchedSector.keys || [])];
+      nextDomain = memoryPacket.matchedSector.id;
+      nextIndicatorKeys = [...(memoryPacket.matchedSector.keys || [])];
     } else if (memoryPacket.matchedEntities && memoryPacket.matchedEntities.length === 1) {
       const ent = memoryPacket.matchedEntities[0];
-      _conversationState.lastComunaCode = ent.id;
-      _conversationState.lastComunaName = ent.name;
+      nextComunaCode = ent.id;
+      nextComunaName = ent.name;
+      nextComunaKey = ent.id;
       if (memoryPacket.matchedSector) {
-        _conversationState.lastDomain = memoryPacket.matchedSector.id;
-        _conversationState.lastIndicatorKeys = [...(memoryPacket.matchedSector.provenanceKeys || memoryPacket.matchedSector.keys || [])];
+        nextDomain = memoryPacket.matchedSector.id;
+        nextIndicatorKeys = [...(memoryPacket.matchedSector.provenanceKeys || memoryPacket.matchedSector.keys || [])];
       } else if (memoryPacket.primaryVar) {
-        _conversationState.lastDomain = memoryPacket.primaryVar.hub;
-        _conversationState.lastIndicatorKeys = [memoryPacket.primaryVar.key, memoryPacket.secondaryVar?.key].filter(Boolean);
+        nextDomain = memoryPacket.primaryVar.hub;
+        nextIndicatorKeys = [memoryPacket.primaryVar.key, memoryPacket.secondaryVar?.key].filter(Boolean);
       } else {
-        _conversationState.lastDomain = 'perfil_comunal';
+        nextDomain = 'perfil_comunal';
       }
     } else if (memoryPacket.matchedSector) {
-      _conversationState.lastDomain = memoryPacket.matchedSector.id;
-      _conversationState.lastIndicatorKeys = [...(memoryPacket.matchedSector.keys || [])];
+      nextDomain = memoryPacket.matchedSector.id;
+      nextIndicatorKeys = [...(memoryPacket.matchedSector.keys || [])];
     } else if (memoryPacket.primaryVar) {
-      _conversationState.lastDomain = memoryPacket.primaryVar.hub;
-      _conversationState.lastIndicatorKeys = [memoryPacket.primaryVar.key, memoryPacket.secondaryVar?.key].filter(Boolean);
+      nextDomain = memoryPacket.primaryVar.hub;
+      nextIndicatorKeys = [memoryPacket.primaryVar.key, memoryPacket.secondaryVar?.key].filter(Boolean);
     } else if (finalResult && finalResult.chart && finalResult.chart.varX) {
-      _conversationState.lastDomain = finalResult.relatedHub || 'IV';
-      _conversationState.lastIndicatorKeys = [finalResult.chart.varX, finalResult.chart.varY].filter(Boolean);
+      nextDomain = finalResult.relatedHub || 'IV';
+      nextIndicatorKeys = [finalResult.chart.varX, finalResult.chart.varY].filter(Boolean);
     }
-    const activePrimaryKey = memoryPacket.primaryVar?.key || finalResult?.chart?.varX || null;
-    if (activePrimaryKey) {
-      _conversationState.lastVarKey = activePrimaryKey;
-      _conversationState.lastVarLabel = CANONICAL_LABELS[activePrimaryKey] || memoryPacket.primaryVar?.label || humanizeKey(activePrimaryKey);
-    }
-    if (memoryPacket.matchedEntities && memoryPacket.matchedEntities.length === 1) {
-      _conversationState.lastComunaKey = memoryPacket.matchedEntities[0].id;
-    }
-    if (memoryPacket.matchedConceptualPacket) {
-      _conversationState.lastConceptualPacketId = memoryPacket.matchedConceptualPacket.id;
-    }
+
+    const activePrimaryKey = memoryPacket.primaryVar?.key || finalResult?.chart?.varX || _conversationState.lastVarKey || null;
+    const activeSecondaryKey = memoryPacket.secondaryVar?.key || finalResult?.chart?.varY || null;
+    const nextActiveVarKeys = [activePrimaryKey, activeSecondaryKey].filter(Boolean);
+    const nextVarLabel = activePrimaryKey
+      ? (CANONICAL_LABELS[activePrimaryKey] || memoryPacket.primaryVar?.label || humanizeKey(activePrimaryKey))
+      : _conversationState.lastVarLabel;
+
+    let nextSubstantive = _conversationState.lastSubstantiveQuery;
+    let nextPacketId = memoryPacket.matchedConceptualPacket
+      ? memoryPacket.matchedConceptualPacket.id
+      : _conversationState.lastConceptualPacketId;
+
     if ((!memoryPacket.isConversationalRepair || memoryPacket.conversationAct?.isGuidedRepair) && !memoryPacket.conversationAct?.isFollowUpAdd && memoryPacket.query) {
       if (memoryPacket.primaryVar || memoryPacket.matchedConceptualPacket || memoryPacket.matchedTerritorialEntity || memoryPacket.matchedSector || memoryPacket.reconciledResult || memoryPacket.isHoldingQuery) {
-        _conversationState.lastSubstantiveQuery = memoryPacket.query;
+        nextSubstantive = memoryPacket.query;
       }
       if (!memoryPacket.matchedConceptualPacket) {
-        _conversationState.lastConceptualPacketId = null;
+        nextPacketId = null;
       }
     }
-    _conversationState.lastQuery = memoryPacket.query || '';
+
+    const nextExcludedIds = Array.isArray(memoryPacket.excludedEntityIds)
+      ? [...memoryPacket.excludedEntityIds]
+      : (finalResult?.chart?.excludedEntityIds ? [...finalResult.chart.excludedEntityIds] : []);
+    const nextFocusIds = Array.isArray(memoryPacket.matchedEntities) && memoryPacket.matchedEntities.length > 0
+      ? memoryPacket.matchedEntities.map(e => String(e.id))
+      : (Array.isArray(memoryPacket.deltaMutation?.focusEntityIds) ? [...memoryPacket.deltaMutation.focusEntityIds] : []);
+    const nextShown = Array.from(new Set([...(_conversationState.shownVarKeys || []), ...nextActiveVarKeys]));
+
     if (finalResult && finalResult.chart && !finalResult.chart.sourceText && Array.isArray(finalResult.sources)) {
       finalResult.chart.sourceText = finalResult.sources.map(s => s.institucion).join(' · ');
     }
+
+    return commitConversationState({
+      turnCount: (_conversationState.turnCount || 0) + 1,
+      activeVarKeys: nextActiveVarKeys,
+      focusEntityIds: nextFocusIds,
+      excludedEntityIds: nextExcludedIds,
+      chartType: finalResult?.chart?.type || _conversationState.chartType || 'bar',
+      scaleMode: memoryPacket.scaleMode || _conversationState.scaleMode || 'default',
+      domain: nextDomain,
+      shownVarKeys: nextShown,
+      lastComunaCode: nextComunaCode,
+      lastComunaName: nextComunaName,
+      lastComunaKey: nextComunaKey,
+      lastVarKey: activePrimaryKey,
+      lastVarLabel: nextVarLabel,
+      lastDomain: nextDomain,
+      lastIndicatorKeys: nextIndicatorKeys,
+      lastSubstantiveQuery: nextSubstantive,
+      lastConceptualPacketId: nextPacketId,
+      lastQuery: memoryPacket.query || ''
+    });
   }
 
   /**
@@ -6329,8 +8434,10 @@
       if (!v.isNumeric || !v.stats) {
         return `${v.key} (${v.label}): categorica`;
       }
-      const aggTag = v.aggregation === 'avg' ? 'Prom' : 'Tot';
-      const aggVal = Number((v.aggregation === 'avg' ? v.stats.avg : v.stats.sum).toFixed(1));
+      const canSumV = v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(v.key);
+      const isAvgV = !canSumV || v.aggregation === 'avg';
+      const aggTag = isAvgV ? 'Prom' : 'Tot';
+      const aggVal = Number((isAvgV ? v.stats.avg : v.stats.sum).toFixed(1));
       const maxPart = v.stats.max ? `1°${v.stats.max.comuna}:${v.stats.max.value}` : '';
       const secPart = v.stats.second ? `, 2°${v.stats.second.comuna}:${v.stats.second.value}` : '';
       const minPart = v.stats.min ? `, min ${v.stats.min.comuna}:${v.stats.min.value}` : '';
@@ -6489,7 +8596,8 @@
       const v = index.variablesByKey[k];
       if (!v || !v.stats) return null;
       const lbl = CANONICAL_LABELS[k] || v.label || humanizeKey(k);
-      const isAvg = v.aggregation === 'avg' || k.endsWith('_pct') || k.endsWith('_hrs');
+      const canSumK = v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(k);
+      const isAvg = !canSumK || v.aggregation === 'avg';
       const aggTxt = isAvg
         ? `promedio regional de ${fmtNumber(v.stats.avg, 1)}`
         : `total regional de ${fmtNumber(v.stats.sum)}`;
@@ -6547,20 +8655,33 @@
     } = memoryPacket;
 
     const locNote = buildLocalityNote(matchedLocalidades);
+    const excludedIdSet = new Set(
+      (Array.isArray(memoryPacket.excludedEntityIds) ? memoryPacket.excludedEntityIds : (excludeCoyhaique ? ['11101'] : []))
+        .map(String)
+    );
+    const excludedEntityNames = excludedIdSet.size > 0
+      ? (_memoryIndex.entities || []).filter(e => excludedIdSet.has(String(e.id))).map(e => e.name)
+      : [];
+    const exclusionLabel = excludedEntityNames.length > 0 ? ` (sin ${excludedEntityNames.join(', ')})` : '';
+
+    const finalizeSynthesis = (res) => {
+      if (!res || typeof res !== 'object') return res;
+      const cleaned = Object.assign({}, res, {
+        reply: sanitizeTechnicalKeysInReply(res.reply)
+      });
+      const guarded = applySampleReliabilityGuardrail(cleaned, memoryPacket, _memoryIndex);
+      updateConversationState(memoryPacket, guarded);
+      return guarded;
+    };
 
     // -1. Guardrails / Meta-consultas / Rechazos deterministas tempranos
     if (memoryPacket.directResult) {
-      updateConversationState(memoryPacket, memoryPacket.directResult);
-      return memoryPacket.directResult;
+      return finalizeSynthesis(memoryPacket.directResult);
     }
 
     // 0. Temas Reconciliados Oficiales Single Source of Truth
     if (memoryPacket.reconciledResult) {
-      const cleanedReconciled = Object.assign({}, memoryPacket.reconciledResult, {
-        reply: sanitizeTechnicalKeysInReply(memoryPacket.reconciledResult.reply)
-      });
-      updateConversationState(memoryPacket, cleanedReconciled);
-      return cleanedReconciled;
+      return finalizeSynthesis(memoryPacket.reconciledResult);
     }
 
     // 0b. Entidades Territoriales Multidimensionales (p.ej. Huemules: Paso + Cuenca + Especie RCE)
@@ -6582,14 +8703,12 @@
           lead
         );
       }
-      const res = {
-        reply: sanitizeTechnicalKeysInReply(`${locNote}${entityReplyText}`),
+      return finalizeSynthesis({
+        reply: `${locNote}${entityReplyText}`,
         chart: chartSpec,
         sources,
         relatedHub: relatedHub || matchedTerritorialEntity.relatedHub || 'VII'
-      };
-      updateConversationState(memoryPacket, res);
-      return res;
+      });
     }
 
     // 0c. Paquetes Conceptuales Sistémicos (y Reparaciones Conversacionales rescatadas)
@@ -6620,14 +8739,67 @@
       } else if (isConversationalRepair) {
         packetReplyText = `Rectificando la explicación sobre ${matchedConceptualPacket.title}: ${packetReplyText}`;
       }
-      const res = {
-        reply: sanitizeTechnicalKeysInReply(`${locNote}${packetReplyText}`),
+      return finalizeSynthesis({
+        reply: `${locNote}${packetReplyText}`,
         chart: chartSpec,
         sources,
         relatedHub: relatedHub || matchedConceptualPacket.relatedHub || 'IV'
-      };
-      updateConversationState(memoryPacket, res);
-      return res;
+      });
+    }
+
+    // 0d. Etapa 1 + 4 — Síntesis Explicativa CAUSAL_WHY (numerador/denominador + detección de premisa falsa + paradojas)
+    if (memoryPacket.intentAST?.isCausalWhy && memoryPacket.causalContext) {
+      const cc = memoryPacket.causalContext;
+      const causalVar = _memoryIndex.variablesByKey[cc.key] || primaryVar;
+      const cleanCausalLbl = CANONICAL_LABELS[cc.key] || causalVar?.label || humanizeKey(cc.key);
+      const uStr = causalVar?.unit ? ` ${causalVar.unit}` : '';
+      const numUnit = cc.pairVar?.unit ? ` ${cc.pairVar.unit}` : '';
+      const denUnit = cc.denomVar?.unit ? ` ${cc.denomVar.unit}` : '';
+
+      const parts = [];
+      if (cc.falsePremise && cc.falsePremise.detected) {
+        parts.push(cc.falsePremise.explanation);
+      }
+      if (Array.isArray(cc.entityDecomp) && cc.entityDecomp.length > 0) {
+        const decompStr = cc.entityDecomp.map(ed => {
+          const valTxt = `${fmtNumber(ed.value)}${uStr}`;
+          const numTxt = (typeof ed.numerator === 'number' && Number.isFinite(ed.numerator))
+            ? `${fmtNumber(ed.numerator)}${numUnit}`
+            : null;
+          const denTxt = (typeof ed.denominator === 'number' && Number.isFinite(ed.denominator))
+            ? `${fmtNumber(ed.denominator)}${denUnit}`
+            : null;
+          const detail = (numTxt && denTxt) ? ` (${numTxt} / ${denTxt})` : (numTxt ? ` (${numTxt})` : '');
+          return `${ed.name}: ${valTxt}${detail}`;
+        }).join('; ');
+        parts.push(`En ${cleanCausalLbl}: ${decompStr}.`);
+      }
+      if (Array.isArray(cc.explanatoryNotes) && cc.explanatoryNotes.length > 0) {
+        parts.push(cc.explanatoryNotes.join(' '));
+      } else if (causalVar && causalVar.stats) {
+        const canSumC = causalVar.scaleType ? causalVar.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(causalVar.key);
+        const regStr = !canSumC
+          ? `Promedio regional: ${fmtNumber(causalVar.stats.avg)}${uStr} (máx. ${causalVar.stats.max.comuna} ${fmtNumber(causalVar.stats.max.value)}, mín. ${causalVar.stats.min.comuna} ${fmtNumber(causalVar.stats.min.value)}).`
+          : `Total regional: ${fmtNumber(causalVar.stats.sum)}${uStr}.`;
+        parts.push(regStr);
+      }
+      if (cc.officialRegionalValue?.display) {
+        parts.push(`Referencia regional oficial: ${cc.officialRegionalValue.display}.`);
+      }
+      const causalChart = Object.assign({}, chartSpec, {
+        render: Boolean(chartSpec?.varX || cc.key),
+        varX: chartSpec?.varX || cc.key,
+        varY: chartSpec?.varY || cc.pairVar?.key || null,
+        yKey: chartSpec?.varX || cc.key,
+        y2Key: chartSpec?.varY || cc.pairVar?.key || null,
+        excludedEntityIds: memoryPacket.excludedEntityIds || []
+      });
+      return finalizeSynthesis({
+        reply: `${locNote}${parts.filter(Boolean).join(' ')}`,
+        chart: causalChart,
+        sources,
+        relatedHub: relatedHub || getHubForVariable(cc.key)
+      });
     }
 
     // 1. WP-A.2: Consultas por Empresas / Holdings Salmoneros y Pesquerías
@@ -6668,6 +8840,8 @@
           varY: 'superficie_km2',
           yKey: 'poblacion_censo_2024',
           y2Key: 'superficie_km2',
+          singleComunaMode: false,
+          focusComunas: null,
           title: 'Población Censo 2024 (hab.) vs. Superficie Comunal (km²)',
           sourceText: structSources.map(s => s.institucion).join(' · '),
           excludeCoyhaique: false
@@ -6690,6 +8864,8 @@
           varY: null,
           yKey: 'poblacion_censo_2024',
           y2Key: null,
+          singleComunaMode: false,
+          focusComunas: null,
           title: 'Población Censo 2024 (hab.) por Comuna',
           sourceText: catSources.map(s => s.institucion).join(' · '),
           excludeCoyhaique: false
@@ -7083,7 +9259,8 @@
         const v = _memoryIndex.variablesByKey[k];
         if (!v || !v.stats) return;
         const cleanLbl = CANONICAL_LABELS[k] || v.label || humanizeKey(k);
-        const isAvg = v.aggregation === 'avg' || k.endsWith('_pct') || k.endsWith('_hrs') || /ratio|promedio|médicos|tarifa/i.test(v.unit || '');
+        const canSumK = v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(k);
+        const isAvg = !canSumK || v.aggregation === 'avg';
         const aggLabel = isAvg ? 'Promedio regional' : 'Total regional';
         const aggVal = isAvg ? v.stats.avg : v.stats.sum;
         const u = v.unit || '';
@@ -7091,7 +9268,8 @@
         const maxStr = v.stats.max ? `máximo en ${v.stats.max.comuna} con ${fmtNumber(v.stats.max.value)}${unitSuffix}` : '';
         const minStr = v.stats.min ? `mínimo en ${v.stats.min.comuna} con ${fmtNumber(v.stats.min.value)}${unitSuffix}` : '';
         const rangeStr = (maxStr && minStr) ? ` (${maxStr} y ${minStr})` : '';
-        metricSummaries.push(`• ${cleanLbl}: ${aggLabel} de ${fmtNumber(aggVal)}${unitSuffix}${rangeStr}.`);
+        const offNote = v.officialRegionalValue?.display ? ` [Oficial regional: ${v.officialRegionalValue.display}]` : '';
+        metricSummaries.push(`• ${cleanLbl}: ${aggLabel} de ${fmtNumber(aggVal)}${unitSuffix}${rangeStr}${offNote}.`);
       });
 
       const prefix = isMoreFollowUp
@@ -7119,8 +9297,7 @@
         sources: secSources,
         relatedHub: matchedSector.hub || 'X'
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     // 5. WP-B.1: Perfil Comunal Integral en 4 bloques cuando se consulta por una comuna sin indicador único o en consulta coloquial evaluativa abierta
@@ -7258,10 +9435,12 @@
       let regionalNote = '';
       if (!isDenseGridReply && compVar && compVar.isNumeric && compVar.stats) {
         const cleanCompLabel = CANONICAL_LABELS[compVar.key] || compVar.label;
-        const aggLabel = compVar.aggregation === 'avg' ? 'Promedio regional' : 'Total regional';
-        const aggVal = compVar.aggregation === 'avg' ? compVar.stats.avg : compVar.stats.sum;
+        const canSumComp = compVar.scaleType ? compVar.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(compVar.key);
+        const aggLabel = !canSumComp ? 'Promedio regional' : 'Total regional';
+        const aggVal = !canSumComp ? compVar.stats.avg : compVar.stats.sum;
         const unitSuffix = shouldAppendUnit(cleanCompLabel, compVar.unit) ? ` ${compVar.unit}` : '';
-        regionalNote = ` ${aggLabel} de ${cleanCompLabel}: ${fmtNumber(aggVal)}${unitSuffix} (máx. ${compVar.stats.max.comuna} ${fmtNumber(compVar.stats.max.value)}; mín. ${compVar.stats.min.comuna} ${fmtNumber(compVar.stats.min.value)}).`;
+        const offDisplay = compVar.officialRegionalValue?.display ? ` [Oficial regional: ${compVar.officialRegionalValue.display}]` : '';
+        regionalNote = ` ${aggLabel} de ${cleanCompLabel}: ${fmtNumber(aggVal)}${unitSuffix} (máx. ${compVar.stats.max.comuna} ${fmtNumber(compVar.stats.max.value)}; mín. ${compVar.stats.min.comuna} ${fmtNumber(compVar.stats.min.value)})${offDisplay}.`;
       }
 
       const asksHoldingEvol = /\b(evolucion|concentracion|2018|2026)\b/i.test(qNorm) && /\b(holding|holdings|salmon\w*)\b/i.test(qNorm);
@@ -7271,19 +9450,19 @@
 
       const combinedReply = `${locNote}${lines.join(' ')}${holdingEvolNote}${regionalNote}${over10Note || ''}`;
       const res = {
-        reply: combinedReply.length > 645 ? combinedReply.slice(0, 642) + '...' : combinedReply,
+        reply: combinedReply.length > 760 ? combinedReply.slice(0, 757) + '...' : combinedReply,
         chart: Object.assign({}, chartSpec, {
           singleComunaMode: matchedEntities.length === 1,
           focusComunas: matchedEntities.map(e => e.name),
           comunaName: matchedEntities.length === 1 ? matchedEntities[0].name : null,
           comunaIne: matchedEntities.length === 1 ? matchedEntities[0].id : null,
-          highlightComuna: matchedEntities[0].name
+          highlightComuna: matchedEntities[0].name,
+          excludedEntityIds: Array.from(excludedIdSet)
         }),
         sources,
         relatedHub
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     // 7. Caso C: Variables numéricas detectadas a nivel regional (1, 2 o 3 variables, rankings de subconjuntos y rankings condicionados)
@@ -7304,7 +9483,8 @@
             const subVals = subsetEnts.map(e => Number(e.raw[v.key])).filter(Number.isFinite);
             const subSumV = subVals.reduce((a, b) => a + b, 0);
             const subAvgV = subVals.length ? (subSumV / subVals.length) : 0;
-            const isAvgV = v.aggregation === 'avg' || v.unit.includes('%');
+            const canSumV = v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(v.key);
+            const isAvgV = !canSumV || v.aggregation === 'avg';
             const summaryStr = isAvgV
               ? `Prom. subconjunto: ${fmtNumber(subAvgV, 1)}${unitStr} vs. Reg.: ${fmtNumber(v.stats.avg, 1)}${unitStr}`
               : `Suma subconjunto: ${fmtNumber(subSumV)}${unitStr} (Reg.: ${fmtNumber(v.stats.sum)}${unitStr})`;
@@ -7312,22 +9492,20 @@
           }).join(' ');
           const condReply = `En las ${subsetEnts.length} comunas con ${dirLabel} ${sortLbl}: ${varLines}${over10Note || ''}`;
           const res = {
-            reply: condReply.length > 645 ? condReply.slice(0, 642) + '...' : condReply,
+            reply: condReply.length > 740 ? condReply.slice(0, 737) + '...' : condReply,
             chart: chartSpec,
             sources,
             relatedHub
           };
-          updateConversationState(memoryPacket, res);
-          return res;
+          return finalizeSynthesis(res);
         }
 
-        const list = subsetIntent.direction === 'asc'
-          ? (excludeCoyhaique
-              ? primaryVar.stats.rankedAsc.filter(r => r.comuna_ine !== '11101' && r.comuna.toLowerCase() !== 'coyhaique')
-              : primaryVar.stats.rankedAsc)
-          : (excludeCoyhaique
-              ? primaryVar.stats.ranked.filter(r => r.comuna_ine !== '11101' && r.comuna.toLowerCase() !== 'coyhaique')
-              : primaryVar.stats.ranked);
+        const sourceRanked = subsetIntent.direction === 'asc'
+          ? primaryVar.stats.rankedAsc
+          : primaryVar.stats.ranked;
+        const list = excludedIdSet.size > 0
+          ? sourceRanked.filter(r => !excludedIdSet.has(String(r.comuna_ine)))
+          : sourceRanked;
         const subset = list.slice(0, subsetIntent.count);
         const subSum = subset.reduce((acc, r) => acc + r.value, 0);
         const totalReg = primaryVar.stats.sum || 0;
@@ -7337,18 +9515,21 @@
         const unitStr = primaryVar.unit ? ` ${primaryVar.unit}` : '';
         const itemsStr = subset.map(r => `${r.comuna} (${fmtNumber(r.value)}${unitStr})`).join(', ');
         const dirWord = subsetIntent.direction === 'asc' ? 'menores' : 'mayores';
-        const isIntensive = primaryVar.aggregation === 'avg' || primaryVar.unit.includes('%');
+        const canSumP = primaryVar.scaleType ? primaryVar.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(primaryVar.key);
+        const isIntensive = !canSumP || primaryVar.aggregation === 'avg';
         const replyStr = isIntensive
-          ? `Las ${subset.length} comunas con valores ${dirWord} en ${cleanLbl} son ${itemsStr} (promedio del subconjunto: ${fmtNumber(subSum / (subset.length || 1), 2)}${unitStr}; promedio regional: ${fmtNumber(primaryVar.stats.avg, 2)}${unitStr}).${over10Note || ''}`
-          : `Las ${subset.length} comunas con valores ${dirWord} en ${cleanLbl} son ${itemsStr}. En conjunto suman exactamente ${fmtNumber(subSum)}${unitStr}, lo que representa el ${fmtNumber(pct, pctDecimals)}% del total regional de ${fmtNumber(totalReg)}${unitStr}.${over10Note || ''}`;
+          ? `Las ${subset.length} comunas con valores ${dirWord} en ${cleanLbl}${exclusionLabel} son ${itemsStr} (promedio del subconjunto: ${fmtNumber(subSum / (subset.length || 1), 2)}${unitStr}; promedio regional: ${fmtNumber(primaryVar.stats.avg, 2)}${unitStr}).${over10Note || ''}`
+          : `Las ${subset.length} comunas con valores ${dirWord} en ${cleanLbl}${exclusionLabel} son ${itemsStr}. En conjunto suman exactamente ${fmtNumber(subSum)}${unitStr}, lo que representa el ${fmtNumber(pct, pctDecimals)}% del total regional de ${fmtNumber(totalReg)}${unitStr}.${over10Note || ''}`;
         const res = {
-          reply: replyStr.length > 645 ? replyStr.slice(0, 642) + '...' : replyStr,
-          chart: chartSpec,
+          reply: replyStr.length > 720 ? replyStr.slice(0, 717) + '...' : replyStr,
+          chart: Object.assign({}, chartSpec, {
+            focusComunas: subset.map(r => r.comuna),
+            excludedEntityIds: Array.from(excludedIdSet)
+          }),
           sources,
           relatedHub
         };
-        updateConversationState(memoryPacket, res);
-        return res;
+        return finalizeSynthesis(res);
       }
 
       const fmtEn = (val, dec = 1) => {
@@ -7371,38 +9552,47 @@
       };
 
       const buildVarParagraph = (v, isPrimary, compactMode = false) => {
-        const list = excludeCoyhaique
-          ? v.stats.ranked.filter(r => r.comuna_ine !== '11101' && r.comuna.toLowerCase() !== 'coyhaique')
+        const list = excludedIdSet.size > 0
+          ? v.stats.ranked.filter(r => !excludedIdSet.has(String(r.comuna_ine)))
           : v.stats.ranked;
         if (!list.length) return '';
 
         const useEnglish = Boolean(isEnglishQuery && !wantsScatter);
         const cleanLbl = useEnglish ? (EN_LABELS_MAP[v.key] || CANONICAL_LABELS[v.key] || v.label) : (CANONICAL_LABELS[v.key] || v.label);
+        const canSumV = v.scaleType ? v.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(v.key);
+        const isAvgV = !canSumV || v.aggregation === 'avg';
         const sum = list.reduce((acc, r) => acc + r.value, 0);
         const avg = sum / list.length;
         const unitStr = v.unit ? ` ${v.unit}` : '';
         if (useEnglish) {
           const top3 = list.slice(0, 3).map((r) => `${r.comuna} (${fmtEn(r.value)})`).join(', ');
           const bot1 = list[list.length - 1];
-          const aggEn = v.aggregation === 'avg' ? `Reg. avg: ${fmtEn(avg)}` : `Reg. total: ${fmtEn(sum)}`;
+          const aggEn = isAvgV ? `Reg. avg: ${fmtEn(avg)}` : `Reg. total: ${fmtEn(sum)}`;
           return `${cleanLbl}: led by ${top3}, min ${bot1.comuna} (${fmtEn(bot1.value)}), ${aggEn}.`;
         }
         if (compactMode) {
           const top1 = list[0];
           const bot1 = list[list.length - 1];
-          const aggValStr = v.aggregation === 'avg' ? `Prom: ${fmtNumber(avg)}${unitStr}` : `Tot: ${fmtNumber(sum)}${unitStr}`;
+          const aggValStr = isAvgV ? `Prom: ${fmtNumber(avg)}${unitStr}` : `Tot: ${fmtNumber(sum)}${unitStr}`;
           return `${cleanLbl}: máx ${top1.comuna} (${fmtNumber(top1.value)}), mín ${bot1.comuna} (${fmtNumber(bot1.value)}), ${aggValStr}.`;
         }
         const topCount = (isPrimary && v.key === 'poblacion_censo_2024') ? 5 : 3;
         const topN = list.slice(0, topCount).map((r, i) => `${i + 1}. ${r.comuna} (${fmtNumber(r.value)}${unitStr})`).join(', ');
         const bottom = list[list.length - 1];
-        const aggSentence = v.aggregation === 'avg'
-          ? `Promedio regional: ${fmtNumber(avg)}${unitStr}.`
-          : (v.key === 'poblacion_censo_2024' && !excludeCoyhaique && list.length === 10
-            ? `Total regional oficial INE: 100.745 hab. (suma comunal BCN: ${fmtNumber(sum)}${unitStr}, promedio comunal: ${fmtNumber(avg)}${unitStr}).`
-            : `Total regional: ${fmtNumber(sum)}${unitStr} (promedio comunal: ${fmtNumber(avg)}${unitStr}).`);
+        const offDisplay = (excludedIdSet.size === 0 && list.length === 10 && v.officialRegionalValue?.display)
+          ? v.officialRegionalValue.display
+          : null;
+        const aggSentence = isAvgV
+          ? (offDisplay
+              ? `Promedio comunal: ${fmtNumber(avg)}${unitStr} (oficial regional: ${offDisplay}).`
+              : `Promedio regional: ${fmtNumber(avg)}${unitStr}.`)
+          : (v.key === 'poblacion_censo_2024' && excludedIdSet.size === 0 && list.length === 10
+              ? `Total regional oficial INE: 100.745 hab. (suma comunal BCN: ${fmtNumber(sum)}${unitStr}, promedio comunal: ${fmtNumber(avg)}${unitStr}).`
+              : (offDisplay
+                  ? `Total regional oficial: ${offDisplay} (suma comunal: ${fmtNumber(sum)}${unitStr}, promedio comunal: ${fmtNumber(avg)}${unitStr}).`
+                  : `Total regional: ${fmtNumber(sum)}${unitStr} (promedio comunal: ${fmtNumber(avg)}${unitStr}).`));
 
-        return `${cleanLbl}${excludeCoyhaique ? ' (sin Coyhaique)' : ''}: Lideran ${topN}, y el menor registro corresponde a ${bottom.comuna} (${fmtNumber(bottom.value)}${unitStr}). ${aggSentence}`;
+        return `${cleanLbl}${exclusionLabel}: Lideran ${topN}, y el menor registro corresponde a ${bottom.comuna} (${fmtNumber(bottom.value)}${unitStr}). ${aggSentence}`;
       };
 
       const isThreeVar = Boolean(tertiaryVar && tertiaryVar.isNumeric && tertiaryVar.stats);
@@ -7420,11 +9610,15 @@
       }
       if (wantsScatter && bivariateStats && secondaryVar && secondaryVar.isNumeric) {
         const cleanY = CANONICAL_LABELS[secondaryVar.key] || secondaryVar.label;
-        const brList = bivariateStats.bottomRight.slice(0, 3).join(', ');
-        const brClause = brList
-          ? `con comunas de alto X y bajo Y en el cuadrante inferior-derecho (${brList}), `
-          : '';
-        paragraphs.push(`Correlación lineal ${bivariateStats.sense} (r = ${fmtNumber(bivariateStats.r, 2)}, R² = ${fmtNumber(bivariateStats.r2, 2)}): ${brClause}máximo de ${cleanY} en ${bivariateStats.maxY.comuna} (${fmtNumber(bivariateStats.maxY.value)}) y mínimo en ${bivariateStats.minY.comuna} (${fmtNumber(bivariateStats.minY.value)}).`);
+        if (bivariateStats.correlationBlocked) {
+          paragraphs.push(`${bivariateStats.correlationBlockedReason} Máximo de ${cleanY} en ${bivariateStats.maxY.comuna} (${fmtNumber(bivariateStats.maxY.value)}) y mínimo en ${bivariateStats.minY.comuna} (${fmtNumber(bivariateStats.minY.value)}).`);
+        } else {
+          const brList = bivariateStats.bottomRight.slice(0, 3).join(', ');
+          const brClause = brList
+            ? `con comunas de alto X y bajo Y en el cuadrante inferior-derecho (${brList}), `
+            : '';
+          paragraphs.push(`Correlación lineal ${bivariateStats.sense} (r = ${fmtNumber(bivariateStats.r, 2)}, R² = ${fmtNumber(bivariateStats.r2, 2)}): ${brClause}máximo de ${cleanY} en ${bivariateStats.maxY.comuna} (${fmtNumber(bivariateStats.maxY.value)}) y mínimo en ${bivariateStats.minY.comuna} (${fmtNumber(bivariateStats.minY.value)}).`);
+        }
       }
 
       let outChart = chartSpec;
@@ -7452,7 +9646,7 @@
         });
       }
 
-      const maxReplyLen = isFourVar ? 780 : 645;
+      const maxReplyLen = isFourVar ? 820 : 720;
       const combinedVarReply = `${paragraphs.filter(Boolean).join(' ')}${over10Note || ''}`;
       const res = {
         reply: combinedVarReply.length > maxReplyLen ? combinedVarReply.slice(0, maxReplyLen - 3) + '...' : combinedVarReply,
@@ -7460,8 +9654,7 @@
         sources,
         relatedHub
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     // 8. Caso D: Variables categóricas / texto de comunas (ej. alcaldes, sistema eléctrico, aeródromo, ZOIT)
@@ -7474,15 +9667,14 @@
       const catSources = resolveSourcesForKeys([tv.key, chartSpec.varX].filter(Boolean));
       const fullReply = `Registro comunal para ${cleanLbl} en las ${_memoryIndex.entities.length} comunas: ${rows}.`;
       const res = {
-        reply: fullReply.length > 640 ? fullReply.slice(0, 637) + '...' : fullReply,
+        reply: fullReply.length > 680 ? fullReply.slice(0, 677) + '...' : fullReply,
         chart: Object.assign({}, chartSpec, {
           sourceText: catSources.map(s => s.institucion).join(' · ')
         }),
         sources: catSources,
         relatedHub
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     // 9. Caso E: Coincidencia en Nodos Satélite o Colecciones Especiales
@@ -7495,8 +9687,7 @@
         sources,
         relatedHub
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     if (matchedCollections.length > 0) {
@@ -7507,32 +9698,46 @@
         sources,
         relatedHub
       };
-      updateConversationState(memoryPacket, res);
-      return res;
+      return finalizeSynthesis(res);
     }
 
     // 10. Reparación conversacional sin paquete previo vs. Caso F (fuera del catálogo oficial)
     if (isConversationalRepair) {
+      const rejectedKeysSet = new Set(_conversationState.rejectedVarKeys || []);
+      const altCandidate = (memoryPacket.candidateVariables || []).find(v => v && v.isNumeric && !rejectedKeysSet.has(v.key)) ||
+        _memoryIndex.variables.find(v => v.isNumeric && !rejectedKeysSet.has(v.key) && v.key !== _conversationState.lastVarKey);
       const govFallbackPacket = CONCEPTUAL_DOMAIN_PACKETS[0];
-      const repairSources = resolveSourcesForKeys(govFallbackPacket.coreVariables);
-      const res = {
-        reply: sanitizeTechnicalKeysInReply(`Disculpa el desvío en la respuesta anterior${originalQueryToRepair ? ` sobre "${originalQueryToRepair}"` : ''}. A modo de referencia directa del sistema regional (Hub IV BCN/SINIM 2025), las 10 comunas de Aysén reúnen 84.820,68 M$ de ingresos municipales con 68,5% de dependencia FCM ponderada (77,5% promedio comunal simple); indícame qué variable o comuna específica deseas profundizar.`),
+      const pivotKey = altCandidate ? altCandidate.key : govFallbackPacket.coreVariables[0];
+      const pivotVar = _memoryIndex.variablesByKey[pivotKey];
+      const repairSources = resolveSourcesForKeys([pivotKey]);
+      let repairReply = '';
+      if (pivotVar && pivotVar.stats) {
+        const cleanPivot = CANONICAL_LABELS[pivotKey] || pivotVar.label || humanizeKey(pivotKey);
+        const canSumPiv = pivotVar.scaleType ? pivotVar.scaleType === 'extensive_sum' : CanonicalSchemaRegistry.canSum(pivotKey);
+        const statTxt = !canSumPiv
+          ? `promedio regional de ${fmtNumber(pivotVar.stats.avg, 1)} ${pivotVar.unit || ''}`.trim()
+          : `total regional de ${fmtNumber(pivotVar.stats.sum)} ${pivotVar.unit || ''}`.trim();
+        repairReply = `Rectifico el enfoque${originalQueryToRepair ? ` sobre "${originalQueryToRepair}"` : ''}: te propongo revisar «${cleanPivot}» (${statTxt}; máximo en ${pivotVar.stats.max.comuna} con ${fmtNumber(pivotVar.stats.max.value)} vs. mínimo en ${pivotVar.stats.min.comuna} con ${fmtNumber(pivotVar.stats.min.value)}). Indícame si prefieres filtrar por comuna o cruzar con otra variable.`;
+      } else {
+        repairReply = `Disculpa el desvío en la respuesta anterior${originalQueryToRepair ? ` sobre "${originalQueryToRepair}"` : ''}. A modo de referencia directa del sistema regional (Hub IV BCN/SINIM 2025), las 10 comunas de Aysén reúnen 84.820,68 M$ de ingresos municipales con 68,5% de dependencia FCM ponderada (77,5% promedio comunal simple); indícame qué variable o comuna específica deseas profundizar.`;
+      }
+      return finalizeSynthesis({
+        reply: repairReply,
         chart: {
           render: true,
           type: 'bar',
-          varX: 'dependencia_fcm_pct',
-          varY: 'ingresos_propios_pct',
-          yKey: 'dependencia_fcm_pct',
-          y2Key: 'ingresos_propios_pct',
-          title: 'Estructura del Financiamiento Municipal: Dependencia FCM (%) vs. Ingresos Propios Permanentes (%)',
+          varX: pivotKey,
+          varY: null,
+          yKey: pivotKey,
+          y2Key: null,
+          title: `${CANONICAL_LABELS[pivotKey] || humanizeKey(pivotKey)} por Comuna`,
           sourceText: repairSources.map(s => s.institucion).join(' · '),
-          excludeCoyhaique: false
+          excludeCoyhaique: false,
+          excludedEntityIds: []
         },
         sources: repairSources,
-        relatedHub: 'IV'
-      };
-      updateConversationState(memoryPacket, res);
-      return res;
+        relatedHub: pivotVar?.hub || 'IV'
+      });
     }
 
     const sampleLabels = _memoryIndex.variables.filter(v => v.isNumeric).slice(0, 5).map(v => CANONICAL_LABELS[v.key] || v.label).join(', ');
@@ -7728,9 +9933,14 @@
         highlightComuna: memoryPacket?.matchedEntities?.length === 1 ? memoryPacket.matchedEntities[0].name : null,
         title: resolvedTitle,
         sourceText: exactSources.map(s => s.institucion).join(' · '),
+        subtitle: pktChart.subtitle || null,
+        sampleWarning: pktChart.sampleWarning || null,
         excludeCoyhaique: llmChart.excludeCoyhaique !== undefined
           ? Boolean(llmChart.excludeCoyhaique)
-          : Boolean(pktChart.excludeCoyhaique)
+          : Boolean(pktChart.excludeCoyhaique),
+        excludedEntityIds: Array.isArray(pktChart.excludedEntityIds)
+          ? pktChart.excludedEntityIds
+          : (Array.isArray(memoryPacket?.excludedEntityIds) ? memoryPacket.excludedEntityIds : [])
       }
     };
   }
@@ -7826,23 +10036,14 @@
       return _memoryIndex;
     },
 
-    clearConversationMemory() {
+    resetConversationState() {
       _conversationMemory = [];
-      _conversationState = {
-        lastComunaCode: null,
-        lastComunaName: null,
-        lastComunaKey: null,
-        lastVarKey: null,
-        lastVarLabel: null,
-        lastDomain: null,
-        lastLocalidad: null,
-        lastIndicatorKeys: [],
-        lastSubstantiveQuery: null,
-        lastConceptualPacketId: null,
-        rejectedVarKeys: [],
-        pureRepairCount: 0,
-        lastQuery: ''
-      };
+      _conversationState = createInitialConversationState();
+      return _conversationState;
+    },
+
+    clearConversationMemory() {
+      return this.resetConversationState();
     },
 
     getConversationState() {
@@ -7882,6 +10083,17 @@
     buildHoldingsReply,
     detectReconciledTopicIntent,
     buildReconciledTopicReply,
+    CanonicalSchemaRegistry,
+    UnifiedWikiRetriever,
+    TemporalSeriesRegistry,
+    parseIntentAST,
+    extractLogicalPredicates,
+    evaluatePredicates,
+    resolveScope,
+    packCausalContext,
+    resolveSubModuleOrWiki,
+    applyStateDeltaReducer,
+    applySampleReliabilityGuardrail,
     CANONICAL_LABELS,
     VARIABLE_TO_PROVENANCE,
     INDICATOR_SYNONYMS,
@@ -7929,15 +10141,7 @@
         (memoryPacket.reconciledResult && !memoryPacket.reconciledResult.isContextualBridge) ||
         memoryPacket.isDeterministicDirect
       ) {
-        const rawDirectRes = memoryPacket.directResult || (
-          memoryPacket.reconciledResult && !memoryPacket.reconciledResult.isContextualBridge
-            ? memoryPacket.reconciledResult
-            : synthesizeFromMemoryPacket(memoryPacket)
-        );
-        const directRes = Object.assign({}, rawDirectRes, {
-          reply: sanitizeTechnicalKeysInReply(rawDirectRes.reply)
-        });
-        updateConversationState(memoryPacket, directRes);
+        const directRes = synthesizeFromMemoryPacket(memoryPacket);
         _conversationMemory.push({ role: 'user', content: userText });
         _conversationMemory.push({ role: 'assistant', content: directRes.reply });
         return directRes;
@@ -7997,14 +10201,14 @@
           : baseReply;
         const resolvedReply = sanitizeTechnicalKeysInReply(combinedReply);
 
-        const finalResult = {
+        const finalResult = applySampleReliabilityGuardrail({
           reply: resolvedReply,
           chart: rehydrated.chartSpec,
           sources: rehydrated.exactSources.length
             ? rehydrated.exactSources
             : (rehydrated.shouldRender ? memoryPacket.sources : []),
           relatedHub: resolvedHub
-        };
+        }, memoryPacket, _memoryIndex);
 
         updateConversationState(memoryPacket, finalResult);
         _conversationMemory.push({ role: 'user', content: userText });
@@ -8012,10 +10216,7 @@
 
         return finalResult;
       } catch (_) {
-        const rawFallback = synthesizeFromMemoryPacket(memoryPacket);
-        const fallbackResult = Object.assign({}, rawFallback, {
-          reply: sanitizeTechnicalKeysInReply(rawFallback.reply)
-        });
+        const fallbackResult = synthesizeFromMemoryPacket(memoryPacket);
         _conversationMemory.push({ role: 'user', content: userText });
         _conversationMemory.push({ role: 'assistant', content: fallbackResult.reply });
         return fallbackResult;

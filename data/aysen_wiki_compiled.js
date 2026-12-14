@@ -3615,6 +3615,124 @@
       "conceptualBrief": "Para superar la amnesia entre sesiones de los agentes LLM sin poner en riesgo la integridad de las variables numéricas del Data Lake, Aysén Sistémico implementa el patrón `llm-wiki` de Andrej Karpathy bajo una arquitectura dual: los vectores cuantitativos permanecen inmutables en `scripts/build_aysen_hubs_bundle.cjs` y `data/aysen_hubs_data.js`, mientras que el conocimiento semántico, causal y regulatorio se compila en `wiki/` (77 notas Markdown interconectadas con YAML frontmatter para Obsidian Dataview, `wiki/index.md` y `wiki/log.md`). El puente `scripts/obsidian_wiki_bridge.cjs` sincroniza bidireccionalmente la carpeta `wiki/` con el Vault de Obsidian del autor en Google Drive (`Aysen_Sistemico/`), valida 5 invariantes deterministas (`--lint`) y compila las síntesis editadas en Obsidian hacia `data/aysen_wiki_compiled.js` (`--compile`), hidratando en vivo a `window.OmniRouteClient`.",
       "verifiedSynthesis": "Para superar la amnesia entre sesiones de los agentes LLM sin poner en riesgo la integridad de las variables numéricas del Data Lake, Aysén Sistémico implementa el patrón `llm-wiki` de Andrej Karpathy bajo una arquitectura dual: los vectores cuantitativos permanecen inmutables en `scripts/build_aysen_hubs_bundle.cjs` y `data/aysen_hubs_data.js`, mientras que el conocimiento semántico, causal y regulatorio se compila en `wiki/` (77 notas Markdown interconectadas con YAML frontmatter para Obsidian Dataview, `wiki/index.md` y `wiki/log.md`). El puente `scripts/obsidian_wiki_bridge.cjs` sincroniza bidireccionalmente la carpeta `wiki/` con el Vault de Obsidian del autor en Google Drive (`Aysen_Sistemico/`), valida 5 invariantes deterministas (`--lint`) y compila las síntesis editadas en Obsidian hacia `data/aysen_wiki_compiled.js` (`--compile`), hidratando en vivo a `window.OmniRouteClient`."
     }
+  },
+  "metaPagesById": {
+    "index": {
+      "id": "wiki_index",
+      "slug": "index",
+      "relPath": "index.md",
+      "title": "Índice Maestro de la Wiki Territorial — Aysén Sistémico (Karpathy LLM-Wiki)",
+      "type": "index",
+      "hub_id": "gobernanza",
+      "hub_roman": "IV",
+      "variables_clave": [
+        "poblacion_censo_2024",
+        "presupuesto_mclp",
+        "fndr_mclp",
+        "concesiones_salmon",
+        "superficie_glaciares_km2",
+        "total_proyectos_ctci"
+      ],
+      "fuentes_oficiales": [
+        "INE — Censo de Población y Vivienda 2024 (100.745 hab.)",
+        "SUBDERE — SINIM",
+        "DIPRES / GORE Aysén — FNDR",
+        "SUBPESCA / SERNAPESCA / DGA / DEIS / ANID"
+      ],
+      "updated_at": "2026-11-23",
+      "tags": [
+        "aysen-sistemico",
+        "index"
+      ],
+      "synthesis": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`).",
+      "conceptualBrief": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`).",
+      "verifiedSynthesis": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`)."
+    },
+    "wiki_index": {
+      "id": "wiki_index",
+      "slug": "index",
+      "relPath": "index.md",
+      "title": "Índice Maestro de la Wiki Territorial — Aysén Sistémico (Karpathy LLM-Wiki)",
+      "type": "index",
+      "hub_id": "gobernanza",
+      "hub_roman": "IV",
+      "variables_clave": [
+        "poblacion_censo_2024",
+        "presupuesto_mclp",
+        "fndr_mclp",
+        "concesiones_salmon",
+        "superficie_glaciares_km2",
+        "total_proyectos_ctci"
+      ],
+      "fuentes_oficiales": [
+        "INE — Censo de Población y Vivienda 2024 (100.745 hab.)",
+        "SUBDERE — SINIM",
+        "DIPRES / GORE Aysén — FNDR",
+        "SUBPESCA / SERNAPESCA / DGA / DEIS / ANID"
+      ],
+      "updated_at": "2026-11-23",
+      "tags": [
+        "aysen-sistemico",
+        "index"
+      ],
+      "synthesis": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`).",
+      "conceptualBrief": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`).",
+      "verifiedSynthesis": "La Wiki Territorial de Aysén Sistémico organiza el conocimiento verificado de la Región de Aysén (100.745 habitantes Censo 2024, 10 comunas, indicadores comunales verificados y fuentes institucionales) en 77 páginas canónicas interconectadas: 1 índice maestro (`index.md`), 1 bitácora cronológica (`log.md`), 10 Hubs temáticos (`I` al `X`), 10 radiografías comunales, 41 fichas de Nodos Satélite (`#01` al `#41`), 8 paquetes conceptuales y entidades territoriales multidimensionales, y 6 registros de decisiones de arquitectura y datos (`ADR-001` a `ADR-006`)."
+    },
+    "log": {
+      "id": "wiki_log",
+      "slug": "log",
+      "relPath": "log.md",
+      "title": "Bitácora Cronológica de Conocimiento — Aysén Sistémico (LLM Wiki Log)",
+      "type": "log",
+      "hub_id": "gobernanza",
+      "hub_roman": "IV",
+      "variables_clave": [
+        "poblacion_censo_2024",
+        "presupuesto_mclp",
+        "total_proyectos_ctci"
+      ],
+      "fuentes_oficiales": [
+        "INE — Censo de Población y Vivienda 2024",
+        "SUBDERE — SINIM",
+        "ANID DataCiencia / CORFO Innova"
+      ],
+      "updated_at": "2026-11-23",
+      "tags": [
+        "aysen-sistemico",
+        "log"
+      ],
+      "synthesis": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas).",
+      "conceptualBrief": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas).",
+      "verifiedSynthesis": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas)."
+    },
+    "wiki_log": {
+      "id": "wiki_log",
+      "slug": "log",
+      "relPath": "log.md",
+      "title": "Bitácora Cronológica de Conocimiento — Aysén Sistémico (LLM Wiki Log)",
+      "type": "log",
+      "hub_id": "gobernanza",
+      "hub_roman": "IV",
+      "variables_clave": [
+        "poblacion_censo_2024",
+        "presupuesto_mclp",
+        "total_proyectos_ctci"
+      ],
+      "fuentes_oficiales": [
+        "INE — Censo de Población y Vivienda 2024",
+        "SUBDERE — SINIM",
+        "ANID DataCiencia / CORFO Innova"
+      ],
+      "updated_at": "2026-11-23",
+      "tags": [
+        "aysen-sistemico",
+        "log"
+      ],
+      "synthesis": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas).",
+      "conceptualBrief": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas).",
+      "verifiedSynthesis": "La bitácora cronológica (`wiki/log.md`) registra de manera inmutable todas las operaciones de ingesta estadística (`ingest`), decisiones arquitectónicas (`adr`) y validaciones deterministas (`lint`) sobre la base de conocimiento de Aysén Sistémico (10 comunas, 10 Hubs, 41 Nodos Satélite y fuentes oficiales verificadas)."
+    }
   }
 };
   if (root) {

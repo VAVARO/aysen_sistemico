@@ -892,7 +892,7 @@
       const evidenceTableFoot = document.getElementById('evidenceTableFoot');
       const canvasEl = document.getElementById('consultorCanvas');
 
-      function setChartTitleAndMeta(titleText, sourceText) {
+      function setChartTitleAndMeta(titleText, sourceText, subtitleText = '') {
         const cleanTitle = titleText || 'Panel de Evidencia y Visualización';
         if (chartTitleEl) {
           chartTitleEl.textContent = cleanTitle;
@@ -902,9 +902,13 @@
         const subEl = document.getElementById('evidenceSubtitle');
         const resolvedSource = sourceText || resolveSourceLabelForState(currentChartState);
         const isWaiting = !resolvedSource || resolvedSource === 'Esperando consulta analítica...';
-        const metaStr = isWaiting
+        const baseMeta = isWaiting
           ? 'Esperando consulta analítica...'
           : (resolvedSource.startsWith('Fuente:') ? resolvedSource : `Fuente: ${resolvedSource}`);
+        const extraSub = String(subtitleText || '').trim();
+        const metaStr = (!isWaiting && extraSub && !baseMeta.includes(extraSub))
+          ? `${baseMeta} · ${extraSub}`
+          : baseMeta;
         if (subEl) {
           subEl.textContent = metaStr;
         }
@@ -1010,6 +1014,10 @@
         const focusList = Array.isArray(spec.focusComunas) ? spec.focusComunas : (spec.comunaName ? [spec.comunaName] : null);
         const hasFocusedScope = Boolean(spec.singleComunaMode || (focusList && focusList.length > 0 && focusList.length < 10));
 
+        const excludedEntityIds = Array.isArray(spec.excludedEntityIds)
+          ? spec.excludedEntityIds.map(String)
+          : (spec.excludeCoyhaique ? ['11101'] : []);
+
         currentChartState = Object.assign({}, currentChartState, spec, {
           render: true,
           varX: spec.varX,
@@ -1019,7 +1027,10 @@
           type: spec.type || 'bar',
           title: spec.title || 'Evidencia de Indicadores Territoriales',
           sourceText: spec.sourceText || '',
-          excludeCoyhaique: Boolean(spec.excludeCoyhaique),
+          subtitle: spec.subtitle || spec.sampleWarning || '',
+          sampleWarning: spec.sampleWarning || '',
+          excludeCoyhaique: Boolean(spec.excludeCoyhaique) || excludedEntityIds.includes('11101'),
+          excludedEntityIds,
           customCategoryData: Boolean(spec.customCategoryData),
           customTemporalSeries: spec.customTemporalSeries || null,
           labels: spec.labels || null,
@@ -1040,7 +1051,7 @@
         });
 
         updateScopeButtonLabel();
-        setChartTitleAndMeta(currentChartState.title, currentChartState.sourceText);
+        setChartTitleAndMeta(currentChartState.title, currentChartState.sourceText, currentChartState.sampleWarning || currentChartState.subtitle);
         renderChart(currentChartState);
         renderTable(currentChartState);
         updateLabLink();
@@ -1512,7 +1523,9 @@
               key,
               label: CANONICAL_VAR_LABELS[key]?.label || clientLabels[key] || found.label || window.OmniRouteClient.humanizeKey(key),
               unit: CANONICAL_VAR_LABELS[key]?.unit || found.unit || '',
-              aggregation: found.aggregation || 'sum'
+              aggregation: found.aggregation || 'sum',
+              scaleType: found.scaleType || (found.aggregation === 'avg' ? 'intensive_avg' : 'extensive_sum'),
+              officialRegionalValue: found.officialRegionalValue || null
             };
           }
         }
@@ -1692,6 +1705,25 @@
         };
       }
 
+      function getFilteredLakeComunas(spec) {
+        const idxComunas = (window.OmniRouteClient && typeof window.OmniRouteClient.getIndex === 'function')
+          ? (window.OmniRouteClient.getIndex().comunas || [])
+          : [];
+        const baseComunas = idxComunas.length > 0
+          ? idxComunas
+          : (Array.isArray((window.AYSEN_HUBS_DATA || {}).comunas) ? window.AYSEN_HUBS_DATA.comunas : []);
+        const excludedSet = new Set(
+          (Array.isArray(spec?.excludedEntityIds) ? spec.excludedEntityIds : []).map(String)
+        );
+        if (spec?.excludeCoyhaique) excludedSet.add('11101');
+        return baseComunas.filter(c => {
+          const ineStr = String(c.comuna_ine || c.codigo_comuna || '');
+          if (excludedSet.has(ineStr) || excludedSet.has(String(c.id || ''))) return false;
+          if (spec?.excludeCoyhaique && (c.id === 'coyhaique' || ineStr === '11101')) return false;
+          return true;
+        });
+      }
+
       // WP-D.3: Renderizado del Gráfico con soporte para Multi-Gráficos, Comuna Única, Holdings, Series Temporales y Dispersión
       function renderChart(chartSpec) {
         const spec = chartSpec || currentChartState;
@@ -1699,14 +1731,7 @@
 
         destroyActiveCharts();
 
-        const dataLake = window.AYSEN_HUBS_DATA || {};
-        const comunas = Array.isArray(dataLake.comunas) ? dataLake.comunas : [];
-        const filteredComunas = comunas.filter(c => {
-          if (spec.excludeCoyhaique && (c.id === 'coyhaique' || c.codigo_comuna === 11101 || String(c.comuna_ine) === '11101')) {
-            return false;
-          }
-          return true;
-        });
+        const filteredComunas = getFilteredLakeComunas(spec);
 
         const focusList = Array.isArray(spec.focusComunas) ? spec.focusComunas : (spec.comunaName ? [spec.comunaName] : []);
         const focusSet = new Set(focusList.map(n => String(n).toLowerCase()));
@@ -2070,13 +2095,7 @@
         }
 
         // 4. Tabla de Comunas (filtrada a la comuna consultada si onlyFocusedComunas === true, o las 10 comunas)
-        const comunas = Array.isArray(dataLake.comunas) ? dataLake.comunas : [];
-        const filteredComunas = comunas.filter(c => {
-          if (spec.excludeCoyhaique && (c.id === 'coyhaique' || c.codigo_comuna === 11101 || String(c.comuna_ine) === '11101')) {
-            return false;
-          }
-          return true;
-        });
+        const filteredComunas = getFilteredLakeComunas(spec);
         const focusList = Array.isArray(spec.focusComunas) ? spec.focusComunas : (spec.comunaName ? [spec.comunaName] : []);
         const focusSet = new Set(focusList.map(n => String(n).toLowerCase()));
         const scopedComunas = (spec.onlyFocusedComunas && focusSet.size > 0)
@@ -2377,7 +2396,9 @@
           const formatFootStat = (vKey, meta) => {
             const sumV = refComunas.reduce((acc, c) => acc + (typeof c[vKey] === 'number' ? c[vKey] : 0), 0);
             const avgV = sumV / n;
-            const isAvgV = meta.aggregation === 'avg' || meta.unit.includes('%') || vKey.endsWith('_pct');
+            const isAvgV = meta.scaleType
+              ? meta.scaleType !== 'extensive_sum'
+              : (meta.aggregation === 'avg' || meta.unit.includes('%') || vKey.endsWith('_pct'));
             const unitV = meta.unit ? ` ${meta.unit}` : '';
             return isAvgV
               ? `Promedio Regional: ${avgV.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${unitV}`

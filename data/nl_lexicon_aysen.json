@@ -307,7 +307,7 @@
     },
     {
       "id": "presupuesto_mclp",
-      "canonicalId": "wp01_presupuesto_municipal",
+      "canonicalId": "presupuesto_mclp",
       "name": "Presupuesto Municipal Anual (SINIM)",
       "shortName": "Presupuesto Municipal",
       "unit": "M$ CLP",
@@ -325,11 +325,16 @@
         "gasto municipal",
         "recursos de la municipalidad",
         "ingresos municipales",
-        "sinim",
         "presupuesto comunal",
         "arca municipal",
         "millones municipales",
-        "m$ clp municipal"
+        "m$ clp municipal",
+        "ingresos municipales 2025",
+        "ingresos totales bcn",
+        "ingresos percibidos municipio"
+      ],
+      "aliases": [
+        "ingresos_mun_bcn_2025_mclp"
       ]
     },
     {
@@ -346,7 +351,6 @@
       "synonyms": [
         "patentes",
         "pago de patente",
-        "ingresos propios",
         "ingresos propios permanentes",
         "ipp",
         "ipp per capita",
@@ -355,7 +359,6 @@
         "plata propia",
         "recaudacion propia",
         "patentes comerciales",
-        "patentes acuicolas",
         "patentes mineras",
         "pago patentes",
         "contribuciones locales",
@@ -423,7 +426,6 @@
       "synonyms": [
         "fndr",
         "fondo nacional de desarrollo regional",
-        "gore",
         "gobierno regional",
         "inversion fndr",
         "plata gore",
@@ -678,7 +680,7 @@
     },
     {
       "id": "espera_no_ges_n",
-      "canonicalId": "wp05_camas_hospitalarias",
+      "canonicalId": "espera_no_ges_n",
       "name": "Lista de Espera Consultas No GES",
       "shortName": "Lista de Espera No GES",
       "unit": "consultas",
@@ -724,7 +726,7 @@
     },
     {
       "id": "pobreza_multidim_pct",
-      "canonicalId": "comuna_pobreza_casen",
+      "canonicalId": "pobreza_multidim_pct",
       "name": "Pobreza Multidimensional CASEN",
       "shortName": "Pobreza Multidimensional",
       "unit": "% pob.",
@@ -735,7 +737,6 @@
       "outlierBiased": false,
       "synonyms": [
         "pobreza",
-        "casen",
         "vulnerabilidad",
         "pobreza multidimensional",
         "carencias",
@@ -744,12 +745,17 @@
         "vulnerabilidad social",
         "estratificacion",
         "desigualdad social",
-        "pobreza casen"
+        "pobreza casen",
+        "pobreza multidimensional casen pct",
+        "pobreza multidim. %"
+      ],
+      "aliases": [
+        "pobreza_multidimensional_casen_pct"
       ]
     },
     {
       "id": "pobreza_ingresos_pct",
-      "canonicalId": "comuna_pobreza_casen",
+      "canonicalId": "pobreza_ingresos_pct",
       "name": "Pobreza por Ingresos CASEN",
       "shortName": "Pobreza Ingresos",
       "unit": "% pob.",
@@ -765,7 +771,12 @@
         "plata en el bolsillo",
         "linea de la pobreza",
         "pobreza extrema",
-        "ingresos de hogares"
+        "ingresos de hogares",
+        "pobreza ingresos casen pct",
+        "pobreza ingresos %"
+      ],
+      "aliases": [
+        "pobreza_ingresos_casen_pct"
       ]
     },
     {
@@ -855,7 +866,7 @@
     },
     {
       "id": "matricula_escolar",
-      "canonicalId": "wp05_matricula_slep",
+      "canonicalId": "matricula_escolar",
       "name": "Matrícula Escolar Total SLEP",
       "shortName": "Matrícula Escolar",
       "unit": "alumnos",
@@ -866,16 +877,22 @@
       "outlierBiased": true,
       "synonyms": [
         "matricula",
-        "colegios",
         "escuelas",
         "estudiantes",
         "alumnos",
         "slep",
         "slep aysen",
         "educacion publica",
-        "escuelas rurales",
         "educacion basica",
-        "educacion media"
+        "educacion media",
+        "matricula escolar total",
+        "alumnos mineduc",
+        "matricula cem mineduc",
+        "matricula total escolar"
+      ],
+      "aliases": [
+        "matricula_escolar_total_n",
+        "matricula_escolar_mineduc"
       ]
     },
     {
@@ -997,7 +1014,7 @@
     },
     {
       "id": "dias_sobre_norma_mp25",
-      "canonicalId": "wp07_dias_mp25_sinca",
+      "canonicalId": "dias_sobre_norma_mp25",
       "name": "Días Sobre Norma MP2.5 Calidad del Aire",
       "shortName": "Días Alerta MP2.5",
       "unit": "días/año",
@@ -1012,8 +1029,6 @@
         "aire sucio",
         "smog",
         "mp25",
-        "mp 2.5",
-        "mp2.5",
         "dias contaminados",
         "mala calidad del aire",
         "polucion",
@@ -1023,7 +1038,13 @@
         "sinca",
         "estaciones de monitoreo",
         "aire respirable",
-        "polvo fino"
+        "polvo fino",
+        "gec 2024",
+        "episodios gec 2024",
+        "alertas mp25 2024"
+      ],
+      "aliases": [
+        "episodios_gec_mp25_2024"
       ]
     },
     {
@@ -1095,7 +1116,6 @@
         "falla de luz",
         "suministro electrico",
         "estabilidad electrica",
-        "sec",
         "cortes de luz anuales"
       ]
     },
@@ -1130,7 +1150,7 @@
     },
     {
       "id": "costo_diesel_aislado_clp",
-      "canonicalId": "wp02_generacion_diesel_pct",
+      "canonicalId": "costo_diesel_aislado_clp",
       "name": "Costo de Generación Diésel Aislado",
       "shortName": "Costo Diésel Aislado",
       "unit": "CLP/kWh",
@@ -1147,7 +1167,12 @@
         "petroleo para luz",
         "sistemas aislados diesel",
         "microredes diesel",
-        "generacion cara"
+        "generacion cara",
+        "costo real generacion diesel kwh clp",
+        "costo diésel kwh"
+      ],
+      "aliases": [
+        "costo_real_generacion_diesel_kwh_clp"
       ]
     },
     {
@@ -1169,8 +1194,7 @@
         "capacidad electrica",
         "hidroelectrica",
         "eolica",
-        "parque eolico",
-        "sma"
+        "parque eolico"
       ]
     },
     {
@@ -1217,8 +1241,7 @@
         "internet fijo",
         "hogares con internet",
         "telecomunicaciones",
-        "cobertura internet",
-        "subtel"
+        "cobertura internet"
       ]
     },
     {
@@ -1322,12 +1345,10 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "barcaza",
         "barcazas",
         "ferry",
         "aislamiento maritimo",
         "conectividad por barcaza",
-        "transbordador",
         "cruce en barcaza",
         "dependencia de transbordador"
       ]
@@ -1355,7 +1376,6 @@
         "temporada turistica",
         "turismo verano",
         "turismo invierno",
-        "estacionalidad turistica",
         "flujo de turistas",
         "cuantos turistas duermen"
       ]
@@ -1429,8 +1449,6 @@
         "oferta turistica",
         "servicios turisticos",
         "alojamientos turisticos",
-        "camas turisticas",
-        "turismo aventura",
         "empresas de turismo"
       ]
     },
@@ -1472,8 +1490,7 @@
         "cuidado de parques",
         "guardaparques por hectarea",
         "vigilancia ambiental",
-        "guardabosques",
-        "conaf"
+        "guardabosques"
       ]
     },
     {
@@ -1543,8 +1560,7 @@
         "dia",
         "eia",
         "iniciativas seia",
-        "sea aysen",
-        "seia"
+        "sea aysen"
       ]
     },
     {
@@ -1561,7 +1577,6 @@
       "synonyms": [
         "empresas",
         "empresas activas",
-        "sii",
         "negocios",
         "pymes",
         "microempresas",
@@ -1607,7 +1622,6 @@
         "mineria",
         "concesiones mineras",
         "yacimientos",
-        "sernageomin",
         "pertenencias mineras",
         "hectareas mineras",
         "extraccion minera",
@@ -1658,7 +1672,6 @@
         "proveedores locales",
         "licitaciones locales",
         "compras municipales locales",
-        "fuga de compras",
         "compras publicas"
       ]
     },
@@ -1708,7 +1721,7 @@
     },
     {
       "id": "superficie_glaciar_km2",
-      "canonicalId": "wp07_glaciares_dga",
+      "canonicalId": "superficie_glaciares_km2",
       "name": "Superficie de Glaciares DGA",
       "shortName": "Superficie Glaciar km²",
       "unit": "km²",
@@ -1728,7 +1741,13 @@
         "campo de hielo sur",
         "retroceso de glaciares",
         "criosfera",
-        "km2 glaciares"
+        "km2 glaciares",
+        "superficie glaciares km2",
+        "superficie glaciares",
+        "superficie de glaciares dga"
+      ],
+      "aliases": [
+        "superficie_glaciares_km2"
       ]
     },
     {
@@ -1790,8 +1809,6 @@
       "synonyms": [
         "agua consuntiva",
         "riego",
-        "agua potable rural",
-        "apr",
         "extraccion de agua",
         "consumo de agua",
         "derechos consuntivos"
@@ -1877,9 +1894,9 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "bosque nativo",
         "flora nativa",
         "cobertura vegetal",
+        "superficie de bosque nativo",
         "lengas",
         "coihues",
         "cipres de las guaytecas",
@@ -1948,7 +1965,6 @@
       "outlierBiased": false,
       "synonyms": [
         "concesiones por holding",
-        "jaulas por empresa",
         "ranking de salmoneras",
         "concesiones de aquachile",
         "concesiones de mowi",
@@ -2073,24 +2089,6 @@
         "fet 2024",
         "royalty minero 2024"
       ]
-    },
-    {
-      "id": "ingresos_mun_bcn_2025_mclp",
-      "canonicalId": "comuna_presupuesto_mclp",
-      "name": "Ingresos Municipales Percibidos SINIM/BCN 2025",
-      "shortName": "Ingresos Mun. 2025",
-      "unit": "M$ CLP",
-      "hub": "gobernanza",
-      "hubTitle": "IV. Gobernanza y Finanzas",
-      "nodeId": 15,
-      "dim": "comuna",
-      "outlierBiased": true,
-      "synonyms": [
-        "ingresos municipales 2025",
-        "ingresos totales bcn",
-        "ingresos percibidos municipio"
-      ],
-      "isAliasOf": "presupuesto_mclp"
     },
     {
       "id": "fndr_gore_2023_ejecutado_mclp",
@@ -2236,7 +2234,7 @@
     },
     {
       "id": "rsh_carencia_servicios_basicos_jun2026_pct",
-      "canonicalId": "comuna_pobreza_pct",
+      "canonicalId": "rsh_carencia_servicios_basicos_jun2026_pct",
       "name": "Personas en Hogares Carentes de Servicios Básicos (RSH Jun 2026)",
       "shortName": "Carencia Serv. Básicos RSH",
       "unit": "%",
@@ -2250,12 +2248,18 @@
         "servicios basicos rsh",
         "bidat rsh",
         "hogares sin servicios basicos",
-        "registro social de hogares"
+        "registro social de hogares",
+        "carencia servicios basicos rsh",
+        "sin agua o alcantarillado rsh",
+        "carencia de servicios basicos rsh"
+      ],
+      "aliases": [
+        "carencia_servicios_basicos_rsh_pct"
       ]
     },
     {
       "id": "rsh_hacinamiento_jun2026_pct",
-      "canonicalId": "comuna_pobreza_pct",
+      "canonicalId": "rsh_hacinamiento_jun2026_pct",
       "name": "Hogares Hacinados en Registro Social de Hogares (Jun 2026)",
       "shortName": "Hacinamiento RSH 2026",
       "unit": "%",
@@ -2267,7 +2271,12 @@
       "synonyms": [
         "hacinamiento rsh",
         "hogares hacinados",
-        "hacinamiento junio 2026"
+        "hacinamiento junio 2026",
+        "tasa hacinamiento rsh",
+        "hacinamiento"
+      ],
+      "aliases": [
+        "hacinamiento_rsh_pct"
       ]
     },
     {
@@ -2304,7 +2313,6 @@
         "conexiones internet fija",
         "subtel junio 2026",
         "ftth",
-        "fibra optica",
         "starlink",
         "accesos internet fijo"
       ]
@@ -2505,7 +2513,9 @@
       "synonyms": [
         "tarifa adr",
         "precio hotel",
-        "tarifa hotelera"
+        "tarifa hotelera",
+        "adr hotelero",
+        "tarifa diaria promedio hotelera"
       ],
       "isAliasOf": "tarifa_adr_emat_clp"
     },
@@ -2757,6 +2767,8 @@
       "outlierBiased": false,
       "synonyms": [
         "consumo de lena por hogar",
+        "consumo residencial de lena",
+        "consumo de lena",
         "metros cubicos por hogar",
         "gasto residencial de lena"
       ]
@@ -2904,23 +2916,6 @@
       ]
     },
     {
-      "id": "cajavecina_puntos_n",
-      "canonicalId": "cajavecina_puntos_n",
-      "name": "Puntos CajaVecina BancoEstado (CMF)",
-      "shortName": "Puntos CajaVecina CMF",
-      "unit": "puntos",
-      "hub": "inversion",
-      "hubTitle": "V. Economía, Inversión y Suelo",
-      "nodeId": 20,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "cajavecina puntos",
-        "corresponsalia cajavecina",
-        "bancoestado puntos"
-      ]
-    },
-    {
       "id": "sucursales_banca_privada_cmf",
       "canonicalId": "sucursales_banca_privada_cmf",
       "name": "Sucursales de Banca Privada (CMF)",
@@ -2934,13 +2929,12 @@
       "synonyms": [
         "bancos",
         "sucursales bancarias privadas",
-        "banca privada",
-        "cmf"
+        "banca privada"
       ]
     },
     {
       "id": "puntos_cajavecina_bancoestado",
-      "canonicalId": "cajavecina_puntos_n",
+      "canonicalId": "puntos_cajavecina_bancoestado",
       "isAliasOf": "cajavecina_puntos_n",
       "name": "Puntos CajaVecina BancoEstado",
       "shortName": "Puntos CajaVecina",
@@ -2954,7 +2948,13 @@
         "cajavecina",
         "caja vecina",
         "bancoestado",
-        "inclusion financiera"
+        "inclusion financiera",
+        "cajavecina puntos",
+        "corresponsalia cajavecina",
+        "bancoestado puntos"
+      ],
+      "aliases": [
+        "cajavecina_puntos_n"
       ]
     },
     {
@@ -3004,7 +3004,13 @@
       "outlierBiased": false,
       "synonyms": [
         "pueblos originarios censo 2024",
-        "pertenencia indigena censo 2024"
+        "pertenencia indigena censo 2024",
+        "pueblos originarios",
+        "poblacion indigena",
+        "autoidentificacion indigena"
+      ],
+      "aliases": [
+        "autoidentificacion_indigena_pct"
       ]
     },
     {
@@ -3025,40 +3031,6 @@
       ]
     },
     {
-      "id": "deficit_cuantitativo_minvu",
-      "canonicalId": "deficit_habitacional_cuantitativo_n",
-      "isAliasOf": "deficit_habitacional_cuantitativo_n",
-      "name": "Déficit Habitacional Cuantitativo Censo 2024 (MINVU CECT)",
-      "shortName": "Déficit Cuantitativo MINVU",
-      "unit": "viviendas",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 41,
-      "dim": "comuna",
-      "outlierBiased": true,
-      "synonyms": [
-        "deficit cuantitativo minvu",
-        "deficit habitacional censo 2024"
-      ]
-    },
-    {
-      "id": "deficit_habitacional_cuantitativo_viv",
-      "canonicalId": "deficit_habitacional_cuantitativo_n",
-      "isAliasOf": "deficit_habitacional_cuantitativo_n",
-      "name": "Déficit Habitacional Cuantitativo (viviendas MINVU)",
-      "shortName": "Déficit Cuantitativo (viv.)",
-      "unit": "viviendas",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 41,
-      "dim": "comuna",
-      "outlierBiased": true,
-      "synonyms": [
-        "deficit habitacional viv",
-        "requerimiento vivienda nueva"
-      ]
-    },
-    {
       "id": "deficit_cuantitativo_pct_hogares",
       "canonicalId": "deficit_cuantitativo_pct_hogares",
       "name": "Déficit Habitacional Cuantitativo (% de Hogares Censo 2024)",
@@ -3072,74 +3044,6 @@
       "synonyms": [
         "porcentaje deficit cuantitativo",
         "tasa deficit habitacional"
-      ]
-    },
-    {
-      "id": "carencia_servicios_basicos_rsh_pct",
-      "canonicalId": "rsh_carencia_servicios_basicos_jun2026_pct",
-      "isAliasOf": "rsh_carencia_servicios_basicos_jun2026_pct",
-      "name": "Carencia de Servicios Básicos RSH (%)",
-      "shortName": "Carencia Serv. Básicos RSH (%)",
-      "unit": "%",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 41,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "carencia servicios basicos rsh",
-        "sin agua o alcantarillado rsh"
-      ]
-    },
-    {
-      "id": "hacinamiento_rsh_pct",
-      "canonicalId": "rsh_hacinamiento_jun2026_pct",
-      "isAliasOf": "rsh_hacinamiento_jun2026_pct",
-      "name": "Hacinamiento en Registro Social de Hogares (%)",
-      "shortName": "Hacinamiento RSH (%)",
-      "unit": "%",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 41,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "hacinamiento rsh",
-        "tasa hacinamiento rsh"
-      ]
-    },
-    {
-      "id": "matricula_escolar_total_n",
-      "canonicalId": "matricula_escolar",
-      "isAliasOf": "matricula_escolar",
-      "name": "Matrícula Escolar Total MINEDUC (todas las dependencias)",
-      "shortName": "Matrícula Escolar MINEDUC",
-      "unit": "estudiantes",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 25,
-      "dim": "comuna",
-      "outlierBiased": true,
-      "synonyms": [
-        "matricula escolar total",
-        "alumnos mineduc"
-      ]
-    },
-    {
-      "id": "matricula_escolar_mineduc",
-      "canonicalId": "matricula_escolar",
-      "isAliasOf": "matricula_escolar",
-      "name": "Matrícula Escolar Total MINEDUC CEM",
-      "shortName": "Matrícula Escolar CEM",
-      "unit": "estudiantes",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 25,
-      "dim": "comuna",
-      "outlierBiased": true,
-      "synonyms": [
-        "matricula cem mineduc",
-        "matricula total escolar"
       ]
     },
     {
@@ -3192,7 +3096,18 @@
         "deficit habitacional",
         "deficit de vivienda",
         "falta de viviendas",
-        "viviendas faltantes"
+        "viviendas faltantes",
+        "deficit cuantitativo minvu",
+        "deficit habitacional censo 2024",
+        "deficit habitacional viv",
+        "requerimiento vivienda nueva",
+        "deficit habitacional cuantitativo minvu",
+        "déficit cuantitativo"
+      ],
+      "aliases": [
+        "deficit_cuantitativo_minvu",
+        "deficit_habitacional_cuantitativo_viv",
+        "deficit_habitacional_cuantitativo_minvu"
       ]
     },
     {
@@ -3209,9 +3124,13 @@
       "synonyms": [
         "deficit cualitativo",
         "viviendas por mejorar",
-        "mejoramiento vivienda"
+        "mejoramiento vivienda",
+        "deficit habitacional cualitativo minvu"
       ],
-      "isComplementOf": "hogares_censo_2024"
+      "isComplementOf": "hogares_censo_2024",
+      "aliases": [
+        "deficit_habitacional_cualitativo_minvu"
+      ]
     },
     {
       "id": "sistemas_ssr_apr_n",
@@ -3228,7 +3147,12 @@
         "apr",
         "agua potable rural",
         "comites apr",
-        "sistemas ssr"
+        "sistemas ssr",
+        "comites ssr apr doh",
+        "comités ssr/apr"
+      ],
+      "aliases": [
+        "comites_ssr_apr_doh"
       ]
     },
     {
@@ -3246,7 +3170,8 @@
         "confianza institucional",
         "confianza municipal",
         "barometro confianza"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_redes_apoyo_comunitario_pct",
@@ -3263,7 +3188,8 @@
         "redes de apoyo",
         "apoyo comunitario",
         "cohesion social"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_orgullo_identidad_pct",
@@ -3280,7 +3206,8 @@
         "orgullo regional",
         "identidad territorial",
         "pertenencia"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_prioridad_conectividad_pct",
@@ -3296,7 +3223,8 @@
       "synonyms": [
         "prioridad conectividad",
         "demanda conectividad"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_tension_desarrollo_conservacion_pct",
@@ -3312,7 +3240,8 @@
       "synonyms": [
         "tension conservacion",
         "desarrollo vs conservacion"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_intencion_migracion_juvenil_pct",
@@ -3329,7 +3258,8 @@
         "migracion juvenil",
         "jovenes se van",
         "retencion juvenil"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "barometro_preocupacion_contaminacion_lena_pct",
@@ -3345,7 +3275,8 @@
       "synonyms": [
         "preocupacion lena",
         "percepcion contaminacion"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "indice_envejecimiento",
@@ -3363,24 +3294,6 @@
         "indice de envejecimiento",
         "adultos mayores proporcion"
       ]
-    },
-    {
-      "id": "autoidentificacion_indigena_pct",
-      "canonicalId": "pueblos_originarios_pct_censo_2024",
-      "name": "Autoidentificación Indígena (Censo 2024)",
-      "shortName": "Población Indígena %",
-      "unit": "%",
-      "hub": "cultura",
-      "hubTitle": "IX. Cultura y Patrimonio",
-      "nodeId": 34,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "pueblos originarios",
-        "poblacion indigena",
-        "autoidentificacion indigena"
-      ],
-      "isAliasOf": "pueblos_originarios_pct_censo_2024"
     },
     {
       "id": "comunidades_indigenas_conadi",
@@ -3429,24 +3342,12 @@
         "postas de salud rural",
         "psr",
         "postas",
-        "centros rurales salud"
-      ]
-    },
-    {
-      "id": "postas_rurales_psr_n",
-      "canonicalId": "postas_salud_rural",
-      "isAliasOf": "postas_salud_rural",
-      "name": "Postas de Salud Rural PSR (DEIS SSA)",
-      "shortName": "Postas Rurales PSR",
-      "unit": "postas",
-      "hub": "salud",
-      "hubTitle": "VIII. Salud",
-      "nodeId": 38,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
+        "centros rurales salud",
         "postas rurales psr",
         "psr deis"
+      ],
+      "aliases": [
+        "postas_rurales_psr_n"
       ]
     },
     {
@@ -3465,23 +3366,6 @@
         "traslados interregionales",
         "derivacion aerea hrc",
         "evacuacion puerto montt"
-      ]
-    },
-    {
-      "id": "mediana_espera_cne_dias",
-      "canonicalId": "mediana_espera_especialidad_dias",
-      "isAliasOf": "mediana_espera_especialidad_dias",
-      "name": "Mediana de Espera CNE No GES (SIGTE SSA)",
-      "shortName": "Mediana Espera CNE",
-      "unit": "días",
-      "hub": "salud",
-      "hubTitle": "VIII. Salud",
-      "nodeId": 39,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "mediana espera cne",
-        "cne sigte dias"
       ]
     },
     {
@@ -3568,7 +3452,12 @@
       "synonyms": [
         "espera especialidad",
         "dias espera especialista",
-        "demora especialista"
+        "demora especialista",
+        "mediana espera cne",
+        "cne sigte dias"
+      ],
+      "aliases": [
+        "mediana_espera_cne_dias"
       ]
     },
     {
@@ -3640,24 +3529,6 @@
       ]
     },
     {
-      "id": "museos_espacios_n",
-      "canonicalId": "total_espacios_culturales",
-      "isAliasOf": "total_espacios_culturales",
-      "name": "Museos y Espacios Culturales",
-      "shortName": "Espacios Culturales",
-      "unit": "espacios",
-      "hub": "cultura",
-      "hubTitle": "IX. Cultura y Patrimonio",
-      "nodeId": 32,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "museos",
-        "espacios culturales",
-        "centros culturales"
-      ]
-    },
-    {
       "id": "bibliotecas_snbp_n",
       "canonicalId": "bibliotecas_snbp_n",
       "name": "Bibliotecas Públicas Fijas SNBP / BiblioRedes",
@@ -3672,21 +3543,10 @@
         "bibliotecas",
         "bibliotecas publicas",
         "snbp"
+      ],
+      "aliases": [
+        "bibliotecas_publicas_count"
       ]
-    },
-    {
-      "id": "bibliotecas_publicas_count",
-      "canonicalId": "bibliotecas_snbp_n",
-      "isAliasOf": "bibliotecas_snbp_n",
-      "name": "Bibliotecas Públicas Fijas SNBP (Conteo)",
-      "shortName": "Bibliotecas Públicas",
-      "unit": "bibliotecas",
-      "hub": "cultura",
-      "hubTitle": "IX. Cultura y Patrimonio",
-      "nodeId": 32,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": []
     },
     {
       "id": "puntos_cultura_comunitaria_pcc_n",
@@ -3754,7 +3614,11 @@
       "outlierBiased": false,
       "synonyms": [
         "museos inscritos",
-        "registro museos"
+        "registro museos",
+        "museos",
+        "museo",
+        "museos rmc",
+        "registro de museos"
       ]
     },
     {
@@ -3770,8 +3634,13 @@
       "outlierBiased": false,
       "synonyms": [
         "nota cultura",
-        "percepcion cultural"
-      ]
+        "percepcion cultural",
+        "nota cultural b4_b",
+        "nota cultural b4b",
+        "nota cultura b4b",
+        "nota percepcion cultura"
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "participacion_cultural_pct_c2",
@@ -3787,7 +3656,8 @@
       "synonyms": [
         "participacion cultural",
         "actividad cultural"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "proyectos_anid_n",
@@ -3802,7 +3672,6 @@
       "outlierBiased": false,
       "synonyms": [
         "proyectos anid",
-        "anid",
         "fondecyt",
         "fondef"
       ]
@@ -3821,9 +3690,13 @@
       "synonyms": [
         "monto anid",
         "plata ciencia",
-        "financiamiento anid"
+        "financiamiento anid",
+        "monto anid acumulado mclp"
       ],
-      "isAliasOf": "monto_anid_acumulado_mclp"
+      "isAliasOf": "monto_anid_acumulado_mclp",
+      "aliases": [
+        "monto_anid_acumulado_mclp"
+      ]
     },
     {
       "id": "innovacion_corfo_mclp",
@@ -3837,15 +3710,19 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "corfo",
         "innovacion corfo",
-        "fondos corfo"
+        "fondos corfo",
+        "monto corfo innova mclp",
+        "monto corfo innova"
       ],
-      "isAliasOf": "monto_corfo_innova_mclp"
+      "isAliasOf": "monto_corfo_innova_mclp",
+      "aliases": [
+        "monto_corfo_innova_mclp"
+      ]
     },
     {
       "id": "proyectos_ctci_total",
-      "canonicalId": "proyectos_ctci_total",
+      "canonicalId": "total_proyectos_ctci",
       "name": "Total de Proyectos de Ciencia e Innovación",
       "shortName": "Proyectos CTCi",
       "unit": "proyectos",
@@ -3857,9 +3734,14 @@
       "synonyms": [
         "proyectos ctci",
         "proyectos de ciencia",
-        "proyectos de investigacion"
+        "proyectos de investigacion",
+        "total proyectos ctci",
+        "proyectos ciencia y tecnologia"
       ],
-      "isAliasOf": "total_proyectos_ctci"
+      "isAliasOf": "total_proyectos_ctci",
+      "aliases": [
+        "total_proyectos_ctci"
+      ]
     },
     {
       "id": "investigadores_residentes",
@@ -3875,9 +3757,14 @@
       "synonyms": [
         "investigadores",
         "cientificos",
-        "investigadores residentes"
+        "investigadores residentes",
+        "investigadores residentes est",
+        "investigadores res."
       ],
-      "isAliasOf": "investigadores_residentes_est"
+      "isAliasOf": "investigadores_residentes_est",
+      "aliases": [
+        "investigadores_residentes_est"
+      ]
     },
     {
       "id": "proyectos_anid_locales_count",
@@ -3958,8 +3845,11 @@
       "outlierBiased": false,
       "synonyms": [
         "valoracion ciencia",
-        "importancia ciencia"
-      ]
+        "importancia ciencia",
+        "percepcion ctci i1i",
+        "ctci prioritaria i1i"
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "fcm_bcn_2025_mclp",
@@ -4049,24 +3939,6 @@
       ]
     },
     {
-      "id": "episodios_gec_mp25_2024",
-      "canonicalId": "dias_sobre_norma_mp25",
-      "isAliasOf": "dias_sobre_norma_mp25",
-      "name": "Episodios Críticos GEC MP2,5 Coyhaique y Aysén (Corte 2024)",
-      "shortName": "Episodios GEC 2024",
-      "unit": "episodios",
-      "hub": "biodiversidad",
-      "hubTitle": "VII. Biodiversidad, Clima y Riesgos",
-      "nodeId": 30,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "gec 2024",
-        "episodios gec 2024",
-        "alertas mp25 2024"
-      ]
-    },
-    {
       "id": "pib_regional_nominal_mmclp",
       "canonicalId": "pib_regional_nominal_mmclp",
       "name": "Producto Interno Bruto (PIB) Regional Nominal (2015–2026)",
@@ -4102,7 +3974,9 @@
         "articulo 84 lgpa",
         "tributos salmoneros",
         "impuestos salmoneras municipio",
-        "ingresos patentes acuicolas"
+        "ingresos patentes acuicolas",
+        "patentes acuicolas",
+        "patente acuicola pua"
       ]
     },
     {
@@ -4551,7 +4425,12 @@
       "outlierBiased": false,
       "synonyms": [
         "total espacios culturales",
-        "espacios culturales"
+        "espacios culturales",
+        "infraestructura cultural",
+        "espacios culturales totales"
+      ],
+      "aliases": [
+        "museos_espacios_n"
       ]
     },
     {
@@ -4599,25 +4478,13 @@
       "outlierBiased": false,
       "synonyms": [
         "gasto cultura per capita clp",
-        "cultura per cápita"
-      ]
-    },
-    {
-      "id": "gasto_cultural_per_capita_clp",
-      "canonicalId": "gasto_cultura_per_capita_clp",
-      "name": "Gasto Cultural Municipal Per Cápita",
-      "shortName": "Gasto Cultural p/c",
-      "unit": "CLP/hab",
-      "hub": "cultura",
-      "hubTitle": "IX. Cultura y Patrimonio",
-      "nodeId": 33,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
+        "cultura per cápita",
         "gasto cultural per capita clp",
         "gasto cultural p/c"
       ],
-      "isAliasOf": "gasto_cultura_per_capita_clp"
+      "aliases": [
+        "gasto_cultural_per_capita_clp"
+      ]
     },
     {
       "id": "fndr_8pct_cultura_mclp",
@@ -4636,70 +4503,6 @@
       ]
     },
     {
-      "id": "monto_anid_acumulado_mclp",
-      "canonicalId": "monto_anid_acumulado_mclp",
-      "name": "Monto ANID Acumulado",
-      "shortName": "Monto ANID",
-      "unit": "M$ CLP",
-      "hub": "ctci",
-      "hubTitle": "X. CTCi e Innovación",
-      "nodeId": 35,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "monto anid acumulado mclp",
-        "monto anid"
-      ]
-    },
-    {
-      "id": "monto_corfo_innova_mclp",
-      "canonicalId": "monto_corfo_innova_mclp",
-      "name": "Monto CORFO Innova Acumulado",
-      "shortName": "Monto CORFO Innova",
-      "unit": "M$ CLP",
-      "hub": "ctci",
-      "hubTitle": "X. CTCi e Innovación",
-      "nodeId": 36,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "monto corfo innova mclp",
-        "monto corfo innova"
-      ]
-    },
-    {
-      "id": "total_proyectos_ctci",
-      "canonicalId": "total_proyectos_ctci",
-      "name": "Total Proyectos CTCi Adjudicados",
-      "shortName": "Proyectos CTCi",
-      "unit": "proyectos",
-      "hub": "ctci",
-      "hubTitle": "X. CTCi e Innovación",
-      "nodeId": 35,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "total proyectos ctci",
-        "proyectos ctci"
-      ]
-    },
-    {
-      "id": "investigadores_residentes_est",
-      "canonicalId": "investigadores_residentes_est",
-      "name": "Investigadores Residentes Estimados",
-      "shortName": "Investigadores Res.",
-      "unit": "personas",
-      "hub": "ctci",
-      "hubTitle": "X. CTCi e Innovación",
-      "nodeId": 37,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "investigadores residentes est",
-        "investigadores res."
-      ]
-    },
-    {
       "id": "evaluacion_uaysen_promedio_i8",
       "canonicalId": "evaluacion_uaysen_promedio_i8",
       "name": "Evaluación Promedio Universidad de Aysén (Barómetro I8)",
@@ -4712,8 +4515,12 @@
       "outlierBiased": false,
       "synonyms": [
         "evaluacion uaysen promedio i8",
-        "eval. uaysén (i8)"
-      ]
+        "eval. uaysén (i8)",
+        "evaluacion uaysen i8",
+        "nota uaysen i8",
+        "evaluacion uaysen"
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "aporte_universidades_f4g_pct",
@@ -4729,7 +4536,8 @@
       "synonyms": [
         "aporte universidades f4g pct",
         "aporte univ. %"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "proporcion_ciencia_endogena_pct",
@@ -4749,7 +4557,7 @@
     },
     {
       "id": "matricula_educacion_superior_sies_n",
-      "canonicalId": "matricula_educacion_superior_sies_n",
+      "canonicalId": "matricula_ed_superior_sies",
       "name": "Matrícula Educación Superior SIES 2026 (UAysén + INACAP + CFT Estatal)",
       "shortName": "Matrícula Ed. Sup.",
       "unit": "estudiantes",
@@ -4760,25 +4568,16 @@
       "outlierBiased": false,
       "synonyms": [
         "matricula educacion superior sies n",
-        "matrícula ed. sup."
-      ]
-    },
-    {
-      "id": "matricula_ed_superior_sies",
-      "canonicalId": "matricula_educacion_superior_sies_n",
-      "name": "Matrícula Educación Superior SIES (Comuna)",
-      "shortName": "Matrícula SIES",
-      "unit": "estudiantes",
-      "hub": "ctci",
-      "hubTitle": "X. CTCi e Innovación",
-      "nodeId": 37,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
+        "matrícula ed. sup.",
         "matricula ed superior sies",
-        "matrícula sies"
+        "matrícula sies",
+        "matricula educacion superior sies",
+        "educacion superior",
+        "matricula superior"
       ],
-      "isAliasOf": "matricula_educacion_superior_sies_n"
+      "aliases": [
+        "matricula_ed_superior_sies"
+      ]
     },
     {
       "id": "establecimientos_aps_n",
@@ -4810,7 +4609,8 @@
       "synonyms": [
         "barometro evaluacion acceso salud pct",
         "eval. acceso salud %"
-      ]
+      ],
+      "sourceId": "BAROMETRO_UAYSEN"
     },
     {
       "id": "holdings_operadores_salmon",
@@ -5005,23 +4805,6 @@
       ]
     },
     {
-      "id": "costo_real_generacion_diesel_kwh_clp",
-      "canonicalId": "costo_diesel_aislado_clp",
-      "name": "Costo Real de Generación Diésel",
-      "shortName": "Costo Diésel kWh",
-      "unit": "CLP/kWh",
-      "hub": "energia",
-      "hubTitle": "III. Energía y Telecomunicaciones",
-      "nodeId": 12,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "costo real generacion diesel kwh clp",
-        "costo diésel kwh"
-      ],
-      "isAliasOf": "costo_diesel_aislado_clp"
-    },
-    {
       "id": "subsidio_fiscal_diesel_kwh_clp",
       "canonicalId": "subsidio_fiscal_diesel_kwh_clp",
       "name": "Subsidio Fiscal a Generación Diésel",
@@ -5052,23 +4835,6 @@
         "indice aislamiento multimodal",
         "aislamiento multimodal"
       ]
-    },
-    {
-      "id": "superficie_glaciares_km2",
-      "canonicalId": "superficie_glaciar_km2",
-      "name": "Superficie de Glaciares DGA",
-      "shortName": "Superficie Glaciares",
-      "unit": "km2",
-      "hub": "biodiversidad",
-      "hubTitle": "VII. Biodiversidad, Clima y Riesgos",
-      "nodeId": 27,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "superficie glaciares km2",
-        "superficie glaciares"
-      ],
-      "isAliasOf": "superficie_glaciar_km2"
     },
     {
       "id": "especies_exoticas_invasoras_n",
@@ -5151,23 +4917,6 @@
       ]
     },
     {
-      "id": "comites_ssr_apr_doh",
-      "canonicalId": "sistemas_ssr_apr_n",
-      "name": "Comités de Agua Potable Rural (SSR/APR DOH)",
-      "shortName": "Comités SSR/APR",
-      "unit": "comités",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 23,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "comites ssr apr doh",
-        "comités ssr/apr"
-      ],
-      "isAliasOf": "sistemas_ssr_apr_n"
-    },
-    {
       "id": "beneficiarios_ssr_apr_doh",
       "canonicalId": "beneficiarios_ssr_apr_doh",
       "name": "Beneficiarios Agua Potable Rural (SSR/APR DOH)",
@@ -5195,8 +4944,7 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "indice masculinidad",
-        "índice masculinidad"
+        "indice masculinidad"
       ]
     },
     {
@@ -5211,8 +4959,7 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "tasa dmcs 100k",
-        "tasa dmcs /100k"
+        "tasa dmcs 100k"
       ]
     },
     {
@@ -5227,8 +4974,7 @@
       "dim": "comuna",
       "outlierBiased": false,
       "synonyms": [
-        "tasa vif 100k",
-        "tasa vif /100k"
+        "tasa vif 100k"
       ]
     },
     {
@@ -5312,74 +5058,6 @@
       ]
     },
     {
-      "id": "pobreza_ingresos_casen_pct",
-      "canonicalId": "pobreza_ingresos_pct",
-      "name": "Pobreza por Ingresos CASEN",
-      "shortName": "Pobreza Ingresos %",
-      "unit": "%",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 23,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "pobreza ingresos casen pct",
-        "pobreza ingresos %"
-      ],
-      "isAliasOf": "pobreza_ingresos_pct"
-    },
-    {
-      "id": "pobreza_multidimensional_casen_pct",
-      "canonicalId": "pobreza_multidim_pct",
-      "name": "Pobreza Multidimensional CASEN",
-      "shortName": "Pobreza Multidim. %",
-      "unit": "%",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 23,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "pobreza multidimensional casen pct",
-        "pobreza multidim. %"
-      ],
-      "isAliasOf": "pobreza_multidim_pct"
-    },
-    {
-      "id": "deficit_habitacional_cuantitativo_minvu",
-      "canonicalId": "deficit_habitacional_cuantitativo_n",
-      "name": "Déficit Habitacional Cuantitativo MINVU",
-      "shortName": "Déficit Cuantitativo",
-      "unit": "viviendas",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 23,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "deficit habitacional cuantitativo minvu",
-        "déficit cuantitativo"
-      ],
-      "isAliasOf": "deficit_habitacional_cuantitativo_n"
-    },
-    {
-      "id": "deficit_habitacional_cualitativo_minvu",
-      "canonicalId": "deficit_habitacional_cualitativo_n",
-      "name": "Déficit Habitacional Cualitativo MINVU",
-      "shortName": "Déficit Cualitativo",
-      "unit": "viviendas",
-      "hub": "social",
-      "hubTitle": "VI. Demografía, Educación y Sociedad",
-      "nodeId": 23,
-      "dim": "comuna",
-      "outlierBiased": false,
-      "synonyms": [
-        "deficit habitacional cualitativo minvu",
-        "déficit cualitativo"
-      ],
-      "isAliasOf": "deficit_habitacional_cualitativo_n"
-    },
-    {
       "id": "ventas_sii_muf",
       "canonicalId": "ventas_sii_muf",
       "name": "Valor Bruto de Producción Física Regional SII (incluye casas matrices extrarregionales, Miles de UF)",
@@ -5408,7 +5086,10 @@
       "outlierBiased": false,
       "synonyms": [
         "ventas por empresa uf",
-        "ventas/empresa"
+        "ventas/empresa",
+        "ventas promedio por empresa",
+        "ventas por empresa sii",
+        "ventas promedio por empresa sii"
       ]
     },
     {
@@ -5587,7 +5268,6 @@
       "dim": "comuna",
       "synonyms": [
         "llegadas por cama",
-        "rotacion camas turisticas",
         "capacidad de camas"
       ],
       "canonicalId": "llegadas_por_cama_turistica",
@@ -5640,7 +5320,9 @@
       "synonyms": [
         "tarifa adr emat clp",
         "adr pesos chilenos",
-        "tarifa hotelera emat"
+        "tarifa hotelera emat",
+        "tarifa adr hotelera",
+        "tarifa adr emat"
       ],
       "canonicalId": "tarifa_adr_emat_clp",
       "hubTitle": "I. Turismo y Áreas Silvestres",
@@ -5823,7 +5505,6 @@
       "nodeId": 6,
       "dim": "acs",
       "synonyms": [
-        "concesiones por barrio acs",
         "barrios acuicolas concesiones"
       ],
       "canonicalId": "acs_concesiones_otorgadas_n",
@@ -5860,22 +5541,6 @@
       ],
       "canonicalId": "acs_cosecha_ton",
       "hubTitle": "II. Pesca, Acuicultura y Mar",
-      "outlierBiased": false
-    },
-    {
-      "id": "barometro",
-      "name": "Series Históricas Barómetro Regional UAysén (2018–2026)",
-      "shortName": "Barómetro Regional",
-      "unit": "%",
-      "hub": "gobernanza",
-      "nodeId": 18,
-      "dim": "tiempo",
-      "synonyms": [
-        "barometro regional",
-        "encuesta barometro uaysen"
-      ],
-      "canonicalId": "barometro",
-      "hubTitle": "IV. Gobernanza y Finanzas",
       "outlierBiased": false
     },
     {
@@ -6070,7 +5735,6 @@
       "synonyms": [
         "hogares censo 2024",
         "numero de hogares",
-        "viviendas ocupadas",
         "total hogares"
       ]
     },

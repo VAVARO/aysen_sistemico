@@ -220,12 +220,48 @@ Responde UNICAMENTE en formato JSON plano:
     _buildIndex();
   }
 
+  const BAROMETRO_VAR_IDS = new Set([
+    'nota_percepcion_cultura_b4b',
+    'evaluacion_uaysen_promedio_i8',
+    'percepcion_ctci_prioritaria_pct_i1i',
+    'participacion_cultural_pct_c2',
+    'aporte_universidades_f4g_pct',
+    'barometro_confianza_institucional_pct',
+    'barometro_redes_apoyo_comunitario_pct',
+    'barometro_orgullo_identidad_pct',
+    'barometro_prioridad_conectividad_pct',
+    'barometro_tension_desarrollo_conservacion_pct',
+    'barometro_intencion_migracion_juvenil_pct',
+    'barometro_evaluacion_acceso_salud_pct',
+    'barometro_preocupacion_contaminacion_lena_pct'
+  ]);
+
+  const GREEN_BAROMETRO_COMUNAS = new Set(['coyhaique', 'aysen', 'puerto aysen', '11101', '11201']);
+
+  function buildBarometroReliabilitySubtitle(varIds, includedComunas) {
+    const ids = Array.isArray(varIds) ? varIds.filter(Boolean) : [varIds].filter(Boolean);
+    const usesBarometro = ids.some(id => BAROMETRO_VAR_IDS.has(id) || String(id).startsWith('barometro_'));
+    if (!usesBarometro) return null;
+
+    if (Array.isArray(includedComunas) && includedComunas.length > 0) {
+      const hasNonGreen = includedComunas.some(c => {
+        const key = normalizeText(typeof c === 'object' ? (c.id || c.comuna_ine || c.nombre || c.name) : c);
+        return key && !GREEN_BAROMETRO_COMUNAS.has(key);
+      });
+      if (!hasNonGreen) return null;
+    }
+
+    return 'Cautela muestral Barómetro UAysén (N=465): submuestra rural n < 30 (semáforo rojo de baja precisión comunal; solo Coyhaique y Aysén alcanzan semáforo verde).';
+  }
+
   // --------------------------------------------------------------------------
   // 3. MOTOR PRINCIPAL NL2ChartEngine
   // --------------------------------------------------------------------------
   const NL2ChartEngine = {
     OptionalLLMResolver: OptionalLLMResolver,
     llm: _llmResolver,
+    BAROMETRO_VAR_IDS,
+    buildBarometroReliabilitySubtitle,
 
     setLexicon(data) {
       if (data && typeof data === 'object' && Array.isArray(data.variables)) {
@@ -382,9 +418,20 @@ Responde UNICAMENTE en formato JSON plano:
       ]);
 
       // Comprobar coincidencia exacta con límites de palabra en la consulta normalizada
+      const hasWikiAdrContext = /\b(arquitectura|datos|38 fuentes|fuentes oficiales|decision|wiki|omniroute|reconciliacion|colinealidad|cero costo|obsidian)\b/.test(normQuery) &&
+        !/\b(hotel|hoteles|tarifa|alojamiento|emat|revpar|noche|turista)\b/.test(normQuery);
+      const hasCtciFondoContext = /\b(fiut|fondequip|fondecyt|fondef|anid|nca|uaysen|ciencia|ctci|aqualog)\b/.test(normQuery) &&
+        !/\b(fcm|fondo comun|municipal|sinim)\b/.test(normQuery);
+      const hasSiiCompanyContext = /\b(ventas|sii|uf|facturacion|tributario)\b/.test(normQuery);
+      const hasMiningContext = /\b(faenas?|mineras?|mineria|yacimiento|exploracion|explotacion|cerro bayo|el toqui)\b/.test(normQuery);
+
       const synonymMatches = [];
       for (const cand of candidateSet) {
         if (NON_PLOTTABLE_IDS.has(cand.variable.id)) continue;
+        if (hasWikiAdrContext && /^tarifa_adr_/.test(cand.variable.id)) continue;
+        if (hasCtciFondoContext && cand.variable.id === 'dependencia_fcm_pct') continue;
+        if (hasSiiCompanyContext && /^holding_/.test(cand.variable.id)) continue;
+        if (hasMiningContext && cand.variable.id === 'amenaza_volcanica_sismica_idx') continue;
         let searchFrom = 0;
         while (searchFrom < normQuery.length) {
           const idx = normQuery.indexOf(cand.nSyn, searchFrom);
@@ -558,6 +605,9 @@ Responde UNICAMENTE en formato JSON plano:
       }
 
       const success = Boolean(varXObj && confidence >= 0.35);
+      const sampleReliabilityWarning = buildBarometroReliabilitySubtitle(
+        [varXObj?.id, varYObj?.id, varZObj?.id].filter(Boolean)
+      );
 
       return {
         success,
@@ -568,9 +618,19 @@ Responde UNICAMENTE en formato JSON plano:
         varY: varYObj,
         varZ: varZObj,
         excludeOutlierCoyhaique,
+        subtitle: sampleReliabilityWarning || undefined,
+        sampleReliabilityWarning: sampleReliabilityWarning || undefined,
         explanation,
         matchedTokens
       };
+    },
+
+    scoreColumns(queryText) {
+      const parsed = this.parseQuery(queryText);
+      const out = [];
+      if (parsed.varX) out.push({ col: parsed.varX.canonicalId || parsed.varX.id, score: Math.round((parsed.confidence || 0.8) * 18) });
+      if (parsed.varY) out.push({ col: parsed.varY.canonicalId || parsed.varY.id, score: Math.round((parsed.confidence || 0.7) * 14) });
+      return out;
     },
 
     // ------------------------------------------------------------------------

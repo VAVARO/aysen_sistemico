@@ -295,6 +295,7 @@ function compileWikiToBundle(options = {}) {
   const comunasById = {};
   const nodosById = {};
   const adrsById = {};
+  const metaPagesById = {};
 
   for (const relPath of mdFiles) {
     const absPath = path.join(WIKI_DIR, relPath);
@@ -356,10 +357,13 @@ function compileWikiToBundle(options = {}) {
       nodosById[baseId] = record;
     } else if (relPath.startsWith('adr/')) {
       adrsById[baseId] = record;
+    } else {
+      metaPagesById[baseId] = record;
+      if (id && id !== baseId) metaPagesById[id] = record;
     }
   }
 
-  const maxUpdatedDate = [conceptsById, hubsById, comunasById, nodosById, adrsById]
+  const maxUpdatedDate = [conceptsById, hubsById, comunasById, nodosById, adrsById, metaPagesById]
     .flatMap(bucket => Object.values(bucket).map(r => String(r.updated_at || '').trim()))
     .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
     .sort()
@@ -374,7 +378,8 @@ function compileWikiToBundle(options = {}) {
     hubsById,
     comunasById,
     nodosById,
-    adrsById
+    adrsById,
+    metaPagesById
   };
 
   const jsOutput = [
