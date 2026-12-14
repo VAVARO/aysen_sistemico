@@ -860,25 +860,30 @@
       border: 1px solid rgba(28, 27, 27, 0.08);
     }
 
-    /* Modo Dashboard Cómodo (Scroll Vertical en Grilla de 2 Columnas) */
+    /* ==========================================================================
+       AYSEN ANALYTICAL WORKBENCH (Lienzo Fijo Analitico 1:1 estilo PowerBI/Tableau)
+       ========================================================================== */
     #panelLienzo.mode-dashboard-grid {
       overflow-y: auto !important;
       overflow-x: hidden !important;
-      background: var(--bg-canvas);
+      background: #f4efec !important;
+      background-image: none !important;
+      cursor: default !important;
       scroll-behavior: smooth;
     }
     #panelLienzo.mode-dashboard-grid #canvasGridStage {
       position: relative !important;
       transform: none !important;
       display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 20px !important;
-      padding: 24px !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      padding: 16px 20px 24px !important;
       width: 100% !important;
-      max-width: 1440px !important;
+      max-width: 1680px !important;
       margin: 0 auto !important;
       min-height: 100% !important;
       height: auto !important;
+      align-content: start !important;
       box-sizing: border-box !important;
     }
     #panelLienzo.mode-dashboard-grid .studio-widget-card,
@@ -888,27 +893,445 @@
       top: auto !important;
       transform: none !important;
       width: 100% !important;
-      height: 440px !important;
-      min-height: 440px !important;
       max-width: 100% !important;
+      min-width: 0 !important;
       box-sizing: border-box !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+      border: 1px solid rgba(28, 27, 27, 0.11);
+      box-shadow: 0 2px 10px rgba(0, 35, 87, 0.05) !important;
+      grid-column: span 6;
+      height: 420px !important;
+      min-height: 400px !important;
     }
-    #panelLienzo.mode-dashboard-grid .studio-widget-card:nth-child(5) {
+    #panelLienzo.mode-dashboard-grid .studio-widget-card.selected,
+    #panelLienzo.mode-dashboard-grid .canvas-card.selected {
+      border-color: rgba(0, 53, 127, 0.45);
+      box-shadow: 0 0 0 2px rgba(0, 53, 127, 0.14), 0 6px 18px rgba(0, 35, 87, 0.08) !important;
+      z-index: 15;
+    }
+    #panelLienzo.mode-dashboard-grid .widget-top-bar,
+    #panelLienzo.mode-dashboard-grid .card-header {
+      cursor: default !important;
+    }
+
+    /* Layout 1: Bento Ejecutivo 3 Paneles (default) */
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage {
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-1 .studio-widget-card,
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-1 .studio-reflection-card {
+      grid-column: 1 / -1;
+      height: calc(100vh - var(--header-h) - var(--action-h) - var(--tabs-h) - 44px) !important;
+      min-height: 520px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-2 .studio-widget-card,
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-2 .studio-reflection-card {
+      grid-column: span 6;
+      height: calc(100vh - var(--header-h) - var(--action-h) - var(--tabs-h) - 44px) !important;
+      min-height: 500px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-widget-card.wb-bento-hero {
+      grid-column: span 7;
+      grid-row: span 2;
+      height: 100% !important;
+      min-height: 640px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-widget-card.wb-bento-side {
+      grid-column: span 5;
+      height: 312px !important;
+      min-height: 300px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-widget-card.wb-bento-full,
+    #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-reflection-card {
+      grid-column: 1 / -1;
+      height: 400px !important;
+      min-height: 360px !important;
+    }
+
+    /* Layout 2: Cuadricula 2x2 */
+    #panelLienzo.mode-dashboard-grid.layout-grid-2x2 #canvasGridStage {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      max-width: 1680px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-grid-2x2 .studio-widget-card,
+    #panelLienzo.mode-dashboard-grid.layout-grid-2x2 .studio-reflection-card {
+      grid-column: auto;
+      grid-row: auto;
+      height: 430px !important;
+      min-height: 410px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-grid-2x2 .studio-widget-card.wb-odd-last {
       grid-column: 1 / -1 !important;
     }
+
+    /* Layout 3: Split 1x2 */
+    #panelLienzo.mode-dashboard-grid.layout-split-1x2 #canvasGridStage {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      max-width: 1760px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-split-1x2 .studio-widget-card,
+    #panelLienzo.mode-dashboard-grid.layout-split-1x2 .studio-reflection-card {
+      grid-column: auto;
+      grid-row: auto;
+      height: calc(100vh - var(--header-h) - var(--action-h) - var(--tabs-h) - 44px) !important;
+      min-height: 520px !important;
+    }
+
+    /* Layout 4: Foco 1:1 */
+    #panelLienzo.mode-dashboard-grid.layout-focus-1x1 #canvasGridStage {
+      grid-template-columns: 1fr !important;
+      gap: 18px !important;
+      padding: 16px 24px 28px !important;
+      max-width: 1360px !important;
+    }
+    #panelLienzo.mode-dashboard-grid.layout-focus-1x1 .studio-widget-card,
+    #panelLienzo.mode-dashboard-grid.layout-focus-1x1 .studio-reflection-card {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      height: calc(100vh - var(--header-h) - var(--action-h) - var(--tabs-h) - 48px) !important;
+      min-height: 540px !important;
+    }
+
+    /* Tarjeta expandida dentro del Workbench Fijo */
+    #panelLienzo.mode-dashboard-grid .studio-widget-card.is-grid-expanded {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      height: 600px !important;
+      min-height: 580px !important;
+    }
+
     #panelLienzo.mode-dashboard-grid #studioConnectionsSvg,
     #panelLienzo.mode-dashboard-grid #canvasZoomHud,
     #panelLienzo.mode-dashboard-grid .card-resize-handle,
     #panelLienzo.mode-dashboard-grid .widget-connect-port {
       display: none !important;
     }
-    @media (max-width: 900px) {
+
+    /* Selector de Layouts en .canvas-action-bar */
+    .workbench-layout-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: #f4efec;
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .wb-layout-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      padding: 3px 7px;
+      border: none;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .wb-layout-btn:hover {
+      background: rgba(0, 53, 127, 0.08);
+      color: var(--cobalt);
+    }
+    .wb-layout-btn.active {
+      background: #00357f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Estantes Explicitos de Variables (Fields Well X / Y / Z / Escala) */
+    .workbench-fields-well {
+      background: #fcf9f8;
+      border-bottom: 1px solid var(--rule-hairline);
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    .workbench-fields-well.collapsed .fields-well-body {
+      display: none;
+    }
+    .fields-well-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .fields-well-title {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cobalt);
+    }
+    .fields-well-target {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+    .fields-well-toggle-btn {
+      background: none;
+      border: 1px solid var(--rule-hairline);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1.3;
+    }
+    .fields-well-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .field-well-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .field-well-axis {
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #00357f;
+      flex-shrink: 0;
+    }
+    .field-well-axis.axis-y { background: #0059c5; }
+    .field-well-axis.axis-z { background: #0f766e; }
+    .field-well-slot {
+      flex: 1;
+      min-width: 0;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px dashed rgba(0, 53, 127, 0.28);
+      background: #ffffff;
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .field-well-slot.occupied {
+      border-style: solid;
+      border-color: rgba(0, 53, 127, 0.22);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .field-well-slot.is-armed {
+      border-style: solid;
+      border-color: #00357f;
+      background: rgba(0, 53, 127, 0.06);
+      color: #00357f;
+    }
+    .field-well-slot.drag-over {
+      border-style: solid;
+      border-color: #0059c5;
+      background: rgba(0, 89, 197, 0.08);
+    }
+    .field-well-slot-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .field-well-clear-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    .field-well-clear-btn:hover {
+      color: #b91c1c;
+    }
+    .field-well-scale-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      margin-top: 0.12rem;
+      padding-top: 0.3rem;
+      border-top: 1px solid var(--rule-hairline);
+    }
+    .field-well-scale-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .field-well-scale-btn {
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      font-weight: 500;
+      padding: 2px 5px;
+      border-radius: 2px;
+      border: 1px solid rgba(28, 27, 27, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .field-well-scale-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .field-well-scale-btn.active {
+      background: #00357f;
+      border-color: #00357f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Controles Integrados en Cada Tarjeta (Workbench Toolbar) */
+    .workbench-card-toolbar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 0.28rem 0.65rem;
+      background: #fcf9f8;
+      border-bottom: 1px solid var(--rule-hairline);
+      flex-shrink: 0;
+    }
+    #panelLienzo.mode-dashboard-grid .workbench-card-toolbar {
+      display: flex;
+    }
+    .wb-card-tool-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+    }
+    .wb-card-pill {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border: 1px solid rgba(28, 27, 27, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .wb-card-pill:hover {
+      border-color: rgba(0, 53, 127, 0.45);
+      color: #00357f;
+    }
+    .wb-card-pill.active {
+      background: #00357f;
+      border-color: #00357f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Barra Inferior PowerBI (#workspaceWindowTabs) */
+    .workbench-bottom-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .wb-cross-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      background: rgba(0, 53, 127, 0.1);
+      border: 1px solid rgba(0, 53, 127, 0.28);
+      color: #00357f;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+    }
+    .wb-cross-clear-btn {
+      background: none;
+      border: none;
+      color: #00357f;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .wb-cross-clear-btn:hover {
+      color: #b91c1c;
+    }
+    .wb-scale-badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-secondary);
+      padding: 0.14rem 0.4rem;
+      border: 1px solid var(--rule-hairline);
+      border-radius: 2px;
+      background: var(--bg-surface);
+      white-space: nowrap;
+    }
+    .btn-canvas-compat {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-canvas-compat:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .btn-canvas-compat.active {
+      background: #00357f;
+      border-color: #00357f;
+      color: #ffffff;
+    }
+
+    @media (max-width: 1024px) {
       #panelLienzo.mode-dashboard-grid #canvasGridStage {
         grid-template-columns: 1fr !important;
       }
-      #panelLienzo.mode-dashboard-grid .studio-widget-card:nth-child(5) {
-        grid-column: 1 !important;
+      #panelLienzo.mode-dashboard-grid .studio-widget-card,
+      #panelLienzo.mode-dashboard-grid .studio-reflection-card,
+      #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-widget-card.wb-bento-hero,
+      #panelLienzo.mode-dashboard-grid.layout-bento-3 #canvasGridStage.wb-count-multi .studio-widget-card.wb-bento-side {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+        height: 420px !important;
+        min-height: 380px !important;
+      }
+      .workbench-layout-switcher {
+        display: none;
       }
     }
 
@@ -1113,11 +1536,13 @@
     .workspace-tabs-bar {
       height: var(--tabs-h);
       min-height: 30px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--rule-hairline);
+      background: #f4efec;
+      border-top: 1px solid var(--rule-hairline);
+      border-bottom: none;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
       padding: 0 0.75rem;
       z-index: 85;
       user-select: none;
@@ -3162,9 +3587,12 @@
     }
 
     .clean-table tr.is-highlighted {
-      background: var(--cobalt-soft);
+      background: rgba(0, 53, 127, 0.12);
       color: var(--cobalt);
       font-weight: 600;
+    }
+    .clean-table tr.is-dimmed {
+      opacity: 0.45;
     }
 
     .kpi-container-box {
@@ -4919,6 +5347,15 @@
         </select>
       </div>
 
+      <div style="width: 1px; height: 18px; background: var(--rule-hairline); margin: 0 0.2rem;"></div>
+
+      <div class="workbench-layout-switcher" id="workbenchLayoutSelector" role="group" aria-label="Diseño del Workbench Analítico">
+        <button type="button" class="wb-layout-btn active" data-layout="bento-3" aria-pressed="true" title="Bento Ejecutivo de 3 paneles (1 principal + 2 secundarios)">Bento 3</button>
+        <button type="button" class="wb-layout-btn" data-layout="grid-2x2" aria-pressed="false" title="Cuadrícula uniforme 2x2">2×2</button>
+        <button type="button" class="wb-layout-btn" data-layout="split-1x2" aria-pressed="false" title="Vista dividida 1x2 a altura completa">Split 1×2</button>
+        <button type="button" class="wb-layout-btn" data-layout="focus-1x1" aria-pressed="false" title="Foco analítico 1:1 a ancho completo">Foco 1:1</button>
+      </div>
+
       <!-- Utilidades programáticas / contratos fuera de la barra visual -->
       <div style="display: none !important;" aria-hidden="true">
         <select id="selectCecanPreset">
@@ -4974,7 +5411,7 @@
           <button type="button" class="dropdown-project-item" role="menuitem" id="btnExportarReporte">Abrir Constructor de Reporte PDF</button>
           <div class="dropdown-project-sep" role="separator"></div>
           <button type="button" class="dropdown-project-item" role="menuitem" id="btnShareWorkspaceUrl">Copiar enlace de esta mesa</button>
-          <button type="button" class="dropdown-project-item" role="menuitem" id="btnToggleDashboardMode">Ajustar en grilla</button>
+          <button type="button" class="dropdown-project-item active" role="menuitem" id="btnToggleDashboardMode">Cambiar a lienzo 2D libre (retrocompatibilidad)</button>
           <button type="button" class="dropdown-project-item" role="menuitem" id="btnTileWindowsGrid">Ordenar tarjetas en grilla</button>
           <div class="dropdown-project-sep" role="separator"></div>
           <button type="button" class="dropdown-project-item" role="menuitem" id="btnExportarJson">Guardar proyecto (.json)</button>
@@ -4990,27 +5427,57 @@
   </div>
 
   <!-- ========================================================================
-       3. BARRA DE PESTAÑAS DE VENTANAS ABIERTAS (#workspaceWindowTabs - 30px)
+       3. APLICACIÓN DE 3 PANELES (Catálogo | Workbench Analítico | Metacognición)
        ======================================================================== -->
-  <div class="workspace-tabs-bar" id="workspaceWindowTabs">
-    <div class="subdashboards-strip" id="subDashboardsStrip">
-      <!-- Inyectado dinámicamente: Mesas de trabajo independientes -->
-    </div>
-    <div class="subdash-divider"></div>
-    <div class="tabs-scroll-area" id="windowTabsScroll"></div>
-  </div>
-
   <!-- Input oculto para abrir proyectos JSON -->
   <input type="file" id="inputLoadProjectFile" accept=".json" style="display: none;" />
-
-  <!-- ========================================================================
-       4. APLICACIÓN DE 3 PANELES (Catálogo | Lienzo | Metacognición)
-       ======================================================================== -->
   <div class="studio-app-shell">
 
-    <!-- PANEL 1: CATÁLOGO DE VARIABLES -->
+    <!-- PANEL 1: CATÁLOGO DE VARIABLES Y ESTANTES (FIELDS WELL) -->
     <aside class="studio-sidebar" id="panelCatalogo" role="dialog" aria-modal="true" aria-labelledby="catalogoTitulo">
       <h2 class="sr-only-txt" id="catalogoTitulo">Catálogo de variables</h2>
+
+      <!-- Estantes Explícitos de Variables (Fields Well X / Y / Z / Escala) -->
+      <section class="workbench-fields-well" id="workbenchFieldsWell" aria-label="Estantes de variables de la tarjeta activa">
+        <div class="fields-well-header">
+          <span class="fields-well-title">Estantes (Fields Well)</span>
+          <span class="fields-well-target" id="fieldsWellTargetBadge">Sin tarjeta activa</span>
+          <button type="button" class="fields-well-toggle-btn" id="btnToggleFieldsWell" aria-expanded="true" title="Mostrar u ocultar estantes de variables">▾</button>
+        </div>
+        <div class="fields-well-body" id="fieldsWellBody">
+          <div class="field-well-row">
+            <span class="field-well-axis" title="Variable principal / Eje X">X</span>
+            <div class="field-well-slot" id="fieldWellX" data-well="x" tabindex="0" role="button" title="Haz clic para asignar desde el catálogo o arrastra una variable aquí">
+              <span class="field-well-slot-text" id="fieldWellXText">Arrastra o asigna X</span>
+              <button type="button" class="field-well-clear-btn" id="btnClearWellX" title="Quitar variable X" aria-label="Quitar variable X" style="display:none;">×</button>
+            </div>
+          </div>
+          <div class="field-well-row">
+            <span class="field-well-axis axis-y" title="Variable secundaria / Eje Y">Y</span>
+            <div class="field-well-slot" id="fieldWellY" data-well="y" tabindex="0" role="button" title="Haz clic para asignar cruce Y o arrastra una variable aquí">
+              <span class="field-well-slot-text" id="fieldWellYText">Opcional: cruce Y</span>
+              <button type="button" class="field-well-clear-btn" id="btnClearWellY" title="Quitar variable Y" aria-label="Quitar variable Y" style="display:none;">×</button>
+            </div>
+          </div>
+          <div class="field-well-row">
+            <span class="field-well-axis axis-z" title="Tercera dimensión / Tamaño de burbuja Z">Z</span>
+            <div class="field-well-slot" id="fieldWellZ" data-well="z" tabindex="0" role="button" title="Haz clic para asignar tamaño Z o arrastra una variable aquí">
+              <span class="field-well-slot-text" id="fieldWellZText">Opcional: tamaño Z</span>
+              <button type="button" class="field-well-clear-btn" id="btnClearWellZ" title="Quitar variable Z" aria-label="Quitar variable Z" style="display:none;">×</button>
+            </div>
+          </div>
+          <div class="field-well-scale-row" id="fieldWellScale">
+            <div class="field-well-scale-group" role="group" aria-label="Escala de la tarjeta activa">
+              <button type="button" class="field-well-scale-btn active" data-well-scale="raw" title="Valor bruto">123</button>
+              <button type="button" class="field-well-scale-btn" data-well-scale="pct" title="% Total Regional">% Reg</button>
+              <button type="button" class="field-well-scale-btn" data-well-scale="zscore" title="Desviaciones estándar Z-Score">Z</button>
+              <button type="button" class="field-well-scale-btn" data-well-scale="per_capita" title="Por habitante">Per cáp.</button>
+            </div>
+            <button type="button" class="field-well-scale-btn" id="btnWellExcludeCoyhaique" title="Excluir o incluir Coyhaique en esta tarjeta">Sin Coy.</button>
+          </div>
+        </div>
+      </section>
+
       <div class="sidebar-search-box">
         <input type="text" class="sidebar-search-input" id="inputBuscarVariable"
           placeholder="Buscar datos o comunas..." />
@@ -5031,8 +5498,8 @@
       </div>
     </aside>
 
-    <!-- PANEL 2: LIENZO ESPACIAL 2D (Miro + Canva) -->
-    <main class="studio-canvas-container" id="panelLienzo" tabindex="0" aria-label="Lienzo analítico. Tab recorre las ventanas; la tecla ? muestra los atajos.">
+    <!-- PANEL 2: AYSÉN ANALYTICAL WORKBENCH (Lienzo Fijo 1:1 por defecto + Lienzo 2D opcional) -->
+    <main class="studio-canvas-container mode-dashboard-grid layout-bento-3" id="panelLienzo" data-workbench-layout="bento-3" tabindex="0" aria-label="Aysén Analytical Workbench. Tab recorre las ventanas; la tecla ? muestra los atajos.">
       <!-- Capa de Conexiones Bézier SVG -->
       <svg class="canvas-connections-svg" id="studioConnectionsSvg"></svg>
 
@@ -5194,6 +5661,25 @@
       </div>
     </aside>
 
+  </div>
+
+  <!-- ========================================================================
+       4. BARRA INFERIOR DE MESAS Y VENTANAS ESTILO POWERBI (#workspaceWindowTabs - 30px)
+       ======================================================================== -->
+  <div class="workspace-tabs-bar" id="workspaceWindowTabs">
+    <div class="subdashboards-strip" id="subDashboardsStrip">
+      <!-- Inyectado dinámicamente: Mesas de trabajo independientes -->
+    </div>
+    <div class="subdash-divider"></div>
+    <div class="tabs-scroll-area" id="windowTabsScroll"></div>
+    <div class="workbench-bottom-right" id="workbenchBottomRight">
+      <span class="wb-cross-filter-chip" id="workbenchCrossFilterChip" style="display:none;" role="status" aria-live="polite">
+        <span id="workbenchCrossFilterText">Comuna:</span>
+        <button type="button" class="wb-cross-clear-btn" id="btnClearCrossHighlight" title="Limpiar filtro comunal sincronizado" aria-label="Limpiar selección comunal">×</button>
+      </span>
+      <span class="wb-scale-badge" id="workbenchScaleBadge" title="Escala nativa sin distorsión">Escala 1:1</span>
+      <button type="button" class="btn-canvas-compat" id="btnToggleCanvasCompat" title="Alternar al modo Lienzo 2D libre (retrocompatibilidad)">Lienzo 2D</button>
+    </div>
   </div>
 
   <!-- Capas de fondo para modales/drawers en pantallas táctiles y móviles -->
@@ -5467,6 +5953,7 @@
             connections: [],
             reflectionCards: [],
             transform: { x: 0, y: 0, scale: 1 },
+            workbenchLayout: 'bento-3',
             nextWidgetId: 1
           }
         ],
@@ -5479,6 +5966,11 @@
         nextWidgetId: 1,
         nextReflectionId: 1,
         selectedEntity: null,
+        dashboardViewMode: 'grid',
+        workbenchLayout: 'bento-3',
+        armedWell: null,
+        toolbarHiddenByCard: {},
+        toolbarPosition: null,
         transform: { x: 0, y: 0, scale: 1 },
         isPanning: false,
         panStart: { x: 0, y: 0 },
@@ -8387,7 +8879,11 @@
       // 2. INICIALIZACION ASINCRONA SIN CONDICIONES DE CARRERA
       // =======================================================================
       async function init() {
+        try { toggleDashboardViewMode('grid', { skipSave: true }); } catch (errWb) { console.error('[Laboratorio] Error iniciando Workbench:', errWb); }
+        try { setWorkbenchLayout('bento-3', { skipSave: true }); } catch (errLay) { console.error('[Laboratorio] Error aplicando layout:', errLay); }
         try { initFloatingToolbarEvents(); } catch (errTb) { console.error('[Laboratorio] Error en initFloatingToolbarEvents:', errTb); }
+        try { initWorkbenchControls(); } catch (errWc) { console.error('[Laboratorio] Error en initWorkbenchControls:', errWc); }
+        try { initFieldsWellEvents(); } catch (errFw) { console.error('[Laboratorio] Error en initFieldsWellEvents:', errFw); }
         try { setupCanvasEngine(); } catch (errEngine) { console.error('[Laboratorio] Error en setupCanvasEngine:', errEngine); }
         try { initCanvasZoomHud(); } catch (errHud) { console.error('[Laboratorio] Error en initCanvasZoomHud:', errHud); }
         try { setupContextMenu(); } catch (errMenu) { console.error('[Laboratorio] Error en setupContextMenu:', errMenu); }
@@ -8410,6 +8906,9 @@
           loadQuestions();
           handleUrlParamsOrLoadSaved();
           renderSubDashboards();
+          syncWorkbenchGridClasses();
+          renderFieldsWell();
+          syncCrossHighlightChip();
         } catch (errState) {
           console.error('[Laboratorio] Error restaurando estado/preguntas:', errState);
         }
@@ -10942,6 +11441,22 @@
             el.classList.remove('dragging');
             AppState.draggedVariableId = null;
           });
+          el.addEventListener('click', (e) => {
+            if (!AppState.armedWell) return;
+            e.stopPropagation();
+            const varId = el.getAttribute('data-var-id');
+            const targetAxis = AppState.armedWell;
+            AppState.armedWell = null;
+            let targetW = AppState.widgets.find(x => x.id === AppState.activeWidgetId) || AppState.widgets.find(x => !x.minimized);
+            if (!targetW) {
+              targetW = createWidget('chart', { varX: varId });
+              if (targetAxis === 'y' && targetW) assignVarToWell(targetW, 'y', varId);
+              if (targetAxis === 'z' && targetW) assignVarToWell(targetW, 'z', varId);
+            } else {
+              assignVarToWell(targetW, targetAxis, varId);
+            }
+            renderFieldsWell();
+          });
           el.addEventListener('dblclick', () => {
             const varId = el.getAttribute('data-var-id');
             if (AppState.activeWidgetId) {
@@ -10955,6 +11470,7 @@
                   assignVarToWidget(w, varId);
                 }
                 renderWidgetCardDOM(w);
+                renderFieldsWell();
                 autoSave();
                 return;
               }
@@ -11108,7 +11624,7 @@
 
         viewport.addEventListener('touchstart', (e) => {
           if (e.target.closest('#canvaFloatingToolbar, #smartPopover, .connection-action-popover')) return;
-          if (isStackedLayout()) return;
+          if (isStackedLayout() || AppState.dashboardViewMode === 'grid') return;
           if (e.touches.length === 1) {
             const touch = e.touches[0];
             if (touch.target === viewport || touch.target === stage || touch.target.id === 'studioConnectionsSvg') {
@@ -11132,7 +11648,7 @@
         }, { passive: false });
 
         window.addEventListener('touchmove', (e) => {
-          if (isStackedLayout()) return;
+          if (isStackedLayout() || AppState.dashboardViewMode === 'grid') return;
           if (e.target && e.target.closest && e.target.closest('.map-container-box, .leaflet-container')) return;
           if (AppState.isPanning && e.touches.length === 1) {
             const touch = e.touches[0];
@@ -11195,14 +11711,28 @@
       function applyCanvasTransform() {
         const stage = document.getElementById('canvasGridStage');
         const svg = document.getElementById('studioConnectionsSvg');
+        const scaleBadge = document.getElementById('workbenchScaleBadge');
+        if (AppState.dashboardViewMode === 'grid') {
+          AppState.transform = { x: 0, y: 0, scale: 1 };
+          if (stage) stage.style.transform = '';
+          if (svg) svg.style.transform = '';
+          if (scaleBadge) scaleBadge.textContent = 'Escala 1:1';
+          const hudReset = document.getElementById('btnZoomReset');
+          if (hudReset) hudReset.textContent = '100%';
+          return;
+        }
         const transformStr = `translate(${AppState.transform.x}px, ${AppState.transform.y}px) scale(${AppState.transform.scale})`;
         if (stage) stage.style.transform = transformStr;
         if (svg) svg.style.transform = transformStr;
 
         // Actualizar porcentaje en HUD de Zoom
+        const pctText = `${Math.round(AppState.transform.scale * 100)}%`;
         const hudReset = document.getElementById('btnZoomReset');
         if (hudReset) {
-          hudReset.textContent = `${Math.round(AppState.transform.scale * 100)}%`;
+          hudReset.textContent = pctText;
+        }
+        if (scaleBadge) {
+          scaleBadge.textContent = `Lienzo ${pctText}`;
         }
       }
 
@@ -11216,6 +11746,12 @@
       }
 
       function fitAndCenterCanvas() {
+        if (AppState.dashboardViewMode === 'grid') {
+          AppState.transform = { x: 0, y: 0, scale: 1 };
+          applyCanvasTransform();
+          syncWorkbenchGridClasses();
+          return;
+        }
         const visibleWidgets = AppState.widgets.filter(w => !w.minimized);
         if (!visibleWidgets.length && !AppState.reflectionCards.length) {
           AppState.transform = { x: 0, y: 0, scale: 1 };
@@ -11249,9 +11785,360 @@
         updateConnections();
       }
 
-      function toggleDashboardViewMode(forceMode) {
+      const VALID_WORKBENCH_LAYOUTS = ['bento-3', 'grid-2x2', 'split-1x2', 'focus-1x1'];
+
+      function syncWorkbenchGridClasses() {
+        const stage = document.getElementById('canvasGridStage');
+        if (!stage) return;
+        const layout = AppState.workbenchLayout || 'bento-3';
+        const allWidgetCards = Array.from(stage.querySelectorAll('.studio-widget-card'));
+        const visibleCards = allWidgetCards.filter(el => el.style.display !== 'none');
+
+        stage.classList.remove('wb-count-1', 'wb-count-2', 'wb-count-multi');
+        if (visibleCards.length === 1) stage.classList.add('wb-count-1');
+        else if (visibleCards.length === 2) stage.classList.add('wb-count-2');
+        else if (visibleCards.length >= 3) stage.classList.add('wb-count-multi');
+
+        allWidgetCards.forEach(el => {
+          el.classList.remove('wb-bento-hero', 'wb-bento-side', 'wb-bento-full', 'wb-odd-last');
+        });
+
+        visibleCards.forEach((el, idx) => {
+          if (layout === 'bento-3' && visibleCards.length >= 3) {
+            if (idx === 0) el.classList.add('wb-bento-hero');
+            else if (idx === 1 || idx === 2) el.classList.add('wb-bento-side');
+            else if (idx === visibleCards.length - 1 && (visibleCards.length - 3) % 2 === 1) {
+              el.classList.add('wb-bento-full');
+            }
+          } else if (layout === 'grid-2x2' && visibleCards.length >= 3) {
+            if (idx === visibleCards.length - 1 && visibleCards.length % 2 === 1) {
+              el.classList.add('wb-odd-last');
+            }
+          }
+        });
+      }
+
+      function setWorkbenchLayout(layoutKey, opts = {}) {
+        const nextLayout = VALID_WORKBENCH_LAYOUTS.includes(layoutKey) ? layoutKey : 'bento-3';
+        AppState.workbenchLayout = nextLayout;
+        const activeSub = AppState.subDashboards.find(s => s.id === AppState.activeSubDashboardId);
+        if (activeSub) activeSub.workbenchLayout = nextLayout;
+
+        const panel = document.getElementById('panelLienzo');
+        if (panel) {
+          VALID_WORKBENCH_LAYOUTS.forEach(k => panel.classList.remove(`layout-${k}`));
+          panel.classList.add(`layout-${nextLayout}`);
+          panel.setAttribute('data-workbench-layout', nextLayout);
+        }
+
+        document.querySelectorAll('#workbenchLayoutSelector .wb-layout-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-layout') === nextLayout;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        syncWorkbenchGridClasses();
+        AppState.widgets.forEach(w => {
+          if (w.instance && typeof w.instance.resize === 'function') setTimeout(() => w.instance.resize(), 60);
+          if (w.type === 'map' && w.instance && typeof w.instance.invalidateSize === 'function') {
+            scheduleMapInvalidate(w, w.instance, 120);
+          }
+        });
+        if (!opts.skipSave) autoSave();
+      }
+
+      function moveWidgetInWorkbench(widgetId, delta) {
+        const idx = AppState.widgets.findIndex(w => w.id === widgetId);
+        const targetIdx = idx + delta;
+        if (idx < 0 || targetIdx < 0 || targetIdx >= AppState.widgets.length) return;
+        const [moved] = AppState.widgets.splice(idx, 1);
+        AppState.widgets.splice(targetIdx, 0, moved);
+
+        const stage = document.getElementById('canvasGridStage');
+        if (stage) {
+          AppState.widgets.forEach(w => {
+            const el = document.getElementById(`widget-card-${w.id}`);
+            if (el) stage.appendChild(el);
+          });
+          AppState.reflectionCards.forEach(r => {
+            const relEl = document.getElementById(`reflection-card-${r.id}`);
+            if (relEl) stage.appendChild(relEl);
+          });
+        }
+        syncWorkbenchGridClasses();
+        renderWindowTabs();
+        AppState.widgets.forEach(w => {
+          if (w.instance && typeof w.instance.resize === 'function') setTimeout(() => w.instance.resize(), 50);
+          if (w.type === 'map' && w.instance && typeof w.instance.invalidateSize === 'function') {
+            scheduleMapInvalidate(w, w.instance, 100);
+          }
+        });
+        autoSave();
+      }
+
+      function syncCrossHighlightChip() {
+        const chip = document.getElementById('workbenchCrossFilterChip');
+        const txt = document.getElementById('workbenchCrossFilterText');
+        if (!chip || !txt) return;
+        if (AppState.selectedEntity) {
+          txt.textContent = `Foco: ${AppState.selectedEntity}`;
+          chip.style.display = 'inline-flex';
+        } else {
+          chip.style.display = 'none';
+        }
+      }
+
+      function initWorkbenchControls() {
+        const selector = document.getElementById('workbenchLayoutSelector');
+        if (selector && !selector._wbBound) {
+          selector.querySelectorAll('.wb-layout-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (AppState.dashboardViewMode !== 'grid') {
+                toggleDashboardViewMode('grid');
+              }
+              setWorkbenchLayout(btn.getAttribute('data-layout'));
+            });
+          });
+          selector._wbBound = true;
+        }
+        const btnCompat = document.getElementById('btnToggleCanvasCompat');
+        if (btnCompat && !btnCompat._wbBound) {
+          btnCompat.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDashboardViewMode();
+          });
+          btnCompat._wbBound = true;
+        }
+        const btnClearCross = document.getElementById('btnClearCrossHighlight');
+        if (btnClearCross && !btnClearCross._wbBound) {
+          btnClearCross.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleCrossHighlight(null, null);
+          });
+          btnClearCross._wbBound = true;
+        }
+      }
+
+      function getFieldsWellTargetWidget() {
+        if (AppState.activeWidgetId) {
+          const active = AppState.widgets.find(w => w.id === AppState.activeWidgetId && !w.minimized);
+          if (active) return active;
+        }
+        return AppState.widgets.find(w => !w.minimized) || null;
+      }
+
+      function assignVarToWell(w, axis, varId) {
+        if (!w || !varId) return;
+        const v = AppState.catalogItems.find(it => it.id === varId);
+        if (!v) return;
+        if (axis === 'x') {
+          assignVarToWidget(w, varId);
+          renderWidgetCardDOM(w);
+        } else if (axis === 'y') {
+          fuseVariableIntoWidget(w, varId);
+          renderWidgetCardDOM(w);
+        } else if (axis === 'z') {
+          const vX = w.varX ? AppState.catalogItems.find(it => it.id === w.varX) : null;
+          if (vX && (vX.dim || 'comuna') !== (v.dim || 'comuna')) {
+            if (typeof showToast === 'function') {
+              showToast(`El eje Z debe compartir dimensión (${vX.dim || 'comuna'}) con X.`);
+            }
+            return;
+          }
+          w.varZ = varId;
+          renderWidgetCardDOM(w);
+        }
+        selectActiveCard(w.id);
+        renderFieldsWell();
+        autoSave();
+      }
+
+      function clearWellAxis(axis) {
+        const w = getFieldsWellTargetWidget();
+        if (!w) return;
+        pushHistory(`limpiar eje ${axis}`);
+        if (axis === 'x') {
+          w.varX = w.varY || null;
+          w.varY = null;
+          if (!w.varX) w.varZ = null;
+          w.title = getDefaultTitle(w.type, w.varX, w.varY);
+        } else if (axis === 'y') {
+          w.varY = null;
+          w.title = getDefaultTitle(w.type, w.varX, null);
+        } else if (axis === 'z') {
+          w.varZ = null;
+        }
+        renderWidgetCardDOM(w);
+        renderFieldsWell();
+        autoSave();
+      }
+
+      function renderFieldsWell() {
+        const box = document.getElementById('workbenchFieldsWell');
+        if (!box) return;
+        const w = getFieldsWellTargetWidget();
+        const badge = document.getElementById('fieldsWellTargetBadge');
+        const txtX = document.getElementById('fieldWellXText');
+        const txtY = document.getElementById('fieldWellYText');
+        const txtZ = document.getElementById('fieldWellZText');
+        const clrX = document.getElementById('btnClearWellX');
+        const clrY = document.getElementById('btnClearWellY');
+        const clrZ = document.getElementById('btnClearWellZ');
+        const slotX = document.getElementById('fieldWellX');
+        const slotY = document.getElementById('fieldWellY');
+        const slotZ = document.getElementById('fieldWellZ');
+        const btnNoCoy = document.getElementById('btnWellExcludeCoyhaique');
+
+        if (badge) {
+          badge.textContent = w ? (w.title || `Tarjeta #${w.id}`) : 'Sin tarjeta activa';
+          badge.title = w ? (w.title || '') : '';
+        }
+
+        const resolveLabel = (varId, emptyText) => {
+          if (!varId) return emptyText;
+          const it = AppState.catalogItems.find(x => x.id === varId);
+          return it ? (it.shortName || it.name || varId) : varId;
+        };
+
+        const hasX = Boolean(w && w.varX);
+        const hasY = Boolean(w && w.varY);
+        const hasZ = Boolean(w && w.varZ);
+
+        if (txtX) txtX.textContent = resolveLabel(w?.varX, AppState.armedWell === 'x' ? 'Haz clic en una variable abajo...' : 'Arrastra o asigna X');
+        if (txtY) txtY.textContent = resolveLabel(w?.varY, AppState.armedWell === 'y' ? 'Haz clic en una variable abajo...' : 'Opcional: cruce Y');
+        if (txtZ) txtZ.textContent = resolveLabel(w?.varZ, AppState.armedWell === 'z' ? 'Haz clic en una variable abajo...' : 'Opcional: tamaño Z');
+
+        if (slotX) {
+          slotX.classList.toggle('occupied', hasX);
+          slotX.classList.toggle('is-armed', AppState.armedWell === 'x');
+        }
+        if (slotY) {
+          slotY.classList.toggle('occupied', hasY);
+          slotY.classList.toggle('is-armed', AppState.armedWell === 'y');
+        }
+        if (slotZ) {
+          slotZ.classList.toggle('occupied', hasZ);
+          slotZ.classList.toggle('is-armed', AppState.armedWell === 'z');
+        }
+        if (clrX) clrX.style.display = hasX ? 'inline-block' : 'none';
+        if (clrY) clrY.style.display = hasY ? 'inline-block' : 'none';
+        if (clrZ) clrZ.style.display = hasZ ? 'inline-block' : 'none';
+
+        const activeScale = w ? (w.perCapitaMode || w.scaleMode === 'per_capita' ? 'per_capita' : (w.scaleMode || 'raw')) : 'raw';
+        box.querySelectorAll('[data-well-scale]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-well-scale') === activeScale);
+        });
+        if (btnNoCoy) {
+          btnNoCoy.classList.toggle('active', Boolean(w && (w.excludeOutlierCoyhaique || AppState.excludeCoyhaique)));
+        }
+      }
+
+      function initFieldsWellEvents() {
+        const box = document.getElementById('workbenchFieldsWell');
+        if (!box || box._fwBound) return;
+        box._fwBound = true;
+
+        const toggleBtn = document.getElementById('btnToggleFieldsWell');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isCollapsed = box.classList.toggle('collapsed');
+            toggleBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+            toggleBtn.textContent = isCollapsed ? '▸' : '▾';
+          });
+        }
+
+        ['x', 'y', 'z'].forEach(axis => {
+          const slot = document.getElementById(`fieldWell${axis.toUpperCase()}`);
+          const clr = document.getElementById(`btnClearWell${axis.toUpperCase()}`);
+          if (clr) {
+            clr.addEventListener('click', (e) => {
+              e.stopPropagation();
+              clearWellAxis(axis);
+            });
+          }
+          if (!slot) return;
+          slot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (e.target.closest('.field-well-clear-btn')) return;
+            AppState.armedWell = (AppState.armedWell === axis) ? null : axis;
+            renderFieldsWell();
+          });
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              slot.click();
+            }
+          });
+          slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            slot.classList.add('drag-over');
+          });
+          slot.addEventListener('dragleave', () => {
+            slot.classList.remove('drag-over');
+          });
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            slot.classList.remove('drag-over');
+            const varId = e.dataTransfer.getData('text/plain') || AppState.draggedVariableId;
+            AppState.draggedVariableId = null;
+            if (!varId) return;
+            let w = getFieldsWellTargetWidget();
+            if (!w) {
+              w = createWidget('chart', { varX: varId });
+              if (axis === 'y' && w) assignVarToWell(w, 'y', varId);
+              if (axis === 'z' && w) assignVarToWell(w, 'z', varId);
+            } else {
+              assignVarToWell(w, axis, varId);
+            }
+          });
+        });
+
+        box.querySelectorAll('[data-well-scale]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const w = getFieldsWellTargetWidget();
+            if (!w) return;
+            const sc = btn.getAttribute('data-well-scale');
+            pushHistory(`escala ${sc}`);
+            if (sc === 'per_capita') {
+              w.perCapitaMode = true;
+              w.scaleMode = 'per_capita';
+            } else {
+              w.perCapitaMode = false;
+              w.scaleMode = sc;
+            }
+            renderWidgetVisual(w);
+            renderFieldsWell();
+            autoSave();
+          });
+        });
+
+        const btnNoCoy = document.getElementById('btnWellExcludeCoyhaique');
+        if (btnNoCoy) {
+          btnNoCoy.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const w = getFieldsWellTargetWidget();
+            if (!w) return;
+            pushHistory('alternar sin coyhaique');
+            w.excludeOutlierCoyhaique = !w.excludeOutlierCoyhaique;
+            renderWidgetVisual(w);
+            renderWidgetCardDOM(w, { skipVisual: true });
+            renderFieldsWell();
+            autoSave();
+          });
+        }
+      }
+
+      function toggleDashboardViewMode(forceMode, opts = {}) {
         const panel = document.getElementById('panelLienzo');
         const btn = document.getElementById('btnToggleDashboardMode');
+        const btnCompat = document.getElementById('btnToggleCanvasCompat');
+        const layoutSel = document.getElementById('workbenchLayoutSelector');
+        const scaleBadge = document.getElementById('workbenchScaleBadge');
         if (!panel) return;
         let isGrid;
         if (forceMode === 'grid') {
@@ -11265,10 +12152,26 @@
         }
         AppState.dashboardViewMode = isGrid ? 'grid' : 'canvas';
         if (btn) {
-          btn.textContent = isGrid ? 'Cambiar a lienzo 2D libre' : 'Ajustar en grilla';
+          btn.textContent = isGrid ? 'Cambiar a lienzo 2D libre (retrocompatibilidad)' : 'Volver a Workbench Fijo';
           btn.classList.toggle('active', isGrid);
         }
-        if (!isGrid) {
+        if (btnCompat) {
+          btnCompat.textContent = isGrid ? 'Lienzo 2D' : '← Workbench Fijo';
+          btnCompat.classList.toggle('active', !isGrid);
+        }
+        if (layoutSel) {
+          layoutSel.style.display = isGrid ? '' : 'none';
+        }
+        if (isGrid) {
+          AppState.transform = { x: 0, y: 0, scale: 1 };
+          const stage = document.getElementById('canvasGridStage');
+          const svg = document.getElementById('studioConnectionsSvg');
+          if (stage) stage.style.transform = '';
+          if (svg) svg.style.transform = '';
+          if (scaleBadge) scaleBadge.textContent = 'Escala 1:1';
+          hideFloatingToolbar();
+          setWorkbenchLayout(AppState.workbenchLayout || 'bento-3', { skipSave: true });
+        } else {
           applyCanvasTransform();
           updateConnections();
         }
@@ -11280,6 +12183,7 @@
         setTimeout(() => {
           updateFloatingToolbarPosition();
         }, 60);
+        if (!opts.skipSave) autoSave();
       }
 
       function initCanvasZoomHud() {
@@ -11390,6 +12294,7 @@
           title: config.title || getDefaultTitle(type, varX, effectiveVarY),
           varX: varX,
           varY: effectiveVarY,
+          varZ: config.varZ || null,
           color: config.color || (vX ? getHubColor(vX.hubId) : '#00357f'),
           showAverage: config.showAverage || false,
           showTrend: config.showTrend || false,
@@ -11570,6 +12475,7 @@
 
         const vX = w.varX ? AppState.catalogItems.find(v => v.id === w.varX) : null;
         const vY = w.varY ? AppState.catalogItems.find(v => v.id === w.varY) : null;
+        const vZ = w.varZ ? AppState.catalogItems.find(v => v.id === w.varZ) : null;
         const matchedDisc = w.discoveryId
           ? ((window.AYSEN_DISCOVERIES_DATA?.curatedDiscoveries || []).find(d => d.id === w.discoveryId) || null)
           : null;
@@ -11586,7 +12492,7 @@
           hubTitle = `${vX.hubTitle} × ${vY.hubTitle}`;
           const ux = (w.customChartSpec?.datasets?.[0]?.unit) || vX.unit;
           const uy = (w.customChartSpec?.datasets?.[1]?.unit) || vY.unit;
-          unitBadge = `X: ${ux} · Y: ${uy}`;
+          unitBadge = vZ ? `X: ${ux} · Y: ${uy} · Z: ${vZ.unit}` : `X: ${ux} · Y: ${uy}`;
         } else if (hasCustomBivariate) {
           keyLabel = matchedDisc?.dim === 'tiempo' ? 'Serie 2015–2026' : 'Cruce';
           keyClass = 'valid';
@@ -12038,7 +12944,7 @@
             sampleBar.remove();
           }
 
-          let mapBar = existingCard.querySelector(`#map-layer-bar-${w.id}`);
+          const mapBar = existingCard.querySelector(`#map-layer-bar-${w.id}`);
           if (mapLayerControlHtml) {
             if (!mapBar) {
               const topBar = existingCard.querySelector('.widget-top-bar');
@@ -12051,6 +12957,18 @@
             mapBar.remove();
           }
 
+          const wbToolbarHtmlUpdated = buildWorkbenchCardToolbarHtml(w);
+          let wbTbEl = existingCard.querySelector(`#wb-toolbar-${w.id}`);
+          if (!wbTbEl) {
+            const dispEl = existingCard.querySelector(`#display-body-${w.id}`);
+            if (dispEl) dispEl.insertAdjacentHTML('beforebegin', wbToolbarHtmlUpdated);
+          } else {
+            wbTbEl.outerHTML = wbToolbarHtmlUpdated;
+          }
+          bindWorkbenchCardToolbarEvents(existingCard, w);
+          existingCard.classList.toggle('is-grid-expanded', Boolean(w.maximized && AppState.dashboardViewMode === 'grid'));
+          syncWorkbenchGridClasses();
+
           if (!opts || !opts.skipVisual) {
             try {
               renderWidgetVisual(w);
@@ -12061,9 +12979,115 @@
           return;
         }
 
+        function buildWorkbenchCardToolbarHtml(widget) {
+          const wvX = widget.varX ? AppState.catalogItems.find(v => v.id === widget.varX) : null;
+          const isComunal = (!wvX || wvX.dim === 'comuna');
+          const isBar = widget.type === 'chart' && (widget.chartType === 'bar' || !widget.chartType);
+          const isLine = widget.type === 'chart' && widget.chartType === 'line';
+          const isScatter = widget.type === 'chart' && widget.chartType === 'scatter';
+          const isMap = widget.type === 'map';
+          const isTable = widget.type === 'table';
+          const isKpi = widget.type === 'kpi';
+          const isAvg = Boolean(widget.showAverage);
+          const isTrend = Boolean(widget.showTrend);
+          const sortDir = widget.sortRanking || 'none';
+          const isSorted = sortDir !== 'none';
+          const isNoCoy = Boolean(widget.excludeOutlierCoyhaique || AppState.excludeCoyhaique);
+          const syncMode = widget.syncMode || 'linked';
+          const isSynced = syncMode !== 'isolated';
+          return `
+            <div class="workbench-card-toolbar" id="wb-toolbar-${widget.id}">
+              <div class="wb-card-tool-group" role="group" aria-label="Tipo de gráfico">
+                <button type="button" class="wb-card-pill ${isBar ? 'active' : ''}" data-wb-type="bar" title="Gráfico de barras">Barras</button>
+                <button type="button" class="wb-card-pill ${isLine ? 'active' : ''}" data-wb-type="line" title="Gráfico de líneas">Líneas</button>
+                <button type="button" class="wb-card-pill ${isScatter ? 'active' : ''}" data-wb-type="scatter" title="Gráfico de dispersión">Dispersión</button>
+                <button type="button" class="wb-card-pill ${isMap ? 'active' : ''}" data-wb-type="map" title="Mapa territorial">Mapa</button>
+                <button type="button" class="wb-card-pill ${isTable ? 'active' : ''}" data-wb-type="table" title="Tabla de datos">Tabla</button>
+                <button type="button" class="wb-card-pill ${isKpi ? 'active' : ''}" data-wb-type="kpi" title="Indicador KPI">KPI</button>
+              </div>
+              <div class="wb-card-tool-group" role="group" aria-label="Analítica y orden">
+                <button type="button" class="wb-card-pill ${isAvg ? 'active' : ''}" data-wb-toggle="average" title="Línea media / 4 cuadrantes">Prom.</button>
+                <button type="button" class="wb-card-pill ${isTrend ? 'active' : ''}" data-wb-toggle="trend" title="Regresión lineal">Tend.</button>
+                <button type="button" class="wb-card-pill ${isSorted ? 'active' : ''}" data-wb-toggle="sort" title="Ordenar ranking">Orden${sortDir === 'desc' ? ' ↓' : (sortDir === 'asc' ? ' ↑' : '')}</button>
+                ${isComunal ? `<button type="button" class="wb-card-pill ${isNoCoy ? 'active' : ''}" data-wb-toggle="nocoy" title="Excluir Coyhaique de esta tarjeta">Sin Coy.</button>` : ''}
+                <button type="button" class="wb-card-pill ${isSynced ? 'active' : ''}" data-wb-toggle="sync" title="Sincronizar selección comunal">${isSynced ? 'Sync' : 'Aislada'}</button>
+                <button type="button" class="wb-card-pill" data-wb-move="-1" title="Mover tarjeta a la izquierda / arriba">←</button>
+                <button type="button" class="wb-card-pill" data-wb-move="1" title="Mover tarjeta a la derecha / abajo">→</button>
+              </div>
+            </div>
+          `;
+        }
+
+        function bindWorkbenchCardToolbarEvents(cardEl, widget) {
+          const bar = cardEl.querySelector(`#wb-toolbar-${widget.id}`);
+          if (!bar || bar._wbBound) return;
+          bar._wbBound = true;
+          bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+          bar.addEventListener('click', (e) => e.stopPropagation());
+
+          bar.querySelectorAll('[data-wb-type]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const t = btn.getAttribute('data-wb-type');
+              pushHistory(`cambiar visual a ${t}`);
+              if (t === 'bar' || t === 'line' || t === 'scatter') {
+                widget.type = 'chart';
+                widget.chartType = t;
+              } else {
+                widget.type = t;
+              }
+              selectActiveCard(widget.id);
+              renderWidgetCardDOM(widget);
+              autoSave();
+            });
+          });
+
+          bar.querySelectorAll('[data-wb-toggle]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const act = btn.getAttribute('data-wb-toggle');
+              if (act === 'average') {
+                pushHistory('alternar promedio');
+                widget.showAverage = !widget.showAverage;
+                renderWidgetCardDOM(widget);
+              } else if (act === 'trend') {
+                pushHistory('alternar tendencia');
+                widget.showTrend = !widget.showTrend;
+                renderWidgetCardDOM(widget);
+              } else if (act === 'sort') {
+                pushHistory('ordenar ranking');
+                const curSort = widget.sortRanking || 'none';
+                widget.sortRanking = curSort === 'none' ? 'desc' : (curSort === 'desc' ? 'asc' : 'none');
+                renderWidgetCardDOM(widget);
+              } else if (act === 'nocoy') {
+                pushHistory('alternar sin coyhaique');
+                widget.excludeOutlierCoyhaique = !widget.excludeOutlierCoyhaique;
+                renderWidgetCardDOM(widget);
+                renderFieldsWell();
+              } else if (act === 'sync') {
+                widget.syncMode = (widget.syncMode === 'isolated') ? 'global' : 'isolated';
+                renderWidgetCardDOM(widget, { skipVisual: true });
+              }
+              selectActiveCard(widget.id);
+              autoSave();
+            });
+          });
+
+          bar.querySelectorAll('[data-wb-move]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const delta = parseInt(btn.getAttribute('data-wb-move'), 10);
+              if (delta) moveWidgetInWorkbench(widget.id, delta);
+            });
+          });
+        }
+
+        const wbToolbarHtml = buildWorkbenchCardToolbarHtml(w);
+
         const stage = document.getElementById('canvasGridStage');
         const card = document.createElement('div');
         card.className = w.type === 'chart' ? 'studio-widget-card canvas-card chart-card' : 'studio-widget-card canvas-card';
+        if (w.maximized && AppState.dashboardViewMode === 'grid') card.classList.add('is-grid-expanded');
         card.id = `widget-card-${w.id}`;
         card.tabIndex = 0;
         card.setAttribute('role', 'group');
@@ -12120,6 +13144,7 @@
 
           ${sampleRobustnessHtml}
           ${mapLayerControlHtml}
+          ${wbToolbarHtml}
 
           <!-- Contenedor Visual Central de la Tarjeta (100% alto y ancho) -->
           <div class="widget-stage-display card-body" id="display-body-${w.id}">
@@ -12142,6 +13167,8 @@
         bindCardFooterActions(card, w);
         bindTimeWindowEvents(card, w);
         bindMapLayerControlEvents(card, w);
+        bindWorkbenchCardToolbarEvents(card, w);
+        syncWorkbenchGridClasses();
         if (!opts || !opts.skipVisual) {
           try {
             renderWidgetVisual(w);
@@ -12741,6 +13768,7 @@
           showFloatingToolbarForCard(widgetId);
         }
         renderWindowTabs();
+        renderFieldsWell();
       }
 
       function deselectActiveCard() {
@@ -12751,6 +13779,7 @@
         if (tb) tb.classList.remove('active');
         closeSmartPopover();
         renderWindowTabs();
+        renderFieldsWell();
       }
 
       function toggleMinimizeWidget(widgetId) {
@@ -12772,7 +13801,9 @@
           if (w.instance && typeof w.instance.invalidateSize === 'function') setTimeout(() => w.instance.invalidateSize(), 50);
         }
 
+        syncWorkbenchGridClasses();
         renderWindowTabs();
+        renderFieldsWell();
         updateConnections();
         updateStatus();
         autoSave();
@@ -12786,25 +13817,30 @@
         const cardEl = document.getElementById(`widget-card-${widgetId}`);
         if (!cardEl) return;
 
-        if (w.maximized) {
-          w.prevBounds = { x: w.x, y: w.y, w: w.w, h: w.h };
-          const center = getCanvasCenterWorld();
-          w.w = Math.max(460, Math.min(920, window.innerWidth - 360));
-          w.h = Math.max(380, Math.min(620, window.innerHeight - 170));
-          w.x = Math.round(center.x - w.w / 2);
-          w.y = Math.max(92, Math.round(center.y - w.h / 2));
-        } else if (w.prevBounds) {
-          w.x = w.prevBounds.x;
-          w.y = Math.max(92, w.prevBounds.y);
-          w.w = w.prevBounds.w;
-          w.h = w.prevBounds.h;
-        }
+        if (AppState.dashboardViewMode === 'grid') {
+          cardEl.classList.toggle('is-grid-expanded', !!w.maximized);
+          syncWorkbenchGridClasses();
+        } else {
+          if (w.maximized) {
+            w.prevBounds = { x: w.x, y: w.y, w: w.w, h: w.h };
+            const center = getCanvasCenterWorld();
+            w.w = Math.max(460, Math.min(920, window.innerWidth - 360));
+            w.h = Math.max(380, Math.min(620, window.innerHeight - 170));
+            w.x = Math.round(center.x - w.w / 2);
+            w.y = Math.max(92, Math.round(center.y - w.h / 2));
+          } else if (w.prevBounds) {
+            w.x = w.prevBounds.x;
+            w.y = Math.max(92, w.prevBounds.y);
+            w.w = w.prevBounds.w;
+            w.h = w.prevBounds.h;
+          }
 
-        cardEl.style.left = `${w.x}px`;
-        cardEl.style.top = `${w.y}px`;
-        cardEl.style.width = `${w.w}px`;
-        cardEl.style.height = `${w.h}px`;
-        cardEl.style.minHeight = `${w.h}px`;
+          cardEl.style.left = `${w.x}px`;
+          cardEl.style.top = `${w.y}px`;
+          cardEl.style.width = `${w.w}px`;
+          cardEl.style.height = `${w.h}px`;
+          cardEl.style.minHeight = `${w.h}px`;
+        }
 
         const mapExpBtn = cardEl.querySelector(`#map-expand-btn-${widgetId}`);
         if (mapExpBtn) {
@@ -12820,7 +13856,7 @@
           setTimeout(() => {
             w.instance.invalidateSize();
             if (w.instance.scrollWheelZoom) {
-              if (w.maximized) w.instance.scrollWheelZoom.enable();
+              if (AppState.dashboardViewMode === 'grid' || w.maximized) w.instance.scrollWheelZoom.enable();
               else w.instance.scrollWheelZoom.disable();
             }
           }, 120);
@@ -12903,6 +13939,7 @@
           title: w.title,
           varX: w.varX,
           varY: w.varY,
+          varZ: w.varZ || null,
           color: w.color,
           showAverage: w.showAverage,
           showTrend: w.showTrend,
@@ -12955,6 +13992,7 @@
           cur.connections = [...AppState.connections];
           cur.reflectionCards = [...AppState.reflectionCards];
           cur.transform = { ...AppState.transform };
+          cur.workbenchLayout = AppState.workbenchLayout || 'bento-3';
           cur.nextWidgetId = AppState.nextWidgetId;
           cur.nextReflectionId = AppState.nextReflectionId;
         }
@@ -12984,6 +14022,7 @@
         AppState.activeWidgetId = null;
         AppState.selectedEntity = null;
 
+        setWorkbenchLayout(target.workbenchLayout || 'bento-3', { skipSave: true });
         applyCanvasTransform();
 
         // 4. Instanciar widgets y reflection cards de la nueva mesa
@@ -13005,7 +14044,10 @@
         syncHeroVisibility();
 
         deselectActiveCard();
+        syncWorkbenchGridClasses();
         renderWindowTabs();
+        renderFieldsWell();
+        syncCrossHighlightChip();
         updateConnections();
         updateStatus();
         renderSubDashboards();
@@ -13051,7 +14093,10 @@
         pop.className = 'subdash-template-popover';
         pop.style.position = 'fixed';
         pop.style.left = `${Math.min(evt.clientX, window.innerWidth - 300)}px`;
-        pop.style.top = `${Math.min(evt.clientY + 10, window.innerHeight - 260)}px`;
+        const openUpward = evt.clientY > (window.innerHeight - 280);
+        pop.style.top = openUpward
+          ? `${Math.max(64, evt.clientY - 270)}px`
+          : `${Math.min(evt.clientY + 10, window.innerHeight - 260)}px`;
         pop.style.zIndex = '300';
         pop.style.background = '#fcf9f8';
         pop.style.border = '1px solid rgba(0, 53, 127, 0.25)';
@@ -13122,6 +14167,7 @@
           connections: [],
           reflectionCards: [],
           transform: { x: 0, y: 0, scale: 1 },
+          workbenchLayout: 'bento-3',
           nextWidgetId: 1,
           nextReflectionId: 1
         });
@@ -13206,7 +14252,15 @@
               bringWidgetToFront(wId);
             }
 
-            // Centrar suavemente la vista en la ventana
+            if (AppState.dashboardViewMode === 'grid') {
+              const cardEl = document.getElementById(`widget-card-${wId}`);
+              if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+              return;
+            }
+
+            // Centrar suavemente la vista en la ventana (solo en Lienzo 2D libre)
             const viewport = document.getElementById('panelLienzo');
             const vRect = viewport.getBoundingClientRect();
             AppState.transform.x = vRect.width / 2 - (w.x + w.w / 2) * AppState.transform.scale;
@@ -13230,6 +14284,18 @@
         const visible = AppState.widgets.filter(w => !w.minimized);
         if (!visible.length) return;
         pushHistory('ordenar ventanas');
+
+        if (AppState.dashboardViewMode === 'grid') {
+          visible.forEach(w => {
+            w.maximized = false;
+            const cardEl = document.getElementById(`widget-card-${w.id}`);
+            if (cardEl) cardEl.classList.remove('is-grid-expanded');
+          });
+          setWorkbenchLayout('grid-2x2');
+          renderWindowTabs();
+          updateStatus();
+          return;
+        }
 
         visible.forEach((w, idx) => {
           const col = idx % 2;
@@ -13661,6 +14727,12 @@
         AppState.activeWidgetId = widgetId;
 
         if (!AppState.toolbarHiddenByCard) AppState.toolbarHiddenByCard = {};
+        if (AppState.dashboardViewMode === 'grid' && !opts.forceShow) {
+          tb.classList.remove('active');
+          const formatBtn = document.getElementById(`btnFormatCard-${widgetId}`);
+          if (formatBtn) formatBtn.classList.remove('active');
+          return;
+        }
         if (opts.forceShow) {
           AppState.toolbarHiddenByCard[widgetId] = false;
         } else if (AppState.toolbarHiddenByCard[widgetId]) {
@@ -14501,6 +15573,7 @@
         if (!footer) return;
         const vX = w.varX ? AppState.catalogItems.find(v => v.id === w.varX) : null;
         const vY = w.varY ? AppState.catalogItems.find(v => v.id === w.varY) : null;
+        const vZ = w.varZ ? AppState.catalogItems.find(v => v.id === w.varZ) : null;
         const hasCustom = !!(w.customChartSpec && Array.isArray(w.customChartSpec.datasets) && w.customChartSpec.datasets.length > 0);
         const panelEl = document.getElementById(`synthesis-panel-${w.id}`);
         const isOpen = !!(panelEl && panelEl.style.display !== 'none');
@@ -14630,6 +15703,7 @@
           explainCardWithCuratedDiscovery(w);
         }
         renderWindowTabs();
+        renderFieldsWell();
         updateStatus();
         autoSave();
       }
@@ -14675,6 +15749,7 @@
           explainCardWithCuratedDiscovery(w);
         }
         renderWindowTabs();
+        renderFieldsWell();
         updateStatus();
         autoSave();
       }
@@ -15875,24 +16950,68 @@
           }
         }
 
+        // 2.5 Dimension Z opcional (Tamano de burbuja / tercera variable)
+        if (w.varZ && Array.isArray(AppState.catalogItems)) {
+          const vZ = AppState.catalogItems.find(v => v.id === w.varZ);
+          if (vZ) {
+            const zDim = vZ.dim || 'comuna';
+            if (zDim === res.dim || (zDim === 'comuna' && res.dim === 'comuna')) {
+              let zVals = null;
+              if (zDim === 'comuna') {
+                const fullZ = resolveCommunalVector(vZ);
+                zVals = res.labels.map(lbl => {
+                  const idxC = COMUNAS_ORDER.findIndex(c => normStr(c) === normStr(lbl));
+                  return idxC !== -1 ? (Number(fullZ[idxC]) || 0) : 0;
+                });
+              } else if (Array.isArray(vZ.data)) {
+                const zLabels = vZ.labels || vZ.chartSpec?.labels || [];
+                zVals = res.labels.map(lbl => {
+                  const idxZ = zLabels.findIndex(lz => normStr(lz) === normStr(lbl));
+                  return idxZ !== -1 ? (Number(vZ.data[idxZ]) || 0) : 0;
+                });
+              } else if (vZ.chartSpec && Array.isArray(vZ.chartSpec.labels)) {
+                const zLabels = vZ.chartSpec.labels;
+                const zRaw = vZ.chartSpec.datasets?.[0]?.data || [];
+                zVals = res.labels.map(lbl => {
+                  const idxZ = zLabels.indexOf(lbl);
+                  return idxZ !== -1 ? (Number(zRaw[idxZ]) || 0) : 0;
+                });
+              }
+              if (Array.isArray(zVals)) {
+                res.dataZ = zVals;
+                res.nameZ = vZ.shortName || vZ.name;
+                res.unitZ = vZ.unit || '';
+              }
+            }
+          }
+        }
+
         // 3. Ordenamiento / Ranking (↓↑)
         const sortRanking = w.sortRanking || 'none';
         if (sortRanking === 'desc' || sortRanking === 'asc') {
+          const hasZ = Array.isArray(res.dataZ) && res.dataZ.length === res.labels.length;
           if (res.mode === 'univariate') {
-            const items = res.labels.map((l, i) => ({ label: l, val: res.data[i] !== undefined ? res.data[i] : 0 }));
+            const items = res.labels.map((l, i) => ({
+              label: l,
+              val: res.data[i] !== undefined ? res.data[i] : 0,
+              z: hasZ ? (res.dataZ[i] !== undefined ? res.dataZ[i] : 0) : null
+            }));
             items.sort((a, b) => sortRanking === 'desc' ? (b.val - a.val) : (a.val - b.val));
             res.labels = items.map(it => it.label);
             res.data = items.map(it => it.val);
+            if (hasZ) res.dataZ = items.map(it => it.z);
           } else {
             const items = res.labels.map((l, i) => ({
               label: l,
               x: res.dataX[i] !== undefined ? res.dataX[i] : 0,
-              y: res.dataY[i] !== undefined ? res.dataY[i] : 0
+              y: res.dataY[i] !== undefined ? res.dataY[i] : 0,
+              z: hasZ ? (res.dataZ[i] !== undefined ? res.dataZ[i] : 0) : null
             }));
             items.sort((a, b) => sortRanking === 'desc' ? (b.y - a.y || b.x - a.x) : (a.y - b.y || a.x - b.x));
             res.labels = items.map(it => it.label);
             res.dataX = items.map(it => it.x);
             res.dataY = items.map(it => it.y);
+            if (hasZ) res.dataZ = items.map(it => it.z);
           }
         }
 
@@ -16253,21 +17372,39 @@
               });
             }
 
+            const hasZPoints = Array.isArray(payload.dataZ) && payload.dataZ.length === points.length;
+            if (hasZPoints) {
+              points.forEach((p, idx) => { p.z = Number(payload.dataZ[idx]) || 0; });
+            }
+
             const bgColors = points.map(p => {
               if (!selEntity) return primaryColor;
               return normStr(p.entity) === normStr(selEntity) ? primaryColor : 'rgba(0, 53, 127, 0.2)';
             });
 
-            const radii = points.map(p => (!selEntity || normStr(p.entity) === normStr(selEntity)) ? 7 : 4);
+            let radii;
+            if (hasZPoints) {
+              const zVals = points.map(p => p.z);
+              const zMin = Math.min(...zVals);
+              const zMax = Math.max(...zVals);
+              const zSpan = (zMax - zMin) || 1;
+              radii = points.map(p => {
+                const baseR = 6 + ((p.z - zMin) / zSpan) * 16;
+                if (!selEntity || normStr(p.entity) === normStr(selEntity)) return Math.round(baseR);
+                return Math.max(4, Math.round(baseR * 0.65));
+              });
+            } else {
+              radii = points.map(p => (!selEntity || normStr(p.entity) === normStr(selEntity)) ? 7 : 4);
+            }
 
             const datasets = [{
-              label: `${nameY} vs ${nameX}`,
+              label: hasZPoints ? `${nameY} vs ${nameX} (Z: ${payload.nameZ})` : `${nameY} vs ${nameX}`,
               data: points,
               backgroundColor: bgColors,
               borderColor: primaryColor,
               borderWidth: 1.5,
               pointRadius: radii,
-              pointHoverRadius: 9
+              pointHoverRadius: hasZPoints ? radii.map(r => r + 3) : 9
             }];
 
             let trendBadgeText = '';
@@ -16345,7 +17482,12 @@
                     cornerRadius: 4,
                     callbacks: {
                       title: (items) => items[0]?.raw?.entity || '',
-                      label: (item) => `${nameX}: ${item.raw.x.toLocaleString('es-CL')} ${unitX} | ${nameY}: ${item.raw.y.toLocaleString('es-CL')} ${unitY}`,
+                      label: (item) => {
+                        const base = `${nameX}: ${item.raw.x.toLocaleString('es-CL')} ${unitX} | ${nameY}: ${item.raw.y.toLocaleString('es-CL')} ${unitY}`;
+                        return (hasZPoints && item.raw?.z !== undefined)
+                          ? `${base} | Z (${payload.nameZ}): ${Number(item.raw.z).toLocaleString('es-CL')} ${payload.unitZ}`
+                          : base;
+                      },
                       afterLabel: (item) => getComunaTooltipContext(item.raw?.entity)
                     }
                   }
@@ -16691,7 +17833,14 @@
                     cornerRadius: 4,
                     callbacks: {
                       label: (item) => `${item.dataset.label || 'Valor'}: ${item.raw.toLocaleString('es-CL')}`,
-                      afterLabel: (item) => getComunaTooltipContext(item.label)
+                      afterLabel: (item) => {
+                        const ctxStr = getComunaTooltipContext(item.label);
+                        if (Array.isArray(payload.dataZ) && payload.dataZ[item.dataIndex] !== undefined) {
+                          const zLine = `Z (${payload.nameZ}): ${Number(payload.dataZ[item.dataIndex]).toLocaleString('es-CL')} ${payload.unitZ}`;
+                          return ctxStr ? `${zLine}\n${ctxStr}` : zLine;
+                        }
+                        return ctxStr;
+                      }
                     }
                   }
                 },
@@ -17139,7 +18288,14 @@
                     cornerRadius: 4,
                     callbacks: {
                       label: (item) => `${item.dataset.label || 'Valor'}: ${item.raw.toLocaleString('es-CL')}`,
-                      afterLabel: (item) => getComunaTooltipContext(item.label)
+                      afterLabel: (item) => {
+                        const ctxStr = getComunaTooltipContext(item.label);
+                        if (Array.isArray(payload.dataZ) && payload.dataZ[item.dataIndex] !== undefined) {
+                          const zLine = `Z (${payload.nameZ}): ${Number(payload.dataZ[item.dataIndex]).toLocaleString('es-CL')} ${payload.unitZ}`;
+                          return ctxStr ? `${zLine}\n${ctxStr}` : zLine;
+                        }
+                        return ctxStr;
+                      }
                     }
                   }
                 },
@@ -17309,10 +18465,12 @@
           // Resolver vector comunal para Coropleta de Fondo (Nivel 1 - Variable X)
           const vXItem = w.varX ? AppState.catalogItems.find(v => v.id === w.varX) : null;
           const vYItem = w.varY ? AppState.catalogItems.find(v => v.id === w.varY) : null;
+          const vZItem = w.varZ ? AppState.catalogItems.find(v => v.id === w.varZ) : null;
           let choroLabel = 'Indicador Comunal';
           let choroUnit = '';
           const valuesMapX = {};
           const valuesMapY = {};
+          const valuesMapZ = {};
 
           if (vXItem && vXItem.dim === 'comuna' && Array.isArray(vXItem.data)) {
             choroLabel = vXItem.shortName || vXItem.name;
@@ -17336,6 +18494,10 @@
           if (vYItem && vYItem.dim === 'comuna' && Array.isArray(vYItem.data)) {
             const lblsY = vYItem.labels || COMUNAS_ORDER;
             lblsY.forEach((l, idx) => { valuesMapY[normStr(l)] = Number(vYItem.data[idx]) || 0; });
+          }
+          if (vZItem && vZItem.dim === 'comuna') {
+            const zVec = resolveCommunalVector(vZItem);
+            COMUNAS_ORDER.forEach((l, idx) => { valuesMapZ[normStr(l)] = Number(zVec[idx]) || 0; });
           }
 
           const getComunaVal = (mapObj, cName) => {
@@ -17402,9 +18564,13 @@
                 }
                 const valX = getComunaVal(valuesMapX, cName);
                 const valY = getComunaVal(valuesMapY, cName);
+                const valZ = getComunaVal(valuesMapZ, cName);
                 const nCount = comunaNodeCountMap[normStr(cName)] || 0;
                 const yRowHtml = (vYItem && vYItem.dim === 'comuna')
                   ? `<br><span style="font-size: 0.70rem; color: #4a4745;">[Y] ${vYItem.shortName || vYItem.name}:</span> <strong style="font-family: var(--font-mono);">${valY.toLocaleString('es-CL')} ${vYItem.unit || ''}</strong>`
+                  : '';
+                const zRowHtml = (vZItem && vZItem.dim === 'comuna')
+                  ? `<br><span style="font-size: 0.70rem; color: #4a4745;">[Z] ${vZItem.shortName || vZItem.name}:</span> <strong style="font-family: var(--font-mono);">${valZ.toLocaleString('es-CL')} ${vZItem.unit || ''}</strong>`
                   : '';
                 layer.on('click', () => toggleCrossHighlight(cName, w.id, { keepSourceMap: true }));
                 layer.bindPopup(`
@@ -17414,6 +18580,7 @@
                     <span style="font-size: 0.70rem; color: #4a4745;">[X] ${choroLabel}:</span>
                     <strong style="font-family: var(--font-mono); font-size: 0.84rem;">${valX.toLocaleString('es-CL')} ${choroUnit}</strong>
                     ${yRowHtml}
+                    ${zRowHtml}
                     <div style="margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(0,0,0,0.08); font-family: var(--font-mono); font-size: 0.66rem; color: #0059c5;">
                       Nodos en comuna (${(SPATIAL_LAYERS_META[activeLayerKey] || {}).label || activeLayerKey}): <strong>${nCount}</strong>
                     </div>
@@ -17804,12 +18971,14 @@
           const labels = payload.labels || COMUNAS_ORDER;
           const dataX = payload.mode === 'univariate' ? payload.data : payload.dataX;
           const dataY = payload.mode === 'bivariate' ? payload.dataY : null;
+          const dataZ = Array.isArray(payload.dataZ) ? payload.dataZ : null;
 
           // Construir array de items
           let items = labels.map((l, i) => ({
             entity: l,
             valX: dataX[i] !== undefined ? dataX[i] : 0,
-            valY: dataY ? (dataY[i] !== undefined ? dataY[i] : 0) : null
+            valY: dataY ? (dataY[i] !== undefined ? dataY[i] : 0) : null,
+            valZ: dataZ ? (dataZ[i] !== undefined ? dataZ[i] : 0) : null
           }));
 
           // Filtrar si hay búsqueda activa
@@ -17818,7 +18987,8 @@
             items = items.filter(it =>
               normStr(it.entity).includes(normStr(filterTerm)) ||
               String(it.valX).includes(filterTerm) ||
-              (it.valY !== null && String(it.valY).includes(filterTerm))
+              (it.valY !== null && String(it.valY).includes(filterTerm)) ||
+              (it.valZ !== null && String(it.valZ).includes(filterTerm))
             );
           }
 
@@ -17833,6 +19003,8 @@
               res = a.valX - b.valX;
             } else if (sortCol === 'y' && a.valY !== null && b.valY !== null) {
               res = a.valY - b.valY;
+            } else if (sortCol === 'z' && a.valZ !== null && b.valZ !== null) {
+              res = a.valZ - b.valZ;
             }
             return sortDir === 'asc' ? res : -res;
           });
@@ -17844,16 +19016,20 @@
 
           const maxValX = Math.max(...items.map(it => Math.abs(it.valX || 0)), 1);
           const maxValY = dataY ? Math.max(...items.map(it => Math.abs(it.valY || 0)), 1) : 1;
+          const maxValZ = dataZ ? Math.max(...items.map(it => Math.abs(it.valZ || 0)), 1) : 1;
 
           const rows = items.map(it => {
             const isHl = selEntity && normStr(selEntity) === normStr(it.entity);
+            const isDim = selEntity && !isHl;
             const pctX = Math.min(100, Math.round((Math.abs(it.valX || 0) / maxValX) * 100));
             const pctY = Math.min(100, Math.round((Math.abs(it.valY || 0) / maxValY) * 100));
+            const pctZ = Math.min(100, Math.round((Math.abs(it.valZ || 0) / maxValZ) * 100));
             return `
-              <tr class="${isHl ? 'is-highlighted' : ''}" data-entity="${it.entity}" style="cursor: pointer;">
+              <tr class="${isHl ? 'is-highlighted' : (isDim ? 'is-dimmed' : '')}" data-entity="${it.entity}" style="cursor: pointer;">
                 <td><strong>${it.entity}</strong></td>
                 <td style="font-family: var(--font-mono); background: linear-gradient(90deg, rgba(0, 53, 127, 0.10) ${pctX}%, transparent ${pctX}%);">${(it.valX || 0).toLocaleString('es-CL')} ${payload.unit || payload.unitX}</td>
                 ${it.valY !== null ? `<td style="font-family: var(--font-mono); background: linear-gradient(90deg, rgba(0, 53, 127, 0.10) ${pctY}%, transparent ${pctY}%);">${(it.valY || 0).toLocaleString('es-CL')} ${payload.unitY}</td>` : ''}
+                ${it.valZ !== null ? `<td style="font-family: var(--font-mono); background: linear-gradient(90deg, rgba(15, 118, 110, 0.10) ${pctZ}%, transparent ${pctZ}%);">${(it.valZ || 0).toLocaleString('es-CL')} ${payload.unitZ || ''}</td>` : ''}
               </tr>
             `;
           }).join('');
@@ -17871,6 +19047,7 @@
                       <th class="sortable" data-sort="entity">Entidad ${sortArrow('entity')}</th>
                       <th class="sortable" data-sort="x">${payload.label || payload.nameX} ${sortArrow('x')}</th>
                       ${dataY ? `<th class="sortable" data-sort="y">${payload.nameY} ${sortArrow('y')}</th>` : ''}
+                      ${dataZ ? `<th class="sortable" data-sort="z">${payload.nameZ} ${sortArrow('z')}</th>` : ''}
                     </tr>
                   </thead>
                   <tbody>${rows}</tbody>
@@ -18083,24 +19260,27 @@
       function toggleCrossHighlight(entity, sourceWidgetId, opts = {}) {
         const sourceWidget = sourceWidgetId ? AppState.widgets.find(w => w.id === sourceWidgetId) : null;
         const mode = sourceWidget ? (sourceWidget.syncMode || 'linked') : 'global';
+        const isWorkbenchGrid = AppState.dashboardViewMode === 'grid';
 
         let targetWidgets = [];
 
-        if (!sourceWidget || mode === 'global') {
-          const newEntity = (AppState.selectedEntity === entity) ? null : entity;
+        if (!sourceWidget || mode === 'global' || (isWorkbenchGrid && mode !== 'isolated')) {
+          const newEntity = (entity && AppState.selectedEntity && normStr(AppState.selectedEntity) === normStr(entity))
+            ? null
+            : (entity || null);
           AppState.selectedEntity = newEntity;
-          targetWidgets = AppState.widgets.filter(w => (w.syncMode === 'global' || !w.syncMode || w.syncMode === 'linked'));
+          targetWidgets = AppState.widgets.filter(w => w.syncMode !== 'isolated');
           targetWidgets.forEach(w => {
             w.highlightEntity = newEntity;
           });
         } else if (mode === 'isolated') {
           const currentHl = sourceWidget.highlightEntity;
-          sourceWidget.highlightEntity = (currentHl === entity) ? null : entity;
+          sourceWidget.highlightEntity = (currentHl && entity && normStr(currentHl) === normStr(entity)) ? null : (entity || null);
           targetWidgets = [sourceWidget];
         } else if (mode === 'linked') {
           const compIds = getConnectedComponent(sourceWidget.id);
           const currentHl = sourceWidget.highlightEntity || AppState.selectedEntity;
-          const newEntity = (currentHl === entity) ? null : entity;
+          const newEntity = (currentHl && entity && normStr(currentHl) === normStr(entity)) ? null : (entity || null);
 
           targetWidgets = AppState.widgets.filter(w => compIds.includes(w.id));
           targetWidgets.forEach(w => {
@@ -18114,10 +19294,8 @@
 
         targetWidgets.forEach(w => {
           if (w.minimized) return;
-          if (opts.keepSourceMap && w.id === sourceWidgetId && w.type === 'map') {
-            if (typeof w._updateMapHighlight === 'function') {
-              w._updateMapHighlight(w.highlightEntity);
-            }
+          if (w.type === 'map' && typeof w._updateMapHighlight === 'function') {
+            w._updateMapHighlight(w.highlightEntity);
           } else {
             renderWidgetVisual(w);
           }
@@ -18127,6 +19305,7 @@
           }
         });
 
+        syncCrossHighlightChip();
         updateConnections();
         updateOracle();
       }
@@ -18157,7 +19336,9 @@
 
           if (AppState.activeWidgetId === widgetId) deselectActiveCard();
 
+          syncWorkbenchGridClasses();
           renderWindowTabs();
+          renderFieldsWell();
           updateStatus();
           syncHeroVisibility();
           autoSave();
@@ -18276,6 +19457,7 @@
         const payload = getWidgetDataPayload(w);
         const vX = w.varX ? AppState.catalogItems.find(v => v.id === w.varX) : null;
         const vY = w.varY ? AppState.catalogItems.find(v => v.id === w.varY) : null;
+        const vZ = w.varZ ? AppState.catalogItems.find(v => v.id === w.varZ) : null;
         const sliceTxt = document.querySelector(`#selectTerritorialSlicer option[value="${AppState.territorialFilter || 'all'}"]`)?.textContent || 'Región de Aysén';
         const filterChips = [
           sliceTxt,
@@ -19245,6 +20427,11 @@
         }
 
         syncHeroVisibility();
+        syncWorkbenchGridClasses();
+        if (createdWidgets.length > 0) {
+          selectActiveCard(createdWidgets[0].id);
+        }
+        renderFieldsWell();
         renderWindowTabs();
         updateConnections();
         updateStatus();
@@ -19252,6 +20439,7 @@
 
         setTimeout(() => {
           fitAndCenterCanvas();
+          syncWorkbenchGridClasses();
           renderWindowTabs();
           updateStatus();
         }, 120);
@@ -19634,6 +20822,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         if (stage) stage.innerHTML = '';
         syncHeroVisibility();
 
+        AppState.selectedEntity = null;
         AppState.territorialFilter = 'all';
         AppState._userSelectedTerritorialFilter = false;
         AppState.excludeCoyhaique = false;
@@ -19643,7 +20832,10 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         if (btnExclude) btnExclude.classList.remove('active');
 
         deselectActiveCard();
+        syncWorkbenchGridClasses();
+        syncCrossHighlightChip();
         renderWindowTabs();
+        renderFieldsWell();
         updateConnections();
         updateStatus();
         autoSave();
@@ -19863,6 +21055,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         const cardsSpec = (AppState.widgets || []).map(w => ({
           x: w.varX || null,
           y: w.varY || null,
+          z: w.varZ || undefined,
           t: w.type || 'chart',
           c: w.chartType || 'bar',
           n: w.scaleMode || 'raw',
@@ -19892,6 +21085,11 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         }
         if (AppState.dashboardViewMode === 'grid') {
           params.set('grid', '1');
+          if (AppState.workbenchLayout && AppState.workbenchLayout !== 'bento-3') {
+            params.set('layout', AppState.workbenchLayout);
+          }
+        } else {
+          params.set('mode', 'canvas');
         }
         const base = `${window.location.origin}${window.location.pathname}`;
         const qs = params.toString();
@@ -19972,6 +21170,15 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         const titleParam = params.get('title');
         const summaryParam = params.get('summary');
         const gridParam = params.get('grid');
+        const layoutParam = params.get('layout');
+        const modeParamPre = params.get('mode');
+
+        if (gridParam === '0' || modeParamPre === 'canvas') {
+          toggleDashboardViewMode('canvas', { skipSave: true });
+        } else {
+          toggleDashboardViewMode('grid', { skipSave: true });
+          if (layoutParam) setWorkbenchLayout(layoutParam, { skipSave: true });
+        }
 
         if (cardsParam) {
           try {
@@ -19996,6 +21203,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
                 createWidget(c.t || 'chart', {
                   varX: c.x || null,
                   varY: c.y || null,
+                  varZ: c.z || null,
                   chartType: c.c || 'bar',
                   scaleMode: c.n || 'raw',
                   excludeOutlierCoyhaique: Boolean(c.nc || AppState.excludeCoyhaique),
@@ -20027,12 +21235,16 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
                   h: 390
                 });
               }
-              if (gridParam === '1') {
-                toggleDashboardViewMode('grid');
-              } else {
+              if (gridParam === '0' || modeParamPre === 'canvas') {
+                toggleDashboardViewMode('canvas');
                 setTimeout(fitAndCenterCanvas, 120);
+              } else {
+                toggleDashboardViewMode('grid');
+                if (layoutParam) setWorkbenchLayout(layoutParam);
               }
               syncHeroVisibility();
+              syncWorkbenchGridClasses();
+              renderFieldsWell();
               renderWindowTabs();
               updateStatus();
               updateConnections();
@@ -20560,6 +21772,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
         const dup = createWidget(w.type, {
           varX: w.varX,
           varY: w.varY,
+          varZ: w.varZ || null,
           chartType: w.chartType,
           color: w.color,
           showAverage: w.showAverage,
@@ -20594,6 +21807,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
             cur.connections = AppState.connections;
             cur.reflectionCards = AppState.reflectionCards;
             cur.transform = AppState.transform;
+            cur.workbenchLayout = AppState.workbenchLayout || 'bento-3';
             cur.nextWidgetId = AppState.nextWidgetId;
             cur.nextReflectionId = AppState.nextReflectionId;
           }
@@ -20602,6 +21816,8 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
             subDashboards: AppState.subDashboards,
             activeSubDashboardId: AppState.activeSubDashboardId,
             nextSubDashboardId: AppState.nextSubDashboardId,
+            dashboardViewMode: AppState.dashboardViewMode || 'grid',
+            workbenchLayout: AppState.workbenchLayout || 'bento-3',
             widgets: cur ? cur.widgets : [],
             connections: AppState.connections,
             reflectionCards: AppState.reflectionCards,
@@ -20657,7 +21873,14 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
               if (data.notes && document.getElementById('txtAnalystNotes')) {
                 document.getElementById('txtAnalystNotes').value = data.notes;
               }
+              const restoredMode = data.dashboardViewMode === 'canvas' ? 'canvas' : 'grid';
+              const restoredLayout = activeSub.workbenchLayout || data.workbenchLayout || 'bento-3';
+              toggleDashboardViewMode(restoredMode, { skipSave: true });
+              setWorkbenchLayout(restoredLayout, { skipSave: true });
               syncHeroVisibility();
+              syncWorkbenchGridClasses();
+              renderFieldsWell();
+              syncCrossHighlightChip();
               renderWindowTabs();
               updateStatus();
               updateConnections();
@@ -20691,7 +21914,14 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
               if (data.notes && document.getElementById('txtAnalystNotes')) {
                 document.getElementById('txtAnalystNotes').value = data.notes;
               }
+              const restoredMode = data.dashboardViewMode === 'canvas' ? 'canvas' : 'grid';
+              const restoredLayout = data.workbenchLayout || 'bento-3';
+              toggleDashboardViewMode(restoredMode, { skipSave: true });
+              setWorkbenchLayout(restoredLayout, { skipSave: true });
               syncHeroVisibility();
+              syncWorkbenchGridClasses();
+              renderFieldsWell();
+              syncCrossHighlightChip();
               renderWindowTabs();
               updateStatus();
               updateConnections();
@@ -20712,6 +21942,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
           cur.connections = AppState.connections;
           cur.reflectionCards = AppState.reflectionCards;
           cur.transform = AppState.transform;
+          cur.workbenchLayout = AppState.workbenchLayout || 'bento-3';
         }
 
         const safeSubDashboards = AppState.subDashboards.map(sd => ({
@@ -20728,6 +21959,8 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
           subDashboards: safeSubDashboards,
           activeSubDashboardId: AppState.activeSubDashboardId,
           nextSubDashboardId: AppState.nextSubDashboardId,
+          dashboardViewMode: AppState.dashboardViewMode || 'grid',
+          workbenchLayout: AppState.workbenchLayout || 'bento-3',
           widgets: serializedWidgets,
           connections: AppState.connections,
           reflectionCards: AppState.reflectionCards,
@@ -20812,6 +22045,14 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
             if (data.notes && document.getElementById('txtAnalystNotes')) {
               document.getElementById('txtAnalystNotes').value = data.notes;
             }
+            const importedMode = data.dashboardViewMode === 'canvas' ? 'canvas' : 'grid';
+            const activeImportedSub = AppState.subDashboards.find(s => s.id === AppState.activeSubDashboardId);
+            const importedLayout = (activeImportedSub && activeImportedSub.workbenchLayout) || data.workbenchLayout || 'bento-3';
+            toggleDashboardViewMode(importedMode, { skipSave: true });
+            setWorkbenchLayout(importedLayout, { skipSave: true });
+            syncWorkbenchGridClasses();
+            renderFieldsWell();
+            syncCrossHighlightChip();
             renderWindowTabs();
             updateStatus();
             updateConnections();
@@ -21241,6 +22482,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
                 }
               }
             });
+            syncCrossHighlightChip();
             updateConnections();
             autoSave();
           });
@@ -21278,6 +22520,7 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
               hideFloatingToolbar();
             } else {
               deselectActiveCard();
+              if (AppState.selectedEntity) toggleCrossHighlight(null, null);
             }
             closeSmartPopover();
             closeContextMenu();
