@@ -770,7 +770,16 @@ const ADR_SPECS = [
     decision:
       'Unificar cada magnitud bajo una clave tipada canónica en `window.AYSEN_HUBS_DATA` y bloquear mediante linter cualquier cifra heredada de versiones preliminares.',
     consequences:
-      'Paridad matemática del 100% entre `index.html`, `laboratorio.html`, `consultor.html` y la `wiki/` en Obsidian.'
+      'Paridad matemática del 100% entre `index.html`, `laboratorio.html`, `consultor.html` y la `wiki/` en Obsidian.',
+    extraSections: [
+      '',
+      '## Puente de Ingesta Asistida por Esquema (Firecrawl + Compuerta HITL Obsidian)',
+      '',
+      '- **Separación Build-Time / Runtime (`ADR-001`)**: En cumplimiento estricto de [[adr/adr_001_arquitectura_cero_costo_vanilla|ADR-001]], el frontend estático no realiza llamadas a Firecrawl ni expone credenciales en el navegador; el puente opera exclusivamente en sesiones de curaduría local (`.mcp.json` con `firecrawl-mcp-server`) y en la corrida mensual HITL (`scripts/run_monthly_update.py` + `.github/workflows/actualizacion_mensual.yml`).',
+      '- **Adaptador Zero-Dependency (`scripts/ingesta/firecrawl_bridge.py`)**: Implementado únicamente con biblioteca estándar Python (`urllib.request` hacia `POST https://api.firecrawl.dev/v2/scrape`) sin dependencias `pip` externas. Si `FIRECRAWL_API_KEY` no está definida, `is_firecrawl_configured()` devuelve `false` y los conectores operan exactamente igual en modo `curated_fallback` preservando el último dato válido (`Last-Known-Good`).',
+      '- **Rescate de Conectores `403` / `SPA` y Validadores Territoriales**: Cuando `sinca` (`HTTP 403`) o `ckan_cne` (`cne_combustibles` / `cne_energia`) fallan en su consulta directa y `FIRECRAWL_API_KEY` está configurada, el puente solicita extracción estructurada con JSON Schema (`FIRECRAWL_SCHEMAS_AYSEN`) y aplica validación física/territorial obligatoria (códigos INE `11101` a `11402`, bounding box de Aysén, `5.0 <= mp25 <= 250.0`, combustibles `800 <= clp <= 3500`, RMC `>= 16`, SIGTE `> 0`) antes de actualizar los snapshots en `data/raw/`.',
+      '- **Compuerta de Calidad y Trazabilidad HITL**: Todo dato rescatado (`transport: firecrawl_v2_json`) queda auditado en `data/systemic/auto_update_status.json` y `data/systemic/source_watch_report.md`, pasa por `validate_data_lake.py --all`, `verify_bundle_sync.cjs` y `obsidian_indicator_audit.cjs` ([[adr/adr_006_workflow_karpathy_llm_wiki_obsidian|ADR-006]]) antes de abrir el Pull Request mensual HITL (`data-ingest/corrida-YYYY-MM`), con documentación operativa en `docs/dev/FIRECRAWL_MCP_PLAYBOOK.md`.'
+    ].join('\n')
   },
   {
     id: 'adr_003_enrutador_hibrido_llm_first_omniroute',
@@ -1402,6 +1411,7 @@ function generateAdrPages(dataLake, canonicalLabels) {
       `- **Contexto del Problema**: ${aSpec.context}`,
       `- **Decisión Arquitectónica**: ${aSpec.decision}`,
       `- **Consecuencias y Verificación**: ${aSpec.consequences}`,
+      ...(aSpec.extraSections ? [aSpec.extraSections] : []),
       '',
       '## Indicadores Comunales Verificados',
       '',
@@ -1499,6 +1509,9 @@ function generateLogPage() {
     '## [2026-11-27] ingest | Sprint 13: Reingeniería Forense del Hub X (16 Centros / 124 Inv., 120 ANID + 59 CORFO, NCA 2026, SIES 2.924, SEREMI Ciencia Aysén) y Eval E23',
     '- Persistencia en disco (v2.0.0) de `wp_11_ctci_anid_corfo.py`, `10_ctci_innovacion.json` y CSVs con padrón comunal Censo 2024 (`101.148` suma / `100.745` regional), `16` nodos (`CTCI-NOD-01..16`, `[6,1,2,1,1,1,1,1,1,1]`) y `124` investigadores residentes (`[91,1,14,4,2,3,2,3,1,3]`), separando `179` CTCi (`$25.776,8M`) = `120` ANID (`$17.326,8M`: `68` locales `$11.850,5M` + `52` extrarregionales `$5.476,3M`) + `59` CORFO (`$8.450,0M`).',
     '- Integración de `hitos_anid_minciencia_2025_2026` (FIUT Etapa 2 UAysén `$10.484M`, CIEP PATSER `$2.750M` + Basal GORE `>$1.599M`, Compendio ANID 2025, COPAS Coastal 2026–2031 e INCAR²), `catastro_equipamiento_critico_nca_2026` (`6` FONDEQUIP, `9` equipos activos = `$1.683.057.705 CLP` en Coyhaique), matrícula SIES 2026 (`2.924`: INACAP `1.187`, UAysén `1.000`, CFT Estatal `737`), nómina real CIEP (`47`), 1er Banco Zoogenético INIA, nueva sede IFOP oct-2024, Reserva Elemental Melimoyu (`16.000 ha`), deslinde Bahía Exploradores (`11201`/`11402`), CDPR CORFO (`$2.534M` 2026), Plan Aysén Azul (`>$7.500M`), FIA, INAPI (`252` marcas `+63%`), SEREMI de Ciencia Aysén (oct-2025), semáforo muestral (`4,98`/`5,08`) y **Eval E23** en [[hubs/hub_10_ctci|Hub X]], [[nodos/nodo_35|Nodos #35]]–[[nodos/nodo_37|#37]] y [[conceptos/ecosistema_ctci_ciencia|Ecosistema CTCi]].',
+    '',
+    '## [2026-11-29] adr | Integración Quirúrgica de Firecrawl (firecrawl-mcp-server + firecrawl_bridge.py) en Capa de Ingesta Mensual HITL',
+    '- Configuración de `.mcp.json` (`firecrawl-mcp` con `${FIRECRAWL_API_KEY}`) y `docs/dev/FIRECRAWL_MCP_PLAYBOOK.md` para 6 familias de fuentes oficiales chilenas, junto al puente zero-dependency `scripts/ingesta/firecrawl_bridge.py` (`urllib.request` hacia `/v2/scrape`), rescate `403`/`SPA` en `sinca` y `ckan_cne`, telemetría de transporte en `scripts/run_monthly_update.py`, inyección opcional de secreto en `.github/workflows/actualizacion_mensual.yml` y registro metodológico en [[adr/adr_002_reconciliacion_38_fuentes_invariantes|ADR-002]] respetando [[adr/adr_001_arquitectura_cero_costo_vanilla|ADR-001]] y [[adr/adr_006_workflow_karpathy_llm_wiki_obsidian|ADR-006]].',
     ''
   ].join('\n');
 

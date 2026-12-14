@@ -44,6 +44,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+try:
+    import firecrawl_bridge
+except ImportError:
+    from scripts.ingesta import firecrawl_bridge
+
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -330,6 +335,7 @@ def fetch_usgs_earthquakes_aysen(root: Optional[Path] = None, write: bool = True
     res.ok, res.mode = True, MODE_LIVE
     res.http_status, res.elapsed_s = resp.status, round(resp.elapsed_s, 2)
     res.metrics = {k: info[k] for k in ("total_events", "max_magnitude", "max_magnitude_place", "max_magnitude_time_ms")}
+    res.metrics["transport"] = firecrawl_bridge.TRANSPORT_DIRECT
     res.data = data
     return res
 
@@ -435,7 +441,8 @@ def fetch_ckan_datos_gob(query: str, resource_id: Optional[str] = None, *,
         "resources": resources[:40], "aysen_rows": [],
         "aysen_filter": {"region": REGION_CODE, "comunas": sorted(COMUNAS_AYSEN)},
     }
-    res.metrics = {"packages_found": int(total), "resources": len(resources)}
+    res.metrics = {"packages_found": int(total), "resources": len(resources),
+                   "transport": firecrawl_bridge.TRANSPORT_DIRECT}
 
     if resource_id:
         ds_url = f"{base_url}/datastore_search?{urllib.parse.urlencode({'resource_id': resource_id, 'limit': 1000})}"
@@ -479,6 +486,53 @@ def fetch_ckan_topic(topic: Dict[str, Any], root: Optional[Path] = None, write: 
                   root=base, write=False)
     meta = fetch_ckan_datos_gob(topic["query"], None, **common)
     if not meta.ok:
+        if topic.get("key") in ("cne_combustibles", "cne_energia") and firecrawl_bridge.is_firecrawl_configured():
+            rescue = firecrawl_bridge.fetch_cne_via_firecrawl(topic["key"])
+            if rescue.ok and rescue.records:
+                portal_url = firecrawl_bridge.CNE_PORTAL_URLS.get(topic["key"], topic["base_url"])
+                snapshot: Dict[str, Any] = {
+                    "source": portal_url,
+                    "query": topic["query"],
+                    "fetched_at": meta.checked_at,
+                    "http_status": rescue.response.status if rescue.response else 200,
+                    "packages_found": 1,
+                    "resources": [{
+                        "package": topic["key"],
+                        "package_title": f"Rescate Firecrawl {topic['key']}",
+                        "organization": "CNE / Energia Abierta",
+                        "metadata_modified": meta.checked_at,
+                        "resource_id": None,
+                        "resource_name": topic["key"],
+                        "format": "JSON",
+                        "url": portal_url,
+                        "datastore_active": False,
+                    }],
+                    "aysen_rows": rescue.records[:500],
+                    "aysen_filter": {"region": REGION_CODE, "comunas": sorted(COMUNAS_AYSEN)},
+                    "transport": firecrawl_bridge.TRANSPORT_FIRECRAWL,
+                }
+                orig_http_status = meta.http_status
+                meta.ok = True
+                meta.mode = MODE_LIVE
+                meta.url = portal_url
+                meta.http_status = rescue.response.status if rescue.response else 200
+                meta.elapsed_s = round(rescue.response.elapsed_s, 2) if rescue.response else meta.elapsed_s
+                meta.error = ""
+                meta.metrics = {
+                    "packages_found": 1,
+                    "resources": 1,
+                    "aysen_rows": len(rescue.records),
+                    "transport": firecrawl_bridge.TRANSPORT_FIRECRAWL,
+                    "fallback_from_http": orig_http_status,
+                }
+                meta.data = snapshot
+                if write:
+                    target = base / "data" / "raw" / topic["raw_dir"] / topic["file"]
+                    _atomic_write_json(target, snapshot)
+                    meta.updated_files.append(target.relative_to(base).as_posix())
+                return meta
+            if rescue.error:
+                meta.error = f"{meta.error}; firecrawl: {rescue.error}" if meta.error else rescue.error
         return meta
     rid = _pick_datastore_resource(meta.data)
     if rid:
@@ -549,7 +603,8 @@ def fetch_arcgis_target(target: Dict[str, Any], root: Optional[Path] = None, wri
         layer_name = meta_json.get("name") if isinstance(meta_json, dict) else None
         res.url, res.ok, res.mode = probe.url, True, MODE_LIVE
         res.http_status, res.elapsed_s = probe.http_status, probe.elapsed_s
-        res.metrics = {"count": probe.metrics["count"], "layer_name": layer_name, "attempts": attempts}
+        res.metrics = {"count": probe.metrics["count"], "layer_name": layer_name, "attempts": attempts,
+                       "transport": firecrawl_bridge.TRANSPORT_DIRECT}
         if write:
             out = root / "data" / "raw" / target["raw_dir"] / target["file"]
             _atomic_write_json(out, {
@@ -618,25 +673,70 @@ def fetch_sinca_air_quality_aysen(root: Optional[Path] = None, write: bool = Tru
     root = Path(root) if root else REPO_ROOT
     res = _result("sinca", "sinca", [30], SINCA_LIST_URL)
     resp = http_get(SINCA_LIST_URL)
+
+    fail_reason: Optional[str] = None
+    found: Dict[str, Dict[str, float]] = {}
     if resp.status != 200:
-        return _fail(res, resp, "SINCA no respondio 200")
-    payload = parse_json(resp)
-    if payload is None:
-        return _fail(res, resp, "SINCA devolvio un cuerpo que no es JSON")
-    found = parse_sinca_stations(payload)
-    if not found:
-        return _fail(res, resp, "SINCA sin lecturas validas para Coyhaique ni Puerto Aysen")
-    res.ok, res.mode = True, MODE_LIVE
-    res.http_status, res.elapsed_s = resp.status, round(resp.elapsed_s, 2)
-    res.metrics = {"stations": sorted(found), "missing": sorted(set(SINCA_STATIONS.values()) - set(found)),
-                   "readings": found}
-    if write:
-        _atomic_write_json(root / SINCA_RAW_RELPATH, {
-            "endpoint": SINCA_LIST_URL, "status_http": resp.status, "extraction_mode": MODE_LIVE,
-            "timestamp": res.checked_at, "estaciones": found,
-        })
-        res.updated_files.append(SINCA_RAW_RELPATH.as_posix())
-    return res
+        fail_reason = "SINCA no respondio 200"
+    else:
+        payload = parse_json(resp)
+        if payload is None:
+            fail_reason = "SINCA devolvio un cuerpo que no es JSON"
+        else:
+            found = parse_sinca_stations(payload)
+            if not found:
+                fail_reason = "SINCA sin lecturas validas para Coyhaique ni Puerto Aysen"
+
+    if fail_reason is None:
+        res.ok, res.mode = True, MODE_LIVE
+        res.http_status, res.elapsed_s = resp.status, round(resp.elapsed_s, 2)
+        res.metrics = {
+            "stations": sorted(found),
+            "missing": sorted(set(SINCA_STATIONS.values()) - set(found)),
+            "readings": found,
+            "transport": firecrawl_bridge.TRANSPORT_DIRECT,
+        }
+        if write:
+            _atomic_write_json(root / SINCA_RAW_RELPATH, {
+                "endpoint": SINCA_LIST_URL, "status_http": resp.status, "extraction_mode": MODE_LIVE,
+                "transport": firecrawl_bridge.TRANSPORT_DIRECT,
+                "timestamp": res.checked_at, "estaciones": found,
+            })
+            res.updated_files.append(SINCA_RAW_RELPATH.as_posix())
+        return res
+
+    if firecrawl_bridge.is_firecrawl_configured():
+        rescue = firecrawl_bridge.fetch_sinca_via_firecrawl(SINCA_LIST_URL)
+        if rescue.ok and rescue.data:
+            rescue_status = rescue.response.status if rescue.response else 200
+            rescue_elapsed = rescue.response.elapsed_s if rescue.response else 0.0
+            res.ok, res.mode = True, MODE_LIVE
+            res.http_status = rescue_status or 200
+            res.elapsed_s = round(resp.elapsed_s + rescue_elapsed, 2)
+            res.metrics = {
+                "stations": sorted(rescue.data),
+                "missing": sorted(set(SINCA_STATIONS.values()) - set(rescue.data)),
+                "readings": rescue.data,
+                "transport": firecrawl_bridge.TRANSPORT_FIRECRAWL,
+                "fallback_from_http": resp.status or None,
+                "station_details": rescue.records,
+            }
+            if write:
+                _atomic_write_json(root / SINCA_RAW_RELPATH, {
+                    "endpoint": firecrawl_bridge.SINCA_REGION_XI_URL,
+                    "status_http": res.http_status,
+                    "extraction_mode": MODE_LIVE,
+                    "transport": firecrawl_bridge.TRANSPORT_FIRECRAWL,
+                    "timestamp": res.checked_at,
+                    "estaciones": rescue.data,
+                    "detalle_estaciones": rescue.records,
+                })
+                res.updated_files.append(SINCA_RAW_RELPATH.as_posix())
+            return res
+        if rescue.error:
+            fail_reason = f"{fail_reason}; firecrawl: {rescue.error}"
+
+    return _fail(res, resp, fail_reason)
 
 
 # ---------------------------------------------------------------------------
@@ -758,6 +858,7 @@ def fetch_dga_hidrologia_aysen(root: Optional[Path] = None, write: bool = True) 
             "stations_matched": sorted(matched.keys()),
             "stations_count": len(matched),
             "readings": matched,
+            "transport": firecrawl_bridge.TRANSPORT_DIRECT,
         }
 
         if write:

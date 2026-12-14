@@ -38,6 +38,13 @@ Tras auditar los 10 Hubs, se establecieron invariantes numéricos únicos en tod
 - **Decisión Arquitectónica**: Unificar cada magnitud bajo una clave tipada canónica en `window.AYSEN_HUBS_DATA` y bloquear mediante linter cualquier cifra heredada de versiones preliminares.
 - **Consecuencias y Verificación**: Paridad matemática del 100% entre `index.html`, `laboratorio.html`, `consultor.html` y la `wiki/` en Obsidian.
 
+## Puente de Ingesta Asistida por Esquema (Firecrawl + Compuerta HITL Obsidian)
+
+- **Separación Build-Time / Runtime (`ADR-001`)**: En cumplimiento estricto de [[adr/adr_001_arquitectura_cero_costo_vanilla|ADR-001]], el frontend estático no realiza llamadas a Firecrawl ni expone credenciales en el navegador; el puente opera exclusivamente en sesiones de curaduría local (`.mcp.json` con `firecrawl-mcp-server`) y en la corrida mensual HITL (`scripts/run_monthly_update.py` + `.github/workflows/actualizacion_mensual.yml`).
+- **Adaptador Zero-Dependency (`scripts/ingesta/firecrawl_bridge.py`)**: Implementado únicamente con biblioteca estándar Python (`urllib.request` hacia `POST https://api.firecrawl.dev/v2/scrape`) sin dependencias `pip` externas. Si `FIRECRAWL_API_KEY` no está definida, `is_firecrawl_configured()` devuelve `false` y los conectores operan exactamente igual en modo `curated_fallback` preservando el último dato válido (`Last-Known-Good`).
+- **Rescate de Conectores `403` / `SPA` y Validadores Territoriales**: Cuando `sinca` (`HTTP 403`) o `ckan_cne` (`cne_combustibles` / `cne_energia`) fallan en su consulta directa y `FIRECRAWL_API_KEY` está configurada, el puente solicita extracción estructurada con JSON Schema (`FIRECRAWL_SCHEMAS_AYSEN`) y aplica validación física/territorial obligatoria (códigos INE `11101` a `11402`, bounding box de Aysén, `5.0 <= mp25 <= 250.0`, combustibles `800 <= clp <= 3500`, RMC `>= 16`, SIGTE `> 0`) antes de actualizar los snapshots en `data/raw/`.
+- **Compuerta de Calidad y Trazabilidad HITL**: Todo dato rescatado (`transport: firecrawl_v2_json`) queda auditado en `data/systemic/auto_update_status.json` y `data/systemic/source_watch_report.md`, pasa por `validate_data_lake.py --all`, `verify_bundle_sync.cjs` y `obsidian_indicator_audit.cjs` ([[adr/adr_006_workflow_karpathy_llm_wiki_obsidian|ADR-006]]) antes de abrir el Pull Request mensual HITL (`data-ingest/corrida-YYYY-MM`), con documentación operativa en `docs/dev/FIRECRAWL_MCP_PLAYBOOK.md`.
+
 ## Indicadores Comunales Verificados
 
 | Comuna | Concesiones de Salmonicultura | Centros de Cultivo Activos | Biomasa de Salmón Cosechada (ton) | Superficie de Glaciares DGA (km²) |

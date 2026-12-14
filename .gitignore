@@ -22,6 +22,11 @@ PROMPT_ORQUESTADOR_FLASH.md
 .omniroute_service/
 .env.omniroute
 
+# Variables y secretos locales (incl. Firecrawl)
+.env
+.env.local
+.env.firecrawl
+
 # Artefactos regenerados por los scripts de verificacion y el watchdog de fuentes
 data/data_health_report.json
 data/systemic/source_watch_manifest.json

@@ -51,6 +51,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR / "ingesta"))
 
+import firecrawl_bridge  # noqa: E402
 import live_api_connectors as live  # noqa: E402
 
 WATCH_DIRS = ("data/raw", "data/systemic")
@@ -453,28 +454,68 @@ class MonthlyUpdater:
         self._write_report()
 
         ok_n = sum(1 for r in self.results if r.ok)
+        fc_enabled = firecrawl_bridge.is_firecrawl_configured()
+        connectors_out = []
+        rescued_connectors = []
+        direct_n = 0
+        firecrawl_n = 0
+        for r in self.results:
+            d = r.to_dict()
+            transport = (r.metrics or {}).get("transport")
+            if not transport:
+                if r.ok:
+                    transport = firecrawl_bridge.TRANSPORT_DIRECT
+                elif not fc_enabled and r.connector in ("sinca", "ckan_cne"):
+                    transport = "firecrawl_disabled"
+                else:
+                    transport = firecrawl_bridge.TRANSPORT_DIRECT
+            d["transport"] = transport
+            connectors_out.append(d)
+            if r.ok:
+                if transport == firecrawl_bridge.TRANSPORT_FIRECRAWL:
+                    firecrawl_n += 1
+                    rescued_connectors.append(f"{r.connector}/{r.key}")
+                else:
+                    direct_n += 1
+
         usgs = next((r for r in self.results if r.connector == "usgs" and r.ok), None)
         status = {
             "frequency": FREQUENCY_LABEL,
             "lastRun": run_iso,
             "activeApiConnectors": len(live.CONNECTOR_IDS),
             "totalSources": total_sources,
-            "summary": {"live_api": ok_n, "curated_fallback": len(self.results) - ok_n,
-                        "stages_restored": sum(1 for s in self.stages if s["status"] == "restored"),
-                        "stages_skipped": sum(1 for s in self.stages if s["status"] == "skipped_open_circuit")},
+            "summary": {
+                "live_api": ok_n,
+                "curated_fallback": len(self.results) - ok_n,
+                "transport_direct_http": direct_n,
+                "transport_firecrawl_v2_json": firecrawl_n,
+                "stages_restored": sum(1 for s in self.stages if s["status"] == "restored"),
+                "stages_skipped": sum(1 for s in self.stages if s["status"] == "skipped_open_circuit"),
+            },
+            "firecrawlBridge": {
+                "enabled": fc_enabled,
+                "status": "enabled" if fc_enabled else "disabled_missing_api_key",
+                "rescuedConnectors": rescued_connectors,
+            },
             "usgs": usgs.metrics if usgs else None,
-            "connectors": [r.to_dict() for r in self.results],
+            "connectors": connectors_out,
             "stages": [{k: v for k, v in s.items() if k != "changed_files"} | {"changed": len(s["changed_files"])}
                        for s in self.stages],
         }
         self._write_json(STATUS_RELPATH, status)
 
     def _write_report(self) -> None:
+        fc_enabled = firecrawl_bridge.is_firecrawl_configured()
+        fc_label = "habilitado (FIRECRAWL_API_KEY presente)" if fc_enabled else "deshabilitado (ausencia de FIRECRAWL_API_KEY)"
         rows = []
         for r in self.results:
             http = r.http_status if r.http_status is not None else "sin respuesta"
+            transport = (r.metrics or {}).get("transport") or (
+                "firecrawl_disabled" if (not fc_enabled and not r.ok and r.connector in ("sinca", "ckan_cne"))
+                else firecrawl_bridge.TRANSPORT_DIRECT
+            )
             err = (r.error or "").replace("|", "/")[:80]
-            rows.append(f"| {r.connector}/{r.key} | {r.mode} | {http} | {', '.join(f'#{n}' for n in r.nodes)} | {err} |")
+            rows.append(f"| {r.connector}/{r.key} | {r.mode} | {http} | {transport} | {', '.join(f'#{n}' for n in r.nodes)} | {err} |")
         block = "\n".join([
             REPORT_BEGIN,
             "## Actualizacion mensual automatica",
@@ -482,11 +523,12 @@ class MonthlyUpdater:
             f"- Corrida: {self.run_at.isoformat()}",
             f"- Ciclo: {FREQUENCY_LABEL}",
             f"- Conectores activos: {len(live.CONNECTOR_IDS)}",
+            f"- Puente Firecrawl: {fc_label}",
             f"- Resultado: {sum(1 for r in self.results if r.ok)} en vivo, "
             f"{sum(1 for r in self.results if not r.ok)} con respaldo curado (ultimo dato valido)",
             "",
-            "| Conector | Modo | HTTP | Nodos | Observacion |",
-            "|---|---|---|---|---|",
+            "| Conector | Modo | HTTP | Transporte | Nodos | Observacion |",
+            "|---|---|---|---|---|---|",
             *rows,
             REPORT_END,
             "",
@@ -516,6 +558,7 @@ class MonthlyUpdater:
             ("validar Data Lake", [sys.executable, "scripts/validate_data_lake.py", "--all"]),
             ("verificar sincronia del bundle", [node, "scripts/verify_bundle_sync.cjs"]),
             ("generar auditoria Obsidian por indicador", [node, "scripts/obsidian_indicator_audit.cjs", "--sync-to-vault", "--no-fail-missing-vault"]),
+            ("verificar evals de auditoria Obsidian", [node, "tests/test_obsidian_indicator_audit.cjs"]),
         ]
         env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
         for label, cmd in steps:
