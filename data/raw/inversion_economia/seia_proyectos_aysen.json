@@ -3,13 +3,13 @@
     "url": "https://seia.sea.gob.cl",
     "status": "ONLINE",
     "http_code": 200,
-    "timestamp_utc": "2026-12-15T15:28:19.524973+00:00",
-    "content_type": "unknown"
+    "timestamp_utc": "2026-12-15T15:35:31.166407+00:00",
+    "content_type": "text/html"
   },
   "fuente": "Servicio de Evaluación Ambiental (SEA) — Región de Aysén",
   "portal_url": "https://seia.sea.gob.cl/busqueda/buscarProyectoAction.php",
   "mapserver_url": "https://sig.sea.gob.cl/",
-  "fecha_snapshot": "2026-12-15T15:28:17.600213+00:00",
+  "fecha_snapshot": "2026-12-15T15:35:30.289277+00:00",
   "criterio_busqueda": {
     "region": "11 - Aysén",
     "estado": "Todos (Aprobados, Calificación, Desistidos, Rechazados)"

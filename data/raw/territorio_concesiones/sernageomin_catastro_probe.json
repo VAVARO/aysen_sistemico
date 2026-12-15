@@ -1,6 +1,6 @@
 {
   "endpoint": "https://catastrominero.sernageomin.cl/",
   "status_http": "FAILED",
-  "error": "<urlopen error [Errno 11001] getaddrinfo failed>",
-  "timestamp": "2026-12-15T15:28:13.543373+00:00"
+  "error": "<urlopen error [Errno -2] Name or service not known>",
+  "timestamp": "2026-12-15T15:35:26.790606+00:00"
 }

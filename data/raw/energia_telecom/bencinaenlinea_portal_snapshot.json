@@ -1,9 +1,9 @@
 {
   "url": "https://www.bencinaenlinea.cl",
-  "timestamp": "2026-12-15T15:28:07.101529+00:00",
+  "timestamp": "2026-12-15T15:35:19.455771+00:00",
   "status_code": null,
   "success": false,
   "content_length": 0,
-  "error": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)",
+  "error": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.bencinaenlinea.cl'. (_ssl.c:1018)",
   "body_preview": null
 }

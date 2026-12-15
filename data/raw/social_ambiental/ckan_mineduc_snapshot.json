@@ -1,9 +1,9 @@
 {
   "source": "https://datos.gob.cl/api/3/action",
   "query": "mineduc",
-  "fetched_at": "2026-11-02T12:13:32+00:00",
+  "fetched_at": "2026-12-15T15:34:50+00:00",
   "http_status": 200,
-  "packages_found": 32,
+  "packages_found": 31,
   "resources": [
     {
       "package": "cargos-docentes",

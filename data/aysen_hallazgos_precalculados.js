@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const data = {
-  "generatedAt": "2026-12-15T15:28:46Z",
+  "generatedAt": "2026-12-15T15:35:58Z",
   "methodology": {
     "engine": "Cálculo estadístico territorial de Aysén",
     "testsApplied": [
@@ -3997,7 +3997,7 @@
           "regionalMean": 69.25,
           "zScore": -0.97,
           "diffVsMeanPct": -5.0,
-          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 65,8 % (promedio regional: 69,2 %)"
+          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 65,8 % (promedio regional: 69,3 %)"
         }
       ],
       "twinComunas": [
@@ -4051,7 +4051,7 @@
           "regionalMean": 69.25,
           "zScore": 1.05,
           "diffVsMeanPct": 5.4,
-          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 73,0 % (promedio regional: 69,2 %)"
+          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 73,0 % (promedio regional: 69,3 %)"
         },
         {
           "varKey": "dependencia_fcm_pct",
@@ -4306,7 +4306,7 @@
           "regionalMean": 69.25,
           "zScore": 0.8,
           "diffVsMeanPct": 4.1,
-          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 72,1 % (promedio regional: 69,2 %)"
+          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 72,1 % (promedio regional: 69,3 %)"
         },
         {
           "varKey": "compras_locales_pct",
@@ -4496,7 +4496,7 @@
           "regionalMean": 69.25,
           "zScore": -1.42,
           "diffVsMeanPct": -7.3,
-          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 64,2 % (promedio regional: 69,2 %)"
+          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 64,2 % (promedio regional: 69,3 %)"
         },
         {
           "varKey": "cobertura_empam_pct",
@@ -4618,7 +4618,7 @@
           "regionalMean": 69.25,
           "zScore": -1.61,
           "diffVsMeanPct": -8.3,
-          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 63,5 % (promedio regional: 69,2 %)"
+          "plainSummary": "Cobertura del Programa de Salud Cardiovascular (PSCV): 63,5 % (promedio regional: 69,3 %)"
         },
         {
           "varKey": "tasa_aprobacion_rs_sni_pct",

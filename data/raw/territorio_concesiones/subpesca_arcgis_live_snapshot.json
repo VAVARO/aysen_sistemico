@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA_SALMONES/MapServer/0",
+  "query_url": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA_SALMONES/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+  "status_http": 200,
+  "count": 1326,
+  "layer_name": "Concesiones de Acuicultura Salmones",
+  "extraction_mode": "live_api",
+  "timestamp": "2026-12-15T15:34:52+00:00"
+}

@@ -1,7 +1,7 @@
 {
   "source": "https://datos.gob.cl/api/3/action",
   "query": "salud deis",
-  "fetched_at": "2026-11-02T12:13:31+00:00",
+  "fetched_at": "2026-12-15T15:34:49+00:00",
   "http_status": 200,
   "packages_found": 7,
   "resources": [
@@ -9,18 +9,18 @@
       "package": "establecimientos-de-salud-vigentes",
       "package_title": "Establecimientos de Salud",
       "organization": "Ministerio de Salud",
-      "metadata_modified": "2026-10-28T11:48:19.029979",
+      "metadata_modified": "2026-12-09T02:00:08.211141",
       "resource_id": "2c44d782-3365-44e3-aefb-2c8b8363a1bc",
       "resource_name": "EstablecimientosSalud.csv",
       "format": "csv",
-      "url": "https://datos.gob.cl/dataset/3bf4cf7c-f638-4735-9a01-f65faae4beca/resource/2c44d782-3365-44e3-aefb-2c8b8363a1bc/download/establecimientos_20261028.csv",
+      "url": "https://datos.gob.cl/dataset/3bf4cf7c-f638-4735-9a01-f65faae4beca/resource/2c44d782-3365-44e3-aefb-2c8b8363a1bc/download/establecimientos_20261208.csv",
       "datastore_active": true
     },
     {
       "package": "establecimientos-de-salud-vigentes",
       "package_title": "Establecimientos de Salud",
       "organization": "Ministerio de Salud",
-      "metadata_modified": "2026-10-28T11:48:19.029979",
+      "metadata_modified": "2026-12-09T02:00:08.211141",
       "resource_id": "7127fc99-b858-4e74-8971-51413e484fb1",
       "resource_name": "Diccionario de datos",
       "format": "pdf",
@@ -130,18 +130,18 @@
       "package": "indicadores-hospitalarios-rem20",
       "package_title": "Indicadores del proceso de hospitalización de los establecimientos públicos de Salud",
       "organization": "Ministerio de Salud",
-      "metadata_modified": "2026-10-27T20:50:50.199435",
+      "metadata_modified": "2026-11-30T14:11:56.298570",
       "resource_id": "657cc933-eac8-4bfc-b004-c4d6dcd988a8",
       "resource_name": "Indicadores_REM20.csv",
       "format": "csv",
-      "url": "https://datos.gob.cl/dataset/a756323f-85ba-4759-87dc-f5d5e63868cc/resource/657cc933-eac8-4bfc-b004-c4d6dcd988a8/download/indicadores_rem20_20261027.csv",
+      "url": "https://datos.gob.cl/dataset/a756323f-85ba-4759-87dc-f5d5e63868cc/resource/657cc933-eac8-4bfc-b004-c4d6dcd988a8/download/indicadores_rem20_20261125.csv",
       "datastore_active": true
     },
     {
       "package": "indicadores-hospitalarios-rem20",
       "package_title": "Indicadores del proceso de hospitalización de los establecimientos públicos de Salud",
       "organization": "Ministerio de Salud",
-      "metadata_modified": "2026-10-27T20:50:50.199435",
+      "metadata_modified": "2026-11-30T14:11:56.298570",
       "resource_id": "6c7c8a9d-204d-4947-9c8e-82a893fc3f2e",
       "resource_name": "Diccionario de Datos - Indicadores Hospitalarios REM20",
       "format": "xlsx",
@@ -173,7 +173,7 @@
   ],
   "aysen_rows": [
     {
-      "_id": 936,
+      "_id": 950,
       "EstablecimientoCodigoAntiguo": "25-903",
       "EstablecimientoCodigo": "200256",
       "EstablecimientoCodigoMadreAntiguo": "25-010",
@@ -209,7 +209,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 937,
+      "_id": 951,
       "EstablecimientoCodigoAntiguo": "25-012",
       "EstablecimientoCodigo": "125012",
       "EstablecimientoCodigoMadreAntiguo": "25-010",
@@ -245,7 +245,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 938,
+      "_id": 952,
       "EstablecimientoCodigoAntiguo": "25-911",
       "EstablecimientoCodigo": "200376",
       "EstablecimientoCodigoMadreAntiguo": "25-010",
@@ -267,7 +267,7 @@
       "NombreVia": "Dr. Jorge Ibar",
       "Numero": "168",
       "TelefonoMovil_TelefonoFijo": "672216443",
-      "FechaInicioFuncionamientoEstab": "03-08-2017",
+      "FechaInicioFuncionamientoEstab": "08-03-2017",
       "TieneServicioUrgencia": "NO",
       "TipoUrgencia": "No Aplica",
       "ClasificacionTipoSapu": "No Aplica",
@@ -281,7 +281,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 939,
+      "_id": 953,
       "EstablecimientoCodigoAntiguo": "25-011",
       "EstablecimientoCodigo": "125011",
       "EstablecimientoCodigoMadreAntiguo": "25-010",
@@ -317,7 +317,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 940,
+      "_id": 954,
       "EstablecimientoCodigoAntiguo": "25-417",
       "EstablecimientoCodigo": "125417",
       "EstablecimientoCodigoMadreAntiguo": "25-101",
@@ -353,7 +353,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 941,
+      "_id": 955,
       "EstablecimientoCodigoAntiguo": "25-701",
       "EstablecimientoCodigo": "125701",
       "EstablecimientoCodigoMadreAntiguo": "25-101",
@@ -389,7 +389,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 942,
+      "_id": 956,
       "EstablecimientoCodigoAntiguo": null,
       "EstablecimientoCodigo": "202081",
       "EstablecimientoCodigoMadreAntiguo": "25-101",
@@ -425,7 +425,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 943,
+      "_id": 957,
       "EstablecimientoCodigoAntiguo": "25-900",
       "EstablecimientoCodigo": "200170",
       "EstablecimientoCodigoMadreAntiguo": "25-301",
@@ -461,7 +461,7 @@
       "FechaCierre": null
     },
     {
-      "_id": 944,
+      "_id": 958,
       "EstablecimientoCodigoAntiguo": "25-904",
       "EstablecimientoCodigo": "200359",
       "EstablecimientoCodigoMadreAntiguo": "25-301",

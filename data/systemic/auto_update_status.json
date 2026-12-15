@@ -1,12 +1,12 @@
 {
   "frequency": "Mensual (día 1 de cada mes)",
-  "lastRun": "2026-12-15T15:27:51+00:00",
+  "lastRun": "2026-12-15T15:34:47+00:00",
   "activeApiConnectors": 8,
   "totalSources": 33,
   "summary": {
-    "live_api": 5,
-    "curated_fallback": 7,
-    "transport_direct_http": 0,
+    "live_api": 6,
+    "curated_fallback": 6,
+    "transport_direct_http": 6,
     "transport_firecrawl_v2_json": 0,
     "stages_restored": 0,
     "stages_skipped": 0
@@ -20,7 +20,8 @@
     "total_events": 36,
     "max_magnitude": 6.3,
     "max_magnitude_place": "239 km WNW of Cochrane, Chile",
-    "max_magnitude_time_ms": 1731065880376
+    "max_magnitude_time_ms": 1731065880376,
+    "transport": "direct_http"
   },
   "connectors": [
     {
@@ -33,18 +34,20 @@
       "mode": "live_api",
       "http_status": 200,
       "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minlatitude=-49.5&maxlatitude=-43.5&minlongitude=-76.0&maxlongitude=-71.0&minmagnitude=2.5&starttime=2015-01-01",
-      "checked_at": "2026-11-02T12:13:30+00:00",
-      "elapsed_s": 0.23,
+      "checked_at": "2026-12-15T15:34:47+00:00",
+      "elapsed_s": 0.54,
       "error": "",
       "metrics": {
         "total_events": 36,
         "max_magnitude": 6.3,
         "max_magnitude_place": "239 km WNW of Cochrane, Chile",
-        "max_magnitude_time_ms": 1731065880376
+        "max_magnitude_time_ms": 1731065880376,
+        "transport": "direct_http"
       },
       "updated_files": [
         "data/raw/social_ambiental/usgs_earthquakes_aysen_2015_2026.geojson"
-      ]
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "ckan_cne",
@@ -56,11 +59,12 @@
       "mode": "curated_fallback",
       "http_status": null,
       "url": "http://datos.energiaabierta.cl/api/3/action/package_search?q=combustibles+precios&rows=5",
-      "checked_at": "2026-11-02T12:13:30+00:00",
-      "elapsed_s": 0.27,
+      "checked_at": "2026-12-15T15:34:48+00:00",
+      "elapsed_s": 0.25,
       "error": "CKAN package_search no respondio 200 (URLError: <urlopen error [Errno -2] Name or service not known>)",
       "metrics": {},
-      "updated_files": []
+      "updated_files": [],
+      "transport": "firecrawl_disabled"
     },
     {
       "connector": "ckan_cne",
@@ -72,11 +76,12 @@
       "mode": "curated_fallback",
       "http_status": null,
       "url": "http://datos.energiaabierta.cl/api/3/action/package_search?q=generacion+electrica&rows=5",
-      "checked_at": "2026-11-02T12:13:30+00:00",
-      "elapsed_s": 0.26,
+      "checked_at": "2026-12-15T15:34:48+00:00",
+      "elapsed_s": 0.16,
       "error": "CKAN package_search no respondio 200 (URLError: <urlopen error [Errno -2] Name or service not known>)",
       "metrics": {},
-      "updated_files": []
+      "updated_files": [],
+      "transport": "firecrawl_disabled"
     },
     {
       "connector": "ckan_datos_gob",
@@ -88,17 +93,19 @@
       "mode": "live_api",
       "http_status": 200,
       "url": "https://datos.gob.cl/api/3/action/datastore_search?resource_id=2c44d782-3365-44e3-aefb-2c8b8363a1bc&limit=1000",
-      "checked_at": "2026-11-02T12:13:31+00:00",
-      "elapsed_s": 0.41,
+      "checked_at": "2026-12-15T15:34:49+00:00",
+      "elapsed_s": 0.45,
       "error": "",
       "metrics": {
         "packages_found": 7,
         "resources": 15,
+        "transport": "direct_http",
         "aysen_rows": 9
       },
       "updated_files": [
         "data/raw/social_ambiental/ckan_deis_salud_snapshot.json"
-      ]
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "ckan_datos_gob",
@@ -110,16 +117,18 @@
       "mode": "live_api",
       "http_status": 200,
       "url": "https://datos.gob.cl/api/3/action/package_search?q=mineduc&rows=5",
-      "checked_at": "2026-11-02T12:13:32+00:00",
-      "elapsed_s": 0.2,
+      "checked_at": "2026-12-15T15:34:50+00:00",
+      "elapsed_s": 0.19,
       "error": "",
       "metrics": {
-        "packages_found": 32,
-        "resources": 5
+        "packages_found": 31,
+        "resources": 5,
+        "transport": "direct_http"
       },
       "updated_files": [
         "data/raw/social_ambiental/ckan_mineduc_snapshot.json"
-      ]
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "ckan_datos_gob",
@@ -132,16 +141,18 @@
       "mode": "live_api",
       "http_status": 200,
       "url": "https://datos.gob.cl/api/3/action/package_search?q=finanzas+municipales&rows=5",
-      "checked_at": "2026-11-02T12:13:33+00:00",
-      "elapsed_s": 0.46,
+      "checked_at": "2026-12-15T15:34:50+00:00",
+      "elapsed_s": 0.45,
       "error": "",
       "metrics": {
         "packages_found": 3,
-        "resources": 6
+        "resources": 6,
+        "transport": "direct_http"
       },
       "updated_files": [
         "data/raw/politico_sinim/ckan_sinim_snapshot.json"
-      ]
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "ckan_datos_gob",
@@ -153,16 +164,18 @@
       "mode": "live_api",
       "http_status": 200,
       "url": "https://datos.gob.cl/api/3/action/package_search?q=propiedad+fiscal&rows=5",
-      "checked_at": "2026-11-02T12:13:34+00:00",
-      "elapsed_s": 0.48,
+      "checked_at": "2026-12-15T15:34:52+00:00",
+      "elapsed_s": 0.33,
       "error": "",
       "metrics": {
         "packages_found": 1,
-        "resources": 1
+        "resources": 1,
+        "transport": "direct_http"
       },
       "updated_files": [
         "data/raw/territorio_concesiones/ckan_serpat_snapshot.json"
-      ]
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "arcgis_subpesca",
@@ -170,30 +183,30 @@
       "nodes": [
         6
       ],
-      "ok": false,
-      "mode": "curated_fallback",
-      "http_status": 404,
-      "url": "https://mapas.subpesca.cl/arcgis/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
-      "checked_at": "2026-11-02T12:13:35+00:00",
-      "elapsed_s": 0.0,
-      "error": "2 candidato(s) fallaron: sin respuesta | 404",
+      "ok": true,
+      "mode": "live_api",
+      "http_status": 200,
+      "url": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA_SALMONES/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "checked_at": "2026-12-15T15:34:52+00:00",
+      "elapsed_s": 1.29,
+      "error": "",
       "metrics": {
+        "count": 1326,
+        "layer_name": "Concesiones de Acuicultura Salmones",
         "attempts": [
           {
-            "layer_url": "https://ide.subpesca.cl/arcgis/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA/MapServer/0",
-            "http_status": null,
-            "ok": false,
-            "error": "ArcGIS no respondio 200 (URLError: <urlopen error [Errno -2] Name or service not known>)"
-          },
-          {
-            "layer_url": "https://mapas.subpesca.cl/arcgis/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA/MapServer/0",
-            "http_status": 404,
-            "ok": false,
-            "error": "ArcGIS no respondio 200 (HTTP 404 Not Found)"
+            "layer_url": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA_SALMONES/MapServer/0",
+            "http_status": 200,
+            "ok": true,
+            "error": ""
           }
-        ]
+        ],
+        "transport": "direct_http"
       },
-      "updated_files": []
+      "updated_files": [
+        "data/raw/territorio_concesiones/subpesca_arcgis_live_snapshot.json"
+      ],
+      "transport": "direct_http"
     },
     {
       "connector": "arcgis_bbnn",
@@ -205,7 +218,7 @@
       "mode": "curated_fallback",
       "http_status": null,
       "url": "https://idembn.bienes.cl/arcgis/rest/services/PropiedadFiscal/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
-      "checked_at": "2026-11-02T12:13:36+00:00",
+      "checked_at": "2026-12-15T15:34:54+00:00",
       "elapsed_s": 0.0,
       "error": "2 candidato(s) fallaron: sin respuesta | sin respuesta",
       "metrics": {
@@ -214,17 +227,18 @@
             "layer_url": "https://ide.bienes.cl/arcgis/rest/services/IDE_MBN/PropiedadFiscal/MapServer/0",
             "http_status": null,
             "ok": false,
-            "error": "ArcGIS no respondio 200 (URLError: <urlopen error timed out>)"
+            "error": "ArcGIS no respondio 200 (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)>)"
           },
           {
             "layer_url": "https://idembn.bienes.cl/arcgis/rest/services/PropiedadFiscal/MapServer/0",
             "http_status": null,
             "ok": false,
-            "error": "ArcGIS no respondio 200 (URLError: <urlopen error [Errno 111] Connection refused>)"
+            "error": "ArcGIS no respondio 200 (URLError: <urlopen error timed out>)"
           }
         ]
       },
-      "updated_files": []
+      "updated_files": [],
+      "transport": "direct_http"
     },
     {
       "connector": "arcgis_conaf",
@@ -236,7 +250,7 @@
       "mode": "curated_fallback",
       "http_status": null,
       "url": "https://ide.conaf.cl/arcgis/rest/services/Catastro/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
-      "checked_at": "2026-11-02T12:13:48+00:00",
+      "checked_at": "2026-12-15T15:35:06+00:00",
       "elapsed_s": 0.0,
       "error": "2 candidato(s) fallaron: 404 | sin respuesta",
       "metrics": {
@@ -255,7 +269,8 @@
           }
         ]
       },
-      "updated_files": []
+      "updated_files": [],
+      "transport": "direct_http"
     },
     {
       "connector": "sinca",
@@ -267,11 +282,12 @@
       "mode": "curated_fallback",
       "http_status": 403,
       "url": "https://sinca.mma.gob.cl/index.php/json/listadomapa2k19/",
-      "checked_at": "2026-11-02T12:13:49+00:00",
-      "elapsed_s": 0.85,
+      "checked_at": "2026-12-15T15:35:07+00:00",
+      "elapsed_s": 0.67,
       "error": "SINCA no respondio 200 (HTTP 403 Forbidden)",
       "metrics": {},
-      "updated_files": []
+      "updated_files": [],
+      "transport": "firecrawl_disabled"
     },
     {
       "connector": "dga_hidrologia",
@@ -281,23 +297,147 @@
       ],
       "ok": false,
       "mode": "curated_fallback",
-      "http_status": null,
-      "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
-      "checked_at": "2026-11-27T00:00:00+00:00",
+      "http_status": 404,
+      "url": "https://dga.mop.gob.cl/api/v1/hidrometria/aysen",
+      "checked_at": "2026-12-15T15:35:08+00:00",
       "elapsed_s": 0.0,
-      "error": "Esperando primera ejecucion mensual programada (climatologia DGA verificada en respaldo)",
-      "metrics": {},
-      "updated_files": []
+      "error": "DGA Hidro no respondio 200 (HTTP 404 Not Found)",
+      "metrics": {
+        "attempts": [
+          {
+            "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0/query?where=COD_REG%3D11&outFields=*&f=json",
+            "http_status": 200,
+            "ok": false,
+            "error": "DGA Hidro error logico: {'code': 400, 'message': 'Failed to execute query.', 'details': []}"
+          },
+          {
+            "url": "https://dga.mop.gob.cl/api/v1/hidrometria/aysen",
+            "http_status": 404,
+            "ok": false,
+            "error": "DGA Hidro no respondio 200 (HTTP 404 Not Found)"
+          }
+        ]
+      },
+      "updated_files": [],
+      "transport": "direct_http"
     }
   ],
   "stages": [
+    {
+      "name": "usgs",
+      "kind": "live_connector",
+      "group": "earthquake.usgs.gov",
+      "status": "ok",
+      "detail": "",
+      "seconds": 0.6,
+      "changed": 1
+    },
+    {
+      "name": "ckan:cne_combustibles",
+      "kind": "live_connector",
+      "group": "datos.energiaabierta.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 0.2,
+      "changed": 0
+    },
+    {
+      "name": "ckan:cne_energia",
+      "kind": "live_connector",
+      "group": "datos.energiaabierta.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 0.2,
+      "changed": 0
+    },
+    {
+      "name": "ckan:deis_salud",
+      "kind": "live_connector",
+      "group": "datos.gob.cl",
+      "status": "ok",
+      "detail": "",
+      "seconds": 1.8,
+      "changed": 1
+    },
+    {
+      "name": "ckan:mineduc",
+      "kind": "live_connector",
+      "group": "datos.gob.cl",
+      "status": "ok",
+      "detail": "",
+      "seconds": 0.2,
+      "changed": 1
+    },
+    {
+      "name": "ckan:sinim",
+      "kind": "live_connector",
+      "group": "datos.gob.cl",
+      "status": "ok",
+      "detail": "",
+      "seconds": 1.4,
+      "changed": 1
+    },
+    {
+      "name": "ckan:serpat",
+      "kind": "live_connector",
+      "group": "datos.gob.cl",
+      "status": "ok",
+      "detail": "",
+      "seconds": 0.3,
+      "changed": 1
+    },
+    {
+      "name": "arcgis:subpesca",
+      "kind": "live_connector",
+      "group": "geoportal.subpesca.cl",
+      "status": "ok",
+      "detail": "",
+      "seconds": 1.7,
+      "changed": 1
+    },
+    {
+      "name": "arcgis:bbnn",
+      "kind": "live_connector",
+      "group": "ide.bienes.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 12.6,
+      "changed": 0
+    },
+    {
+      "name": "arcgis:conaf",
+      "kind": "live_connector",
+      "group": "sit.conaf.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 1.0,
+      "changed": 0
+    },
+    {
+      "name": "sinca",
+      "kind": "live_connector",
+      "group": "sinca.mma.gob.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 0.7,
+      "changed": 0
+    },
+    {
+      "name": "dga_hidrologia",
+      "kind": "live_connector",
+      "group": "rest-sit.mop.gob.cl",
+      "status": "ok",
+      "detail": "fuente sin respuesta valida; se conserva el ultimo dato valido",
+      "seconds": 3.1,
+      "changed": 0
+    },
     {
       "name": "wp_01_gobernanza_finanzas",
       "kind": "ingesta_script",
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 11.6,
+      "seconds": 7.8,
       "changed": 3
     },
     {
@@ -306,8 +446,8 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 3.6,
-      "changed": 6
+      "seconds": 4.0,
+      "changed": 5
     },
     {
       "name": "wp_03_territorio_concesiones",
@@ -315,8 +455,8 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 6.2,
-      "changed": 10
+      "seconds": 6.8,
+      "changed": 8
     },
     {
       "name": "wp_04_inversion_seia_economia",
@@ -324,7 +464,7 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 6.3,
+      "seconds": 6.2,
       "changed": 6
     },
     {
@@ -333,8 +473,8 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 2.3,
-      "changed": 1
+      "seconds": 0.2,
+      "changed": 0
     },
     {
       "name": "wp_06_turismo_sernatur",
@@ -342,8 +482,8 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 13.6,
-      "changed": 6
+      "seconds": 21.2,
+      "changed": 4
     },
     {
       "name": "wp_07_biodiversidad_flora_fauna",
@@ -351,7 +491,7 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 1.3,
+      "seconds": 0.1,
       "changed": 5
     },
     {
@@ -360,7 +500,7 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 0.5,
+      "seconds": 0.0,
       "changed": 0
     },
     {
@@ -369,7 +509,7 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 0.8,
+      "seconds": 0.0,
       "changed": 0
     },
     {
@@ -378,7 +518,7 @@
       "group": "ingesta_wp",
       "status": "ok",
       "detail": "",
-      "seconds": 1.4,
+      "seconds": 0.1,
       "changed": 1
     }
   ]

@@ -3,14 +3,26 @@
 <!-- AUTO-UPDATE-BEGIN -->
 ## Actualizacion mensual automatica
 
-- Corrida: 2026-12-15T15:27:51+00:00
+- Corrida: 2026-12-15T15:34:47+00:00
 - Ciclo: Mensual (día 1 de cada mes)
 - Conectores activos: 8
 - Puente Firecrawl: deshabilitado (ausencia de FIRECRAWL_API_KEY)
-- Resultado: 0 en vivo, 0 con respaldo curado (ultimo dato valido)
+- Resultado: 6 en vivo, 6 con respaldo curado (ultimo dato valido)
 
 | Conector | Modo | HTTP | Transporte | Nodos | Observacion |
 |---|---|---|---|---|---|
+| usgs/usgs | live_api | 200 | direct_http | #31 |  |
+| ckan_cne/cne_combustibles | curated_fallback | sin respuesta | firecrawl_disabled | #13 | CKAN package_search no respondio 200 (URLError: <urlopen error [Errno -2] Name o |
+| ckan_cne/cne_energia | curated_fallback | sin respuesta | firecrawl_disabled | #11 | CKAN package_search no respondio 200 (URLError: <urlopen error [Errno -2] Name o |
+| ckan_datos_gob/deis_salud | live_api | 200 | direct_http | #24 |  |
+| ckan_datos_gob/mineduc | live_api | 200 | direct_http | #25 |  |
+| ckan_datos_gob/sinim | live_api | 200 | direct_http | #15, #16 |  |
+| ckan_datos_gob/serpat | live_api | 200 | direct_http | #22 |  |
+| arcgis_subpesca/subpesca | live_api | 200 | direct_http | #6 |  |
+| arcgis_bbnn/bbnn | curated_fallback | sin respuesta | direct_http | #22 | 2 candidato(s) fallaron: sin respuesta / sin respuesta |
+| arcgis_conaf/conaf | curated_fallback | sin respuesta | direct_http | #27 | 2 candidato(s) fallaron: 404 / sin respuesta |
+| sinca/sinca | curated_fallback | 403 | firecrawl_disabled | #30 | SINCA no respondio 200 (HTTP 403 Forbidden) |
+| dga_hidrologia/dga_hidrologia | curated_fallback | 404 | direct_http | #30 | DGA Hidro no respondio 200 (HTTP 404 Not Found) |
 <!-- AUTO-UPDATE-END -->
 
 - Generado: 2026-10-20T19:50:49+00:00
