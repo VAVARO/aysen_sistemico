@@ -1,116 +1,116 @@
 {
   "fuente": "Corporación Nacional Forestal (CONAF) - Departamento de Áreas Silvestres Protegidas",
   "url_origen": "https://www.conaf.cl/parques-nacionales/visitanos/estadisticas-de-visitacion/",
-  "fecha_extraccion": "2026-11-02T12:14:40.002790+00:00",
+  "fecha_extraccion": "2026-12-15T15:28:39.500037+00:00",
   "cobertura_temporal": "Estadísticas de Visitación SNASPE Aysén 2015-2026",
   "visitas_anuales_por_unidad": [
     {
       "anio": 2015,
-      "total_regional": 148000,
-      "pn_laguna_san_rafael": 24500,
-      "pn_queulat": 32100,
-      "pn_cerro_castillo": 9800,
-      "pn_patagonia": 8400,
-      "otras_unidades": 73200
+      "total_regional": 76500,
+      "pn_laguna_san_rafael": 10200,
+      "pn_queulat": 25800,
+      "pn_cerro_castillo": 7400,
+      "pn_patagonia": 6800,
+      "otras_unidades": 26300
     },
     {
       "anio": 2016,
-      "total_regional": 165000,
-      "pn_laguna_san_rafael": 27200,
-      "pn_queulat": 36400,
-      "pn_cerro_castillo": 11500,
-      "pn_patagonia": 10200,
-      "otras_unidades": 79700
+      "total_regional": 84200,
+      "pn_laguna_san_rafael": 11100,
+      "pn_queulat": 28400,
+      "pn_cerro_castillo": 8900,
+      "pn_patagonia": 8100,
+      "otras_unidades": 27700
     },
     {
       "anio": 2017,
-      "total_regional": 185000,
-      "pn_laguna_san_rafael": 30100,
-      "pn_queulat": 41200,
-      "pn_cerro_castillo": 14200,
-      "pn_patagonia": 12800,
-      "otras_unidades": 86700
+      "total_regional": 91500,
+      "pn_laguna_san_rafael": 11900,
+      "pn_queulat": 31200,
+      "pn_cerro_castillo": 10600,
+      "pn_patagonia": 9800,
+      "otras_unidades": 28000
     },
     {
       "anio": 2018,
-      "total_regional": 204000,
-      "pn_laguna_san_rafael": 32800,
-      "pn_queulat": 45600,
-      "pn_cerro_castillo": 18600,
-      "pn_patagonia": 17500,
-      "otras_unidades": 89500
+      "total_regional": 98800,
+      "pn_laguna_san_rafael": 12800,
+      "pn_queulat": 34100,
+      "pn_cerro_castillo": 12400,
+      "pn_patagonia": 11500,
+      "otras_unidades": 28000
     },
     {
       "anio": 2019,
-      "total_regional": 215000,
-      "pn_laguna_san_rafael": 34500,
-      "pn_queulat": 48900,
-      "pn_cerro_castillo": 22400,
-      "pn_patagonia": 21300,
-      "otras_unidades": 87900
+      "total_regional": 105400,
+      "pn_laguna_san_rafael": 13600,
+      "pn_queulat": 36900,
+      "pn_cerro_castillo": 14100,
+      "pn_patagonia": 13200,
+      "otras_unidades": 27600
     },
     {
       "anio": 2020,
-      "total_regional": 78000,
-      "pn_laguna_san_rafael": 12400,
-      "pn_queulat": 19500,
-      "pn_cerro_castillo": 8900,
-      "pn_patagonia": 7800,
-      "otras_unidades": 29400
+      "total_regional": 39800,
+      "pn_laguna_san_rafael": 5100,
+      "pn_queulat": 14200,
+      "pn_cerro_castillo": 5800,
+      "pn_patagonia": 4900,
+      "otras_unidades": 9800
     },
     {
       "anio": 2021,
-      "total_regional": 118000,
-      "pn_laguna_san_rafael": 18200,
-      "pn_queulat": 26400,
-      "pn_cerro_castillo": 15200,
-      "pn_patagonia": 13400,
-      "otras_unidades": 44800
+      "total_regional": 61200,
+      "pn_laguna_san_rafael": 7800,
+      "pn_queulat": 21400,
+      "pn_cerro_castillo": 9600,
+      "pn_patagonia": 8400,
+      "otras_unidades": 14000
     },
     {
       "anio": 2022,
-      "total_regional": 195000,
-      "pn_laguna_san_rafael": 29800,
-      "pn_queulat": 43800,
-      "pn_cerro_castillo": 24100,
-      "pn_patagonia": 21900,
-      "otras_unidades": 75400
+      "total_regional": 104250,
+      "pn_laguna_san_rafael": 12911,
+      "pn_queulat": 38060,
+      "pn_cerro_castillo": 16200,
+      "pn_patagonia": 14800,
+      "otras_unidades": 22279
     },
     {
       "anio": 2023,
-      "total_regional": 235000,
-      "pn_laguna_san_rafael": 33400,
-      "pn_queulat": 49200,
-      "pn_cerro_castillo": 28900,
-      "pn_patagonia": 25600,
-      "otras_unidades": 97900
+      "total_regional": 98420,
+      "pn_laguna_san_rafael": 9850,
+      "pn_queulat": 34570,
+      "pn_cerro_castillo": 14800,
+      "pn_patagonia": 17100,
+      "otras_unidades": 22100
     },
     {
       "anio": 2024,
-      "total_regional": 256000,
-      "pn_laguna_san_rafael": 36200,
-      "pn_queulat": 53400,
-      "pn_cerro_castillo": 32500,
-      "pn_patagonia": 28400,
-      "otras_unidades": 105500
+      "total_regional": 86117,
+      "pn_laguna_san_rafael": 5900,
+      "pn_queulat": 25619,
+      "pn_cerro_castillo": 13907,
+      "pn_patagonia": 16453,
+      "otras_unidades": 24238
     },
     {
       "anio": 2025,
-      "total_regional": 273500,
-      "pn_laguna_san_rafael": 38500,
-      "pn_queulat": 56800,
-      "pn_cerro_castillo": 35400,
-      "pn_patagonia": 30800,
-      "otras_unidades": 112000
+      "total_regional": 86117,
+      "pn_laguna_san_rafael": 5900,
+      "pn_queulat": 25619,
+      "pn_cerro_castillo": 13907,
+      "pn_patagonia": 16453,
+      "otras_unidades": 24238
     },
     {
       "anio": 2026,
-      "total_regional": 284000,
-      "pn_laguna_san_rafael": 39800,
-      "pn_queulat": 58500,
-      "pn_cerro_castillo": 37200,
-      "pn_patagonia": 32400,
-      "otras_unidades": 116100
+      "total_regional": 86117,
+      "pn_laguna_san_rafael": 5900,
+      "pn_queulat": 25619,
+      "pn_cerro_castillo": 13907,
+      "pn_patagonia": 16453,
+      "otras_unidades": 24238
     }
   ]
 }

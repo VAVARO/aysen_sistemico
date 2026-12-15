@@ -254,6 +254,75 @@ Responde UNICAMENTE en formato JSON plano:
     return 'Cautela muestral Barómetro UAysén (N=465): submuestra rural n < 30 (semáforo rojo de baja precisión comunal; solo Coyhaique y Aysén alcanzan semáforo verde).';
   }
 
+  const AYSEN_COMUNAS_CANON = [
+    { id: '11101', nombre: 'Coyhaique', aliases: ['coyhaique', 'la capital'] },
+    { id: '11102', nombre: 'Lago Verde', aliases: ['lago verde'] },
+    { id: '11201', nombre: 'Aysén', aliases: ['aysen', 'puerto aysen', 'comuna de aysen'] },
+    { id: '11202', nombre: 'Cisnes', aliases: ['cisnes', 'puerto cisnes'] },
+    { id: '11203', nombre: 'Guaitecas', aliases: ['guaitecas', 'melinka'] },
+    { id: '11401', nombre: 'Chile Chico', aliases: ['chile chico'] },
+    { id: '11402', nombre: 'Río Ibáñez', aliases: ['rio ibanez', 'puerto ingeniero ibanez', 'puerto ibanez'] },
+    { id: '11301', nombre: 'Cochrane', aliases: ['cochrane'] },
+    { id: '11302', nombre: "O'Higgins", aliases: ['ohiggins', 'o higgins', 'villa ohiggins', 'villa o higgins'] },
+    { id: '11303', nombre: 'Tortel', aliases: ['tortel', 'caleta tortel'] }
+  ];
+
+  function extractExcludedComunas(normQuery) {
+    const q = String(normQuery || '');
+    const excludedComunas = [];
+    const excludedEntityIds = [];
+    const seen = new Set();
+
+    const addComuna = (entry) => {
+      if (!entry || seen.has(entry.id)) return;
+      seen.add(entry.id);
+      excludedComunas.push(entry.nombre);
+      excludedEntityIds.push(entry.id);
+    };
+
+    if (/\bsin\s+la\s+capital\b/.test(q)) {
+      addComuna(AYSEN_COMUNAS_CANON[0]);
+    }
+
+    const exclRe = /\b(?:sin\s+contar(?:\s+a)?|sin\s+incluir(?:\s+a)?|sin\s+considerar(?:\s+a)?|excluyendo(?:\s+a)?|excluir(?:\s+a)?|excepto(?:\s+a)?|salvo(?:\s+a)?|saca(?:r|ndo)?(?:\s+a)?|quita(?:r|ndo)?(?:\s+a)?|menos\s+a|sin)\s+([^?.!;]+)/g;
+    let m;
+    while ((m = exclRe.exec(q)) !== null) {
+      const span = m[1] || '';
+      AYSEN_COMUNAS_CANON.forEach(entry => {
+        if (entry.aliases.some(alias => new RegExp(`(^|\\s)${alias}(\\s|$)`).test(span))) {
+          addComuna(entry);
+        }
+      });
+    }
+
+    return { excludedComunas, excludedEntityIds };
+  }
+
+  function filterComunasForChart(comunasList, chartSpec = {}) {
+    const list = Array.isArray(comunasList) ? comunasList : [];
+    const exclNames = new Set(
+      (Array.isArray(chartSpec?.excludedComunas) ? chartSpec.excludedComunas : [])
+        .map(n => normalizeText(n))
+        .filter(Boolean)
+    );
+    const exclIds = new Set(
+      (Array.isArray(chartSpec?.excludedEntityIds) ? chartSpec.excludedEntityIds : [])
+        .map(String)
+    );
+    if (chartSpec?.excludeCoyhaique || chartSpec?.excludeOutlierCoyhaique) {
+      exclIds.add('11101');
+      exclNames.add('coyhaique');
+    }
+    if (exclIds.size === 0 && exclNames.size === 0) return list.slice();
+    return list.filter(c => {
+      const ine = String(c?.comuna_ine || c?.codigo_comuna || c?.id || '');
+      const nm = normalizeText(c?.nombre || c?.nombre_comuna || '');
+      if (exclIds.has(ine) || exclIds.has(String(c?.id || ''))) return false;
+      if (nm && exclNames.has(nm)) return false;
+      return true;
+    });
+  }
+
   // --------------------------------------------------------------------------
   // 3. MOTOR PRINCIPAL NL2ChartEngine
   // --------------------------------------------------------------------------
@@ -262,6 +331,8 @@ Responde UNICAMENTE en formato JSON plano:
     llm: _llmResolver,
     BAROMETRO_VAR_IDS,
     buildBarometroReliabilitySubtitle,
+    extractExcludedComunas,
+    filterComunasForChart,
 
     setLexicon(data) {
       if (data && typeof data === 'object' && Array.isArray(data.variables)) {
@@ -394,7 +465,9 @@ Responde UNICAMENTE en formato JSON plano:
 
       const isTemporalIntent = temporalKeywords.some(k => normQuery.includes(normalizeText(k)));
       const isHoldingIntent = holdingKeywords.some(k => normQuery.includes(normalizeText(k)));
-      const explicitExcludeCoyhaique = outlierKeywords.some(k => normQuery.includes(normalizeText(k)));
+      const explicitExcl = extractExcludedComunas(normQuery);
+      const explicitExcludeCoyhaique = explicitExcl.excludedComunas.includes('Coyhaique') ||
+        outlierKeywords.some(k => normQuery.includes(normalizeText(k)));
       const wantsScatter = scatterKeywords.some(k => normQuery.includes(normalizeText(k)));
       const wantsBar = barKeywords.some(k => normQuery.includes(normalizeText(k)));
 
@@ -574,10 +647,16 @@ Responde UNICAMENTE en formato JSON plano:
         confidence = 0.15;
       }
 
-      // F) Detección de sesgo y exclusión de Coyhaique
+      // F) Detección de sesgo y exclusiones arbitrarias de comunas
+      const excludedComunas = explicitExcl.excludedComunas.length > 0
+        ? explicitExcl.excludedComunas.slice()
+        : (explicitExcludeCoyhaique ? ['Coyhaique'] : []);
+      const excludedEntityIds = explicitExcl.excludedEntityIds.length > 0
+        ? explicitExcl.excludedEntityIds.slice()
+        : (explicitExcludeCoyhaique ? ['11101'] : []);
       let excludeOutlierCoyhaique = false;
-      if (explicitExcludeCoyhaique) {
-        excludeOutlierCoyhaique = true;
+      if (excludedComunas.length > 0) {
+        excludeOutlierCoyhaique = excludedComunas.includes('Coyhaique');
       } else if (varXObj && varXObj.outlierBiased) {
         excludeOutlierCoyhaique = true;
       } else if (varYObj && varYObj.outlierBiased) {
@@ -594,12 +673,16 @@ Responde UNICAMENTE en formato JSON plano:
         explanation = `Modo holdings sugerido: Concentracion y participacion corporativa de ${varXObj.name}`;
       } else if (varXObj && varYObj) {
         explanation = `Cruce detectado: ${varXObj.name} vs. ${varYObj.name}`;
-        if (excludeOutlierCoyhaique) {
+        if (excludedComunas.length > 0) {
+          explanation += ` (excluyendo ${excludedComunas.join(', ')})`;
+        } else if (excludeOutlierCoyhaique) {
           explanation += ' (se sugiere excluir Coyhaique para evitar distorsion de escala regional)';
         }
       } else {
         explanation = `Distribucion comunal: ${varXObj.name} en las 10 comunas de Aysen`;
-        if (excludeOutlierCoyhaique) {
+        if (excludedComunas.length > 0) {
+          explanation += ` (excluyendo ${excludedComunas.join(', ')})`;
+        } else if (excludeOutlierCoyhaique) {
           explanation += ' (con recomendacion de filtrar Coyhaique por sesgo capitalino)';
         }
       }
@@ -618,6 +701,8 @@ Responde UNICAMENTE en formato JSON plano:
         varY: varYObj,
         varZ: varZObj,
         excludeOutlierCoyhaique,
+        excludedComunas,
+        excludedEntityIds,
         subtitle: sampleReliabilityWarning || undefined,
         sampleReliabilityWarning: sampleReliabilityWarning || undefined,
         explanation,

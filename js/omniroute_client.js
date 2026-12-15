@@ -2002,7 +2002,7 @@
   };
 
   const QUERY_STOPWORDS = new Set([
-    '10', 'como', 'cual', 'cuales', 'donde', 'cuanto', 'cuanta', 'cuantos', 'cuantas',
+    '10', 'acceso', 'pertenece', 'pertenecen', 'como', 'cual', 'cuales', 'donde', 'cuanto', 'cuanta', 'cuantos', 'cuantas',
     'tiene', 'tienen', 'estan', 'entre', 'para', 'segun', 'sobre', 'desde', 'hasta',
     'region', 'aysen', 'comuna', 'comunas', 'nivel', 'datos', 'dato', 'valor', 'valores',
     'mayor', 'menor', 'principales', 'principal', 'indicador', 'indicadores',
@@ -2834,8 +2834,20 @@
       { key: 'chacabuco', name: 'Puerto Chacabuco', ine: '11201' },
       { key: 'puerto guadal', name: 'Puerto Guadal', ine: '11401' },
       { key: 'puerto bertrand', name: 'Puerto Bertrand', ine: '11401' },
+      { key: 'mallin grande', name: 'Mallín Grande', ine: '11401' },
       { key: 'puerto sánchez', name: 'Puerto Sánchez', ine: '11402' },
-      { key: 'puerto sanchez', name: 'Puerto Sánchez', ine: '11402' }
+      { key: 'puerto sanchez', name: 'Puerto Sánchez', ine: '11402' },
+      { key: 'bahia exploradores', name: 'Bahía Exploradores', ine: '11402' },
+      { key: 'valle exploradores', name: 'Valle Exploradores', ine: '11402' },
+      { key: 'puerto exploradores', name: 'Bahía Exploradores', ine: '11402' },
+      { key: 'capillas de marmol', name: 'Capillas de Mármol', ine: '11402' },
+      { key: 'catedral de marmol', name: 'Capillas de Mármol', ine: '11402' },
+      { key: 'laguna san rafael', name: 'Laguna San Rafael', ine: '11201' },
+      { key: 'villa amengual', name: 'Villa Amengual', ine: '11202' },
+      { key: 'puerto yungay', name: 'Puerto Yungay', ine: '11303' },
+      { key: 'rio bravo', name: 'Río Bravo', ine: '11302' },
+      { key: 'la tapera', name: 'La Tapera', ine: '11102' },
+      { key: 'villa ortega', name: 'Villa Ortega', ine: '11101' }
     ];
     EXPLICIT_LOCALIDADES.forEach(item => {
       const parentEnt = entityByIne.get(item.ine);
@@ -3163,31 +3175,154 @@
   }
 
   /**
+   * M12-07: Identifica holdings o grupos controladores específicos nombrados en la consulta.
+   */
+  const HOLDING_CONTROLLER_ALIASES = {
+    holding_aquachile: ['aquachile', 'aqua chile', 'agrosuper', 'grupo agrosuper', 'familia vial'],
+    holding_mowi: ['mowi', 'mowi chile', 'mowi asa'],
+    holding_multi_x: ['multi x', 'multix', 'multiexport', 'mitsui', 'cargill'],
+    holding_cermaq: ['cermaq', 'cermaq chile', 'mitsubishi'],
+    holding_blumar: ['blumar', 'salmones blumar', 'yaconi', 'sarquis'],
+    holding_australis: ['australis', 'australis mar', 'australis seafoods', 'joyvio', 'legend holdings'],
+    holding_camanchaca: ['camanchaca', 'salmones camanchaca'],
+    holding_yadran: ['yadran', 'salmones yadran', 'empresas yadran'],
+    holding_invermar: ['invermar', 'ice val', 'iceval', 'alimar'],
+    holding_salmones_austral: ['salmones austral'],
+    holding_salmones_antartica: ['salmones antartica', 'nissui'],
+    holding_cooke: ['cooke', 'cooke aquaculture']
+  };
+
+  function matchSpecificHoldings(rawQuery, qNorm, holdings) {
+    const rawLow = String(rawQuery || '').toLowerCase();
+    const norm = String(qNorm || normalizeText(rawQuery || ''));
+    return (Array.isArray(holdings) ? holdings : []).filter(h => {
+      if (!h || h.holding_id === 'holding_otros_menores') return false;
+      const aliases = HOLDING_CONTROLLER_ALIASES[h.holding_id] || [];
+      for (const al of aliases) {
+        const esc = al.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`(^|\\s)${esc}(\\s|$)`, 'i').test(norm)) return true;
+      }
+      const fant = normalizeText(h.nombre_fantasia || '');
+      if (fant && norm.includes(fant)) return true;
+      const madre = normalizeText(h.empresa_madre_holding || '');
+      if (madre && madre.length >= 6 && norm.includes(madre)) return true;
+      const filiales = Array.isArray(h.filiales_y_ruts) ? h.filiales_y_ruts : [];
+      return filiales.some(f => {
+        const rz = normalizeText(f.razon_social || '');
+        const rut = String(f.rut || '').toLowerCase();
+        return (rz && rz.length >= 6 && norm.includes(rz)) || (rut && rawLow.includes(rut));
+      });
+    });
+  }
+
+  /**
    * WP-A.2: Detector específico de consultas por Empresa / Holding Salmonero o Pesquerías.
    */
-  function detectHoldingOrFisheryIntent(qNorm, rawQuery) {
+  function detectHoldingOrFisheryIntent(qNorm, rawQuery, matchedHoldings = []) {
+    if (Array.isArray(matchedHoldings) && matchedHoldings.length > 0) {
+      return true;
+    }
     const text = `${qNorm || ''} ${String(rawQuery || '')}`;
     const hasSiiBusinessCtx = /\b(ventas|sii|uf|tributari\w*|facturacion|tramos?\s+uf|ventas\s+promedio\s+por\s+empresa)\b/i.test(text);
-    const hasExplicitSalmonOrFishery = /\b(holding|holdings|salmon\w*|acuicol\w*|concesion\w*|jaulas?|aquachile|multi\s*x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice\s*val|invermar|friosur|pesqueri\w*|cuota\s+pesquera|cuota\s+industrial)\b/i.test(text);
+    const hasExplicitSalmonOrFishery = /\b(holding|holdings|salmon\w*|acuicol\w*|concesion\w*|jaulas?|aquachile|aqua\s*chile|agrosuper|multi\s*x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice\s*val|invermar|friosur|pesqueri\w*|cuota\s+pesquera|cuota\s+industrial)\b/i.test(text);
     if (hasSiiBusinessCtx && !hasExplicitSalmonOrFishery) {
       return false;
     }
-    const holdingPattern = /\b(holding|holdings|holdings?\s+salmon\w*|empresas salmoneras|empresa salmonera|empresas duenas|segun empresa|segun empresas|por empresa|por empresas|por holding|que empresas|cuales empresas|grupos economicos|grupo economico|quienes son los duenos|duenos del salmon|duenos de la industria|quienes controlan|aquachile|multi x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice val|salmones austral|salmones antartica|invermar|friosur|pesquerias|pesqueria|cuotas|cuota pesquera|cuota industrial|pregunte por empresas|empresas o holdings|no comunas|no por comunas)\b/i;
+    const holdingPattern = /\b(holding|holdings|holdings?\s+salmon\w*|empresas salmoneras|empresa salmonera|empresas duenas|segun empresa|segun empresas|por empresa|por empresas|por holding|que empresas|cuales empresas|grupos economicos|grupo economico|quienes son los duenos|duenos del salmon|duenos de la industria|quienes controlan|aquachile|aqua\s*chile|agrosuper|multi x|multix|blumar|mowi|australis|cermaq|camanchaca|cooke|yadran|ice val|salmones austral|salmones antartica|invermar|friosur|pesquerias|pesqueria|cuotas|cuota pesquera|cuota industrial|pregunte por empresas|empresas o holdings|no comunas|no por comunas)\b/i;
     return holdingPattern.test(qNorm) || holdingPattern.test(String(rawQuery || ''));
   }
 
   /**
    * WP-A.2: Construye la respuesta y especificación gráfica (`customCategoryData: true`)
-   * para los principales Holdings Salmoneros Madres y Pesquerías de Aysén.
+   * para los principales Holdings Salmoneros Madres (o filtrada a holdings específicos + SNASPE).
    */
-  function buildHoldingsReply(userText, qNorm, index) {
+  function buildHoldingsReply(userText, qNorm, index, explicitMatchedHoldings = null) {
     const allHoldings = Array.isArray(index.holdings) ? index.holdings : [];
+    const matchedSpecific = (Array.isArray(explicitMatchedHoldings) && explicitMatchedHoldings.length > 0)
+      ? explicitMatchedHoldings
+      : matchSpecificHoldings(userText, qNorm, allHoldings);
+
+    const totalConcesionesReg = index.variablesByKey['concesiones_salmon']?.stats?.sum || 745;
+
+    if (matchedSpecific.length > 0) {
+      const targetList = matchedSpecific
+        .slice()
+        .sort((a, b) => (Number(b.total_concesiones_aysen) || 0) - (Number(a.total_concesiones_aysen) || 0));
+
+      const details = targetList.map(h => {
+        const conc = Number(h.total_concesiones_aysen) || 0;
+        const pctReg = fmtNumber(h.porcentaje_regional_concesiones, 1);
+        const snaspe = Number(h.concesiones_snaspe) || 0;
+        const pctSnaspe = conc > 0 ? fmtNumber((snaspe / conc) * 100, 1) : '0';
+        const ctrs = fmtNumber(h.centros_activos_estimados);
+        const bio = fmtNumber(h.biomasa_estimada_ton);
+        const comunasOp = Array.isArray(h.comunas_presencia) && h.comunas_presencia.length > 0
+          ? h.comunas_presencia.join(', ')
+          : 'Aysén';
+        const sma = Number(h.sancionatorios_sma_snifa) || 0;
+        return `${h.nombre_fantasia} (${h.grupo_controlador}): registra ${fmtNumber(conc)} concesiones totales en Aysén (${pctReg}% de las ${fmtNumber(totalConcesionesReg)} regionales), operando en las comunas de ${comunasOp}, con ${fmtNumber(snaspe)} concesiones en áreas protegidas SNASPE (${pctSnaspe}% de su cartera), ${ctrs} centros activos, ${bio} ton de biomasa estimada y ${fmtNumber(sma)} expedientes SMA.`;
+      }).join(' ');
+
+      const specificSources = resolveSourcesForKeys(['holdings_salmoneros', 'concesiones_salmon', 'superficie_snaspe_pct']);
+      const specificChart = {
+        render: true,
+        type: 'bar',
+        customCategoryData: true,
+        categoryLabel: 'Holding / Titular',
+        varX: 'holdings_salmoneros',
+        varY: 'concesiones_salmon',
+        yKey: 'total_concesiones_aysen',
+        y2Key: 'concesiones_snaspe',
+        focusComunas: Array.from(new Set(targetList.flatMap(h => Array.isArray(h.comunas_presencia) ? h.comunas_presencia : []))),
+        title: targetList.length === 1
+          ? `${targetList[0].nombre_fantasia}: Concesiones Totales vs. Áreas Protegidas SNASPE`
+          : 'Holdings Seleccionados: Concesiones Totales vs. Áreas SNASPE',
+        subtitle: `Filtro corporativo específico (${targetList.map(h => h.nombre_fantasia).join(', ')}) · SUBPESCA / CONAF SNASPE`,
+        sourceText: specificSources.map(s => s.institucion).join(' · '),
+        excludeCoyhaique: false,
+        excludedComunas: [],
+        labels: targetList.map(h => h.nombre_fantasia),
+        datasets: [
+          {
+            label: 'Concesiones Totales Aysén',
+            data: targetList.map(h => Number(h.total_concesiones_aysen) || 0),
+            unit: 'concesiones',
+            yAxisID: 'y'
+          },
+          {
+            label: 'Concesiones dentro de SNASPE',
+            data: targetList.map(h => Number(h.concesiones_snaspe) || 0),
+            unit: 'concesiones',
+            yAxisID: 'y'
+          }
+        ],
+        holdingRows: targetList.map((h, idx) => ({
+          rank: idx + 1,
+          nombre: h.nombre_fantasia,
+          empresa_madre: h.empresa_madre_holding,
+          grupo: h.grupo_controlador,
+          concesiones: Number(h.total_concesiones_aysen) || 0,
+          concesiones_snaspe: Number(h.concesiones_snaspe) || 0,
+          pct_regional: Number(h.porcentaje_regional_concesiones) || 0,
+          centros_activos: Number(h.centros_activos_estimados) || 0,
+          biomasa_ton: Number(h.biomasa_estimada_ton) || 0,
+          comunas: (h.comunas_presencia || []).join(', ')
+        }))
+      };
+
+      return {
+        reply: details,
+        chart: specificChart,
+        sources: specificSources,
+        relatedHub: 'II'
+      };
+    }
+
     const holdings12 = allHoldings
       .filter(h => h.holding_id !== 'holding_otros_menores')
       .slice()
       .sort((a, b) => (Number(b.total_concesiones_aysen) || 0) - (Number(a.total_concesiones_aysen) || 0));
 
-    const totalConcesionesReg = index.variablesByKey['concesiones_salmon']?.stats?.sum || 745;
     const totalConcesiones12 = holdings12.reduce((acc, h) => acc + (Number(h.total_concesiones_aysen) || 0), 0);
     const pct12Reg = fmtNumber(totalConcesionesReg > 0 ? (totalConcesiones12 / totalConcesionesReg) * 100 : 0, 1);
     const totalBiomasaReg = index.variablesByKey['biomasa_salmon_ton']?.stats?.sum || 503500;
@@ -5548,18 +5683,8 @@
       matchedLocalidades.sort((a, b) => (a._pos ?? 0) - (b._pos ?? 0));
     }
 
-    // 4. Detectar Holdings / Filiales / RUTs y Áreas SNASPE combinables con comunas
-    const matchedHoldings = (index.holdings || []).filter(h => {
-      const fant = normalizeText(h.nombre_fantasia || '');
-      if (fant && qNorm.includes(fant)) return true;
-      if (fant === 'multi x' && /\bmultix\b/.test(qNorm)) return true;
-      const filiales = Array.isArray(h.filiales_y_ruts) ? h.filiales_y_ruts : [];
-      return filiales.some(f => {
-        const rz = normalizeText(f.razon_social || '');
-        const rut = String(f.rut || '').toLowerCase();
-        return (rz && rz.length >= 6 && qNorm.includes(rz)) || (rut && String(rawQuery || '').toLowerCase().includes(rut));
-      });
-    });
+    // 4. Detectar Holdings / Filiales / RUTs / Grupos controladores y Áreas SNASPE combinables con comunas
+    const matchedHoldings = matchSpecificHoldings(rawQuery, qNorm, index.holdings);
 
     const matchedSnaspeUnits = (index.unidadesSnaspe || []).filter(u => {
       const nm = normalizeText(u.nombre || '');
@@ -5665,8 +5790,11 @@
       });
     }
 
-    // 2. Segmentar en cláusulas por "y", "pero", "," para evaluar comparadores numéricos
-    const clauses = rawStr.split(/\s*(?:,|\by\b|\bpero\b)\s*/i).map(s => s.trim()).filter(Boolean);
+    // 2. Segmentar en cláusulas por "y", "pero", "aunque", "mientras", "," (y "con" ante umbral/cero)
+    const clauses = rawStr
+      .split(/\s*(?:,|\by\b|\bpero\b|\baunque\b|\bmientras\b|(?<=\S)\s+\bcon\b(?=\s+(?:>|>=|<|<=|0\s|cero\s|mas\s+de|menos\s+de|mayor|menor|sobre|bajo|entre\s+\d)))\s*/i)
+      .map(s => s.trim())
+      .filter(Boolean);
     clauses.forEach(clause => {
       const cNorm = normalizeText(clause);
       // Evitar confundir rankings ("3 comunas con menor poblacion") o series de años ("entre 2015 y 2026")
@@ -5698,12 +5826,14 @@
         }
       }
 
-      // c) "con 0 X" / "cero X"
-      const zeroM = cNorm.match(/\b(?:con\s+0|igual\s+a\s+0|cero)\s+([a-z0-9\s]+)/i);
-      if (zeroM) {
-        const v = resolveClauseToVariable(zeroM[1], index);
+      // c) "0 X" / "con 0 X" / "tienen 0 X" / "cero X" / "X igual a 0"
+      const zeroPrefixM = cNorm.match(/(?:^|\s)(?:(?:con|tienen?|registra[n]?|posee[n]?|presenta[n]?|reporta[n]?|sin|igual\s+a|equivalente\s+a)\s+)?(?:0|cero)\s+([a-z][a-z0-9\s]+)/i);
+      const zeroPostfixM = !zeroPrefixM ? cNorm.match(/\b([a-z][a-z0-9\s]+?)\s+(?:igual\s+a|es|son|en)\s+(?:0|cero)\b/i) : null;
+      const zeroPhrase = zeroPrefixM ? zeroPrefixM[1] : (zeroPostfixM ? zeroPostfixM[1] : null);
+      if (zeroPhrase) {
+        const v = resolveClauseToVariable(zeroPhrase, index);
         if (v) {
-          pushPred({ varHint: zeroM[1], varKey: v.key, op: 'EQ', value: 0, negated: false, rawText: clause });
+          pushPred({ varHint: zeroPhrase.trim(), varKey: v.key, op: 'EQ', value: 0, negated: false, rawText: clause });
           return;
         }
       }
@@ -6359,6 +6489,9 @@
     const excludedEntityIds = deltaRes.excludedEntityIds || scope.excludedEntityIds;
     const excludeCoyhaique = excludedEntityIds.has('11101');
     const excludedArr = Array.from(excludedEntityIds);
+    const excludedComunas = excludedArr
+      .map(id => _memoryIndex.entities.find(e => String(e.id) === String(id))?.name)
+      .filter(Boolean);
 
     // Actualizar entidades activas respetando exclusiones heredadas (ej. Turno 5 sin Coyhaique)
     let matchedEntities = scope.matchedEntities.filter(e => !excludedEntityIds.has(String(e.id)));
@@ -6547,6 +6680,7 @@
         sourceText: dSources.map(s => s.institucion).join(' · '),
         excludeCoyhaique,
         excludedEntityIds: excludedArr,
+        excludedComunas,
         scaleMode: deltaRes.scaleMode
       };
 
@@ -6591,6 +6725,7 @@
         hasTourismTemporalSeries: false,
         excludeCoyhaique,
         excludedEntityIds: excludedArr,
+        excludedComunas,
         bivariateStats: dBiv,
         over10Note,
         topNodes: [],
@@ -6689,7 +6824,8 @@
           title: `Comunas filtradas (${predEval.matchedEntities.length}): ${predEval.criteriaSummary}`,
           sourceText: predSources.map(s => s.institucion).join(' · '),
           excludeCoyhaique,
-          excludedEntityIds: excludedArr
+          excludedEntityIds: excludedArr,
+          excludedComunas
         };
       }
 
@@ -7164,7 +7300,7 @@
 
     // WP-A.2: Detectar intención de Empresas / Holdings Salmoneros (respetando desambiguación SII)
     const isHoldingQuery = !intentAST.domainHints.has('sii_empresas') &&
-      detectHoldingOrFisheryIntent(qNorm, rawQuery) &&
+      detectHoldingOrFisheryIntent(qNorm, rawQuery, scope.matchedHoldings) &&
       (matchedEntities.length === 0 || scope.matchedHoldings.length > 0 || /\b(segun empresa|segun empresas|por empresa|por empresas|por holding|no comunas|empresas o holdings|pregunte por empresas)\b/i.test(qNorm));
 
     // WP-B.2: Detectar intención de Cruce Comuna × Sector o Sector Regional (respetando pureRepair rejectedRoutes)
@@ -7503,8 +7639,8 @@
       (highScoredDistinct.length >= 2 && distinctHighHubs.size >= 2)
     );
 
-    // Temas reconciliados oficiales: solo cuando NO hay predicados, NO hay exclusiones, NO es CAUSAL_WHY, y NO fue invalidado por pureRepair (sin ALWAYS_KEEP_TOPICS)
-    const rawReconciledTopic = (!intentAST.isCausalWhy && excludedEntityIds.size === 0)
+    // Temas reconciliados oficiales: solo cuando NO hay predicados, NO hay exclusiones, NO hay holdings específicos, NO es CAUSAL_WHY, y NO fue invalidado por pureRepair
+    const rawReconciledTopic = (!intentAST.isCausalWhy && excludedEntityIds.size === 0 && (!scope.matchedHoldings || scope.matchedHoldings.length === 0))
       ? detectReconciledTopicIntent(qNorm, rawQuery, matchedEntities)
       : null;
     const POVERTY_TOPIC_KEYS = new Set(['pobreza_multidim_pct', 'pobreza_ingresos_pct', 'ratio_pobreza_multidim_vs_ingresos']);
@@ -8023,6 +8159,7 @@
       sourceText,
       excludeCoyhaique,
       excludedEntityIds: excludedArr,
+      excludedComunas,
       wantsMap: wantsSpatialMap,
       mapVarX: wantsSpatialMap ? (spatialMapVarX || primaryKey || 'concesiones_salmon') : null
     };
@@ -8070,7 +8207,8 @@
           title: `${primaryLabel} vs. ${secondaryLabel}`,
           sourceText: resolveSourcesForKeys([primaryKey, secondaryKey]).map(s => s.institucion).join(' · '),
           excludeCoyhaique,
-          excludedEntityIds: excludedArr
+          excludedEntityIds: excludedArr,
+          excludedComunas
         },
         {
           type: subType,
@@ -8079,7 +8217,8 @@
           title: panel2Title,
           sourceText: resolveSourcesForKeys([panel2VarX, panel2VarY]).map(s => s.institucion).join(' · '),
           excludeCoyhaique,
-          excludedEntityIds: excludedArr
+          excludedEntityIds: excludedArr,
+          excludedComunas
         }
       ];
     }
@@ -8178,6 +8317,7 @@
       isEnglishQuery,
       excludeCoyhaique,
       excludedEntityIds: excludedArr,
+      excludedComunas,
       wantsScatter,
       wantsTemporal,
       hasTourismTemporalSeries,
@@ -8792,7 +8932,8 @@
         varY: chartSpec?.varY || cc.pairVar?.key || null,
         yKey: chartSpec?.varX || cc.key,
         y2Key: chartSpec?.varY || cc.pairVar?.key || null,
-        excludedEntityIds: memoryPacket.excludedEntityIds || []
+        excludedEntityIds: memoryPacket.excludedEntityIds || [],
+        excludedComunas: excludedEntityNames
       });
       return finalizeSynthesis({
         reply: `${locNote}${parts.filter(Boolean).join(' ')}`,
@@ -8804,9 +8945,8 @@
 
     // 1. WP-A.2: Consultas por Empresas / Holdings Salmoneros y Pesquerías
     if (isHoldingQuery) {
-      const res = buildHoldingsReply(query, qNorm, _memoryIndex);
-      updateConversationState(memoryPacket, res);
-      return res;
+      const res = buildHoldingsReply(query, qNorm, _memoryIndex, memoryPacket.scope?.matchedHoldings);
+      return finalizeSynthesis(res);
     }
 
     // 2. Consultas estructurales sobre la división comunal / provincial o catálogo de la región
@@ -9457,7 +9597,8 @@
           comunaName: matchedEntities.length === 1 ? matchedEntities[0].name : null,
           comunaIne: matchedEntities.length === 1 ? matchedEntities[0].id : null,
           highlightComuna: matchedEntities[0].name,
-          excludedEntityIds: Array.from(excludedIdSet)
+          excludedEntityIds: Array.from(excludedIdSet),
+          excludedComunas: excludedEntityNames
         }),
         sources,
         relatedHub
@@ -9524,7 +9665,8 @@
           reply: replyStr.length > 720 ? replyStr.slice(0, 717) + '...' : replyStr,
           chart: Object.assign({}, chartSpec, {
             focusComunas: subset.map(r => r.comuna),
-            excludedEntityIds: Array.from(excludedIdSet)
+            excludedEntityIds: Array.from(excludedIdSet),
+            excludedComunas: excludedEntityNames
           }),
           sources,
           relatedHub
@@ -9940,7 +10082,10 @@
           : Boolean(pktChart.excludeCoyhaique),
         excludedEntityIds: Array.isArray(pktChart.excludedEntityIds)
           ? pktChart.excludedEntityIds
-          : (Array.isArray(memoryPacket?.excludedEntityIds) ? memoryPacket.excludedEntityIds : [])
+          : (Array.isArray(memoryPacket?.excludedEntityIds) ? memoryPacket.excludedEntityIds : []),
+        excludedComunas: Array.isArray(pktChart.excludedComunas)
+          ? pktChart.excludedComunas
+          : (Array.isArray(memoryPacket?.excludedComunas) ? memoryPacket.excludedComunas : [])
       }
     };
   }

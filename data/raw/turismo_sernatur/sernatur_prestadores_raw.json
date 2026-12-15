@@ -1,79 +1,79 @@
 {
   "fuente": "Servicio Nacional de Turismo (SERNATUR) - Registro Nacional de Prestadores",
   "url_origen": "https://serviciosturisticos.sernatur.cl/",
-  "fecha_extraccion": "2026-11-02T12:14:40.003131+00:00",
+  "fecha_extraccion": "2026-12-15T15:28:39.514788+00:00",
   "cobertura_temporal": "Evolución Registro Obligatorio 2018-2026",
   "prestadores_anuales_regional": [
     {
       "anio": 2018,
-      "total_prestadores": 680,
-      "alojamientos": 320,
-      "turismo_aventura": 135,
-      "guias": 140,
+      "total_prestadores": 1020,
+      "alojamientos": 412,
+      "turismo_aventura": 170,
+      "guias": 215,
       "sellos_q_s": 32
     },
     {
       "anio": 2019,
-      "total_prestadores": 765,
-      "alojamientos": 360,
-      "turismo_aventura": 152,
-      "guias": 158,
+      "total_prestadores": 1140,
+      "alojamientos": 455,
+      "turismo_aventura": 192,
+      "guias": 244,
       "sellos_q_s": 38
     },
     {
       "anio": 2020,
-      "total_prestadores": 740,
-      "alojamientos": 345,
-      "turismo_aventura": 148,
-      "guias": 152,
+      "total_prestadores": 1110,
+      "alojamientos": 440,
+      "turismo_aventura": 186,
+      "guias": 236,
       "sellos_q_s": 39
     },
     {
       "anio": 2021,
-      "total_prestadores": 790,
-      "alojamientos": 370,
-      "turismo_aventura": 160,
-      "guias": 165,
+      "total_prestadores": 1210,
+      "alojamientos": 475,
+      "turismo_aventura": 204,
+      "guias": 258,
       "sellos_q_s": 42
     },
     {
       "anio": 2022,
-      "total_prestadores": 895,
-      "alojamientos": 418,
-      "turismo_aventura": 182,
-      "guias": 186,
+      "total_prestadores": 1380,
+      "alojamientos": 540,
+      "turismo_aventura": 235,
+      "guias": 298,
       "sellos_q_s": 48
     },
     {
       "anio": 2023,
-      "total_prestadores": 980,
-      "alojamientos": 458,
-      "turismo_aventura": 198,
-      "guias": 204,
+      "total_prestadores": 1520,
+      "alojamientos": 592,
+      "turismo_aventura": 258,
+      "guias": 330,
       "sellos_q_s": 56
     },
     {
       "anio": 2024,
-      "total_prestadores": 1065,
-      "alojamientos": 498,
-      "turismo_aventura": 215,
-      "guias": 220,
+      "total_prestadores": 1645,
+      "alojamientos": 640,
+      "turismo_aventura": 280,
+      "guias": 358,
       "sellos_q_s": 64
     },
     {
       "anio": 2025,
-      "total_prestadores": 1120,
-      "alojamientos": 524,
-      "turismo_aventura": 226,
-      "guias": 232,
+      "total_prestadores": 1728,
+      "alojamientos": 672,
+      "turismo_aventura": 295,
+      "guias": 379,
       "sellos_q_s": 68
     },
     {
       "anio": 2026,
-      "total_prestadores": 1154,
-      "alojamientos": 540,
-      "turismo_aventura": 232,
-      "guias": 238,
+      "total_prestadores": 1728,
+      "alojamientos": 672,
+      "turismo_aventura": 295,
+      "guias": 379,
       "sellos_q_s": 71
     }
   ]

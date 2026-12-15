@@ -522,7 +522,8 @@
           "otras_unidades": 24238
         }
       }
-    ]
+    ],
+    "temporada_alta_emat": "Enero–Febrero EMAT 2026 (42,1% ocupación habitaciones; fechas pico SERNATUR 76,3%-76,8%)"
   },
   "series_mensuales_emat_sernatur": [
     {
@@ -2912,6 +2913,22 @@
         "operacion": "Mirador panoramico activo; acceso frontal sobre hielo clausurado definitivamente por CONAF (2 dic 2025, Corte Suprema ROL 7.477-2026)"
       },
       "source_url": "https://www.sernatur.cl/dataturismo/"
+    },
+    {
+      "id": "zoit_coyhaique",
+      "nombre": "ZOIT Destino Coyhaique / Valle Simpson",
+      "tipo": "Zona de Interés Turístico (ZOIT)",
+      "codigo_comuna": "CL-XI-01",
+      "comuna_ine": "11101",
+      "lat": -45.5712,
+      "lng": -72.0685,
+      "atributos": {
+        "categoria": "ZOIT",
+        "vocacion": "Hub receptor regional y pesca con mosca",
+        "prestadores_zona": 412,
+        "declaratoria": "En proceso de actualización"
+      },
+      "source_url": "https://www.subturismo.gob.cl/zoit/"
     }
   ]
 }

@@ -2,9 +2,9 @@
 id: index_auditoria_indicadores
 title: "Índice de Auditoría y Respaldos por Indicador — Aysén Sistémico"
 type: index_auditoria
-updated_at: "2026-11-27"
-total_corridas: 5
-total_fichas_indicadores: 137
+updated_at: "2026-12-15"
+total_corridas: 6
+total_fichas_indicadores: 165
 tags:
   - aysen-sistemico
   - auditoria-indicadores
@@ -16,6 +16,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 
 ## Corridas Registradas
 
+- [[corridas/corrida_2026-12-15_head_aprobado_vs_head|corrida_2026-12-15_head_aprobado_vs_head]]
 - [[corridas/corrida_2026-11-27_head_vs_head|corrida_2026-11-27_head_vs_head]]
 - [[corridas/corrida_2026-11-27_head_aprobado_vs_head|corrida_2026-11-27_head_aprobado_vs_head]]
 - [[corridas/corrida_2026-11-26_head_vs_head|corrida_2026-11-26_head_vs_head]]
@@ -27,10 +28,13 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/aeroevacuaciones_samu_n|aeroevacuaciones_samu_n]]
 - [[indicadores/aeroevacuaciones_secundarias_interregionales_n|aeroevacuaciones_secundarias_interregionales_n]]
 - [[indicadores/alojamientos_turisticos_rnpst_n|alojamientos_turisticos_rnpst_n]]
+- [[indicadores/autoidentificacion_indigena_pct|autoidentificacion_indigena_pct]]
 - [[indicadores/beneficiarios_ssr_apr_doh|beneficiarios_ssr_apr_doh]]
+- [[indicadores/bibliotecas_publicas_count|bibliotecas_publicas_count]]
 - [[indicadores/cajavecina_puntos_n|cajavecina_puntos_n]]
 - [[indicadores/cajeros_automaticos_n|cajeros_automaticos_n]]
 - [[indicadores/camas_hospitalarias|camas_hospitalarias]]
+- [[indicadores/carencia_servicios_basicos_rsh_pct|carencia_servicios_basicos_rsh_pct]]
 - [[indicadores/centros_infa_anaerobica_n|centros_infa_anaerobica_n]]
 - [[indicadores/cobertura_empam_pct|cobertura_empam_pct]]
 - [[indicadores/cobertura_fibra_hogar_pct|cobertura_fibra_hogar_pct]]
@@ -38,6 +42,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/cobertura_ssr_apr_familias|cobertura_ssr_apr_familias]]
 - [[indicadores/cobertura_subsidio_electrico_hogares_n|cobertura_subsidio_electrico_hogares_n]]
 - [[indicadores/cobertura_subsidio_electrico_pct|cobertura_subsidio_electrico_pct]]
+- [[indicadores/comites_ssr_apr_doh|comites_ssr_apr_doh]]
 - [[indicadores/concentracion_estival_pct|concentracion_estival_pct]]
 - [[indicadores/concesiones_mineras_ha|concesiones_mineras_ha]]
 - [[indicadores/conexiones_fijas_subtel_jun2026_n|conexiones_fijas_subtel_jun2026_n]]
@@ -45,9 +50,14 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/consumo_lena_m3_hogar_ano|consumo_lena_m3_hogar_ano]]
 - [[indicadores/consumo_lena_m3_solidos_anual|consumo_lena_m3_solidos_anual]]
 - [[indicadores/costo_diesel_aislado_clp|costo_diesel_aislado_clp]]
+- [[indicadores/costo_real_generacion_diesel_kwh_clp|costo_real_generacion_diesel_kwh_clp]]
+- [[indicadores/deficit_cuantitativo_minvu|deficit_cuantitativo_minvu]]
 - [[indicadores/deficit_cuantitativo_pct_hogares|deficit_cuantitativo_pct_hogares]]
+- [[indicadores/deficit_habitacional_cualitativo_minvu|deficit_habitacional_cualitativo_minvu]]
 - [[indicadores/deficit_habitacional_cualitativo_n|deficit_habitacional_cualitativo_n]]
+- [[indicadores/deficit_habitacional_cuantitativo_minvu|deficit_habitacional_cuantitativo_minvu]]
 - [[indicadores/deficit_habitacional_cuantitativo_n|deficit_habitacional_cuantitativo_n]]
+- [[indicadores/deficit_habitacional_cuantitativo_viv|deficit_habitacional_cuantitativo_viv]]
 - [[indicadores/deficit_habitacional_total_por_1000_hab|deficit_habitacional_total_por_1000_hab]]
 - [[indicadores/dependencia_fcm_pct|dependencia_fcm_pct]]
 - [[indicadores/desembarque_muelles_total_ton|desembarque_muelles_total_ton]]
@@ -59,6 +69,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/empleo_directo_acuicola_n|empleo_directo_acuicola_n]]
 - [[indicadores/empresas_act_turismo_sii_n|empresas_act_turismo_sii_n]]
 - [[indicadores/empresas_sii|empresas_sii]]
+- [[indicadores/episodios_gec_mp25_2024|episodios_gec_mp25_2024]]
 - [[indicadores/episodios_gec_mp25_anual|episodios_gec_mp25_anual]]
 - [[indicadores/escuelas_rurales_multigrado_n|escuelas_rurales_multigrado_n]]
 - [[indicadores/especies_exoticas_invasoras_n|especies_exoticas_invasoras_n]]
@@ -77,10 +88,12 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/ganado_bovino_cabezas|ganado_bovino_cabezas]]
 - [[indicadores/ganado_ovino_cabezas|ganado_ovino_cabezas]]
 - [[indicadores/gasolina_93_clp|gasolina_93_clp]]
+- [[indicadores/gasto_cultural_per_capita_clp|gasto_cultural_per_capita_clp]]
 - [[indicadores/gasto_diario_turista_usd|gasto_diario_turista_usd]]
 - [[indicadores/gastos_corrientes_bcn_pct|gastos_corrientes_bcn_pct]]
 - [[indicadores/glaciares_dga_n|glaciares_dga_n]]
 - [[indicadores/guias_turismo_rnpst_n|guias_turismo_rnpst_n]]
+- [[indicadores/hacinamiento_rsh_pct|hacinamiento_rsh_pct]]
 - [[indicadores/hogares_censo_2024|hogares_censo_2024]]
 - [[indicadores/hogares_lena_pct|hogares_lena_pct]]
 - [[indicadores/indice_aislamiento_multimodal|indice_aislamiento_multimodal]]
@@ -88,7 +101,10 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/indice_masculinidad|indice_masculinidad]]
 - [[indicadores/ingresos_mun_bcn_2025_mclp|ingresos_mun_bcn_2025_mclp]]
 - [[indicadores/inmigrantes_internacionales_pct_censo_2024|inmigrantes_internacionales_pct_censo_2024]]
+- [[indicadores/innovacion_corfo_mclp|innovacion_corfo_mclp]]
 - [[indicadores/internet_fijo_pct|internet_fijo_pct]]
+- [[indicadores/investigadores_residentes|investigadores_residentes]]
+- [[indicadores/investigadores_residentes_est|investigadores_residentes_est]]
 - [[indicadores/ipp_bcn_2025_mclp|ipp_bcn_2025_mclp]]
 - [[indicadores/ipp_per_capita_clp|ipp_per_capita_clp]]
 - [[indicadores/kerosene_clp_litro|kerosene_clp_litro]]
@@ -98,9 +114,16 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/matricula_ed_superior_sies|matricula_ed_superior_sies]]
 - [[indicadores/matricula_educacion_superior_sies_n|matricula_educacion_superior_sies_n]]
 - [[indicadores/matricula_escolar|matricula_escolar]]
+- [[indicadores/matricula_escolar_mineduc|matricula_escolar_mineduc]]
+- [[indicadores/matricula_escolar_total_n|matricula_escolar_total_n]]
 - [[indicadores/matricula_slep_aysen_n|matricula_slep_aysen_n]]
+- [[indicadores/mediana_espera_cne_dias|mediana_espera_cne_dias]]
 - [[indicadores/mediana_espera_especialidad_dias|mediana_espera_especialidad_dias]]
 - [[indicadores/mediana_espera_quirurgica_dias|mediana_espera_quirurgica_dias]]
+- [[indicadores/monto_anid_acumulado_mclp|monto_anid_acumulado_mclp]]
+- [[indicadores/monto_anid_mclp|monto_anid_mclp]]
+- [[indicadores/monto_corfo_innova_mclp|monto_corfo_innova_mclp]]
+- [[indicadores/museos_espacios_n|museos_espacios_n]]
 - [[indicadores/nota_ciclo_productivo|nota_ciclo_productivo]]
 - [[indicadores/operadores_aventura_rnpst_n|operadores_aventura_rnpst_n]]
 - [[indicadores/participacion_fcm_ingreso_total_pct|participacion_fcm_ingreso_total_pct]]
@@ -110,7 +133,10 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/pernoctaciones_emat|pernoctaciones_emat]]
 - [[indicadores/peso_pua_ingresos_propios_pct|peso_pua_ingresos_propios_pct]]
 - [[indicadores/poblacion_censo_2024|poblacion_censo_2024]]
+- [[indicadores/pobreza_ingresos_casen_pct|pobreza_ingresos_casen_pct]]
 - [[indicadores/pobreza_multidim_pct|pobreza_multidim_pct]]
+- [[indicadores/pobreza_multidimensional_casen_pct|pobreza_multidimensional_casen_pct]]
+- [[indicadores/postas_rurales_psr_n|postas_rurales_psr_n]]
 - [[indicadores/postas_salud_rural|postas_salud_rural]]
 - [[indicadores/potencia_ernc_en_construccion_mw|potencia_ernc_en_construccion_mw]]
 - [[indicadores/potencia_mw|potencia_mw]]
@@ -119,6 +145,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/prestadores_vigencia_patente_pct|prestadores_vigencia_patente_pct]]
 - [[indicadores/presupuesto_mclp|presupuesto_mclp]]
 - [[indicadores/presupuesto_per_capita_mclp|presupuesto_per_capita_mclp]]
+- [[indicadores/proyectos_ctci_total|proyectos_ctci_total]]
 - [[indicadores/pueblos_originarios_pct_censo_2024|pueblos_originarios_pct_censo_2024]]
 - [[indicadores/puntos_cajavecina_bancoestado|puntos_cajavecina_bancoestado]]
 - [[indicadores/ratio_costo_calefaccion_electrica_vs_lena|ratio_costo_calefaccion_electrica_vs_lena]]
@@ -139,6 +166,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/sucursales_bancarias_n|sucursales_bancarias_n]]
 - [[indicadores/superficie_concesionada_mar_ha|superficie_concesionada_mar_ha]]
 - [[indicadores/superficie_glaciar_km2|superficie_glaciar_km2]]
+- [[indicadores/superficie_glaciares_km2|superficie_glaciares_km2]]
 - [[indicadores/tarifa_adr_emat_clp|tarifa_adr_emat_clp]]
 - [[indicadores/tarifa_adr_estimada_usd|tarifa_adr_estimada_usd]]
 - [[indicadores/tarifa_bt1_clp|tarifa_bt1_clp]]
@@ -149,6 +177,7 @@ Bitácora estructurada para auditar cambios en los indicadores comunales, Barrio
 - [[indicadores/tasa_ocupacion_estival_pct|tasa_ocupacion_estival_pct]]
 - [[indicadores/tasa_ocupacion_invernal_pct|tasa_ocupacion_invernal_pct]]
 - [[indicadores/tasa_vif_100k|tasa_vif_100k]]
+- [[indicadores/total_proyectos_ctci|total_proyectos_ctci]]
 - [[indicadores/trabajadores_sii|trabajadores_sii]]
 - [[indicadores/trabajadores_sii_por_centro_activo|trabajadores_sii_por_centro_activo]]
 - [[indicadores/ventas_act_turismo_uf|ventas_act_turismo_uf]]

@@ -3,37 +3,39 @@
     "url": "https://www.mercadopublico.cl",
     "status": "ONLINE",
     "http_code": 200,
-    "timestamp_utc": "2026-11-02T12:14:27.089205+00:00",
+    "timestamp_utc": "2026-12-15T15:28:21.951150+00:00",
     "content_type": "unknown"
   },
   "fuente": "Dirección de Compras y Contratación Pública (ChileCompra / Mercado Público)",
   "portal_url": "https://www.mercadopublico.cl",
-  "fecha_snapshot": "2026-11-02T12:14:21.667472+00:00",
+  "fecha_snapshot": "2026-12-15T15:28:17.600213+00:00",
   "monto_total_transado_anual_mclp": 238400.0,
+  "monto_2026_ytd_22oct_mclp": 228874.2,
+  "ordenes_compra_2026_ytd_22oct": 31973,
   "principales_organismos_compradores": [
     {
       "organismo": "Gobierno Regional de Aysén (GORE)",
-      "monto_anual_mclp": 38400,
+      "monto_anual_mclp": 68400,
       "rubro": "FNDR, Infraestructura y Convenios"
     },
     {
       "organismo": "Dirección de Vialidad MOP Aysén",
-      "monto_anual_mclp": 31200,
-      "rubro": "Pavimentación y Puentes Ruta 7"
+      "monto_anual_mclp": 77050,
+      "rubro": "Pavimentación y Puentes Ruta 7 (32,32% Obras Públicas)"
     },
     {
       "organismo": "Servicio de Salud Aysén",
-      "monto_anual_mclp": 14500,
+      "monto_anual_mclp": 42500,
       "rubro": "Insumos Clínicos y Hospitales"
     },
     {
       "organismo": "Municipalidades de las 10 Comunas",
-      "monto_anual_mclp": 12800,
+      "monto_anual_mclp": 31850,
       "rubro": "Servicios Básicos, Aseo y Obras Locales"
     },
     {
       "organismo": "Dirección de Obras Portuarias MOP",
-      "monto_anual_mclp": 8600,
+      "monto_anual_mclp": 18600,
       "rubro": "Rampas y Muelles Marítimos/Lacustres"
     }
   ],
@@ -88,7 +90,5 @@
       "cantidad_ordenes_compra": 31973,
       "corte": "2026-10-22 (YTD)"
     }
-  ],
-  "monto_2026_ytd_22oct_mclp": 228874.2,
-  "ordenes_compra_2026_ytd_22oct": 31973
+  ]
 }

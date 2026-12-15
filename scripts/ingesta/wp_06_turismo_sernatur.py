@@ -308,7 +308,7 @@ SERIES_REGIONALES_TURISMO = [
     },
     {
         "anio": 2026,
-        "es_proyeccion_parcial": true,
+        "es_proyeccion_parcial": True,
         "pernoctaciones_anuales_emat": 364039,
         "llegadas_pasajeros": 196611,
         "tasa_ocupacion_estival_pct": 76.5,

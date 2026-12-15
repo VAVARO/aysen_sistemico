@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-26T19:29:12.226625+00:00",
+  "timestamp_utc": "2026-12-15T15:27:55.339549+00:00",
   "work_package": "WP_01",
   "endpoints_auditados": [
     {
@@ -9,10 +9,10 @@
       "resultado": {
         "status": "OK",
         "http_code": 200,
-        "latency_ms": 314.5,
+        "latency_ms": 198.3,
         "url": "https://www.bcn.cl/siit/reportescomunales/",
         "content_length_sample": 16384,
-        "snippet": "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <script>\n    /* Aplica el tema guardado antes de pintar para evitar el parpadeo del tema claro */\n    try { if (/(?:^|;\\s*)theme=dark(?:;|$)/.test(document.cookie)) { document.documentElement.classList.add('dark-mode'); } } catch (e) {}\n  </script>\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"\">\n  <base href=\"/siit/reportescomunales/\">\n  <meta name=\"csrf-token\" content=\"ImNiMWQ4NzY5YWI2MWJjYWI0YmFjYWExYTA0ZmJmMGQ5ZWI0YmJlNGUi.awiG9w.VpBjldRSliLwkqXKq1QyUymYsdw\">\n\n  <meta http-equiv=\"Expires\" content=\"0\">\n  <meta http-equiv=\"Last-Modified\" content=\"0\">\n  <meta http-equiv=\"Cache-Control\" content=\"no-cache, must-revalidate\">\n  <meta http-equiv=\"Pragma\" content=\"no-cache\">\n\n  <!-- Título del Sitio-->\n  <title>Reportes comunales - Biblioteca del Congreso Nacional de Chile</title>\n\n  \n<script>\n  if (window.loc"
+        "snippet": "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <script>\n    /* Aplica el tema guardado antes de pintar para evitar el parpadeo del tema claro */\n    try { if (/(?:^|;\\s*)theme=dark(?:;|$)/.test(document.cookie)) { document.documentElement.classList.add('dark-mode'); } } catch (e) {}\n  </script>\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"\">\n  <base href=\"/siit/reportescomunales/\">\n  <meta name=\"csrf-token\" content=\"IjFhODBhOTVhZWQ0MDJhNGQ2M2M4NGViYjI3YWYxYmU4ZGE3NWIwYzMi.ayFaQQ.dNnzs8CZOnrPJnuJRcVMlYxcRto\">\n\n  <meta http-equiv=\"Expires\" content=\"0\">\n  <meta http-equiv=\"Last-Modified\" content=\"0\">\n  <meta http-equiv=\"Cache-Control\" content=\"no-cache, must-revalidate\">\n  <meta http-equiv=\"Pragma\" content=\"no-cache\">\n\n  <!-- Título del Sitio-->\n  <title>Reportes comunales - Biblioteca del Congreso Nacional de Chile</title>\n\n  \n<script>\n  if (window.loc"
       }
     },
     {
@@ -23,7 +23,7 @@
         "status": "HTTP_ERROR",
         "http_code": 418,
         "reason": "",
-        "latency_ms": 1536.8,
+        "latency_ms": 1326.9,
         "url": "https://datos.sinim.gov.cl/"
       }
     },
@@ -35,7 +35,7 @@
         "status": "FALLBACK_TIMEOUT_OR_BLOCKED",
         "http_code": null,
         "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>",
-        "latency_ms": 511.2,
+        "latency_ms": 506.3,
         "url": "https://www.servel.cl/"
       }
     },
@@ -46,10 +46,10 @@
       "resultado": {
         "status": "OK",
         "http_code": 200,
-        "latency_ms": 1943.9,
+        "latency_ms": 719.8,
         "url": "https://www.dipres.gob.cl/",
-        "content_length_sample": 268,
-        "snippet": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta http-equiv=\"refresh\" content=\"0; url=/index.htm\">\r\n    <title>Redirigiendo...</title>\r\n</head>\r\n<body>\r\n    <p>Si no eres redirigido automáticamente, <a href=\"/index.htm\">haz clic aquí</a>.</p>\r\n</body>\r\n</html>\r\n"
+        "content_length_sample": 421,
+        "snippet": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">\n    <html>\n    <head>\n    <title>DIPRES Institucional</title>\n    <meta name=\"generator\" content=\"Newtenberg Engine 3.0 Dipres\">\n    <meta name=\"pragma\" content=\"no-cache\">\n\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"/>\n    <meta http-equiv=\"refresh\" content=\"0;URL=./598/w4-channel.html\">\n    </head>\n    <body>\n    </body>\n\t</html>\n"
       }
     },
     {
@@ -59,7 +59,7 @@
       "resultado": {
         "status": "OK",
         "http_code": 200,
-        "latency_ms": 955.8,
+        "latency_ms": 1228.9,
         "url": "https://www.goreaysen.cl/",
         "content_length_sample": 16384,
         "snippet": "<!doctype html>\n<html lang=\"es\" prefix=\"og: https://ogp.me/ns#\" class=\"no-js\" itemtype=\"https://schema.org/WebPage\" itemscope>\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, minimum-scale=1\">\n\t\n<!-- Optimización para motores de búsqueda de Rank Math -  https://rankmath.com/ -->\n<title>Gobierno Regional De Aysén - Gobierno Regional De Aysén</title>\n<meta name=\"description\" content=\"El sitio web del Gobierno Regional de Aysén busca ser una puerta de enlace a información y servicios actualizados, facilitando el acceso y la participación en\"/>\n<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>\n<link rel=\"canonical\" href=\"https://www.goreaysen.cl/\" />\n<meta property=\"og:locale\" content=\"es_ES\" />\n<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:title\" content=\"Gobierno Regional De Aysén - Gobierno Regional De Aysén\" />\n<meta property=\"og:description\" content=\"El sit"

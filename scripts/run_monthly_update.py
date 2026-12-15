@@ -374,7 +374,7 @@ class MonthlyUpdater:
         log(f"[2/4] Scripts de ingesta curada ({len(scripts)} paquetes wp_NN)")
         for script in scripts:
             def fn(script=script) -> Optional[str]:
-                env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+                env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", SKIP_WIKI_BRIDGE="1")
                 try:
                     proc = subprocess.run([sys.executable, str(script)], cwd=str(self.root), env=env,
                                           capture_output=True, text=True, encoding="utf-8",
@@ -478,7 +478,21 @@ class MonthlyUpdater:
                 else:
                     direct_n += 1
 
-        usgs = next((r for r in self.results if r.connector == "usgs" and r.ok), None)
+        prev_status = self._read_json(STATUS_RELPATH) if (not self.run_live and not self.results) else None
+        if isinstance(prev_status, dict) and isinstance(prev_status.get("connectors"), list) and prev_status["connectors"]:
+            connectors_out = prev_status["connectors"]
+            prev_summary = prev_status.get("summary") or {}
+            ok_n = int(prev_summary.get("live_api", 0))
+            fallback_n = int(prev_summary.get("curated_fallback", len(connectors_out) - ok_n))
+            direct_n = int(prev_summary.get("transport_direct_http", 0))
+            firecrawl_n = int(prev_summary.get("transport_firecrawl_v2_json", 0))
+            rescued_connectors = list((prev_status.get("firecrawlBridge") or {}).get("rescuedConnectors") or [])
+            usgs_metrics = prev_status.get("usgs")
+        else:
+            fallback_n = len(self.results) - ok_n
+            usgs = next((r for r in self.results if r.connector == "usgs" and r.ok), None)
+            usgs_metrics = usgs.metrics if usgs else None
+
         status = {
             "frequency": FREQUENCY_LABEL,
             "lastRun": run_iso,
@@ -486,7 +500,7 @@ class MonthlyUpdater:
             "totalSources": total_sources,
             "summary": {
                 "live_api": ok_n,
-                "curated_fallback": len(self.results) - ok_n,
+                "curated_fallback": fallback_n,
                 "transport_direct_http": direct_n,
                 "transport_firecrawl_v2_json": firecrawl_n,
                 "stages_restored": sum(1 for s in self.stages if s["status"] == "restored"),
@@ -497,7 +511,7 @@ class MonthlyUpdater:
                 "status": "enabled" if fc_enabled else "disabled_missing_api_key",
                 "rescuedConnectors": rescued_connectors,
             },
-            "usgs": usgs.metrics if usgs else None,
+            "usgs": usgs_metrics,
             "connectors": connectors_out,
             "stages": [{k: v for k, v in s.items() if k != "changed_files"} | {"changed": len(s["changed_files"])}
                        for s in self.stages],
@@ -560,7 +574,7 @@ class MonthlyUpdater:
             ("generar auditoria Obsidian por indicador", [node, "scripts/obsidian_indicator_audit.cjs", "--sync-to-vault", "--no-fail-missing-vault"]),
             ("verificar evals de auditoria Obsidian", [node, "tests/test_obsidian_indicator_audit.cjs"]),
         ]
-        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", SKIP_WIKI_BRIDGE="1")
         for label, cmd in steps:
             proc = subprocess.run(cmd, cwd=str(self.root), env=env, capture_output=True, text=True,
                                   encoding="utf-8", errors="replace", timeout=900)
@@ -596,7 +610,7 @@ class MonthlyUpdater:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Actualizacion mensual automatizada por API")
     ap.add_argument("--root", default=str(REPO_ROOT), help="raiz del repositorio (por defecto, la actual)")
-    ap.add_argument("--skip-live", action="store_true", help="omitir conectores en vivo")
+    ap.add_argument("--skip-live", "--no-live", dest="skip_live", action="store_true", help="omitir conectores en vivo")
     ap.add_argument("--skip-wp", action="store_true", help="omitir scripts wp_NN")
     ap.add_argument("--skip-gate", action="store_true", help="omitir compuerta (solo desarrollo)")
     args = ap.parse_args(argv)

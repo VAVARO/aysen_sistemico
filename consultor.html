@@ -1017,6 +1017,7 @@
         const excludedEntityIds = Array.isArray(spec.excludedEntityIds)
           ? spec.excludedEntityIds.map(String)
           : (spec.excludeCoyhaique ? ['11101'] : []);
+        const excludedComunas = Array.isArray(spec.excludedComunas) ? spec.excludedComunas.map(String) : [];
 
         currentChartState = Object.assign({}, currentChartState, spec, {
           render: true,
@@ -1031,6 +1032,7 @@
           sampleWarning: spec.sampleWarning || '',
           excludeCoyhaique: Boolean(spec.excludeCoyhaique) || excludedEntityIds.includes('11101'),
           excludedEntityIds,
+          excludedComunas,
           customCategoryData: Boolean(spec.customCategoryData),
           customTemporalSeries: spec.customTemporalSeries || null,
           labels: spec.labels || null,
@@ -1712,14 +1714,22 @@
         const baseComunas = idxComunas.length > 0
           ? idxComunas
           : (Array.isArray((window.AYSEN_HUBS_DATA || {}).comunas) ? window.AYSEN_HUBS_DATA.comunas : []);
+        if (window.NL2ChartEngine && typeof window.NL2ChartEngine.filterComunasForChart === 'function') {
+          return window.NL2ChartEngine.filterComunasForChart(baseComunas, spec || {});
+        }
         const excludedSet = new Set(
           (Array.isArray(spec?.excludedEntityIds) ? spec.excludedEntityIds : []).map(String)
         );
-        if (spec?.excludeCoyhaique) excludedSet.add('11101');
+        const excludedNames = new Set(
+          (Array.isArray(spec?.excludedComunas) ? spec.excludedComunas : []).map(n => String(n).toLowerCase())
+        );
+        if (spec?.excludeCoyhaique || spec?.excludeOutlierCoyhaique) excludedSet.add('11101');
         return baseComunas.filter(c => {
           const ineStr = String(c.comuna_ine || c.codigo_comuna || '');
+          const nameLow = String(c.nombre || c.nombre_comuna || '').toLowerCase();
           if (excludedSet.has(ineStr) || excludedSet.has(String(c.id || ''))) return false;
-          if (spec?.excludeCoyhaique && (c.id === 'coyhaique' || ineStr === '11101')) return false;
+          if (nameLow && excludedNames.has(nameLow)) return false;
+          if ((spec?.excludeCoyhaique || spec?.excludeOutlierCoyhaique) && (c.id === 'coyhaique' || ineStr === '11101')) return false;
           return true;
         });
       }

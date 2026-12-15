@@ -414,7 +414,8 @@ function compileWikiToBundle(options = {}) {
   return compiledPayload;
 }
 
-function resolveVaultTargetDir(explicitVaultPath) {
+function resolveVaultTargetDir(explicitVaultPath, options = {}) {
+  const allowMissing = Boolean(options.allowMissing);
   let baseVault = explicitVaultPath || process.env.OBSIDIAN_VAULT_PATH || null;
   if (!baseVault && fs.existsSync(BRIDGE_CONFIG_PATH)) {
     try {
@@ -428,6 +429,9 @@ function resolveVaultTargetDir(explicitVaultPath) {
     baseVault = DEFAULT_GDRIVE_VAULT_PATH;
   }
   if (!baseVault) {
+    if (allowMissing) {
+      return { vaultRoot: null, targetDir: null };
+    }
     throw new Error('No se especificó ruta de Obsidian Vault (--vault-path, OBSIDIAN_VAULT_PATH ni .obsidian_bridge.json).');
   }
   const resolvedBase = path.resolve(baseVault);
@@ -611,7 +615,8 @@ function parseCliArgs(argv) {
     vaultPath: null,
     apiUrl: null,
     token: null,
-    noVaultSync: false
+    noVaultSync: false,
+    noFailMissingVault: false
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -621,6 +626,8 @@ function parseCliArgs(argv) {
     else if (a === '--sync-to-vault') args.syncToVault = true;
     else if (a === '--pull-from-vault') args.pullFromVault = true;
     else if (a === '--sync-rest-api') args.syncRestApi = true;
+    else if (a === '--no-vault-sync') args.noVaultSync = true;
+    else if (a === '--no-fail-missing-vault') args.noFailMissingVault = true;
     else if (a === '--vault-path' && argv[i + 1]) {
       args.vaultPath = argv[++i];
     } else if (a === '--api-url' && argv[i + 1]) {
@@ -645,16 +652,22 @@ async function runCli() {
   }
   if (args.compile) {
     compileWikiToBundle();
-    const skipAutoVault = args.noVaultSync || process.argv.includes('--no-vault-sync');
+    const isCI = process.env.CI === 'true' || process.env.CI === '1';
+    const skipAutoVault = args.noVaultSync || process.argv.includes('--no-vault-sync') || isCI;
     if (!args.syncToVault && !skipAutoVault) {
-      const { vaultRoot } = resolveVaultTargetDir(args.vaultPath);
+      const { vaultRoot } = resolveVaultTargetDir(args.vaultPath, { allowMissing: true });
       if (vaultRoot && fs.existsSync(vaultRoot)) {
         syncToVault(args.vaultPath);
       }
     }
   }
   if (args.syncToVault) {
-    syncToVault(args.vaultPath);
+    const { vaultRoot } = resolveVaultTargetDir(args.vaultPath, { allowMissing: args.noFailMissingVault });
+    if (vaultRoot) {
+      syncToVault(args.vaultPath);
+    } else if (args.noFailMissingVault) {
+      console.log('[obsidian_wiki_bridge --sync-to-vault] Sin Vault configurado (--no-fail-missing-vault); sincronizacion omitida.');
+    }
   }
   if (args.pullFromVault) {
     pullFromVault(args.vaultPath);

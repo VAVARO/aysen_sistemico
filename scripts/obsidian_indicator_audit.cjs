@@ -179,8 +179,9 @@ function buildMetadataCatalog(options = {}) {
     const nodeInfo = v.nodeId != null ? nodeMap.get(Number(v.nodeId)) : null;
     const hubKey = v.hub || (nodeInfo && nodeInfo.hubId) || 'sin_hub';
     const canonicalHubTitle = CANONICAL_HUB_TITLES[hubKey] || v.hubTitle || 'Sin Hub asignado';
-    varMap.set(v.id, {
+    const entry = {
       id: v.id,
+      canonicalId: v.canonicalId || v.id,
       name: v.name || v.id,
       shortName: v.shortName || v.name || v.id,
       unit: v.unit || '',
@@ -192,7 +193,15 @@ function buildMetadataCatalog(options = {}) {
       updateFrequency: (nodeInfo && nodeInfo.provenance && nodeInfo.provenance.updateFrequency) || 'No especificada',
       extractionMode: (nodeInfo && nodeInfo.provenance && nodeInfo.provenance.extractionMode) || 'no_especificado',
       inLexicon: true
-    });
+    };
+    varMap.set(v.id, entry);
+    if (Array.isArray(v.aliases)) {
+      for (const aliasId of v.aliases) {
+        if (aliasId && !varMap.has(aliasId)) {
+          varMap.set(aliasId, { ...entry, id: aliasId, aliasOf: v.id });
+        }
+      }
+    }
   }
 
   return { varMap, nodeMap };
@@ -353,16 +362,29 @@ function extractAdditionalScopes(dataLake, options = {}) {
   return scopes;
 }
 
+function collectLexiconAliasKeys(lexiconJson) {
+  const keys = new Set();
+  const vars = Array.isArray(lexiconJson && lexiconJson.variables) ? lexiconJson.variables : [];
+  for (const v of vars) {
+    if (!v) continue;
+    const ownAliases = Array.isArray(v.aliases) ? v.aliases : [];
+    const targetMergedIntoSelf = Boolean(v.isAliasOf && ownAliases.includes(v.isAliasOf));
+    if ((v.isAliasOf || v.isComplementOf) && v.id && !targetMergedIntoSelf) {
+      keys.add(v.id);
+    }
+    for (const aliasId of ownAliases) {
+      if (aliasId && aliasId !== v.id) keys.add(aliasId);
+    }
+  }
+  return keys;
+}
+
 function extractSnapshotFromBundle(dataLake, label = 'current', options = {}) {
   if (dataLake && dataLake.__isBaselineSnapshot && dataLake.snapshot) {
     return dataLake.snapshot;
   }
   const lexiconJson = readJsonSafe(options.lexiconPath || LEXICON_PATH, { variables: [] });
-  const aliasKeys = new Set(
-    (Array.isArray(lexiconJson.variables) ? lexiconJson.variables : [])
-      .filter(v => v && (v.isAliasOf || v.isComplementOf))
-      .map(v => v.id)
-  );
+  const aliasKeys = collectLexiconAliasKeys(lexiconJson);
   const comunas = dataLake.comunas.map(c => ({
     comuna_ine: String(c.comuna_ine || c.codigo_comuna || ''),
     nombre: String(c.nombre || c.nombre_comuna || '')
@@ -1108,11 +1130,7 @@ function evaluatePhysicalAndDemographicInvariants(snapshot, options = {}) {
   const comunas = Array.isArray(snapshot.comunas) ? snapshot.comunas : [];
   const indicators = snapshot.indicators || {};
   const lexiconJson = options.lexicon || readJsonSafe(options.lexiconPath || LEXICON_PATH, { variables: [] });
-  const excludedAliasSet = new Set(
-    (Array.isArray(lexiconJson.variables) ? lexiconJson.variables : [])
-      .filter(v => v && (v.isAliasOf || v.isComplementOf))
-      .map(v => v.id)
-  );
+  const excludedAliasSet = collectLexiconAliasKeys(lexiconJson);
 
   // Invariante 1: INVARIANTE_DEMOGRAFICO_HOGARES (hogares implicitos en leña y conexiones residenciales SUBTEL <= 1.05 * hogares_censo_2024 <= poblacion)
   for (const c of comunas) {
@@ -1521,7 +1539,7 @@ function evaluateHub5EconomyInvestmentLandInvariants(bundleOrSnapshot, options =
   }
 
   // 6. Banca CMF en D.comunas y Catastro Vegetacional CONAF 2026 (5.152.384,3 ha / 2.387.525,4 ha SNASPE)
-  const hasAllCmfKeys = ['sucursales_bancarias_n', 'cajeros_automaticos_n', 'cajavecina_puntos_n'].every(k => Boolean(indicators[k]));
+  const hasAllCmfKeys = Boolean(indicators.sucursales_bancarias_n) && Boolean(indicators.cajeros_automaticos_n) && Boolean(indicators.puntos_cajavecina_bancoestado || indicators.cajavecina_puntos_n);
   const sumBosque = comunas.reduce((a, c) => {
     const v = indicators.bosque_nativo_ha?.values?.[c.comuna_ine] ?? h5.bosqueNativoByIne?.[c.comuna_ine] ?? 0;
     return a + (Number(v) || 0);
@@ -2213,14 +2231,15 @@ function evaluateHub10CtciAnidFondequipSiesCorfoBarometroInvariants(bundleOrSnap
   const invMismatch = Object.entries(expInv).some(([ine, v]) => getNum(invKey, ine) !== v);
   const popDiskMismatch = Object.entries(expPop).some(([ine, v]) => Number(h10.diskComunaPopByIne?.[ine] ?? 0) !== v);
 
-  const sumCtci = sumInd('total_proyectos_ctci');
+  const sumCtci = sumInd('proyectos_ctci_total') || sumInd('total_proyectos_ctci');
   const sumAnid = sumInd('proyectos_anid_n');
   const sumAnidLoc = sumInd('proyectos_anid_locales_count');
   const sumAnidExt = sumInd('proyectos_anid_extrarregionales_count');
   const sumCorfo = sumInd('proyectos_corfo_innova_count');
   const montoAnidKey = indicators.monto_anid_acumulado_mclp ? 'monto_anid_acumulado_mclp' : 'monto_anid_mclp';
   const sumMontoAnid = sumInd(montoAnidKey);
-  const sumMontoCorfo = sumInd('monto_corfo_innova_mclp');
+  const montoCorfoKey = indicators.monto_corfo_innova_mclp ? 'monto_corfo_innova_mclp' : 'innovacion_corfo_mclp';
+  const sumMontoCorfo = sumInd(montoCorfoKey);
 
   if (
     centrosMismatch ||

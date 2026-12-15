@@ -52,6 +52,7 @@ from scripts.ingesta.build_historical_raw_data import (
     build_comuna_series_wp03,
     generate_raw_files
 )
+from scripts.ingesta.non_destructive_merge import save_systemic_json_non_destructive
 
 WP03_INDICATORS = {
     "11101": {"biomasa": 0, "ica": 0.0, "amerb_dec": 0, "amerb_op": 0},
@@ -746,43 +747,37 @@ def fetch_and_backup_endpoints() -> list:
                 if ep["output_file"].endswith(".html"):
                     out_path.write_bytes(content)
                 else:
-                    out_path.write_text(
-                        json.dumps({
-                            "endpoint": ep["url"],
-                            "status_http": status_code,
-                            "timestamp": entry["fecha_consulta"],
-                            "content_sample": content[:2000].decode("utf-8", errors="replace"),
-                        }, indent=2, ensure_ascii=False),
-                        encoding="utf-8"
-                    )
+                    probe_ok = {
+                        "endpoint": ep["url"],
+                        "status_http": status_code,
+                        "timestamp": entry["fecha_consulta"],
+                        "content_sample": content[:2000].decode("utf-8", errors="replace"),
+                    }
+                    save_systemic_json_non_destructive(out_path, probe_ok, live_overrides=probe_ok)
                 print(f"  -> {ep['name']}: {status_code} ({len(content)} bytes) -> Guardado")
         except urllib.error.HTTPError as he:
             entry["status"] = f"HTTP_ERROR_{he.code}"
             entry["error_msg"] = str(he)
             out_path = RAW_DIR / ep["output_file"]
-            out_path.write_text(
-                json.dumps({
-                    "endpoint": ep["url"],
-                    "status_http": he.code,
-                    "reason": he.reason,
-                    "timestamp": entry["fecha_consulta"],
-                }, indent=2, ensure_ascii=False),
-                encoding="utf-8"
-            )
+            probe_http_err = {
+                "endpoint": ep["url"],
+                "status_http": he.code,
+                "reason": he.reason,
+                "timestamp": entry["fecha_consulta"],
+            }
+            save_systemic_json_non_destructive(out_path, probe_http_err, live_overrides=probe_http_err)
             print(f"  -> {ep['name']}: HTTP Error {he.code} -> Metadata respaldada")
         except Exception as ex:
             entry["status"] = "CONNECTION_OR_DNS_TIMEOUT"
             entry["error_msg"] = str(ex)
             out_path = RAW_DIR / ep["output_file"]
-            out_path.write_text(
-                json.dumps({
-                    "endpoint": ep["url"],
-                    "status_http": "FAILED",
-                    "error": str(ex),
-                    "timestamp": entry["fecha_consulta"],
-                }, indent=2, ensure_ascii=False),
-                encoding="utf-8"
-            )
+            probe_err = {
+                "endpoint": ep["url"],
+                "status_http": "FAILED",
+                "error": str(ex),
+                "timestamp": entry["fecha_consulta"],
+            }
+            save_systemic_json_non_destructive(out_path, probe_err, live_overrides=probe_err)
             print(f"  -> {ep['name']}: Fallo ({type(ex).__name__}) -> Metadata de falla respaldada")
 
         audit_results.append(entry)
@@ -808,8 +803,9 @@ def build_raw_baselines():
         "propiedad_capital_extranjero_pct": 34.12,
         "holdings": HOLDINGS_SALMONEROS_AYSEN
     }
-    (RAW_DIR / "holdings_salmoneros_ruts_aysen.json").write_text(
-        json.dumps(holdings_raw, indent=2, ensure_ascii=False), encoding="utf-8"
+    save_systemic_json_non_destructive(
+        RAW_DIR / "holdings_salmoneros_ruts_aysen.json",
+        holdings_raw,
     )
 
     # 2. Catastro Acuícola Oficial SERNAPESCA / SUBPESCA
@@ -853,8 +849,9 @@ def build_raw_baselines():
             }
         }
     }
-    (RAW_DIR / "catastro_acuicola_sernapesca_raw.json").write_text(
-        json.dumps(acuicola_raw, indent=2, ensure_ascii=False), encoding="utf-8"
+    save_systemic_json_non_destructive(
+        RAW_DIR / "catastro_acuicola_sernapesca_raw.json",
+        acuicola_raw,
     )
 
     # 3. Catastro Minero Oficial SERNAGEOMIN
@@ -898,8 +895,9 @@ def build_raw_baselines():
             }
         ]
     }
-    (RAW_DIR / "catastro_minero_sernageomin_raw.json").write_text(
-        json.dumps(minero_raw, indent=2, ensure_ascii=False), encoding="utf-8"
+    save_systemic_json_non_destructive(
+        RAW_DIR / "catastro_minero_sernageomin_raw.json",
+        minero_raw,
     )
 
     # 4. Catastro de Tenencia de la Tierra y Conservación (CONAF / BBNN / SAG)
@@ -924,8 +922,9 @@ def build_raw_baselines():
             "Parque Nacional Lago Rosselot"
         ]
     }
-    (RAW_DIR / "catastro_tenencia_tierra_conaf_bbnn_raw.json").write_text(
-        json.dumps(tenencia_raw, indent=2, ensure_ascii=False), encoding="utf-8"
+    save_systemic_json_non_destructive(
+        RAW_DIR / "catastro_tenencia_tierra_conaf_bbnn_raw.json",
+        tenencia_raw,
     )
     print("  [OK] Respaldos crudos estructurados listos en data/raw/territorio_concesiones/")
 

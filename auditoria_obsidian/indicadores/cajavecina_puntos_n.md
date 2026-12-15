@@ -1,6 +1,6 @@
 ---
 id: respaldo_indicador_cajavecina_puntos_n
-title: "Respaldo de Indicador — Puntos CajaVecina BancoEstado (CMF) (cajavecina_puntos_n)"
+title: "Respaldo de Indicador — Puntos CajaVecina BancoEstado (cajavecina_puntos_n)"
 type: respaldo_indicador
 variable_clave: "cajavecina_puntos_n"
 tipo_dato: "numeric"
@@ -11,46 +11,48 @@ hub_titulo: "V. Economía, Inversión y Suelo"
 nodo_id: 20
 unidad: "puntos"
 en_lexico_oficial: true
-ultimo_estado: "agregada"
-requiere_verificacion: false
-ultima_corrida: "2026-11-26"
+ultimo_estado: "eliminada"
+requiere_verificacion: true
+ultima_corrida: "2026-12-15"
 tags:
   - aysen-sistemico
   - respaldo-indicador
-  - estado-agregada
+  - estado-eliminada
+  - requiere-verificacion
 ---
 
 # Respaldo de Indicador: `cajavecina_puntos_n`
 
-- **Nombre**: Puntos CajaVecina BancoEstado (CMF)
+- **Nombre**: Puntos CajaVecina BancoEstado
 - **Hub / Nodo**: V. Economía, Inversión y Suelo · Nodo #20
 - **Umbral de outlier**: operativo (>= 20%)
 - **Unidad**: puntos
 - **Fuente oficial**: Servicio de Impuestos Internos (SII) — Subdirección de Estudios (https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html)
 - **Frecuencia / Modo**: Anual · `curated_fallback`
-- **Última auditoría**: [[corridas/corrida_2026-11-26_head_aprobado_vs_head|Corrida 2026-11-26]] · [[index_auditoria|Índice de Auditoría]]
+- **Última auditoría**: [[corridas/corrida_2026-12-15_head_aprobado_vs_head|Corrida 2026-12-15]] · [[index_auditoria|Índice de Auditoría]]
 
 ## Alertas Activas en esta Corrida
 
-Sin alertas activas en la corrida más reciente.
+- [ ] **[ALTA · VARIABLE_ELIMINADA]** La variable "cajavecina_puntos_n" existía en el baseline y desapareció en la corrida actual. Verificar si fue renombrada o eliminada por error.
 
 ## Comparación Comunal (HEAD_APROBADO vs HEAD)
 
 | INE | Comuna | Anterior | Actual | Delta | Delta % | Outlier |
 |---|---|---|---|---|---|---|
-| `11101` | Coyhaique | N/D | 145 | 145 | N/A (desde 0) | NO |
-| `11102` | Lago Verde | N/D | 14 | 14 | N/A (desde 0) | NO |
-| `11201` | Aysén | N/D | 85 | 85 | N/A (desde 0) | NO |
-| `11202` | Cisnes | N/D | 42 | 42 | N/A (desde 0) | NO |
-| `11203` | Guaitecas | N/D | 20 | 20 | N/A (desde 0) | NO |
-| `11301` | Cochrane | N/D | 34 | 34 | N/A (desde 0) | NO |
-| `11302` | O'Higgins | N/D | 10 | 10 | N/A (desde 0) | NO |
-| `11303` | Tortel | N/D | 12 | 12 | N/A (desde 0) | NO |
-| `11401` | Chile Chico | N/D | 28 | 28 | N/A (desde 0) | NO |
-| `11402` | Río Ibáñez | N/D | 25 | 25 | N/A (desde 0) | NO |
+| `11101` | Coyhaique | 145 | N/D | -145 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11102` | Lago Verde | 14 | N/D | -14 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11201` | Aysén | 85 | N/D | -85 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11202` | Cisnes | 42 | N/D | -42 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11203` | Guaitecas | 20 | N/D | -20 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11301` | Cochrane | 34 | N/D | -34 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11302` | O'Higgins | 10 | N/D | -10 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11303` | Tortel | 12 | N/D | -12 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11401` | Chile Chico | 28 | N/D | -28 | -100,0% | SI (Variable eliminada del Data Lake) |
+| `11402` | Río Ibáñez | 25 | N/D | -25 | -100,0% | SI (Variable eliminada del Data Lake) |
 
 ## Historial de Corridas
 
+- **2026-12-15** ([[corridas/corrida_2026-12-15_head_aprobado_vs_head|corrida_2026-12-15_head_aprobado_vs_head]]): estado `eliminada` · 10 comuna(s) con cambio/registro · alertas: 1.
 - **2026-11-26** ([[corridas/corrida_2026-11-26_head_aprobado_vs_head|corrida_2026-11-26_head_aprobado_vs_head]]): estado `agregada` · 10 comuna(s) con cambio/registro · alertas: 0.
 
 ## Revisión Humana (Notas Preservadas)

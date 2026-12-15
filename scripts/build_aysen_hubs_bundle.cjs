@@ -7025,14 +7025,30 @@ console.log(`  - 0 celdas nulas o undefined`);
 console.log(`  - 0 emojis detectados`);
 console.log(`  - ${comunas.length} comunas consolidadas y ${holdings.length} holdings salmoneros`);
 
-if (!process.env.SOURCE_DATE_EPOCH) {
+if (!process.env.SOURCE_DATE_EPOCH && process.env.SKIP_WIKI_BRIDGE !== '1') {
   const { execFileSync } = require('child_process');
   const bridgeScript = path.join(__dirname, 'obsidian_wiki_bridge.cjs');
   if (fs.existsSync(bridgeScript)) {
+    const bridgeArgs = [bridgeScript, '--lint', '--compile'];
+    if (process.env.CI === 'true' || process.env.CI === '1') {
+      bridgeArgs.push('--no-vault-sync');
+    }
     console.log('[INFO] Sincronizando LLM Wiki y Obsidian Vault tras compilacion...');
-    execFileSync(process.execPath, [bridgeScript, '--lint', '--compile'], {
-      cwd: path.resolve(__dirname, '..'),
-      stdio: 'inherit'
-    });
+    try {
+      const stdout = execFileSync(process.execPath, bridgeArgs, {
+        cwd: path.resolve(__dirname, '..'),
+        stdio: ['ignore', 'pipe', 'pipe'],
+        encoding: 'utf8'
+      });
+      if (stdout && stdout.trim()) {
+        process.stdout.write(stdout);
+      }
+    } catch (err) {
+      const out = (err.stdout || '').toString().trim();
+      const errOut = (err.stderr || '').toString().trim();
+      if (out) console.error(out);
+      if (errOut) console.error(errOut);
+      throw new Error(`obsidian_wiki_bridge fallo (code=${err.status}): ${errOut || out || err.message}`);
+    }
   }
 }

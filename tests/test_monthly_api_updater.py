@@ -17,8 +17,10 @@ Ejecutar:  python tests/test_monthly_api_updater.py   (o pytest)
 
 import inspect
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -600,6 +602,55 @@ class TestAutoUpdateSeal(unittest.TestCase):
             self.assertNotIn('id="autoUpdateSeal"', html, f"{page} no debe contener id=autoUpdateSeal")
             self.assertNotIn('id="auto-update-seal"', html, f"{page} no debe contener id=auto-update-seal")
             self.assertNotIn('class="auto-update-seal', html, f"{page} no debe usar la clase auto-update-seal")
+
+
+class TestCINoVaultBuild(unittest.TestCase):
+    """Verifica que bundle y wiki bridge funcionen en CI sin Vault local de Obsidian."""
+
+    def _ci_env(self):
+        env = dict(os.environ)
+        env["CI"] = "true"
+        env.pop("OBSIDIAN_VAULT_PATH", None)
+        env.pop("SKIP_WIKI_BRIDGE", None)
+        return env
+
+    def test_wiki_bridge_and_bundle_succeed_in_ci_without_vault(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node no esta disponible en PATH")
+        env = self._ci_env()
+
+        wiki_proc = subprocess.run(
+            [node, "scripts/obsidian_wiki_bridge.cjs", "--lint", "--compile"],
+            cwd=str(ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+        )
+        self.assertEqual(
+            wiki_proc.returncode,
+            0,
+            f"obsidian_wiki_bridge fallo en CI sin Vault:\n{wiki_proc.stdout}\n{wiki_proc.stderr}",
+        )
+
+        bundle_proc = subprocess.run(
+            [node, "scripts/build_aysen_hubs_bundle.cjs"],
+            cwd=str(ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+        )
+        self.assertEqual(
+            bundle_proc.returncode,
+            0,
+            f"build_aysen_hubs_bundle fallo en CI sin Vault:\n{bundle_proc.stdout}\n{bundle_proc.stderr}",
+        )
 
 
 if __name__ == "__main__":
