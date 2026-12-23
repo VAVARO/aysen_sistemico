@@ -1,0 +1,569 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_05",
+  "hub_numero": "V",
+  "hub_nombre": "Economia, Inversion, Mineria y Estructura Productiva",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-17",
+  "corrida": 5,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "ley_19300_seia",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "19.300",
+      "nombre_oficial": "Aprueba Ley sobre Bases Generales del Medio Ambiente",
+      "nombre_corto": "Ley de Bases del Medio Ambiente (SEIA)",
+      "anio_promulgacion": 1994,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "30667",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30667",
+      "resumen_operativo": "Establece el Sistema de Evaluacion de Impacto Ambiental (SEIA) como ventanilla ambiental obligatoria para proyectos de inversion (EIA o DIA), fija la caducidad de la Resolucion de Calificacion Ambiental (RCA) a los 5 anos sin inicio de ejecucion (Art. 25 ter) y regula la responsabilidad por dano ambiental.",
+      "especificidad_aysen": "En Aysen acumula 722 proyectos aprobados historicos por US$ 3.355,5 MM y 22 en calificacion (US$ 168,7 MM), pero solo el 36,5% se materializa efectivamente en inversion real (FBCF anual estimada de US$ 285 MM) debido a caducidades RCA, litigiosidad y restricciones logisticas."
+    },
+    {
+      "id_norma_interna": "ds_40_reglamento_seia",
+      "jerarquia": "Decreto Supremo",
+      "numero": "40",
+      "nombre_oficial": "Aprueba Reglamento del Sistema de Evaluacion de Impacto Ambiental",
+      "nombre_corto": "Reglamento del SEIA (DS 40/2012)",
+      "anio_promulgacion": 2013,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "1053563",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1053563",
+      "resumen_operativo": "Detalla las tipologias de ingreso al SEIA (incluidas mineria, acuicultura, energia e infraestructura), los Permisos Ambientales Sectoriales (PAS), las consultas de pertinencia, la participacion ciudadana (PAC), las reuniones con pueblos indigenas (Art. 86) y la revision excepcional de RCA (reforma D.O. feb. 2024).",
+      "especificidad_aysen": "Concentra gran parte del flujo administrativo regional en consultas de pertinencia: en la Cuenta Publica SEA Aysen 2024-2025 se resolvieron 72 consultas de pertinencia frente a solo 3 proyectos aprobados en el SEIA (1 desistido, 0 rechazados)."
+    },
+    {
+      "id_norma_interna": "ley_20417_institucionalidad_ambiental",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.417",
+      "nombre_oficial": "Crea el Ministerio, el Servicio de Evaluacion Ambiental y la Superintendencia del Medio Ambiente",
+      "nombre_corto": "Ley Organica MMA, SEA y SMA",
+      "anio_promulgacion": 2010,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "1010459",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1010459",
+      "resumen_operativo": "Separo el diseno de politicas (MMA), la evaluacion de proyectos (SEA) y la fiscalizacion y sancion (SMA), introduciendo definiciones de efecto sinergico, evaluacion ambiental estrategica (EAE) y mejores tecnicas disponibles.",
+      "especificidad_aysen": "La Oficina Regional de la SMA en Coyhaique fiscaliza con dotacion acotada cientos de RCA acuicolas y faenas mineras polimetallicas (como El Toqui y Cerro Bayo), generando criticas documentadas por organizaciones locales como CODESA sobre sanciones insuficientes."
+    },
+    {
+      "id_norma_interna": "ley_21770_autorizaciones_sectoriales",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.770",
+      "nombre_oficial": "Establece una Ley Marco de Autorizaciones Sectoriales e Introduce Modificaciones a los Cuerpos Legales que Indica",
+      "nombre_corto": "Ley Marco de Autorizaciones Sectoriales (Permisologia)",
+      "anio_promulgacion": 2025,
+      "ultima_modificacion_anio": 2025,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1216930",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1216930",
+      "resumen_operativo": "Crea un marco estandarizado para permisos sectoriales fuera del SEIA (publicada el 29-sep-2025): fija plazos maximos legales por tipologia (25 a 120 dias, Art. 20), introduce tecnicas habilitantes alternativas (avisos y declaraciones juradas para bajo riesgo) y modifica leyes sectoriales incluida la Ley 20.551 de cierre minero.",
+      "especificidad_aysen": "Apunta a destrabar el rezago de permisos sectoriales que afecta proyectos mineros (hasta 213 permisos segun CNEP), portuarios y ERNC en Aysen, aunque ONG ambientales advierten riesgos de debilitamiento de controles preventivos si no se refuerza la fiscalizacion ex-post regional."
+    },
+    {
+      "id_norma_interna": "ley_18248_codigo_mineria",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "18.248",
+      "nombre_oficial": "Codigo de Mineria",
+      "nombre_corto": "Codigo de Mineria",
+      "anio_promulgacion": 1983,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "29668",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29668",
+      "resumen_operativo": "Regula la constitucion judicial de concesiones mineras de exploracion y explotacion, la facultad de catar y cavar, las servidumbres mineras y el regimen de amparo mediante patentes anuales (reformado sucesivamente hasta la Ley 21.853, D.O. 05-nov-2026, con nuevas reglas de patentes a partir del proceso 2027).",
+      "especificidad_aysen": "En Aysen la mineria representa 3,8% del PIB regional (2025) concentrada en yacimientos polimetalicos (oro, plata, zinc, plomo) como Mina El Toqui (Coyhaique) y Cerro Bayo (Chile Chico), coexistiendo con alta tension territorial por concesiones mineras constituidas sobre cuencas turisticas y areas de alto valor ecologico."
+    },
+    {
+      "id_norma_interna": "ley_20551_cierre_faenas",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.551",
+      "nombre_oficial": "Regula el Cierre de Faenas e Instalaciones Mineras",
+      "nombre_corto": "Ley de Cierre de Faenas Mineras",
+      "anio_promulgacion": 2011,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1032158",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1032158",
+      "resumen_operativo": "Exige a toda empresa minera aprobar un Plan de Cierre ante SERNAGEOMIN previo al inicio de operaciones, constituir garantias financieras ejecutables para asegurar estabilidad fisica y quimica de relaves e instalaciones y aportar a un Fondo Post-Cierre (modificada por Ley 21.770 con vigencia diferida al reglamento).",
+      "especificidad_aysen": "Fundamental para prevenir nuevos pasivos ambientales en la cuenca del Lago General Carrera y Manihuales, pero no resuelve retroactivamente los pasivos mineros historicos previos a 2011 (como relaves antiguos de Puerto Cristal y faenas paralizadas)."
+    },
+    {
+      "id_norma_interna": "dl_3525_sernageomin",
+      "jerarquia": "Decreto Ley",
+      "numero": "3.525",
+      "nombre_oficial": "Crea el Servicio Nacional de Geologia y Mineria",
+      "nombre_corto": "Ley Organica de SERNAGEOMIN",
+      "anio_promulgacion": 1980,
+      "ultima_modificacion_anio": 2021,
+      "estado": "vigente",
+      "bcn_id_norma": "7160",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=7160",
+      "resumen_operativo": "Crea SERNAGEOMIN como organismo tecnico asesor del Ministerio de Mineria, encargado de la carta geologica nacional, el catastro de propiedad minera, la seguridad minera, la aprobacion de planes de cierre y la vigilancia de riesgos geologicos y volcanicos.",
+      "especificidad_aysen": "Su Direccion Regional en Coyhaique cumple doble carga critica: fiscalizar seguridad minera y depositos de relaves (El Toqui, Cerro Bayo) y monitorear riesgos geologicos/volcanicos en un territorio de 108.494 km2 con alta dispersion geografica."
+    },
+    {
+      "id_norma_interna": "ley_19606_ley_austral",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "19.606",
+      "nombre_oficial": "Establece Incentivos para el Desarrollo Economico de las Regiones de Aysen y de Magallanes, y de la Provincia de Palena",
+      "nombre_corto": "Ley Austral (Credito Tributario a la Inversion)",
+      "anio_promulgacion": 1999,
+      "ultima_modificacion_anio": 2020,
+      "estado": "vigente",
+      "bcn_id_norma": "134828",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=134828",
+      "resumen_operativo": "Otorga un credito tributario contra el Impuesto de Primera Categoria a contribuyentes en renta efectiva con contabilidad completa por inversiones en activo fijo (construcciones, maquinaria, equipos e inmuebles turisticos) realizadas hasta el 31-dic-2035, con derecho a recuperacion hasta el ano 2055.",
+      "especificidad_aysen": "Principal incentivo tributario de capital en Aysen, pero su requisito de contabilidad completa y renta efectiva concentra el beneficio en medianas y grandes empresas, dejando fuera a gran parte del 65,9% de microempresas locales."
+    },
+    {
+      "id_norma_interna": "dfl_15_fomento_extremo",
+      "jerarquia": "Decreto con Fuerza de Ley",
+      "numero": "15",
+      "nombre_oficial": "Establece el Reglamento del Fondo de Fomento y Desarrollo de las Regiones Extremas",
+      "nombre_corto": "DFL 15 (Bonificacion Inversion MiPyme Zonas Extremas)",
+      "anio_promulgacion": 1981,
+      "ultima_modificacion_anio": 2000,
+      "estado": "vigente",
+      "bcn_id_norma": "3941",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=3941",
+      "resumen_operativo": "Crea una bonificacion estatal directa equivalente al 20% del monto de inversiones o reinversiones productivas en bienes fisicos para pequenos y medianos inversionistas cuyas ventas anuales netas no excedan las 40.000 UF, previa evaluacion de un Comite Resolutivo regional con apoyo de CORFO y prohibicion de sacar los bienes por 5 anos.",
+      "especificidad_aysen": "Es el instrumento de subsidio directo mas utilizado por MiPymes de Aysen (administrado operativamente via convocatorias CORFO y pago TGR), aunque con cupos presupuestarios anuales acotados frente a la demanda regional."
+    },
+    {
+      "id_norma_interna": "dl_889_mano_obra",
+      "jerarquia": "Decreto Ley",
+      "numero": "889",
+      "nombre_oficial": "Modifica Regimen Aduanero, Tributario y de Incentivos a la I, II, III, XI y XII Region y a la actual Provincia de Chiloe",
+      "nombre_corto": "DL 889 (Bonificacion Mano de Obra y Gratificacion de Zona)",
+      "anio_promulgacion": 1975,
+      "ultima_modificacion_anio": 2003,
+      "estado": "vigente",
+      "bcn_id_norma": "6390",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6390",
+      "resumen_operativo": "Establece un subsidio estatal directo pagado por la TGR equivalente al 17% de la remuneracion imponible (con tope legal reajustable) a empleadores privados de zonas extremas (Art. 21 para Aysen), ademas de la Gratificacion de Zona (deduccion tributaria laboral privada hasta tope grado 1A EUS).",
+      "especificidad_aysen": "En Aysen el tope remuneracional bonificable ($271.686 CLP, equivalentes a un subsidio maximo mensual de $46.187 por trabajador) ha perdido peso real frente al alza del salario minimo y al costo de vida austral, reduciendo su capacidad para retener empleo local frente a la conmutacion laboral (40%)."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1975,
+        "hito": "DL 889 (1975) y DFL 15 (1981) de incentivos para zonas extremas",
+        "impacto_aysen": "Crearon la primera arquitectura de subsidios a la contratacion (17%) y a la inversion MiPyme (20%) para compensar el sobrecosto logistico y de aislamiento en Aysen."
+      },
+      {
+        "anio": 1983,
+        "hito": "Ley 18.248 (Codigo de Mineria) y DL 3.525 (SERNAGEOMIN, 1980)",
+        "impacto_aysen": "Consolidaron el regimen de concesiones mineras judiciales plenas, facilitando exploraciones y explotaciones polimetalicas en Manihuales (El Toqui) y la cuenca del Lago General Carrera (Cerro Bayo)."
+      },
+      {
+        "anio": 1994,
+        "hito": "Ley 19.300 (SEIA) y reforma institucional Ley 20.417 (2010)",
+        "impacto_aysen": "Instalaron la evaluacion ambiental vinculante y la fiscalizacion sancionatoria de la SMA, transformando la tramitacion de proyectos mineros, acuicolas y energeticos en Aysen."
+      },
+      {
+        "anio": 1999,
+        "hito": "Ley 19.606 (Ley Austral, prorrogada en 2020 hasta 2035)",
+        "impacto_aysen": "Introdujo el credito tributario a la inversion en activo fijo para Aysen, Magallanes y Palena, con recuperacion extendida hasta 2055."
+      },
+      {
+        "anio": 2011,
+        "hito": "Ley 20.551 de Cierre de Faenas e Instalaciones Mineras",
+        "impacto_aysen": "Obligo por primera vez a constituir garantias financieras y planes de cierre aprobados por SERNAGEOMIN, pero dejando sin solucion retroactiva los pasivos mineros historicos de Aysen."
+      },
+      {
+        "anio": 2025,
+        "hito": "Ley 21.770 Marco de Autorizaciones Sectoriales (sep. 2025) y reforma de patentes mineras Ley 21.853 (nov. 2026)",
+        "impacto_aysen": "Reconfiguraron los plazos de permisos sectoriales (25-120 dias) y actualizaron el regimen de patentes mineras a partir del proceso 2027."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Reforma al Sistema de Evaluacion de Impacto Ambiental (SEIA 2.0) y reforma organica SMA",
+        "titulo": "Modificacion a la Ley 19.300 y Ley 20.417 para agilizar evaluacion ambiental, eliminar el Comite de Ministros y fortalecer capacidades sancionatorias de la SMA",
+        "estado": "En discusion legislativa en el Congreso Nacional (observado por CODESA y Fundacion Terram en 2024-2025)",
+        "url_congreso": "https://www.terram.cl/codesa-expone-en-camara-de-diputados-propuestas-de-reforma-a-ley-organica-de-la-sma/",
+        "relevancia_aysen": "Definira el equilibrio entre destrabar la baja materializacion de inversiones (36,5%) y garantizar fiscalizacion efectiva sobre relaves mineros y centros acuicolas."
+      },
+      {
+        "boletin": "Implementacion reglamentaria Ley 21.770 (vigencia diferida modificaciones Ley 20.551)",
+        "titulo": "Actualizacion de reglamentos sectoriales y del reglamento de cierre de faenas mineras tras la promulgacion de la Ley 21.770",
+        "estado": "En fase de dictacion reglamentaria y transicion institucional (2025-2026)",
+        "url_congreso": "https://www.bcn.cl/leychile/navegar?idNorma=1216930",
+        "relevancia_aysen": "Determinara que autorizaciones sectoriales en Aysen pasan a declaraciones juradas/avisos y cuales mantienen evaluacion previa estricta."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "sea_aysen_coeval",
+      "nombre": "Servicio de Evaluacion Ambiental (SEA Aysen) y Comision de Evaluacion Ambiental (COEVA)",
+      "sigla": "SEA / COEVA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "rector_politica"],
+      "dependencia_jerarquica": "Ministerio del Medio Ambiente (Ley 20.417)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique; COEVA presidida por DPR e integrada por SEREMIs sectoriales",
+      "instrumentos_clave": ["Calificacion RCA (EIA/DIA)", "Consultas de pertinencia (72 resueltas en 2024-2025)", "Participacion Ciudadana (PAC)"],
+      "url_oficial": "https://www.sea.gob.cl/"
+    },
+    {
+      "id_actor": "sma_aysen",
+      "nombre": "Superintendencia del Medio Ambiente — Oficina Regional Aysen",
+      "sigla": "SMA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Organo autonomo vinculado via Ministerio del Medio Ambiente (Ley 20.417)",
+      "presencia_en_aysen": "Oficina Regional en Coyhaique",
+      "instrumentos_clave": ["Fiscalizacion de RCA mineras y acuicolas", "Procedimientos sancionatorios y Programas de Cumplimiento (PdC)", "Control de elusion al SEIA"],
+      "url_oficial": "https://portal.sma.gob.cl/"
+    },
+    {
+      "id_actor": "sernageomin_aysen",
+      "nombre": "Servicio Nacional de Geologia y Mineria — Direccion Regional Aysen",
+      "sigla": "SERNAGEOMIN Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Mineria (DL 3.525)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique",
+      "instrumentos_clave": ["Aprobacion y fiscalizacion Planes de Cierre (Ley 20.551)", "Seguridad minera y catastro de relaves/PAM", "Informes tecnicos de concesiones"],
+      "url_oficial": "https://www.sernageomin.cl/"
+    },
+    {
+      "id_actor": "sii_tgr_aysen",
+      "nombre": "Servicio de Impuestos Internos (SII) y Tesoreria General de la Republica (TGR) — Direcciones Regionales Aysen",
+      "sigla": "SII / TGR Aysen",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Hacienda",
+      "presencia_en_aysen": "Direccion Regional SII y Tesoreria Regional en Coyhaique",
+      "instrumentos_clave": ["Fiscalizacion Credito Tributario Ley Austral (Ley 19.606)", "Pago bonificacion DL 889 y DFL 15", "Estadisticas de empresas (13.453) y ventas locales (25.800 miles UF)"],
+      "url_oficial": "https://www.sii.cl/"
+    },
+    {
+      "id_actor": "corfo_sercotec_economia_aysen",
+      "nombre": "CORFO, SERCOTEC y SEREMI de Economia, Fomento y Turismo Aysen",
+      "sigla": "CORFO / SERCOTEC / Economia",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Economia, Fomento y Turismo",
+      "presencia_en_aysen": "Direcciones Regionales en Coyhaique (y centros de negocios MiPyme)",
+      "instrumentos_clave": ["Convocatorias y evaluacion DFL 15 (20% inversion MiPyme)", "Programas de fomento productivo e innovacion", "Implementacion Ley 21.770"],
+      "url_oficial": "https://www.corfo.cl/"
+    },
+    {
+      "id_actor": "chilecompra_bancoestado_cmf",
+      "nombre": "ChileCompra (Mercado Publico), BancoEstado y Comision para el Mercado Financiero (CMF)",
+      "sigla": "ChileCompra / BancoEstado / CMF",
+      "escala": "nacional",
+      "roles": ["ejecutor_inversion", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Hacienda / Empresa estatal autonoma / Organo regulador financiero",
+      "presencia_en_aysen": "ChileCompra y CMF centralizados; BancoEstado con presencia critica (415 puntos CajaVecina frente a 80% de comunas sin banca privada)",
+      "instrumentos_clave": ["Licitaciones publicas ($238.400 M$ en 2025; 58,57% EMT)", "Inclusion financiera rural (CajaVecina)", "Supervision financiera CMF"],
+      "url_oficial": "https://www.chilecompra.cl/"
+    },
+    {
+      "id_actor": "gore_comite_resolutivo_dfl15",
+      "nombre": "Gobierno Regional de Aysen (GORE) y Comite Resolutivo DFL 15",
+      "sigla": "GORE / Comite DFL 15",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Gobierno Regional (DFL 1-19.175) y DFL 15/1981",
+      "presencia_en_aysen": "Coyhaique",
+      "instrumentos_clave": ["Asignacion presupuestaria y priorizacion regional DFL 15", "Division de Fomento e Industria (DIFOI)"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "empresas_mineras_holdings_extractivos",
+      "nombre": "Empresas Mineras (El Toqui, Cerro Bayo / Equus Mining) y Holdings Acuicolas Extrarregionales",
+      "sigla": "Mineria y Holdings",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Empresas privadas nacionales y extranjeras con casas matrices mayoritariamente fuera de Aysen",
+      "presencia_en_aysen": "Faenas en Manihuales/Coyhaique (El Toqui), Chile Chico (Cerro Bayo) y centros en fiordos (brecha de ventas locales 25.800 vs. 131.520 miles UF de produccion fisica)",
+      "instrumentos_clave": ["Concesiones mineras Codigo de Mineria", "RCA SEIA y Planes de Cierre Ley 20.551", "Turnos 7x7 / 14x14 con 40% conmutacion laboral"],
+      "url_oficial": "https://www.sonami.cl/"
+    },
+    {
+      "id_actor": "gremios_mipymes_aysen",
+      "nombre": "Camaras de Comercio, Turismo e Industria de Aysen, Coyhaique y Chile Chico y MiPymes Locales",
+      "sigla": "Gremios MiPymes Aysen",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Asociaciones gremiales regionales y comunales",
+      "presencia_en_aysen": "Coyhaique, Puerto Aysen, Chile Chico, Cochrane y localidades rurales (65,9% del tejido son microempresas)",
+      "instrumentos_clave": ["Postulacion DFL 15 y DL 889", "Participacion en Mercado Publico (58,57% EMT)", "Demanda de acceso a credito bancario"],
+      "url_oficial": "https://www.corfo.cl/"
+    },
+    {
+      "id_actor": "tercer_sector_codesa_terram_fima",
+      "nombre": "Corporacion Privada para el Desarrollo de Aysen (CODESA), Fundacion Terram y ONG FIMA",
+      "sigla": "CODESA / Terram / FIMA",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["conocimiento_incidencia", "actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones ambientales y territoriales independientes",
+      "presencia_en_aysen": "CODESA con base historica en Coyhaique; Terram y FIMA con incidencia parlamentaria y litigio ambiental en Aysen",
+      "instrumentos_clave": ["Participacion ciudadana PAC y denuncias SMA (caso Cerro Bayo)", "Propuestas de reforma SMA/SEIA", "Defensa del patrimonio y no regresion ambiental"],
+      "url_oficial": "https://www.terram.cl/"
+    },
+    {
+      "id_actor": "academia_cepal_cnep_uchile_eure",
+      "nombre": "CEPAL, CNEP, Centro de Economia Aplicada U. de Chile (CEA), BCN y Revista EURE",
+      "sigla": "CEPAL / CNEP / CEA UCh / EURE",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Organismos internacionales, comision tecnica asesora y centros academicos",
+      "presencia_en_aysen": "Investigacion empirica nacional y estudios de caso territoriales sobre permisologia, cierre minero, leyes de excepcion y patrimonio minero (Puerto Cristal)",
+      "instrumentos_clave": ["Estudio Ley 20.551 CEPAL", "Informes CNEP permisos sectoriales (400-439 tramites)", "Evaluacion BCN incentivos zonas extremas (2026)"],
+      "url_oficial": "https://www.cepal.org/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "sea_aysen_coeval",
+      "destino": "empresas_mineras_holdings_extractivos",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Evalua y califica proyectos de inversion via EIA/DIA y resuelve consultas de pertinencia (72 en 2024-2025 vs. 3 proyectos aprobados), sujetando la RCA a caducidad de 5 anos",
+      "norma_habilitante_ref": "ley_19300_seia"
+    },
+    {
+      "origen": "sernageomin_aysen",
+      "destino": "empresas_mineras_holdings_extractivos",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Aprueba y fiscaliza Planes de Cierre y garantias financieras mineras (El Toqui, Cerro Bayo) y seguridad de depositos de relaves",
+      "norma_habilitante_ref": "ley_20551_cierre_faenas"
+    },
+    {
+      "origen": "sma_aysen",
+      "destino": "empresas_mineras_holdings_extractivos",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza cumplimiento de RCA, investiga elusion al SEIA y sustancia procedimientos sancionatorios por infracciones ambientales y de relaves",
+      "norma_habilitante_ref": "ley_20417_institucionalidad_ambiental"
+    },
+    {
+      "origen": "sii_tgr_aysen",
+      "destino": "empresas_mineras_holdings_extractivos",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Aplica el credito tributario a la inversion de la Ley Austral (Ley 19.606, hasta 2035/2055) sobre contribuyentes de Primera Categoria con contabilidad completa",
+      "norma_habilitante_ref": "ley_19606_ley_austral"
+    },
+    {
+      "origen": "corfo_sercotec_economia_aysen",
+      "destino": "gremios_mipymes_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Gestiona convocatorias del DFL 15 (bonificacion 20% inversion MiPyme <=40.000 UF) junto al Comite Resolutivo regional y pago TGR",
+      "norma_habilitante_ref": "dfl_15_fomento_extremo"
+    },
+    {
+      "origen": "sii_tgr_aysen",
+      "destino": "gremios_mipymes_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Transfiere el subsidio del 17% a la contratacion de mano de obra (DL 889, tope $46.187/mes por trabajador)",
+      "norma_habilitante_ref": "dl_889_mano_obra"
+    },
+    {
+      "origen": "chilecompra_bancoestado_cmf",
+      "destino": "gremios_mipymes_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Canaliza compras publicas ($238.400 M$ en 2025; 58,57% adjudicado a EMT) y sostiene inclusion financiera rural mediante 415 puntos CajaVecina ante 80% de comunas sin banca privada",
+      "norma_habilitante_ref": "dfl_15_fomento_extremo"
+    },
+    {
+      "origen": "tercer_sector_codesa_terram_fima",
+      "destino": "sma_aysen",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Denuncia elusion y prospecciones mineras irregulares (Cerro Bayo) y exige reformas a la SMA y garantias de no regresion frente a la Ley 21.770",
+      "norma_habilitante_ref": "ley_20417_institucionalidad_ambiental"
+    },
+    {
+      "origen": "academia_cepal_cnep_uchile_eure",
+      "destino": "corfo_sercotec_economia_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Documenta la carga de 400-439 permisos sectoriales (CNEP/CEA UCh), la eficacia de incentivos australes (BCN) y la gestion de pasivos mineros (CEPAL/EURE)",
+      "norma_habilitante_ref": "ley_21770_autorizaciones_sectoriales"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Resolucion de Calificacion Ambiental (RCA — SEIA) y Consultas de Pertinencia",
+      "categoria": "permiso_habilitante",
+      "responsable": "SEA / COEVA Aysen",
+      "alcance_aysen": "Habilita proyectos de inversion (US$ 3.355,5 MM historicos aprobados; 72 pertinencias resueltas en 2024-2025), sujeta a caducidad de 5 anos (Art. 25 ter Ley 19.300)."
+    },
+    {
+      "nombre": "Autorizaciones Sectoriales y Tecnicas Habilitantes Alternativas (Ley 21.770)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Ministerio de Economia / Servicios Sectoriales",
+      "alcance_aysen": "Ordena los permisos fuera del SEIA con plazos legales de 25 a 120 dias y declaraciones juradas para actividades de bajo riesgo."
+    },
+    {
+      "nombre": "Plan de Cierre de Faenas Mineras y Garantias Financieras (Ley 20.551)",
+      "categoria": "permiso_habilitante",
+      "responsable": "SERNAGEOMIN Aysen",
+      "alcance_aysen": "Permiso sectorial obligatorio previo al inicio de operaciones mineras para asegurar estabilidad fisica y quimica de relaves (El Toqui, Cerro Bayo)."
+    },
+    {
+      "nombre": "Credito Tributario Ley Austral (Ley 19.606)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "SII / Ministerio de Hacienda",
+      "alcance_aysen": "Incentivo contra Impuesto de Primera Categoria para inversiones de capital en Aysen hasta 2035 (recuperacion hasta 2055)."
+    },
+    {
+      "nombre": "Bonificacion a la Inversion DFL 15 (20%) y Mano de Obra DL 889 (17%)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "CORFO / Comite Resolutivo GORE / TGR",
+      "alcance_aysen": "Subsidios directos orientados a MiPymes (<=40.000 UF en DFL 15) y empleo privado (tope $46.187/mes por trabajador en DL 889)."
+    },
+    {
+      "nombre": "Sistema de Compras Publicas (ChileCompra) e Infraestructura CajaVecina",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "ChileCompra / BancoEstado",
+      "alcance_aysen": "Motor de demanda agregada local ($238.400 M$ en 2025; 58,57% EMT) y soporte transaccional en las 8 comunas sin banca privada."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Economia de enclave con fuga tributaria y salarial extrarregional",
+      "de_jure": "Las leyes tributarias y de excepcion austral buscan estimular la acumulacion de capital y el empleo en Aysen.",
+      "de_facto": "Mientras el valor bruto de produccion fisica alcanza 131.520 miles de UF, las empresas domiciliadas en Aysen declaran solo 25.800 miles de UF (brecha 5,1x por casas matrices en Puerto Montt, Santiago o el extranjero), y un 40% de la fuerza laboral en sectores extractivos conmuta fuera de la region."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Baja materializacion de proyectos SEIA y tension permisologia vs. fiscalizacion",
+      "de_jure": "La Ley 19.300 y la nueva Ley 21.770 buscan certeza juridica, evaluacion oportuna y proteccion ambiental.",
+      "de_facto": "Solo 36,5% de los US$ 3.355,5 MM aprobados historicamente en el SEIA de Aysen se traduce en inversion real (FBCF ~US$ 285 MM/ano), mientras el grueso de los tramites se desplaza a consultas de pertinencia (72 en 2024-2025) y organizaciones locales (CODESA, Terram) denuncian fiscalizacion insuficiente de la SMA en faenas como Cerro Bayo."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Pasivos ambientales mineros historicos sin cobertura retroactiva",
+      "de_jure": "La Ley 20.551 garantiza cierre fisico y quimico con garantias financieras para faenas mineras activas o nuevas.",
+      "de_facto": "Como documentan CEPAL (2020) y estudios sobre Puerto Cristal (EURE, 2024), los pasivos y relaves abandonados antes de 2011 carecen de titular solvente y financiamiento legal obligatorio, trasladando el riesgo ambiental a las comunidades y al Estado."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Erosion real de incentivos australes y sesgo contra microempresas",
+      "de_jure": "El paquete DL 889, DFL 15 y Ley Austral (19.606) compensa el sobrecosto de operar en zonas extremas.",
+      "de_facto": "El tope remuneracional del DL 889 ($271.686 CLP; bono maximo $46.187/mes) quedo rezagado frente a los costos laborales reales, la Ley Austral exige contabilidad completa inaccesible a gran parte del 65,9% de microempresas y el 80% de las comunas (8 de 10) carece de sucursales de banca privada."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Dependencia estructural del gasto y empleo publico",
+      "de_jure": "El fomento productivo (CORFO, SERCOTEC, DIFOI) busca diversificar la matriz productiva regional.",
+      "de_facto": "La Administracion Publica representa el 16,1% del PIB regional y el empleo publico promedia 34,5%, mientras ChileCompra moviliza $238.400 M$/ano, exponiendo a la economia local a alta vulnerabilidad ante recortes fiscales centrales."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "inversion_aprobada_seia_acumulada_mmusd (US$ 3.355,5 MM / 722 proyectos) vs. fbcf_anual_estimada_mmusd (US$ 285 MM) y tasa_materializacion_efectiva_pct (36,5%)",
+      "valor_referencia": "22 proyectos en calificacion (US$ 168,7 MM); Cuenta Publica SEA 2024-2025: 3 aprobados y 72 consultas de pertinencia",
+      "normas_asociadas": ["ley_19300_seia", "ds_40_reglamento_seia", "ley_21770_autorizaciones_sectoriales"],
+      "actores_responsables": ["sea_aysen_coeval", "sma_aysen", "empresas_mineras_holdings_extractivos"],
+      "lectura_gobernanza": "Evidencia la brecha entre la cartera ambiental aprobada en el papel y la formacion efectiva de capital, asi como el peso de las consultas de pertinencia y permisos sectoriales."
+    },
+    {
+      "indicador_aysen_sistemico": "ventas_sii_domicilio_local_miles_uf (25.800) vs. ventas_anuales_totales_miles_uf (131.520) y tasa_conmutacion_laboral_interregional (40,0%)",
+      "valor_referencia": "13.453 empresas activas SII y 35.832 trabajadores dependientes (65,9% microempresas); PIB 2025 $1.991.000 M$ (27,2% pesca/acuicultura; 3,8% mineria)",
+      "normas_asociadas": ["ley_19606_ley_austral", "dl_889_mano_obra", "ley_18248_codigo_mineria"],
+      "actores_responsables": ["sii_tgr_aysen", "empresas_mineras_holdings_extractivos", "gremios_mipymes_aysen"],
+      "lectura_gobernanza": "Mide el caracter de enclave extractivo de Aysen: el grueso de la facturacion y cerca de 4 de cada 10 salarios extractivos se fugan fuera de la region."
+    },
+    {
+      "indicador_aysen_sistemico": "leyes_excepcion_austral_topes (DL 889 tope $271.686 / bono max $46.187; DFL 15 20% hasta 40.000 UF; Ley Austral hasta 2035)",
+      "valor_referencia": "Gratificacion de Zona tope grado 1A EUS $720.439/mes",
+      "normas_asociadas": ["dl_889_mano_obra", "dfl_15_fomento_extremo", "ley_19606_ley_austral"],
+      "actores_responsables": ["sii_tgr_aysen", "corfo_sercotec_economia_aysen", "gore_comite_resolutivo_dfl15"],
+      "lectura_gobernanza": "Permite auditar la erosion real de los subsidios de excepcion austral y su asimetria de acceso entre microempresas y grandes inversiones."
+    },
+    {
+      "indicador_aysen_sistemico": "exclusion_bancaria_cmf (8 de 10 comunas sin banca privada = 80,0%; 12 sucursales totales; 415 CajaVecina)",
+      "valor_referencia": "Solo Coyhaique y Aysen cuentan con sucursales de banca privada",
+      "normas_asociadas": ["dfl_15_fomento_extremo", "ley_19606_ley_austral"],
+      "actores_responsables": ["chilecompra_bancoestado_cmf", "gremios_mipymes_aysen"],
+      "lectura_gobernanza": "Demuestra que el fomento productivo y el credito tributario enfrentan una barrera previa de acceso al financiamiento privado en el 80% de las comunas."
+    },
+    {
+      "indicador_aysen_sistemico": "peso_empleo_publico_regional_promedio_pct (34,5%) y chilecompra_mercado_publico ($238.400 M$ en 2025; 58,57% EMT; $228.874,2 M$ a oct. 2026)",
+      "valor_referencia": "Administracion Publica = 16,1% del PIB regional BCCh 2025",
+      "normas_asociadas": ["dfl_15_fomento_extremo", "ley_21770_autorizaciones_sectoriales"],
+      "actores_responsables": ["chilecompra_bancoestado_cmf", "gore_comite_resolutivo_dfl15", "gremios_mipymes_aysen"],
+      "lectura_gobernanza": "Cuantifica el rol anticiclico del Estado y de las compras publicas como principal sosten de las MiPymes domiciliadas en Aysen."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "Morales, A. L. — Comision Economica para America Latina y el Caribe (CEPAL)",
+      "anio": 2020,
+      "titulo": "Historia, aplicacion y analisis de la Ley num. 20.551 que Regula el Cierre de Faenas e Instalaciones Mineras en Chile (LC/TS.2020/94)",
+      "url_o_doi_verificado": "https://www.cepal.org/es/publicaciones/45931-historia-aplicacion-analisis-la-ley-num-20551-que-regula-cierre-faenas",
+      "hallazgo_clave_aysen": "Evalua integralmente las garantias financieras, auditorias y fondo post-cierre de la Ley 20.551, confirmando que previene nuevos abandonos pero deja pendiente una solucion normativa y financiera para los pasivos ambientales mineros historicos previos a 2011.",
+      "sesgo_o_enfoque_declarado": "Documento tecnico de organismo internacional (CEPAL); enfoque de gobernanza de recursos naturales y sostenibilidad minera.",
+      "brecha_que_documenta": "Pasivos ambientales mineros historicos sin cobertura retroactiva"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "CODESA / Fundacion Terram",
+      "anio": 2024,
+      "titulo": "CODESA expone en Camara de Diputados propuestas de reforma a Ley Organica de la SMA (caso Minera Cerro Bayo en Aysen)",
+      "url_o_doi_verificado": "https://www.terram.cl/codesa-expone-en-camara-de-diputados-propuestas-de-reforma-a-ley-organica-de-la-sma/",
+      "hallazgo_clave_aysen": "Documenta el caso de Compania Minera Cerro Bayo (Equus Mining) y mas de 50 prospecciones en la cuenca del Lago General Carrera, senalando fallas de fiscalizacion de elusion y sanciones insuficientes de la SMA en Aysen.",
+      "sesgo_o_enfoque_declarado": "Organizaciones ciudadanas ambientalistas (CODESA Coyhaique y Fundacion Terram); enfoque de fiscalizacion ambiental y defensa territorial.",
+      "brecha_que_documenta": "Baja materializacion de proyectos SEIA y tension permisologia vs. fiscalizacion"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Fundacion Terram",
+      "anio": 2025,
+      "titulo": "Medioambiente Mal-Tratado: No regresion, evaluacion ambiental oportuna y sanciones efectivas",
+      "url_o_doi_verificado": "https://www.terram.cl/medioambiente-mal-tratado/",
+      "hallazgo_clave_aysen": "Advierte que las demoras de proyectos ocurren frecuentemente en la coordinacion de servicios sectoriales y alerta contra reformas que debiliten estandares preventivos sin garantizar multas disuasivas y apoyo tecnico a regiones y municipios.",
+      "sesgo_o_enfoque_declarado": "ONG ambientalista chilena; enfoque de no regresion normativa y justicia socioambiental.",
+      "brecha_que_documenta": "Baja materializacion de proyectos SEIA y tension permisologia vs. fiscalizacion"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Bergoeing, R. y Romero, M. — Centro de Economia Aplicada (CEA), Universidad de Chile",
+      "anio": 2023,
+      "titulo": "Documento de Trabajo DII N 353: Calidad regulatoria y permisos sectoriales para la inversion en Chile",
+      "url_o_doi_verificado": "https://www.cea-uchile.cl/wp-content/uploads/2024/01/353_bergoeing_romero23_DII_WP.pdf",
+      "hallazgo_clave_aysen": "Analiza economicamente el diagnostico de la CNEP sobre fragmentacion de permisos sectoriales y retrasos regulatorios que reducen la materializacion de inversiones en infraestructura, energia y mineria.",
+      "sesgo_o_enfoque_declarado": "Documento de trabajo academico en economia aplicada (DII / Universidad de Chile); enfoque de productividad e inversion.",
+      "brecha_que_documenta": "Baja materializacion de proyectos SEIA y tension permisologia vs. fiscalizacion"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Biblioteca del Congreso Nacional de Chile — Asesoria Tecnica Parlamentaria (basado en CNEP 2019 y 2023)",
+      "anio": 2023,
+      "titulo": "Permisologia asociada a los proyectos de inversion: sintesis de estudios CNEP 2019 y 2023",
+      "url_o_doi_verificado": "https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio/10221/35549/1/Informe_BCN_aspectos_regulatorios_para_la_inversio__n_FINAL.pdf",
+      "hallazgo_clave_aysen": "Sistematiza los 400 a 439 permisos sectoriales identificados por la CNEP (213 en explotacion minera, 180 en hospitales y 176 en ERNC) que fundamentaron la dictacion de la Ley 21.770 en septiembre de 2025.",
+      "sesgo_o_enfoque_declarado": "Informe tecnico parlamentario neutral (BCN); sintesis de politica regulatoria.",
+      "brecha_que_documenta": "Baja materializacion de proyectos SEIA y tension permisologia vs. fiscalizacion"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Biblioteca del Congreso Nacional de Chile — Asesoria Tecnica Parlamentaria",
+      "anio": 2026,
+      "titulo": "Beneficios tributarios y aduaneros para zonas extremas y territorios especiales (DL 889, DFL 15 y Ley Austral)",
+      "url_o_doi_verificado": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/38596/2/20260615Beneficios_tributarios_para_zonas_extremas_EDITPA_CM.pdf",
+      "hallazgo_clave_aysen": "Actualiza a junio de 2026 la arquitectura comparada de incentivos de zonas extremas aplicables a Aysen (DL 889 17% mano de obra y Gratificacion de Zona, DFL 15 y Ley Austral), contrastando sus alcances frente a zonas francas de Tarapaca y Magallanes.",
+      "sesgo_o_enfoque_declarado": "Informe tecnico legislativo (BCN); analisis juridico-tributario comparado.",
+      "brecha_que_documenta": "Erosion real de incentivos australes y sesgo contra microempresas"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista EURE (Vol. 50, N 150, Pontificia Universidad Catolica de Chile)",
+      "anio": 2024,
+      "titulo": "Las mujeres y la defensa del Patrimonio Industrial-Minero en el sur austral: el caso de Puerto Cristal, Aysen",
+      "url_o_doi_verificado": "https://www.eure.cl/index.php/eure/article/view/EURE.50.150.03/3668",
+      "hallazgo_clave_aysen": "Analiza mediante mapeo colectivo el legado economico, territorial y de pasivos del historico asentamiento minero de Puerto Cristal en el Lago General Carrera, ilustrando el ciclo de auge y abandono de los enclaves extractivos en Aysen.",
+      "sesgo_o_enfoque_declarado": "Articulo academico revisado por pares (Revista EURE / PUC); enfoque de estudios urbano-regionales y patrimonio territorial.",
+      "brecha_que_documenta": "Economia de enclave con fuga tributaria y salarial extrarregional"
+    }
+  ]
+}

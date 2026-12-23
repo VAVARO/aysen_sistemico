@@ -8472,6 +8472,432 @@
     });
   }
 
+  // ============================================================================
+  // CAPA NORMATIVA, GLOSARIO DE SIGLAS Y BÚSQUEDA HÍBRIDA RAG (10 HUBS · 102 BCN)
+  // ============================================================================
+  const NormativaRagRetriever = (() => {
+    let _loaded = false;
+    let _bundle = null;
+    let _validIds = new Set();
+    let _docTokens = [];
+    let _idf = Object.create(null);
+    let _glosarioEntries = [];
+    let _glosarioBySigla = Object.create(null);
+    let _siglaRegex = null;
+
+    const HUB_NORMATIVA_KEYWORDS = {
+      I: /\b(turism\w*|snaspe|zoit|sernatur|sbap|guardaparq\w*|rnpst|parques?\s+nacionales?|areas?\s+protegidas?|chelenko|queulat|rewilding|capillas?\s+de\s+marmol|concesiones?\s+turistic\w*)\b/i,
+      II: /\b(pesca\w*|acuicultur\w*|salmon\w*|borde\s+costero|ecmpo|lafkenche|subpesca|sernapesca|ssffaa|directemar|crubc|merluza|pu\s+wapi|antunen|amerb|concesiones?\s+(?:acuicolas?|maritimas?|salmoneras?)|lgpa)\b/i,
+      III: /\b(energi\w*|calefaccion|pda|descontaminacion|mp2\.?5|lena|pellet|edelaysen|cne|sec|sistemas?\s+(?:medianos|aislados)|decreto\s+8t|subtel|telecom\w*|fibra\s+optica|starlink|fdt|lgse|subsidio\s+electrico)\b/i,
+      IV: /\b(gobernanz\w*|presupuest\w*|descentralizacion|fndr|fcm|sinim|royalty\s+minero|fet|frpd|gore|core|dpr|dpp|subdere|dipres|cplt|transparencia|locgar|locm|pnze|prica|secplan|mideso|sni)\b/i,
+      V: /\b(inversion|seia|sea|coeval|coeva|rca|mineri\w*|sernageomin|permisologi\w*|21\.?770|ley\s+austral|19\.?606|dfl\s+15|dl\s+889|cerro\s+bayo|el\s+toqui|chilecompra|banca|cmf|enclave|20\.?551|cierre\s+de\s+faenas)\b/i,
+      VI: /\b(viviend\w*|minvu|serviu|peh|campament\w*|educacion|slep|mineduc|agua\s+potable\s+rural|ssr|apr|20\.?998|seguridad\s+publica|21\.?730|vif|violencia\s+intrafamiliar|rsh|mdsf|pobreza\s+multidimensional|lguc)\b/i,
+      VII: /\b(biodiversidad|glaciar\w*|dga|codigo\s+de\s+aguas|21\.?435|turber\w*|21\.?660|bosque\s+nativo|20\.?283|cambio\s+climatico|21\.?455|humedal\w*|21\.?202|senapred|cogrid|volcan\w*|hudson|glof|vison|castor|tribunal\s+ambiental|sinca)\b/i,
+      VIII: /\b(salud\w*|minsal|ssa|servicio\s+de\s+salud|hrc|hospital\w*|ges|auge|19\.?966|sigte|listas?\s+de\s+espera|suicidio|salud\s+mental|21\.?331|cancer|21\.?258|ecmo|hantavirus|samu|aeroevacuacion\w*|fonasa|sis|isp|aps|dfl\s*1|19\.?378|19\.?664|telemedicina|21\.?541)\b/i,
+      IX: /\b(cultur\w*|patrimoni\w*|mincap|serpat|cmn|monumentos?\s+nacionales?|17\.?288|conadi|indigen\w*|19\.?253|convenio\s+169|ds\s*66|siic|sigpa|tejueleros?|carpinteros?\s+de\s+ribera|snbp|bibliotecas?|rmc|museos?|pcc|enpccl|medios\s+locales|radios?\s+comunitarias?|desiertos?\s+informativos?|20\.?433|19\.?733|21\.?045)\b/i,
+      X: /\b(ciencia|tecnologia|ctci|innovacion|anid|fiut|uaysen|universidad\s+de\s+aysen|ciep|minciencia|inapi|patentes?|marcas|cdpr|fondequip|sies|postgrado|cft\s+estatal|inacap|ses|cna|21\.?105|20\.?842|20\.?910|21\.?091|21\.?094|20\.?800|20\.?241|19\.?039)\b/i
+    };
+
+    function tryLoadBundle() {
+      if (global && global.AYSEN_NORMATIVA_RAG) return global.AYSEN_NORMATIVA_RAG;
+      if (typeof require === 'function') {
+        try {
+          const fs = require('fs');
+          const path = require('path');
+          const vm = require('vm');
+          const bundlePath = path.resolve(process.cwd(), 'data/aysen_normativa_rag.js');
+          if (fs.existsSync(bundlePath)) {
+            const sb = { window: {} };
+            vm.runInNewContext(fs.readFileSync(bundlePath, 'utf8'), sb);
+            if (sb.window && sb.window.AYSEN_NORMATIVA_RAG) {
+              if (global) global.AYSEN_NORMATIVA_RAG = sb.window.AYSEN_NORMATIVA_RAG;
+              return sb.window.AYSEN_NORMATIVA_RAG;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function escapeRx(s) {
+      return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function normalizeLawNum(raw) {
+      return String(raw || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, '').replace(/\/.*$/, '');
+    }
+
+    function load(customBundle) {
+      if (_loaded && !customBundle) return true;
+      const b = customBundle || tryLoadBundle();
+      if (!b || typeof b !== 'object') return false;
+      _bundle = b;
+      _validIds = new Set((b.validBcnIdNormas || Object.keys(b.lawsByIdNorma || {})).map(String));
+
+      // Índice TF-IDF sobre los 11 documentos Markdown normativos
+      const docs = Array.isArray(b.docs) ? b.docs : [];
+      const df = Object.create(null);
+      _docTokens = docs.map(doc => {
+        const toks = tokenize(`${doc.title || ''} ${doc.content || ''}`);
+        const tf = Object.create(null);
+        const seen = new Set();
+        toks.forEach(t => {
+          tf[t] = (tf[t] || 0) + 1;
+          if (!seen.has(t)) {
+            seen.add(t);
+            df[t] = (df[t] || 0) + 1;
+          }
+        });
+        return { doc, tf, len: Math.max(1, toks.length) };
+      });
+      _idf = Object.create(null);
+      const N = Math.max(1, docs.length);
+      Object.keys(df).forEach(t => {
+        _idf[t] = Math.log(1 + N / (1 + df[t]));
+      });
+
+      // Glosario de siglas (101 entradas)
+      _glosarioEntries = (b.glosario && Array.isArray(b.glosario.entradas)) ? b.glosario.entradas : [];
+      _glosarioBySigla = Object.create(null);
+      const siglas = [];
+      _glosarioEntries.forEach(e => {
+        if (!e || !e.sigla) return;
+        _glosarioBySigla[e.sigla] = e;
+        siglas.push(e.sigla);
+      });
+      siglas.sort((a, b2) => b2.length - a.length);
+      if (siglas.length) {
+        const alts = siglas.map(escapeRx).join('|');
+        try {
+          _siglaRegex = new RegExp(`(?<![A-Za-zÀ-ÿ0-9_-])(${alts})(?![A-Za-zÀ-ÿ0-9_-])`, 'g');
+        } catch (_) {
+          _siglaRegex = new RegExp(`\\b(${alts})\\b`, 'g');
+        }
+      }
+
+      _loaded = true;
+      return true;
+    }
+
+    function extractLawCitations(rawQuery) {
+      const text = String(rawQuery || '');
+      const refs = [];
+      const seen = new Set();
+      const patterns = [
+        /\b(?:ley|l\.?)\s*(?:n[°ºo.]?\s*)?(\d{1,2}\.?\d{3})\b/gi,
+        /\b(dfl|dl|ds|dexe|decreto\s+(?:supremo|exento)?)\s*(?:n[°ºo.]?\s*)?(\d{1,4}(?:-\d+)?(?:\s*\/\s*\d{4})?)\b/gi,
+        /idNorma=(\d+)/gi,
+        /\bbolet[ií]n\s*(\d{4,5}-\d{2})\b/gi
+      ];
+      patterns.forEach((rx, idx) => {
+        let m;
+        while ((m = rx.exec(text)) !== null) {
+          const val = idx === 0 ? normalizeLawNum(m[1]) : (idx === 1 ? `${m[1].toLowerCase().replace(/\s+/g, '')}:${normalizeLawNum(m[2])}` : String(m[1]));
+          const key = `${idx}:${val}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            refs.push({ kind: idx, raw: m[0], norm: idx === 1 ? normalizeLawNum(m[2]) : val, prefix: idx === 1 ? m[1].toLowerCase() : '' });
+          }
+        }
+      });
+      return refs;
+    }
+
+    function findExactLaws(rawQuery) {
+      if (!_loaded) load();
+      if (!_bundle || !_bundle.lawsByIdNorma) return [];
+      const refs = extractLawCitations(rawQuery);
+      if (!refs.length) return [];
+      const allLaws = Object.values(_bundle.lawsByIdNorma);
+      const matched = [];
+      const seenIds = new Set();
+
+      refs.forEach(ref => {
+        if (ref.kind === 2 && _bundle.lawsByIdNorma[ref.norm]) {
+          const law = _bundle.lawsByIdNorma[ref.norm];
+          if (!seenIds.has(law.bcn_id_norma)) {
+            seenIds.add(law.bcn_id_norma);
+            matched.push(law);
+          }
+          return;
+        }
+        allLaws.forEach(law => {
+          const lawNumNorm = normalizeLawNum(law.numero);
+          if (!lawNumNorm) return;
+          const isExact = (ref.kind === 0 && lawNumNorm === ref.norm) ||
+            (ref.kind === 1 && (lawNumNorm === ref.norm || String(law.numero).toLowerCase().replace(/\s+/g, '').startsWith(ref.norm)));
+          if (isExact && !seenIds.has(law.bcn_id_norma)) {
+            // Disambiguate DFL 1/2005 (Salud) vs DFL 1-19.175 (LOCGAR)
+            if (ref.kind === 1 && ref.norm === '1') {
+              if (/2005|salud/i.test(ref.raw + ' ' + rawQuery) && law.bcn_id_norma !== '249177') return;
+            }
+            seenIds.add(law.bcn_id_norma);
+            matched.push(law);
+          }
+        });
+      });
+      return matched;
+    }
+
+    function inferHub(rawQuery, fallbackHub) {
+      const q = normalizeText(rawQuery);
+      let bestHub = null;
+      let bestScore = 0;
+      Object.entries(HUB_NORMATIVA_KEYWORDS).forEach(([hub, rx]) => {
+        const gRx = new RegExp(rx.source, 'gi');
+        const matches = q.match(gRx);
+        const score = matches ? matches.length : 0;
+        if (score > bestScore) {
+          bestScore = score;
+          bestHub = hub;
+        }
+      });
+      return bestHub || fallbackHub || null;
+    }
+
+    function isNormativeQuery(rawQuery) {
+      const q = normalizeText(rawQuery);
+      const hasExplicitRef = /\b(ley\s*(?:n[°ºo.]?\s*)?\d{1,2}\.?\d{3}|dfl\s*\d+|dl\s*\d+|ds\s*\d+|decreto\s+(?:supremo|exento)?\s*\d+|idnorma=|boletin\s*\d{4,5})/i.test(rawQuery);
+      if (hasExplicitRef) return true;
+      // Evitar falsos positivos con la métrica de calidad del aire ("días sobre norma MP2.5")
+      const qClean = q.replace(/\b(?:sobre|bajo)\s+(?:la\s+)?norma(?:\s+(?:diaria|anual|primaria|secundaria|ambiental|mp\s*2\.?5|mp\s*10))?\b/g, '');
+      return /\b(leyes|normativ\w*|marco\s+legal|marco\s+normativo|que\s+normas?|cuales\s+normas?|normas?\s+(?:rigen|regulan|vigentes|legales|aplican|de\s+bcn)|regul\w*|decreto\w*|reglamento\w*|derechos?\s+(?:de\s+los|exigibles|indigenas)|brechas?\s+(?:de\s+gobernanza|legales|normativas|de\s+jure)|institucion(?:es)?\s+(?:que\s+)?(?:financian|regulan|fiscalizan)|quien\s+(?:regula|fiscaliza|financia|decide|otorga)|estudios?\s+(?:academicos?|verificados?)|literatura\s+cientifica|bcn)\b/i.test(qClean);
+    }
+
+    function searchHybrid(rawQuery, options = {}) {
+      if (!_loaded) load();
+      if (!_bundle) return { isNormative: false, exactLaws: [], docs: [], laws: [], studies: [], gaps: [], actors: [], relatedHub: options.hubHint || null };
+
+      const isNorm = isNormativeQuery(rawQuery);
+      const exactLaws = findExactLaws(rawQuery);
+      const inferredHub = exactLaws.length && exactLaws[0].hub_numero
+        ? exactLaws[0].hub_numero
+        : inferHub(rawQuery, options.hubHint || null);
+
+      const qTokens = tokenize(rawQuery);
+      const topK = options.topK || 3;
+
+      const scoredDocs = _docTokens.map(dt => {
+        let semScore = 0;
+        qTokens.forEach(t => {
+          if (dt.tf[t]) {
+            const tfNorm = dt.tf[t] / Math.sqrt(dt.len);
+            semScore += tfNorm * (_idf[t] || 1);
+          }
+        });
+        let lexBoost = 0;
+        if (inferredHub && dt.doc.hub_numero === inferredHub) lexBoost += 2.8;
+        exactLaws.forEach(law => {
+          if (law.bcn_id_norma && dt.doc.content.includes(law.bcn_id_norma)) lexBoost += 5.0;
+          if (law.numero && dt.doc.content.includes(law.numero)) lexBoost += 2.5;
+        });
+        return { doc: dt.doc, score: semScore + lexBoost };
+      }).sort((a, b) => b.score - a.score);
+
+      const topDocs = scoredDocs.slice(0, topK).map(s => ({
+        id: s.doc.id,
+        filename: s.doc.filename,
+        hub_numero: s.doc.hub_numero,
+        title: s.doc.title,
+        score: Number(s.score.toFixed(2)),
+        snippet: s.doc.content.slice(0, 1200)
+      }));
+
+      const targetHub = inferredHub || (topDocs[0] && topDocs[0].hub_numero !== 'ALL' ? topDocs[0].hub_numero : 'IV');
+      const hubLaws = (_bundle.lawsByHub && _bundle.lawsByHub[targetHub]) ? _bundle.lawsByHub[targetHub] : [];
+      const mergedLaws = [];
+      const seenLawIds = new Set();
+      exactLaws.forEach(l => {
+        if (!seenLawIds.has(l.bcn_id_norma)) { seenLawIds.add(l.bcn_id_norma); mergedLaws.push(l); }
+      });
+      // Score remaining hub laws lexically against query
+      const qNorm = normalizeText(rawQuery);
+      const rankedHubLaws = hubLaws.slice().sort((a, b) => {
+        const scoreLaw = (l) => {
+          const hay = normalizeText(`${l.numero} ${l.nombre_corto} ${l.nombre_oficial} ${l.resumen_operativo} ${l.especificidad_aysen}`);
+          let sc = 0;
+          qTokens.forEach(t => { if (t.length >= 3 && hay.includes(t)) sc += 1; });
+          if (qNorm.includes(normalizeText(l.nombre_corto || ''))) sc += 3;
+          return sc;
+        };
+        return scoreLaw(b) - scoreLaw(a);
+      });
+      rankedHubLaws.forEach(l => {
+        if (!seenLawIds.has(l.bcn_id_norma)) { seenLawIds.add(l.bcn_id_norma); mergedLaws.push(l); }
+      });
+
+      const studies = (_bundle.studiesByHub && _bundle.studiesByHub[targetHub]) ? _bundle.studiesByHub[targetHub] : [];
+      const rankedStudies = studies.slice().sort((a, b) => {
+        const sc = (s) => {
+          const hay = normalizeText(`${s.autor} ${s.titulo} ${s.hallazgo}`);
+          return qTokens.reduce((acc, t) => acc + (t.length >= 3 && hay.includes(t) ? 1 : 0), 0);
+        };
+        return sc(b) - sc(a);
+      });
+
+      const gaps = (_bundle.gapsByHub && _bundle.gapsByHub[targetHub]) ? _bundle.gapsByHub[targetHub] : [];
+      const rankedGaps = gaps.slice().sort((a, b) => {
+        const sc = (g) => {
+          const hay = normalizeText(`${g.titulo} ${g.de_jure} ${g.de_facto}`);
+          return qTokens.reduce((acc, t) => acc + (t.length >= 3 && hay.includes(t) ? 1 : 0), 0);
+        };
+        return sc(b) - sc(a);
+      });
+
+      const actors = (_bundle.actorsByHub && _bundle.actorsByHub[targetHub]) ? _bundle.actorsByHub[targetHub] : [];
+
+      return {
+        isNormative: isNorm,
+        exactLaws,
+        relatedHub: targetHub,
+        docs: topDocs,
+        laws: mergedLaws.slice(0, 6),
+        studies: rankedStudies.slice(0, 3),
+        gaps: rankedGaps.slice(0, 3),
+        actors: actors.slice(0, 6)
+      };
+    }
+
+    function expandFirstMentionSiglas(text) {
+      if (!_loaded) load();
+      if (!text || typeof text !== 'string' || !_siglaRegex) return text;
+      const expanded = new Set();
+
+      // Divide el texto protegiendo URLs crudas y destinos de enlaces markdown [etiqueta](url)
+      const segments = [];
+      const mdOrUrlRe = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\))|(https?:\/\/[^\s)]+)/g;
+      let last = 0;
+      let m;
+      while ((m = mdOrUrlRe.exec(text)) !== null) {
+        if (m.index > last) segments.push({ type: 'text', val: text.slice(last, m.index) });
+        segments.push({ type: 'protected', val: m[0] });
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) segments.push({ type: 'text', val: text.slice(last) });
+
+      return segments.map(seg => {
+        if (seg.type !== 'text') return seg.val;
+        _siglaRegex.lastIndex = 0;
+        return seg.val.replace(_siglaRegex, (fullMatch, sigla, offset, whole) => {
+          if (expanded.has(sigla)) return fullMatch;
+          const entry = _glosarioBySigla[sigla];
+          if (!entry || !entry.nombre_completo) return fullMatch;
+          // Evitar paréntesis anidados: si la sigla ya está dentro de (...), expandir sin repetir paréntesis
+          const before = whole.slice(Math.max(0, offset - entry.nombre_completo.length - 8), offset);
+          const after = whole.slice(offset + sigla.length, offset + sigla.length + 2);
+          const beforeNorm = normalizeText(before);
+          const nameNorm = normalizeText(entry.nombre_completo);
+          if (beforeNorm.includes(nameNorm)) {
+            expanded.add(sigla);
+            return fullMatch;
+          }
+          const allPrevNorm = normalizeText(text.slice(0, Math.min(text.length, 4000)));
+          if (allPrevNorm.includes(`${nameNorm} (${sigla.toLowerCase()})`)) {
+            expanded.add(sigla);
+            return fullMatch;
+          }
+          expanded.add(sigla);
+          if (/\(\s*$/.test(before) && /^\s*\)/.test(after)) {
+            return `${entry.nombre_completo}, ${sigla}`;
+          }
+          return `${entry.nombre_completo} (${sigla})`;
+        });
+      }).join('');
+    }
+
+    function stripUnverifiedBcnLinks(text) {
+      if (!_loaded) load();
+      if (!text || typeof text !== 'string' || !_validIds.size) return text;
+      return text
+        .replace(/\[([^\]]+)\]\((https?:\/\/(?:www\.)?bcn\.cl\/leychile\/navegar\?idNorma=(\d+)[^)]*)\)/gi, (full, label, url, idn) => {
+          return _validIds.has(String(idn)) ? full : label;
+        })
+        .replace(/https?:\/\/(?:www\.)?bcn\.cl\/leychile\/navegar\?idNorma=(\d+)/gi, (url, idn) => {
+          return _validIds.has(String(idn)) ? url : '';
+        });
+    }
+
+    function formatLawPrefix(law) {
+      const jer = String(law.jerarquia || '').trim();
+      const num = String(law.numero || '').trim();
+      if (!num) return law.nombre_corto || law.nombre_oficial || 'Norma';
+      if (/^(ley|dfl|dl|ds|dexe|decreto)\b/i.test(num)) return num;
+      if (/^dfl/i.test(jer) || /fuerza de ley/i.test(jer)) return `DFL ${num}`;
+      if (/^dl/i.test(jer) || /decreto ley/i.test(jer)) return `DL ${num}`;
+      if (/decreto exento/i.test(jer)) return `Decreto Exento ${num}`;
+      if (/decreto supremo/i.test(jer)) return `DS ${num}`;
+      if (/tratado/i.test(jer)) return `Decreto ${num}`;
+      return `Ley ${num}`;
+    }
+
+    function buildGroundedReply(searchRes) {
+      const laws = searchRes.laws || [];
+      const studies = searchRes.studies || [];
+      const gaps = searchRes.gaps || [];
+      const hubMeta = (_bundle && _bundle.hubMeta && _bundle.hubMeta[searchRes.relatedHub]) || {};
+      const hubLabel = hubMeta.hub_nombre ? `Hub ${searchRes.relatedHub} (${hubMeta.hub_nombre})` : `Hub ${searchRes.relatedHub}`;
+
+      const parts = [];
+      if (searchRes.exactLaws && searchRes.exactLaws.length) {
+        const l0 = searchRes.exactLaws[0];
+        const lawTitle = `${formatLawPrefix(l0)} — ${l0.nombre_corto || l0.nombre_oficial}`;
+        parts.push(`En el marco del ${hubLabel}, [${lawTitle}](${l0.url_bcn}) establece que ${l0.resumen_operativo} En Aysén: ${l0.especificidad_aysen}`);
+      } else if (laws.length) {
+        const topLaws = laws.slice(0, 2).map(l => `[${formatLawPrefix(l)} — ${l.nombre_corto || l.nombre_oficial}](${l.url_bcn})`).join(' y ');
+        parts.push(`El marco normativo del ${hubLabel} se estructura principalmente en torno a ${topLaws}.`);
+      }
+
+      if (gaps.length) {
+        const g = gaps[0];
+        parts.push(`Brecha clave (${g.titulo}): la norma establece: ${g.de_jure} En la práctica en Aysén: ${g.de_facto}`);
+      }
+
+      if (studies.length) {
+        const st = studies[0];
+        parts.push(`Evidencia verificada: ${st.autor} (${st.anio}), [${st.titulo}](${st.url}). ${st.hallazgo}`);
+      }
+
+      const rawReply = parts.join(' ');
+      const cleaned = stripUnverifiedBcnLinks(sanitizeTechnicalKeysInReply(rawReply));
+      const finalReply = expandFirstMentionSiglas(cleaned);
+
+      const sources = [];
+      laws.slice(0, 3).forEach(l => {
+        if (l.url_bcn) {
+          sources.push({
+            institucion: 'BCN Ley Chile',
+            titulo: `${formatLawPrefix(l)} — ${l.nombre_corto || l.nombre_oficial}`,
+            url: l.url_bcn
+          });
+        }
+      });
+      studies.slice(0, 2).forEach(s => {
+        if (s.url) {
+          sources.push({
+            institucion: s.autor,
+            titulo: `${s.titulo} (${s.anio})`,
+            url: s.url
+          });
+        }
+      });
+
+      return { reply: finalReply, sources };
+    }
+
+    return {
+      load,
+      isNormativeQuery,
+      inferHub,
+      findExactLaws,
+      searchHybrid,
+      expandFirstMentionSiglas,
+      stripUnverifiedBcnLinks,
+      buildGroundedReply,
+      getValidBcnIds: () => { if (!_loaded) load(); return Array.from(_validIds); },
+      getStats: () => { if (!_loaded) load(); return (_bundle && _bundle.stats) || null; }
+    };
+  })();
+
   /**
    * Construye el System Prompt general y de memoria verificada.
    */
@@ -8500,7 +8926,9 @@
       '8. EVIDENCIA ESTRICTA: Jamás inventes cifras ni asocies topónimos o especies (como Huemules) con RUTs o empresas si no figuran en holdings_salmoneros_aysen; nunca menciones cifras de antibióticos o áreas protegidas sin respaldo en las variables activas.',
       '9. IDIOMA Y REPARACIÓN: Responde en el idioma del usuario. Si dice "no fue lo que pregunté" o "no se entiende", reconoce la corrección y explica directamente el mecanismo usando sintesis_conceptual_sistema y los indicadores del Hub.',
       '10. Devuelve SIEMPRE un JSON válido con "reply", "variables_seleccionadas" y "chart" ("varX"/"varY" en snake_case exacto del catálogo, "type": "bar"|"line"|"scatter"):',
-      '{"reply": "Texto claro sin claves snake_case", "variables_seleccionadas": ["clave_1", "clave_2"], "chart": {"render": true, "type": "bar|line|scatter", "varX": "clave_x_exacta", "varY": "clave_y_o_null", "title": "Título limpio del gráfico", "excludeCoyhaique": false}, "relatedHub": "I..X"}'
+      '{"reply": "Texto claro sin claves snake_case", "variables_seleccionadas": ["clave_1", "clave_2"], "chart": {"render": true, "type": "bar|line|scatter", "varX": "clave_x_exacta", "varY": "clave_y_o_null", "title": "Título limpio del gráfico", "excludeCoyhaique": false}, "relatedHub": "I..X"}',
+      '11. CLARIDAD DE SIGLAS: En la primera mención de cualquier sigla dentro de "reply", escribe el nombre completo seguido de la sigla entre paréntesis (por ejemplo, "la Superintendencia del Medio Ambiente (SMA)"). Evita encadenar más de dos siglas por frase.',
+      '12. CITAS NORMATIVAS Y DE ESTUDIOS: Solo cita enlaces https://www.bcn.cl/leychile/navegar?idNorma=... y URLs de estudios presentes textualmente en marco_normativo_y_estudios_verificados. Jamás inventes ningún idNorma ni URL.'
     ].join('\n');
   }
 
@@ -8715,7 +9143,25 @@
         cuadrante_inferior_derecho: memoryPacket.bivariateStats.bottomRight
       } : undefined,
       matriz_comunal_datos_exactos: compactComunasMatrix,
-      grafico_sugerido: hasExplicitChartHint ? memoryPacket.chartSpec : undefined
+      grafico_sugerido: hasExplicitChartHint ? memoryPacket.chartSpec : undefined,
+      marco_normativo_y_estudios_verificados: (() => {
+        const nr = NormativaRagRetriever.searchHybrid(memoryPacket.query, { hubHint: memoryPacket.relatedHub, topK: 2 });
+        if (!nr || (!nr.laws.length && !nr.studies.length)) return undefined;
+        return {
+          hub_relacionado: nr.relatedHub,
+          leyes_bcn_verificadas: nr.laws.slice(0, 4).map(l => ({
+            numero: l.numero,
+            nombre: l.nombre_corto || l.nombre_oficial,
+            estado: l.estado,
+            url_bcn: l.url_bcn,
+            resumen: l.resumen_operativo,
+            especificidad_aysen: l.especificidad_aysen
+          })),
+          brechas_aysen: nr.gaps.slice(0, 2).map(g => ({ titulo: g.titulo, de_jure: g.de_jure, de_facto: g.de_facto })),
+          estudios_verificados: nr.studies.slice(0, 2).map(s => ({ autor: s.autor, anio: s.anio, titulo: s.titulo, url: s.url, hallazgo: s.hallazgo })),
+          extractos_rag: nr.docs.slice(0, 2).map(d => ({ archivo: d.filename, titulo: d.title, extracto: d.snippet }))
+        };
+      })()
     };
 
     return {
@@ -8822,6 +9268,20 @@
     // 0. Temas Reconciliados Oficiales Single Source of Truth
     if (memoryPacket.reconciledResult) {
       return finalizeSynthesis(memoryPacket.reconciledResult);
+    }
+
+    // 0a. Consultas normativas / legales / institucionales / citas BCN (RAG híbrido)
+    if (NormativaRagRetriever.isNormativeQuery(query)) {
+      const normRes = NormativaRagRetriever.searchHybrid(query, { hubHint: relatedHub, topK: 3 });
+      if (normRes && (normRes.laws.length || normRes.studies.length)) {
+        const grounded = NormativaRagRetriever.buildGroundedReply(normRes);
+        return finalizeSynthesis({
+          reply: grounded.reply,
+          chart: chartSpec || { render: false, type: 'bar', varX: null, varY: null, title: '', excludeCoyhaique: false },
+          sources: grounded.sources,
+          relatedHub: normRes.relatedHub || relatedHub || 'IV'
+        });
+      }
     }
 
     // 0b. Entidades Territoriales Multidimensionales (p.ej. Huemules: Paso + Cuenca + Especie RCE)
@@ -10230,6 +10690,7 @@
     buildReconciledTopicReply,
     CanonicalSchemaRegistry,
     UnifiedWikiRetriever,
+    NormativaRagRetriever,
     TemporalSeriesRegistry,
     parseIntentAST,
     extractLogicalPredicates,
@@ -10280,6 +10741,26 @@
       ensureInitialized();
 
       const memoryPacket = retrieveMemoryForQuery(userText);
+
+      // Consultas normativas / legales / citas BCN resueltas vía RAG híbrido verificado (0 idNorma inventados)
+      if (NormativaRagRetriever.isNormativeQuery(userText)) {
+        const normRes = NormativaRagRetriever.searchHybrid(userText, { hubHint: memoryPacket.relatedHub, topK: 3 });
+        if (normRes && (normRes.exactLaws.length || normRes.laws.length)) {
+          const isExplicitPureLaw = normRes.exactLaws.length > 0 || /\b(que\s+leyes|que\s+normas|marco\s+legal|marco\s+normativo|que\s+establece\s+la\s+ley|que\s+regula\s+el\s+dfl|que\s+regula\s+la\s+ley)\b/i.test(normalizeText(userText));
+          if (isExplicitPureLaw) {
+            const grounded = NormativaRagRetriever.buildGroundedReply(normRes);
+            const normResult = applySampleReliabilityGuardrail({
+              reply: grounded.reply,
+              chart: memoryPacket.chartSpec || { render: false, type: 'bar', varX: null, varY: null, title: '', excludeCoyhaique: false },
+              sources: grounded.sources,
+              relatedHub: normRes.relatedHub || memoryPacket.relatedHub || 'IV'
+            }, memoryPacket, _memoryIndex);
+            _conversationMemory.push({ role: 'user', content: userText });
+            _conversationMemory.push({ role: 'assistant', content: normResult.reply });
+            return normResult;
+          }
+        }
+      }
 
       // Resolución directa determinista para temas reconciliados, guardrails, holdings, series temporales, rankings/sumas y multi-gráficos
       if (
@@ -10344,7 +10825,9 @@
         const combinedReply = (locPrefix && !baseReply.toLowerCase().includes(memoryPacket.matchedLocalidades[0].comunaName.toLowerCase()))
           ? `${locPrefix}${baseReply}`
           : baseReply;
-        const resolvedReply = sanitizeTechnicalKeysInReply(combinedReply);
+        const resolvedReply = NormativaRagRetriever.expandFirstMentionSiglas(
+          NormativaRagRetriever.stripUnverifiedBcnLinks(sanitizeTechnicalKeysInReply(combinedReply))
+        );
 
         const finalResult = applySampleReliabilityGuardrail({
           reply: resolvedReply,

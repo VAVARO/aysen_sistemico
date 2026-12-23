@@ -1,0 +1,614 @@
+{
+  "version": "1.0.0",
+  "actualizado": "2026-12-23",
+  "total_siglas": 101,
+  "uso_ui": "Mostrar tooltip con nombre_completo y explicacion_corta en toda mención de la sigla en la plataforma y en las respuestas del Consultor IA.",
+  "entradas": [
+    {
+      "sigla": "GORE",
+      "nombre_completo": "Gobierno Regional de Aysén",
+      "explicacion_corta": "Gobierno encabezado por el Gobernador Regional electo; administra presupuestos e inversión regional.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CORE",
+      "nombre_completo": "Consejo Regional de Aysén",
+      "explicacion_corta": "Cuerpo colegiado electo que aprueba presupuestos, convenios y proyectos del Gobierno Regional.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DPR",
+      "nombre_completo": "Delegación Presidencial Regional",
+      "explicacion_corta": "Representación del Presidente de la República en Aysén; coordina servicios ministeriales y orden público.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DPP",
+      "nombre_completo": "Delegación Presidencial Provincial",
+      "explicacion_corta": "Representación del gobierno central en las provincias de Aysén, Capitán Prat y General Carrera.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CGR",
+      "nombre_completo": "Contraloría General de la República",
+      "explicacion_corta": "Organismo autónomo que audita el uso de fondos públicos y revisa la legalidad de los actos del Estado.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CPLT",
+      "nombre_completo": "Consejo para la Transparencia",
+      "explicacion_corta": "Organismo autónomo que fiscaliza el acceso a la información pública y sanciona incumplimientos de transparencia.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SUBDERE",
+      "nombre_completo": "Subsecretaría de Desarrollo Regional y Administrativo",
+      "explicacion_corta": "Repartición del Ministerio del Interior que distribuye fondos municipales y apoya la descentralización.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DIPRES",
+      "nombre_completo": "Dirección de Presupuestos",
+      "explicacion_corta": "Dependencia del Ministerio de Hacienda que formula y controla el presupuesto anual del Estado.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "TGR",
+      "nombre_completo": "Tesorería General de la República",
+      "explicacion_corta": "Servicio encargado de recaudar tributos y distribuir recursos fiscales y municipales.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SMA",
+      "nombre_completo": "Superintendencia del Medio Ambiente",
+      "explicacion_corta": "Organismo que fiscaliza el cumplimiento de permisos ambientales y planes de descontaminación, y aplica multas.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SEA",
+      "nombre_completo": "Servicio de Evaluación Ambiental",
+      "explicacion_corta": "Servicio que administra la evaluación de impacto ambiental de proyectos de inversión.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "COEVA",
+      "nombre_completo": "Comisión de Evaluación Ambiental",
+      "explicacion_corta": "Comisión regional presidida por la Delegación Presidencial que vota la aprobación o rechazo ambiental de proyectos.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MMA",
+      "nombre_completo": "Ministerio del Medio Ambiente",
+      "explicacion_corta": "Ministerio a cargo de las políticas ambientales, biodiversidad, cambio climático y calidad del aire.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SBAP",
+      "nombre_completo": "Servicio de Biodiversidad y Áreas Protegidas",
+      "explicacion_corta": "Nuevo servicio público creado por la Ley 21.600 para administrar parques, reservas y conservación en Chile.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CONAF",
+      "nombre_completo": "Corporación Nacional Forestal",
+      "explicacion_corta": "Entidad encargada del manejo de bosques, prevención de incendios y administración histórica de parques nacionales.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SERNATUR",
+      "nombre_completo": "Servicio Nacional de Turismo",
+      "explicacion_corta": "Servicio público que promueve el turismo, administra el registro de prestadores y apoya zonas turísticas.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SUBPESCA",
+      "nombre_completo": "Subsecretaría de Pesca y Acuicultura",
+      "explicacion_corta": "Autoridad nacional que define cuotas de pesca, reglamentos acuícolas y concesiones del sector.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SERNAPESCA",
+      "nombre_completo": "Servicio Nacional de Pesca y Acuicultura",
+      "explicacion_corta": "Servicio que fiscaliza la pesca artesanal, la industria salmonera y el estado sanitario acuícola.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SSFFAA",
+      "nombre_completo": "Subsecretaría para las Fuerzas Armadas",
+      "explicacion_corta": "Organismo del Ministerio de Defensa que otorga concesiones marítimas y administra el borde costero fiscal.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DIRECTEMAR",
+      "nombre_completo": "Dirección General del Territorio Marítimo y de Marina Mercante",
+      "explicacion_corta": "Autoridad marítima de la Armada que fiscaliza navegación, seguridad en el mar y contaminación marina.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "IFOP",
+      "nombre_completo": "Instituto de Fomento Pesquero",
+      "explicacion_corta": "Instituto público que realiza investigación científica y monitoreo pesquero y oceanográfico.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CRUBC",
+      "nombre_completo": "Comisión Regional de Uso del Borde Costero",
+      "explicacion_corta": "Instancia regional encabezada por el Gobierno Regional que vota propuestas sobre usos del litoral y espacios marinos.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CNE",
+      "nombre_completo": "Comisión Nacional de Energía",
+      "explicacion_corta": "Organismo técnico que planifica el sistema eléctrico y calcula las tarifas de luz.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SEC",
+      "nombre_completo": "Superintendencia de Electricidad y Combustibles",
+      "explicacion_corta": "Entidad que fiscaliza la calidad y seguridad del suministro eléctrico, de gas y de combustibles.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SUBTEL",
+      "nombre_completo": "Subsecretaría de Telecomunicaciones",
+      "explicacion_corta": "Autoridad que regula telefonía, internet, concesiones de radio y subsidios de conectividad rural.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SERNAGEOMIN",
+      "nombre_completo": "Servicio Nacional de Geología y Minería",
+      "explicacion_corta": "Servicio técnico que fiscaliza la seguridad minera y monitorea volcanes y riesgos geológicos.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "RNVV",
+      "nombre_completo": "Red Nacional de Vigilancia Volcánica",
+      "explicacion_corta": "Sistema de monitoreo continuo de volcanes activos en Chile, incluidos el Hudson y otros de Aysén.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SII",
+      "nombre_completo": "Servicio de Impuestos Internos",
+      "explicacion_corta": "Servicio encargado de fiscalizar impuestos y administrar franquicias tributarias como la Ley Austral.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CORFO",
+      "nombre_completo": "Corporación de Fomento de la Producción",
+      "explicacion_corta": "Agencia estatal que financia emprendimiento, innovación productiva e inversión privada.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CDPR",
+      "nombre_completo": "Comité de Desarrollo Productivo Regional",
+      "explicacion_corta": "Comité presidido por el Gobierno Regional que asigna en Aysén los fondos descentralizados de CORFO y Sercotec.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MDSF",
+      "nombre_completo": "Ministerio de Desarrollo Social y Familia",
+      "explicacion_corta": "Ministerio que coordina programas sociales, el Registro Social de Hogares y la evaluación de inversión pública.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MINVU",
+      "nombre_completo": "Ministerio de Vivienda y Urbanismo",
+      "explicacion_corta": "Ministerio que diseña políticas habitacionales, subsidios de vivienda y planificación urbana.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SERVIU",
+      "nombre_completo": "Servicio de Vivienda y Urbanización",
+      "explicacion_corta": "Servicio regional que construye viviendas sociales, pavimentos y ejecuta proyectos urbanos del MINVU.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SLEP",
+      "nombre_completo": "Servicio Local de Educación Pública",
+      "explicacion_corta": "Servicio público que reemplazó a las municipalidades en la administración de escuelas y liceos estatales.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MINEDUC",
+      "nombre_completo": "Ministerio de Educación",
+      "explicacion_corta": "Ministerio rector del sistema escolar y de la educación superior en Chile.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DOH",
+      "nombre_completo": "Dirección de Obras Hidráulicas",
+      "explicacion_corta": "Dirección del Ministerio de Obras Públicas a cargo de infraestructura de agua potable rural, defensas fluviales y riego.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SISS",
+      "nombre_completo": "Superintendencia de Servicios Sanitarios",
+      "explicacion_corta": "Organismo que fiscaliza a las empresas sanitarias urbanas y la calidad del agua potable.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "DGA",
+      "nombre_completo": "Dirección General de Aguas",
+      "explicacion_corta": "Servicio del Ministerio de Obras Públicas que otorga derechos de agua, monitorea glaciares y fiscaliza cauces.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SAG",
+      "nombre_completo": "Servicio Agrícola y Ganadero",
+      "explicacion_corta": "Servicio encargado de la sanidad animal y vegetal, protección de fauna silvestre y control fronterizo.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SENAPRED",
+      "nombre_completo": "Servicio Nacional de Prevención y Respuesta ante Desastres",
+      "explicacion_corta": "Servicio que coordina alertas tempranas, planes comunales de emergencia y respuesta ante catástrofes (ex ONEMI).",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "COGRID",
+      "nombre_completo": "Comité para la Gestión del Riesgo de Desastres",
+      "explicacion_corta": "Mesa interinstitucional que coordina a autoridades y servicios antes y durante una emergencia.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MINSAL",
+      "nombre_completo": "Ministerio de Salud",
+      "explicacion_corta": "Ministerio rector de la política sanitaria, la red de hospitales públicos y los programas de salud pública.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SSA",
+      "nombre_completo": "Servicio de Salud Aysén",
+      "explicacion_corta": "Organismo público que administra todos los hospitales, consultorios y postas rurales de la región.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "HRC",
+      "nombre_completo": "Hospital Regional Coyhaique",
+      "explicacion_corta": "Único hospital de alta complejidad de la Región de Aysén y centro de derivación regional.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SEREMI",
+      "nombre_completo": "Secretaría Regional Ministerial",
+      "explicacion_corta": "Representación regional de un ministerio del gobierno central.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "FONASA",
+      "nombre_completo": "Fondo Nacional de Salud",
+      "explicacion_corta": "Seguro público de salud que financia la atención en la red pública y convenios privados.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SIS",
+      "nombre_completo": "Superintendencia de Salud",
+      "explicacion_corta": "Organismo que acredita hospitales y fiscaliza el cumplimiento de garantías GES y derechos de pacientes.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "ISP",
+      "nombre_completo": "Instituto de Salud Pública",
+      "explicacion_corta": "Laboratorio nacional de referencia que autoriza medicamentos y confirma diagnósticos como hantavirus o marea roja.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SAMU",
+      "nombre_completo": "Servicio de Atención Médica de Urgencia",
+      "explicacion_corta": "Sistema público de rescate y traslados de emergencia terrestre y aéreo (teléfono 131).",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "MINCAP",
+      "nombre_completo": "Ministerio de las Culturas, las Artes y el Patrimonio",
+      "explicacion_corta": "Ministerio que impulsa fondos culturales, fomento artístico y políticas patrimoniales.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SERPAT",
+      "nombre_completo": "Servicio Nacional del Patrimonio Cultural",
+      "explicacion_corta": "Servicio público que administra museos estatales, bibliotecas públicas y registros de patrimonio inmaterial.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CMN",
+      "nombre_completo": "Consejo de Monumentos Nacionales",
+      "explicacion_corta": "Organismo técnico que declara y autoriza intervenciones en monumentos históricos, zonas típicas y sitios arqueológicos.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CONADI",
+      "nombre_completo": "Corporación Nacional de Desarrollo Indígena",
+      "explicacion_corta": "Servicio público que registra comunidades y asociaciones indígenas y ejecuta programas de fomento y tierras.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "INDH",
+      "nombre_completo": "Instituto Nacional de Derechos Humanos",
+      "explicacion_corta": "Corporación pública autónoma que observa y promueve el respeto a los derechos humanos en Chile.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "ANID",
+      "nombre_completo": "Agencia Nacional de Investigación y Desarrollo",
+      "explicacion_corta": "Agencia estatal que financia proyectos científicos, becas de postgrado y centros de investigación.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "INAPI",
+      "nombre_completo": "Instituto Nacional de Propiedad Industrial",
+      "explicacion_corta": "Organismo encargado de registrar marcas comerciales, patentes de invención y denominaciones de origen.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SES",
+      "nombre_completo": "Superintendencia de Educación Superior",
+      "explicacion_corta": "Organismo que fiscaliza el cumplimiento financiero y legal de universidades, institutos y centros técnicos.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CNA",
+      "nombre_completo": "Comisión Nacional de Acreditación",
+      "explicacion_corta": "Entidad que evalúa y acredita la calidad de universidades, centros de formación técnica y carreras.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CIEP",
+      "nombre_completo": "Centro de Investigación en Ecosistemas de la Patagonia",
+      "explicacion_corta": "Centro científico regional con sede en Coyhaique dedicado a ecosistemas, clima, pesca y patrimonio de Aysén.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "INIA",
+      "nombre_completo": "Instituto de Investigaciones Agropecuarias",
+      "explicacion_corta": "Instituto público de investigación agrícola y ganadera, presente en Aysén a través de INIA Tamel Aike.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "INFOR",
+      "nombre_completo": "Instituto Forestal",
+      "explicacion_corta": "Instituto público dedicado a investigación forestal, bosque nativo y uso sustentable de la leña.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "FIA",
+      "nombre_completo": "Fundación para la Innovación Agraria",
+      "explicacion_corta": "Agencia del Ministerio de Agricultura que financia proyectos de innovación en el sector silvoagropecuario.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "CFT",
+      "nombre_completo": "Centro de Formación Técnica",
+      "explicacion_corta": "Institución de educación superior orientada a carreras técnicas de dos a tres años.",
+      "categoria": "institucion"
+    },
+    {
+      "sigla": "SNASPE",
+      "nombre_completo": "Sistema Nacional de Áreas Silvestres Protegidas del Estado",
+      "explicacion_corta": "Conjunto de parques nacionales, reservas y monumentos naturales que cubren más de la mitad de Aysén.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "ZOIT",
+      "nombre_completo": "Zona de Interés Turístico",
+      "explicacion_corta": "Territorio con condiciones especiales para el turismo que cuenta con un plan de acción público-privado.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "ECMPO",
+      "nombre_completo": "Espacio Costero Marino de Pueblos Originarios",
+      "explicacion_corta": "Área marina administrada por comunidades indígenas bajo la Ley Lafkenche para resguardar usos consuetudinarios.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "SEIA",
+      "nombre_completo": "Sistema de Evaluación de Impacto Ambiental",
+      "explicacion_corta": "Procedimiento legal que evalúa los efectos ambientales de proyectos de inversión antes de autorizarlos.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "RCA",
+      "nombre_completo": "Resolución de Calificación Ambiental",
+      "explicacion_corta": "Permiso final que aprueba o rechaza ambientalmente un proyecto evaluado en el SEIA.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "PDA",
+      "nombre_completo": "Plan de Descontaminación Atmosférica",
+      "explicacion_corta": "Norma obligatoria para reducir la contaminación del aire por humo de leña en Coyhaique y su zona saturada.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "FNDR",
+      "nombre_completo": "Fondo Nacional de Desarrollo Regional",
+      "explicacion_corta": "Principal fondo de inversión pública que administran el Gobierno Regional y el Consejo Regional.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "FCM",
+      "nombre_completo": "Fondo Común Municipal",
+      "explicacion_corta": "Mecanismo solidario que redistribuye ingresos municipales y sostiene gran parte del presupuesto de las comunas de Aysén.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "LOCGAR",
+      "nombre_completo": "Ley Orgánica Constitucional sobre Gobierno y Administración Regional",
+      "explicacion_corta": "Ley que fija las atribuciones del Gobernador Regional, el Consejo Regional y la Delegación Presidencial.",
+      "categoria": "norma"
+    },
+    {
+      "sigla": "LOCM",
+      "nombre_completo": "Ley Orgánica Constitucional de Municipalidades",
+      "explicacion_corta": "Ley que regula el funcionamiento, atribuciones y financiamiento de las municipalidades.",
+      "categoria": "norma"
+    },
+    {
+      "sigla": "PNZE",
+      "nombre_completo": "Política Nacional de Zonas Extremas",
+      "explicacion_corta": "Política de Estado que permite financiar planes especiales de inversión en regiones aisladas como Aysén.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "LGPA",
+      "nombre_completo": "Ley General de Pesca y Acuicultura",
+      "explicacion_corta": "Ley principal que regula la pesca artesanal, la pesca industrial y las concesiones salmoneras.",
+      "categoria": "norma"
+    },
+    {
+      "sigla": "LGSE",
+      "nombre_completo": "Ley General de Servicios Eléctricos",
+      "explicacion_corta": "Ley que regula la generación, distribución y tarifas eléctricas, incluidos los sistemas aislados de Aysén.",
+      "categoria": "norma"
+    },
+    {
+      "sigla": "LGUC",
+      "nombre_completo": "Ley General de Urbanismo y Construcciones",
+      "explicacion_corta": "Ley que fija las reglas de planos reguladores, permisos de edificación y desarrollo urbano.",
+      "categoria": "norma"
+    },
+    {
+      "sigla": "SSR",
+      "nombre_completo": "Servicios Sanitarios Rurales",
+      "explicacion_corta": "Sistemas comunitarios que entregan agua potable y saneamiento en localidades rurales (antes llamados APR).",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "APR",
+      "nombre_completo": "Agua Potable Rural",
+      "explicacion_corta": "Denominación histórica de los comités y cooperativas rurales que abastecen de agua potable a sus vecinos.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "RSH",
+      "nombre_completo": "Registro Social de Hogares",
+      "explicacion_corta": "Sistema del Estado que clasifica la situación socioeconómica de los hogares para asignar subsidios.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "GES",
+      "nombre_completo": "Garantías Explícitas en Salud",
+      "explicacion_corta": "Conjunto de enfermedades con derecho legal a atención oportuna, calidad y protección financiera en salud.",
+      "categoria": "instrumento"
+    },
+    {
+      "sigla": "SIGTE",
+      "nombre_completo": "Sistema de Gestión de Tiempos de Espera",
+      "explicacion_corta": "Registro oficial del Ministerio de Salud que contabiliza consultas médicas y cirugías en lista de espera.",
+      "categoria": "dato"
+    },
+    {
+      "sigla": "APS",
+      "nombre_completo": "Atención Primaria de Salud",
+      "explicacion_corta": "Primer nivel de atención médica (consultorios y postas); en Aysén depende por completo del Servicio de Salud.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "PSR",
+      "nombre_completo": "Posta de Salud Rural",
+      "explicacion_corta": "Establecimiento básico de salud ubicado en localidades rurales aisladas, atendido por técnicos y rondas médicas.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "CESFAM",
+      "nombre_completo": "Centro de Salud Familiar",
+      "explicacion_corta": "Consultorio urbano de atención primaria con enfoque preventivo y equipos multidisciplinarios.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "CECOSF",
+      "nombre_completo": "Centro Comunitario de Salud Familiar",
+      "explicacion_corta": "Centro de salud más pequeño que un CESFAM, cercano a barrios o localidades específicas.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "COSAM",
+      "nombre_completo": "Centro Comunitario de Salud Mental",
+      "explicacion_corta": "Centro especializado en atención ambulatoria de salud mental; Aysén cuenta con dos en toda la región.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "ECMO",
+      "nombre_completo": "Oxigenación por Membrana Extracorpórea",
+      "explicacion_corta": "Equipo médico de soporte vital extremo para fallas respiratorias o cardíacas graves, como casos severos de hantavirus.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "RNPI",
+      "nombre_completo": "Registro Nacional de Prestadores Individuales",
+      "explicacion_corta": "Registro de la Superintendencia de Salud con los títulos de médicos y profesionales habilitados en Chile.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "EDF",
+      "nombre_completo": "Etapa de Destinación y Formación",
+      "explicacion_corta": "Programa que envía médicos recién titulados a hospitales rurales y zonas extremas a cambio de becas de especialidad.",
+      "categoria": "salud"
+    },
+    {
+      "sigla": "RMC",
+      "nombre_completo": "Registro de Museos de Chile",
+      "explicacion_corta": "Catastro oficial del Servicio Nacional del Patrimonio Cultural con los museos inscritos del país.",
+      "categoria": "cultura"
+    },
+    {
+      "sigla": "SNBP",
+      "nombre_completo": "Sistema Nacional de Bibliotecas Públicas",
+      "explicacion_corta": "Red pública que coordina y abastece a las bibliotecas comunales y regionales de Chile.",
+      "categoria": "cultura"
+    },
+    {
+      "sigla": "SIGPA",
+      "nombre_completo": "Sistema de Información para la Gestión del Patrimonio Cultural Inmaterial",
+      "explicacion_corta": "Registro oficial de oficios, saberes y tradiciones vivas reconocidas por el Estado.",
+      "categoria": "cultura"
+    },
+    {
+      "sigla": "PCC",
+      "nombre_completo": "Puntos de Cultura Comunitaria",
+      "explicacion_corta": "Organizaciones culturales comunitarias con reconocimiento y financiamiento estable del Ministerio de las Culturas.",
+      "categoria": "cultura"
+    },
+    {
+      "sigla": "SIIC",
+      "nombre_completo": "Sistema Integrado de Información CONADI",
+      "explicacion_corta": "Registro oficial de comunidades, asociaciones y tierras indígenas administrado por CONADI.",
+      "categoria": "cultura"
+    },
+    {
+      "sigla": "ENPCCL",
+      "nombre_completo": "Encuesta Nacional de Participación Cultural y Comportamiento Lector",
+      "explicacion_corta": "Encuesta oficial que mide asistencia a actividades culturales y hábitos de lectura en Chile.",
+      "categoria": "dato"
+    },
+    {
+      "sigla": "CTCi",
+      "nombre_completo": "Ciencia, Tecnología, Conocimiento e Innovación",
+      "explicacion_corta": "Conjunto de actividades de investigación científica, desarrollo tecnológico e innovación productiva.",
+      "categoria": "ciencia"
+    },
+    {
+      "sigla": "FIUT",
+      "nombre_completo": "Fondo de Financiamiento Estructural I+D+i Universitario Territorial",
+      "explicacion_corta": "Fondo de largo plazo de ANID y gobiernos regionales para fortalecer capacidades científicas en universidades regionales.",
+      "categoria": "ciencia"
+    },
+    {
+      "sigla": "SIES",
+      "nombre_completo": "Servicio de Información de Educación Superior",
+      "explicacion_corta": "Unidad del Ministerio de Educación que publica estadísticas oficiales de matrícula y titulación.",
+      "categoria": "dato"
+    },
+    {
+      "sigla": "FONDEQUIP",
+      "nombre_completo": "Fondo de Equipamiento Científico y Tecnológico",
+      "explicacion_corta": "Concurso de ANID que financia la compra de equipos de laboratorio de alto valor.",
+      "categoria": "ciencia"
+    },
+    {
+      "sigla": "BCN",
+      "nombre_completo": "Biblioteca del Congreso Nacional",
+      "explicacion_corta": "Institución pública que mantiene el repositorio oficial y actualizado de todas las leyes vigentes de Chile (Ley Chile).",
+      "categoria": "institucion"
+    }
+  ]
+}

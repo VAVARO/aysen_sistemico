@@ -1,0 +1,609 @@
+/* ==========================================================================
+ * css/actores_mapa.css — Pestaña Actores en la Sección de Datos (index.html)
+ * Identidad Editorial Austral: Cobalto #00357f, papel #fcf9f8, sin emojis
+ * ========================================================================== */
+
+.mode-switcher-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: #f0ebe5;
+  border: 1px solid rgba(28, 27, 27, 0.12);
+  border-radius: 3px;
+}
+
+.mode-switcher-btn {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #4a4745;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mode-switcher-btn:hover {
+  color: #00357f;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.mode-switcher-btn[aria-selected="true"] {
+  background: #00357f;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 53, 127, 0.22);
+}
+
+.mode-switcher-btn:focus-visible {
+  outline: 2px solid #00357f;
+  outline-offset: 2px;
+}
+
+/* Barra de ámbito (Vista regional + 10 Hubs) */
+.actores-scope-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+}
+
+.actores-scope-btn {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border: 1px solid rgba(28, 27, 27, 0.14);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1c1b1b;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.actores-scope-btn:hover {
+  border-color: #00357f;
+  color: #00357f;
+}
+
+.actores-scope-btn[aria-pressed="true"] {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.actores-scope-btn.is-regional {
+  border-color: rgba(0, 53, 127, 0.42);
+  font-weight: 600;
+}
+
+/* Barra de filtros cortos */
+.actores-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 27, 27, 0.09);
+  border-radius: 3px;
+}
+
+.actores-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.actores-filter-chip {
+  padding: 5px 10px;
+  border: 1px solid rgba(28, 27, 27, 0.14);
+  border-radius: 2px;
+  background: #fcf9f8;
+  color: #4a4745;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.actores-filter-chip:hover {
+  border-color: #00357f;
+  color: #00357f;
+}
+
+.actores-filter-chip[aria-pressed="true"] {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Interruptor Decisión en Santiago */
+.santiago-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #1c1b1b;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border: 1px solid rgba(154, 52, 18, 0.32);
+  border-radius: 2px;
+  background: #fff7ed;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.santiago-toggle input {
+  accent-color: #9a3412;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.santiago-toggle.active {
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #ffffff;
+}
+
+/* Layout principal Grafo + Panel Lateral */
+.actores-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .actores-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.actores-graph-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 27, 27, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.actores-graph-head {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(28, 27, 27, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fcf9f8;
+}
+
+.actores-graph-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1c1b1b;
+}
+
+.actores-graph-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #66625f;
+}
+
+.actores-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  min-height: 440px;
+  background-color: #fcf9f8;
+  background-image: radial-gradient(rgba(0, 53, 127, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .actores-canvas-wrap {
+    height: 420px;
+    min-height: 360px;
+  }
+}
+
+.actores-zoom-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 5;
+}
+
+.actores-zoom-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(28, 27, 27, 0.16);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c1b1b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.actores-zoom-btn:hover {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+}
+
+.actores-legend {
+  padding: 9px 14px;
+  border-top: 1px solid rgba(28, 27, 27, 0.08);
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 0.72rem;
+  color: #4a4745;
+}
+
+.actores-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actores-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.actores-node-group {
+  cursor: pointer;
+}
+
+.actores-node-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  fill: #1c1b1b;
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.actores-edge-path {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-opacity 160ms ease, stroke-width 160ms ease;
+}
+
+.actores-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14px;
+  cursor: pointer;
+}
+
+/* Panel Lateral de 4 Bloques Siempre Visibles */
+.actores-detail-panel {
+  background: #ffffff;
+  border: 1px solid rgba(28, 27, 27, 0.12);
+  border-top: 3px solid #00357f;
+  border-radius: 3px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 700px;
+  overflow-y: auto;
+}
+
+@media (max-width: 1080px) {
+  .actores-detail-panel {
+    max-height: none;
+  }
+}
+
+.actores-detail-head {
+  border-bottom: 1px solid rgba(28, 27, 27, 0.09);
+  padding-bottom: 10px;
+}
+
+.actores-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.actores-cat-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.actores-sede-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(28, 27, 27, 0.18);
+  color: #1c1b1b;
+  background: #f5f0ea;
+}
+
+.actores-sede-badge.is-external {
+  background: #fff7ed;
+  border-color: #9a3412;
+  color: #9a3412;
+}
+
+.actores-detail-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #1c1b1b;
+  line-height: 1.28;
+}
+
+.actores-detail-sub {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #66625f;
+}
+
+.actores-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(28, 27, 27, 0.08);
+}
+
+.actores-block:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.actores-block-title {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #00357f;
+}
+
+.actores-block-text {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #1c1b1b;
+}
+
+.actores-instruments-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: #4a4745;
+  line-height: 1.45;
+}
+
+.actores-official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #00357f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  width: fit-content;
+}
+
+/* Bloque 2: Chips de Indicadores relacionados */
+.actores-ind-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.actores-ind-chip {
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 53, 127, 0.22);
+  border-radius: 3px;
+  background: #f6f8fc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.actores-ind-chip:hover {
+  background: #eaf0fa;
+  border-color: #00357f;
+}
+
+.actores-ind-chip-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #00357f;
+}
+
+.actores-ind-chip-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  color: #4a4745;
+}
+
+/* Bloque 3: Ley vs. práctica (2 columnas) */
+.actores-gap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actores-gap-card {
+  border: 1px solid rgba(28, 27, 27, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fcf9f8;
+}
+
+.actores-gap-head {
+  padding: 6px 10px;
+  background: #f0ebe5;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #1c1b1b;
+  border-bottom: 1px solid rgba(28, 27, 27, 0.08);
+}
+
+.actores-gap-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 520px) {
+  .actores-gap-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.actores-gap-col {
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #363331;
+}
+
+.actores-gap-col + .actores-gap-col {
+  border-left: 1px solid rgba(28, 27, 27, 0.08);
+  background: #ffffff;
+}
+
+.actores-gap-col-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #66625f;
+  margin-bottom: 3px;
+}
+
+/* Bloque 4: Fuentes siempre visibles (sin acordeón) */
+.actores-sources-sub {
+  margin: 4px 0 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #4a4745;
+}
+
+.actores-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.actores-source-item {
+  padding: 7px 9px;
+  border: 1px solid rgba(28, 27, 27, 0.09);
+  border-radius: 3px;
+  background: #fcf9f8;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.actores-source-link {
+  color: #00357f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actores-source-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: #66625f;
+}
+
+.actores-state-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #eef2f7;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+.actores-state-tag.en_transicion {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+/* Pie de vigencia honesto */
+.actores-vigencia-footer {
+  padding: 12px 16px;
+  background: #f5f0ea;
+  border: 1px solid rgba(28, 27, 27, 0.1);
+  border-radius: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.77rem;
+  color: #4a4745;
+}
+
+.actores-vigencia-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #00357f;
+}

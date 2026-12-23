@@ -1,0 +1,418 @@
+/* ==========================================================================
+ * css/glosario_tooltip.css — Glosario Global de Siglas y Tooltip Accesible
+ * Identidad Editorial Austral: Cobalto #00357f, papel #fcf9f8, tinta #1c1b1b
+ * ========================================================================== */
+
+.glosario-term {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted rgba(0, 53, 127, 0.58);
+  border-radius: 1px;
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  display: inline;
+  line-height: inherit;
+  text-decoration: none;
+  transition: border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glosario-term:hover {
+  background-color: rgba(0, 53, 127, 0.07);
+  border-bottom-color: #00357f;
+}
+
+.glosario-term:focus-visible {
+  outline: 2px solid #00357f;
+  outline-offset: 2px;
+  background-color: rgba(0, 53, 127, 0.08);
+}
+
+/* Tooltip flotante WCAG 1.4.13 (hoverable, dismissible, persistent) */
+#glosario-floating-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 9999;
+  max-width: min(320px, calc(100vw - 24px));
+  background: #ffffff;
+  color: #1c1b1b;
+  border: 1px solid rgba(0, 53, 127, 0.24);
+  border-top: 3px solid #00357f;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  padding: 10px 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#glosario-floating-tooltip[data-open="true"],
+#glosario-floating-tooltip:is(:popover-open, .\:popover-open) {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@supports not selector(:popover-open) {
+  #glosario-floating-tooltip:not(.\:popover-open):not([data-open="true"]) {
+    display: none;
+  }
+}
+
+.glosario-tt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.glosario-tt-sigla {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #00357f;
+  background: rgba(0, 53, 127, 0.08);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.glosario-tt-cat {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #66625f;
+}
+
+.glosario-tt-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1c1b1b;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.glosario-tt-desc {
+  margin: 0;
+  color: #4a4745;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.glosario-tt-footer {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(28, 27, 27, 0.08);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.glosario-tt-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #00357f;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Boton secundario de acceso al Glosario */
+.glosario-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 53, 127, 0.25);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #00357f;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glosario-trigger-btn:hover {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+}
+
+.glosario-trigger-btn:focus-visible {
+  outline: 2px solid #00357f;
+  outline-offset: 2px;
+}
+
+/* Boton flotante discreto solo cuando no existe acceso en footer o header */
+.glosario-fab-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+
+/* Modal nativo <dialog id="glosario-dialog"> (sin display incondicional) */
+dialog#glosario-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(86vh, 780px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(28, 27, 27, 0.16);
+  border-top: 3px solid #00357f;
+  border-radius: 4px;
+  background: #fcf9f8;
+  color: #1c1b1b;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+dialog#glosario-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog#glosario-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog#glosario-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.glosario-dlg-header {
+  padding: 18px 22px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(28, 27, 27, 0.09);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glosario-dlg-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #00357f;
+  line-height: 1.2;
+}
+
+.glosario-dlg-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #66625f;
+}
+
+.glosario-dlg-close {
+  border: 1px solid rgba(28, 27, 27, 0.16);
+  background: #ffffff;
+  color: #1c1b1b;
+  border-radius: 3px;
+  width: 32px;
+  height: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.glosario-dlg-close:hover {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+}
+
+.glosario-dlg-controls {
+  padding: 12px 22px;
+  background: #f5f0ea;
+  border-bottom: 1px solid rgba(28, 27, 27, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glosario-dlg-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.glosario-dlg-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid rgba(28, 27, 27, 0.18);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #1c1b1b;
+  font-size: 0.86rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.glosario-dlg-search:focus {
+  outline: 2px solid #00357f;
+  outline-offset: 1px;
+  border-color: #00357f;
+}
+
+.glosario-dlg-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #4a4745;
+  white-space: nowrap;
+}
+
+.glosario-dlg-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.glosario-cat-btn {
+  padding: 4px 10px;
+  border: 1px solid rgba(28, 27, 27, 0.14);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #4a4745;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.glosario-cat-btn:hover {
+  border-color: #00357f;
+  color: #00357f;
+}
+
+.glosario-cat-btn[aria-pressed="true"] {
+  background: #00357f;
+  border-color: #00357f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.glosario-dlg-body {
+  padding: 16px 22px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 200px;
+}
+
+.glosario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.glosario-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 27, 27, 0.09);
+  border-radius: 3px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.glosario-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.glosario-card-sigla {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #00357f;
+}
+
+.glosario-card-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: #66625f;
+  background: #f5f0ea;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.glosario-card-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1c1b1b;
+  line-height: 1.3;
+}
+
+.glosario-card-desc {
+  font-size: 0.76rem;
+  color: #4a4745;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.glosario-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: #66625f;
+  font-size: 0.88rem;
+}
+
+.glosario-dlg-footer {
+  padding: 10px 22px;
+  background: #ffffff;
+  border-top: 1px solid rgba(28, 27, 27, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #66625f;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glosario-term,
+  #glosario-floating-tooltip,
+  .glosario-trigger-btn,
+  .glosario-dlg-close,
+  .glosario-cat-btn {
+    transition: none;
+  }
+}

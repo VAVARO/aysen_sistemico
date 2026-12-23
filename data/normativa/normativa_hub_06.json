@@ -1,0 +1,583 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_06",
+  "hub_numero": "VI",
+  "hub_nombre": "Desarrollo Social, Vivienda, Educacion, Agua Rural y Seguridad",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-18",
+  "corrida": 6,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "ley_20998_ssr",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.998",
+      "nombre_oficial": "Regula los Servicios Sanitarios Rurales",
+      "nombre_corto": "Ley de Servicios Sanitarios Rurales (SSR/APR)",
+      "anio_promulgacion": 2017,
+      "ultima_modificacion_anio": 2020,
+      "estado": "vigente",
+      "bcn_id_norma": "1100197",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1100197",
+      "resumen_operativo": "Establece el marco legal permanente para comites y cooperativas de agua potable y saneamiento rural bajo licencias indefinidas (evaluadas cada 5 anos en cantidad, calidad y continuidad), crea la Subdireccion de Servicios Sanitarios Rurales en la DOH-MOP, regula la fijacion tarifaria quinquenal y somete a los operadores a fiscalizacion de la SISS.",
+      "especificidad_aysen": "Rige a los 47 comites SSR/APR operativos de Aysen que abastecen a 28.833 personas (28,6% de la poblacion regional; 9.185 arranques), donde la dispersion geografica, el congelamiento invernal de matrices superficiales y las exigencias administrativas/tarifarias tensionan a directivas comunitarias voluntarias."
+    },
+    {
+      "id_norma_interna": "ley_21040_slep",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.040",
+      "nombre_oficial": "Crea el Sistema de Educacion Publica",
+      "nombre_corto": "Ley de Nueva Educacion Publica (SLEP)",
+      "anio_promulgacion": 2017,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1111237",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1111237",
+      "resumen_operativo": "Desmunicipaliza la educacion publica transfiriendo escuelas, liceos y jardines VTF a Servicios Locales de Educacion Publica (SLEP) supervisados por la Direccion de Educacion Publica (DEP) del MINEDUC; modificada por Ley 21.819 (D.O. 25-may-2026) para reforzar pertinencia curricular local y trabajo en red.",
+      "especificidad_aysen": "El SLEP Aysen asumio el servicio educativo regional el 1 de enero de 2024 concentrando 65 establecimientos (55 escuelas/liceos y 10 jardines VTF de 86-87 establecimientos totales) en un territorio de 108.494 km2 con escuelas rurales unidocentes, internados y altos costos logisticos de transporte escolar y calefaccion."
+    },
+    {
+      "id_norma_interna": "ley_20370_lge",
+      "jerarquia": "Ley Organica Constitucional / DFL 2",
+      "numero": "20.370",
+      "nombre_oficial": "Establece la Ley General de Educacion (refundida por DFL 2/2010)",
+      "nombre_corto": "Ley General de Educacion (LGE)",
+      "anio_promulgacion": 2009,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1006043",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1006043",
+      "resumen_operativo": "Consagra el derecho a la educacion, los principios de universalidad, calidad, equidad, diversidad e interculturalidad, los requisitos de reconocimiento oficial de establecimientos y la articulacion con la Agencia de Calidad y Superintendencia de Educacion (complementada en 2026 por Ley 21.809 de convivencia).",
+      "especificidad_aysen": "Establece los estandares nacionales uniformes que deben cumplir escuelas rurales aisladas de Aysen (con 29,0% de poblacion perteneciente a pueblos originarios), generando tension cuando la normativa estandar no compensa la escala minima ni el aislamiento."
+    },
+    {
+      "id_norma_interna": "dfl_458_lguc",
+      "jerarquia": "Decreto con Fuerza de Ley",
+      "numero": "458",
+      "nombre_oficial": "Aprueba Nueva Ley General de Urbanismo y Construcciones",
+      "nombre_corto": "Ley General de Urbanismo y Construcciones (LGUC)",
+      "anio_promulgacion": 1976,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "13560",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "resumen_operativo": "Regula en tres niveles la planificacion urbana (PRC, planes intercomunales), la urbanizacion y los permisos de construccion otorgados por las Direcciones de Obras Municipales (DOM) bajo supervigilancia y reclamacion ante la SEREMI MINVU (modificada en feb. y jun. 2026).",
+      "especificidad_aysen": "En Aysen su aplicacion enfrenta un deficit de suelo urbano habilitado, 7 de 10 comunas rurales con PRC desactualizados y altos costos constructivos por clima frio y flete maritimo, coexistiendo con 10 campamentos (244 hogares) y 5.155 viviendas con deficit cualitativo (12,9%)."
+    },
+    {
+      "id_norma_interna": "ley_21450_emergencia_habitacional",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.450",
+      "nombre_oficial": "Aprueba Ley sobre Integracion Social en la Planificacion Urbana, Gestion de Suelo y Plan de Emergencia Habitacional",
+      "nombre_corto": "Ley de Integracion Social y Plan de Emergencia Habitacional (PEH)",
+      "anio_promulgacion": 2022,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1176603",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "resumen_operativo": "Faculta al MINVU/SERVIU para agilizar la gestion de suelo publico, habilitar terrenos fiscales, impulsar integracion social urbana y ejecutar el Plan de Emergencia Habitacional (PEH) con metas regionales verificables (prorrogado hasta dic. 2029).",
+      "especificidad_aysen": "Permitio a Aysen superar su meta inicial del PEH con 1.671 viviendas terminadas a febrero de 2026 (129,2% sobre meta de 1.293), aunque persiste un deficit cuantitativo de 1.927 viviendas (4,8% hogares; 19,6% en Lago Verde y 8,1% en Cochrane)."
+    },
+    {
+      "id_norma_interna": "ley_20379_proteccion_social",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.379",
+      "nombre_oficial": "Crea el Sistema Intersectorial de Proteccion Social e Institucionaliza el Subsistema de Proteccion Integral a la Infancia Chile Crece Contigo",
+      "nombre_corto": "Ley de Proteccion Social y Registro Social de Hogares (RSH)",
+      "anio_promulgacion": 2009,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "1006044",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1006044",
+      "resumen_operativo": "Estructura el Sistema Intersectorial de Proteccion Social, institucionaliza Chile Crece Contigo (hasta 18 anos en sistema publico tras Ley 21.430) y establece el instrumento oficial de caracterizacion socioeconomica (Registro Social de Hogares, Art. 5) que focaliza subsidios estatales.",
+      "especificidad_aysen": "El RSH y los tramos de focalizacion nacional no incorporan plenamente el sobrecosto de vida y calefaccion de Aysen: aunque la pobreza por ingresos es 4,0%, la pobreza multidimensional llega a 14,0% regional y escala a 22,2% en Guaitecas, 18,8% en Rio Ibanez y 18,0% en Lago Verde."
+    },
+    {
+      "id_norma_interna": "ley_20530_mdsf",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.530",
+      "nombre_oficial": "Crea el Ministerio de Desarrollo Social y Familia y Modifica Cuerpos Legales que Indica",
+      "nombre_corto": "Ley Organica MDSF",
+      "anio_promulgacion": 2011,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1030861",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1030861",
+      "resumen_operativo": "Crea el Ministerio de Desarrollo Social y Familia (MDSF) como ente rector de politicas sociales, erradicacion de pobreza, ninez, adultos mayores (SENAMA) y evaluacion de programas sociales e iniciativas de inversion (modificada en feb. y ago. 2026).",
+      "especificidad_aysen": "Articula la respuesta social frente al acelerado envejecimiento regional (Indice de Envejecimiento salto de 13,7 en 1992 a 66,2 en Censo 2024, alcanzando 182,8 en Lago Verde y 121,2 en Rio Ibanez)."
+    },
+    {
+      "id_norma_interna": "ley_21730_ministerio_seguridad",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.730",
+      "nombre_oficial": "Crea el Ministerio de Seguridad Publica",
+      "nombre_corto": "Ley del Ministerio de Seguridad Publica",
+      "anio_promulgacion": 2025,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1210815",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1210815",
+      "resumen_operativo": "Separa la seguridad publica del Ministerio del Interior creando un ministerio rector especializado en orden publico, prevencion del delito y conduccion civil de Carabineros y PDI, estructurando el Sistema de Seguridad Publica con SEREMIs regionales.",
+      "especificidad_aysen": "Reconfigura la gobernanza de seguridad en Aysen (donde los delitos violentos 1.872,2/100k son menores al promedio nacional 2.222,7/100k, pero la Violencia Intrafamiliar es criticamente superior), abriendo posibles superposiciones de planificacion y prevencion con el GORE Aysen segun la BCN."
+    },
+    {
+      "id_norma_interna": "ley_18961_carabineros",
+      "jerarquia": "Ley Organica Constitucional",
+      "numero": "18.961",
+      "nombre_oficial": "Ley Organica Constitucional de Carabineros de Chile",
+      "nombre_corto": "LOC de Carabineros de Chile",
+      "anio_promulgacion": 1990,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "30329",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30329",
+      "resumen_operativo": "Regula la organizacion, mision preventiva, vigilancia de fronteras y apoyo a investigaciones del Ministerio Publico de Carabineros de Chile.",
+      "especificidad_aysen": "En Aysen los retenes fronterizos y rurales de Carabineros cumplen un rol multifuncional irremplazable de presencia estatal, soberania fronteriza y primera respuesta en emergencias y VIF en localidades aisladas sin tribunales ni PDI permanente."
+    },
+    {
+      "id_norma_interna": "dl_2460_pdi",
+      "jerarquia": "Decreto Ley",
+      "numero": "2.460",
+      "nombre_oficial": "Dicta Ley Organica de Policia de Investigaciones de Chile",
+      "nombre_corto": "Ley Organica de la PDI",
+      "anio_promulgacion": 1979,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "6926",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6926",
+      "resumen_operativo": "Define a la PDI como policia tecnico-cientifica dedicada a la investigacion especializada de delitos complejos y crimen organizado bajo instrucciones del Ministerio Publico, ademas del control migratorio y pasos fronterizos.",
+      "especificidad_aysen": "Mantiene concentracion operativa en Coyhaique y Puerto Aysen, con desafios de cobertura investigativa oportuna y control migratorio en la extensa frontera terrestre con Argentina y el litoral austral."
+    },
+    {
+      "id_norma_interna": "ley_20066_vif",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.066",
+      "nombre_oficial": "Establece Ley de Violencia Intrafamiliar",
+      "nombre_corto": "Ley de Violencia Intrafamiliar (VIF)",
+      "anio_promulgacion": 2005,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "242648",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=242648",
+      "resumen_operativo": "Previene, sanciona y erradica la violencia intrafamiliar fisica, psicologica, sexual y economica, tipifica el maltrato habitual (Art. 14), regula medidas cautelares en Juzgados de Familia y Fiscalia (modificada en jun. 2024 y jul. 2026 con acceso a registros de armas).",
+      "especificidad_aysen": "Atiende el principal punto critico de seguridad de Aysen: la tasa de VIF supera consistentemente al promedio pais (691,6 vs. 608,2/100k en 2023 y 809,9/100k en 2024), agravada por aislamiento rural y acceso limitado a redes de proteccion."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1976,
+        "hito": "DFL 458 (LGUC) y marco historico de comites APR (desde decada de 1960)",
+        "impacto_aysen": "Sentaron las bases de la regulacion urbana y del abastecimiento comunitario de agua potable rural, inicialmente sin ley sanitaria rural especifica."
+      },
+      {
+        "anio": 2005,
+        "hito": "Ley 20.066 (VIF) y Ley 20.379 (Proteccion Social / Chile Crece Contigo, 2009)",
+        "impacto_aysen": "Crearon el piso legal de proteccion a victimas de VIF y la caracterizacion socioeconomica (RSH) para focalizar subsidios sociales."
+      },
+      {
+        "anio": 2009,
+        "hito": "Ley 20.370 (LGE) y Ley 20.530 (creacion MDSF, 2011)",
+        "impacto_aysen": "Reordenaron los estandares educativos nacionales y la institucionalidad rectora de programas sociales y evaluacion social."
+      },
+      {
+        "anio": 2017,
+        "hito": "Ley 20.998 (Servicios Sanitarios Rurales) y Ley 21.040 (Nueva Educacion Publica / SLEP)",
+        "impacto_aysen": "Formalizaron licencias indefinidas y tarifas reguladas para los 47 SSR de Aysen e iniciaron la desmunicipalizacion que culmino con el traspaso al SLEP Aysen el 1-ene-2024."
+      },
+      {
+        "anio": 2022,
+        "hito": "Ley 21.450 (Plan de Emergencia Habitacional, prorrogado a 2029)",
+        "impacto_aysen": "Impulso la construccion habitacional regional logrando 1.671 viviendas terminadas a feb. 2026 (129,2% sobre la meta inicial de 1.293)."
+      },
+      {
+        "anio": 2025,
+        "hito": "Ley 21.730 (Ministerio de Seguridad Publica) y Ley 21.819 (reforma SLEP, may. 2026)",
+        "impacto_aysen": "Crearon la nueva arquitectura ministerial de seguridad publica y reforzaron la pertinencia curricular local y trabajo en red de los SLEP."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Implementacion reglamentaria del Sistema de Seguridad Publica (Ley 21.730) y coordinacion GORE",
+        "titulo": "Delimitacion de competencias de prevencion del delito y cofinanciamiento entre SEREMI de Seguridad Publica, GORE Aysen y municipios",
+        "estado": "En fase de instalacion institucional y ajuste reglamentario (2025-2026, analizado por BCN)",
+        "url_congreso": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/38696/1/BCN_Competencias_Gobiernos_Regionales_en_seguridad_def_1.pdf",
+        "relevancia_aysen": "Clave para evitar duplicidades en planes regionales de prevencion y asegurar foco prioritario en violencia intrafamiliar (809,9/100k)."
+      },
+      {
+        "boletin": "Ajustes operativos a la implementacion de la Ley 20.998 (SSR/APR) y financiamiento rural",
+        "titulo": "Medidas administrativas y legislativas para flexibilizar exigencias regulatorias y tarifarias a pequenos comites SSR",
+        "estado": "En discusion tecnica permanente entre MOP-DOH, SISS y federaciones de APR (documentado por Fundacion Amulen 2025)",
+        "url_congreso": "https://fundacionamulen.cl/wp-content/uploads/2025/11/Pobres-de-Agua.-Fundacion-Amulen.pdf",
+        "relevancia_aysen": "Determinante para la sostenibilidad de los 47 comites SSR de Aysen frente a costos de operacion invernal y envejecimiento rural."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "mdsf_senama_aysen",
+      "nombre": "SEREMI de Desarrollo Social y Familia (MDSF), SENAMA y FOSIS Aysen",
+      "sigla": "MDSF / SENAMA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Desarrollo Social y Familia (Ley 20.530)",
+      "presencia_en_aysen": "SEREMI y direcciones regionales en Coyhaique",
+      "instrumentos_clave": ["Registro Social de Hogares (RSH)", "Chile Crece Contigo", "Programas adulto mayor ante envejecimiento 66,2 (Lago Verde 182,8)"],
+      "url_oficial": "https://www.desarrollosocialyfamilia.gob.cl/"
+    },
+    {
+      "id_actor": "minvu_serviu_aysen",
+      "nombre": "SEREMI de Vivienda y Urbanismo (MINVU) y SERVIU Region de Aysen",
+      "sigla": "MINVU / SERVIU Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Vivienda y Urbanismo (DFL 458 / Ley 21.450)",
+      "presencia_en_aysen": "SEREMI y SERVIU en Coyhaique con delegaciones provinciales",
+      "instrumentos_clave": ["Plan de Emergencia Habitacional (1.671 viviendas a feb. 2026)", "Subsidios DS 49, DS 10 rural y acondicionamiento termico", "Programa Asentamientos Precarios (10 campamentos)"],
+      "url_oficial": "https://www.minvu.gob.cl/"
+    },
+    {
+      "id_actor": "slep_mineduc_aysen",
+      "nombre": "Servicio Local de Educacion Publica Aysen (SLEP), SEREMI MINEDUC y DEP",
+      "sigla": "SLEP / MINEDUC Aysen",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "rector_politica"],
+      "dependencia_jerarquica": "Direccion de Educacion Publica / Ministerio de Educacion (Ley 21.040)",
+      "presencia_en_aysen": "Direccion Ejecutiva SLEP y SEREMI MINEDUC en Coyhaique; red de 65 establecimientos (55 escuelas/liceos + 10 VTF) en las 10 comunas",
+      "instrumentos_clave": ["Plan Estrategico Local (PEL)", "Administracion docente, infraestructura y transporte escolar rural", "Subvenciones escolares"],
+      "url_oficial": "https://slepaysen.cl/"
+    },
+    {
+      "id_actor": "doh_ssr_siss_aysen",
+      "nombre": "Direccion de Obras Hidraulicas (Subdireccion SSR - MOP) y Superintendencia de Servicios Sanitarios (SISS)",
+      "sigla": "DOH-SSR / SISS",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Obras Publicas (Ley 20.998)",
+      "presencia_en_aysen": "Subdireccion Regional SSR-DOH y oficina regional SISS en Coyhaique",
+      "instrumentos_clave": ["Inversion en infraestructura y conservacion de 47 SSR", "Otorgamiento de licencias indefinidas y asistencia tecnica", "Fijacion tarifaria y fiscalizacion SISS"],
+      "url_oficial": "https://doh.mop.gob.cl/"
+    },
+    {
+      "id_actor": "minseguridad_spd_aysen",
+      "nombre": "Ministerio de Seguridad Publica (SEREMI Aysen) y Subsecretaria de Prevencion del Delito (SPD)",
+      "sigla": "MinSeguridad / SPD Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Seguridad Publica (Ley 21.730)",
+      "presencia_en_aysen": "SEREMI de Seguridad Publica en Coyhaique y coordinacion territorial",
+      "instrumentos_clave": ["Sistema Nacional de Seguridad Publica", "Fondos de prevencion del delito y estadisticas CEAD", "Coordinacion policial regional"],
+      "url_oficial": "https://www.seguridadpublica.gov.cl/"
+    },
+    {
+      "id_actor": "carabineros_pdi_fiscalia_aysen",
+      "nombre": "Carabineros de Chile (XI Zona Aysen), Policia de Investigaciones (PDI) y Ministerio Publico / Tribunales de Familia",
+      "sigla": "Carabineros / PDI / Fiscalia",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador", "contralor_judicial"],
+      "dependencia_jerarquica": "Ministerio de Seguridad Publica (policias) y organos autonomos (Fiscalia / Poder Judicial)",
+      "presencia_en_aysen": "XI Zona Carabineros con retenes fronterizos y rurales en toda la region; PDI y Fiscalia Regional con base en Coyhaique y Puerto Aysen",
+      "instrumentos_clave": ["Patrullaje preventivo y vigilancia fronteriza", "Investigacion penal y control migratorio", "Medidas cautelares Ley 20.066 VIF"],
+      "url_oficial": "https://www.carabineros.cl/"
+    },
+    {
+      "id_actor": "sernameg_municipios_aysen",
+      "nombre": "SERNAMEG Aysen y 10 Municipalidades (DIDECO, DOM y Seguridad Comunal)",
+      "sigla": "SERNAMEG / Municipios",
+      "escala": "provincial_comunal",
+      "roles": ["ejecutor_inversion", "permisologia_habilitante", "actor_territorial_social"],
+      "dependencia_jerarquica": "Ministerio de la Mujer y Equidad de Genero / Corporaciones municipales autonomas",
+      "presencia_en_aysen": "Presencia comunal en las 10 comunas (DIDECO aplica RSH; DOM otorga permisos LGUC; SERNAMEG opera centros de atencion VIF)",
+      "instrumentos_clave": ["Actualizacion RSH y ayuda social directa", "Permisos de edificacion DOM", "Casas de Acogida y Centros de la Mujer VIF"],
+      "url_oficial": "https://www.sernameg.gob.cl/"
+    },
+    {
+      "id_actor": "comites_ssr_apr_aysen",
+      "nombre": "47 Comites y Cooperativas de Servicios Sanitarios Rurales (SSR/APR) de Aysen",
+      "sigla": "Comites SSR/APR Aysen",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones comunitarias funcionales / cooperativas sin fines de lucro (Ley 20.998)",
+      "presencia_en_aysen": "47 localidades rurales e insulares (Coyhaique 15, Melinka 551 arranques, cuencas interiores; 28.833 beneficiarios)",
+      "instrumentos_clave": ["Operacion diaria de captaciones y redes de agua potable rural", "Cobro tarifario y mantenimiento comunitario"],
+      "url_oficial": "https://doh.mop.gob.cl/"
+    },
+    {
+      "id_actor": "comunidades_educativas_comites_vivienda",
+      "nombre": "Comunidades Educativas Rurales, Gremios Docentes y Comites de Vivienda / Campamentos",
+      "sigla": "Comunidades Educativas y Vivienda",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones sociales, consejos escolares y comites habitacionales",
+      "presencia_en_aysen": "Escuelas rurales en las 10 comunas y 10 campamentos catastrados (244 hogares)",
+      "instrumentos_clave": ["Consejos Locales de Educacion Publica", "Postulacion colectiva SERVIU DS 49 / DS 10"],
+      "url_oficial": "https://www.minvu.gob.cl/"
+    },
+    {
+      "id_actor": "tercer_sector_amulen_techo_paz_ciudadana",
+      "nombre": "Fundacion Amulen, TECHO-Chile, Deficit Cero y Fundacion Paz Ciudadana",
+      "sigla": "Amulen / TECHO / Paz Ciudadana",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Fundaciones y ONG independientes especializadas en agua rural, vivienda y seguridad",
+      "presencia_en_aysen": "Monitoreo empirico nacional con levantamiento directo en campamentos de Aysen y diagnosticos de SSR y seguridad",
+      "instrumentos_clave": ["Informe Pobres de Agua (Amulen 2025)", "Catastro Nacional de Campamentos 2024-2025 e Informe CASEN 2024 (TECHO 2026)", "Indice Paz Ciudadana"],
+      "url_oficial": "https://fundacionamulen.cl/"
+    },
+    {
+      "id_actor": "academia_ciae_uc_ufro_bcn",
+      "nombre": "CIAE U. de Chile / PUCV (SciELO), Centro de Politicas Publicas UC, Universidad de La Frontera y BCN",
+      "sigla": "CIAE / CPP UC / UFRO / BCN",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Centros academicos universitarios y asesoria parlamentaria",
+      "presencia_en_aysen": "Investigacion aplicada sobre gobernanza SLEP, implementacion Ley 20.998 y superposicion de competencias de seguridad regional",
+      "instrumentos_clave": ["Estudios de gobernanza SLEP (SciELO)", "Analisis transicion APR a SSR (UFRO)", "Informe BCN Ley 21.730 y GOREs (2026)"],
+      "url_oficial": "https://politicaspublicas.uc.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "doh_ssr_siss_aysen",
+      "destino": "comites_ssr_apr_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Financia obras de infraestructura y conservacion de 47 sistemas SSR, otorga licencias indefinidas, fija tarifas quinquenales y fiscaliza calidad/continuidad (SISS)",
+      "norma_habilitante_ref": "ley_20998_ssr"
+    },
+    {
+      "origen": "slep_mineduc_aysen",
+      "destino": "comunidades_educativas_comites_vivienda",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Administra desde enero 2024 los 65 establecimientos publicos de Aysen (55 escuelas/liceos + 10 VTF), enfrentando tensiones logisticas de mantenimiento, calefaccion y transporte rural",
+      "norma_habilitante_ref": "ley_21040_slep"
+    },
+    {
+      "origen": "minvu_serviu_aysen",
+      "destino": "comunidades_educativas_comites_vivienda",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Ejecuta el Plan de Emergencia Habitacional (1.671 viviendas terminadas a feb. 2026) y subsidios rurales/termicos frente al deficit de 1.927 viviendas y 10 campamentos",
+      "norma_habilitante_ref": "ley_21450_emergencia_habitacional"
+    },
+    {
+      "origen": "mdsf_senama_aysen",
+      "destino": "sernameg_municipios_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Operacionaliza el Registro Social de Hogares (RSH) a traves de las DIDECO municipales para focalizar transferencias y subsidios en las 10 comunas",
+      "norma_habilitante_ref": "ley_20379_proteccion_social"
+    },
+    {
+      "origen": "minseguridad_spd_aysen",
+      "destino": "carabineros_pdi_fiscalia_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Dirige las politicas de seguridad publica, prevencion del delito y despliegue policial en Aysen bajo el nuevo Sistema de Seguridad Publica",
+      "norma_habilitante_ref": "ley_21730_ministerio_seguridad"
+    },
+    {
+      "origen": "carabineros_pdi_fiscalia_aysen",
+      "destino": "sernameg_municipios_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Articula denuncias, medidas cautelares y redes de proteccion ante las elevadas tasas regionales de Violencia Intrafamiliar (809,9/100k en 2024)",
+      "norma_habilitante_ref": "ley_20066_vif"
+    },
+    {
+      "origen": "minseguridad_spd_aysen",
+      "destino": "sernameg_municipios_aysen",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Posible superposicion en planificacion y coordinacion de prevencion del delito entre el nuevo Ministerio de Seguridad Publica, el GORE Aysen y los municipios",
+      "norma_habilitante_ref": "ley_21730_ministerio_seguridad"
+    },
+    {
+      "origen": "tercer_sector_amulen_techo_paz_ciudadana",
+      "destino": "doh_ssr_siss_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Documenta brechas de agua rural, carga regulatoria sobre comites voluntarios y vulnerabilidad habitacional en campamentos y zonas rurales",
+      "norma_habilitante_ref": "ley_20998_ssr"
+    },
+    {
+      "origen": "academia_ciae_uc_ufro_bcn",
+      "destino": "slep_mineduc_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Evalua el desempeno institucional de los SLEP y la necesidad de flexibilidad territorial y administrativa en territorios extremos",
+      "norma_habilitante_ref": "ley_21040_slep"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Licencias Indefinidas, Registro de Operadores y Tarifacion Quinquenal SSR (Ley 20.998)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Subdireccion SSR-DOH (MOP) / SISS",
+      "alcance_aysen": "Regula los 47 sistemas SSR/APR que abastecen al 28,6% de la poblacion de Aysen (28.833 personas; 9.185 arranques)."
+    },
+    {
+      "nombre": "Plan Estrategico Local (PEL) y Subvenciones de Educacion Publica (SLEP Aysen)",
+      "categoria": "planificacion_territorial",
+      "responsable": "SLEP Aysen / DEP MINEDUC",
+      "alcance_aysen": "Dirige la gestion pedagogica y financiera de 65 establecimientos publicos (55 escuelas/liceos y 10 VTF) traspasados el 1-ene-2024."
+    },
+    {
+      "nombre": "Plan de Emergencia Habitacional (PEH - Ley 21.450) y Subsidios DS 49 / DS 10 Rural",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "SEREMI MINVU / SERVIU Aysen",
+      "alcance_aysen": "Alcanzo 1.671 viviendas terminadas a feb. 2026 (129,2% de la meta), prorrogado hasta 2029 para abordar el deficit remanente (1.927 cuantitativo y 5.155 cualitativo)."
+    },
+    {
+      "nombre": "Registro Social de Hogares (RSH) y Subsistema Chile Crece Contigo (Ley 20.379)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "MDSF / DIDECO 10 Municipalidades",
+      "alcance_aysen": "Instrumento unico de focalizacion socioeconomica, tensionado por la brecha entre pobreza por ingresos (4,0%) y pobreza multidimensional (14,0% regional; 22,2% en Guaitecas)."
+    },
+    {
+      "nombre": "Sistema Nacional de Seguridad Publica y Planes Comunales de Seguridad (Ley 21.730)",
+      "categoria": "planificacion_territorial",
+      "responsable": "SEREMI Seguridad Publica / Carabineros / PDI / Municipios",
+      "alcance_aysen": "Coordina prevencion del delito y despliegue policial en una region de baja delincuencia violenta relativa pero alta VIF."
+    },
+    {
+      "nombre": "Medidas Cautelares y Red de Proteccion VIF (Ley 20.066)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Tribunales de Familia / Fiscalia / Carabineros / SERNAMEG",
+      "alcance_aysen": "Atiende tasas de VIF superiores al promedio nacional (809,9/100k en 2024) en contextos de aislamiento geografico."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Carga regulatoria de la Ley 20.998 sobre comites SSR voluntarios y vulnerabilidad invernal",
+      "de_jure": "La Ley 20.998 garantiza cantidad, calidad y continuidad del agua potable rural mediante licencias indefinidas, tarifas tecnicas y fiscalizacion SISS.",
+      "de_facto": "Estudios de Fundacion Amulen (2025) y UFRO (2023) documentan que la transicion regulatoria sobrecarga a directivas rurales voluntarias con baja escala; en Aysen los 47 SSR (28,6% de la poblacion) sufren congelamiento invernal de matrices superficiales y altos costos de reposicion."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Tension logistica y presupuestaria del SLEP Aysen en escuelas rurales dispersas",
+      "de_jure": "La Ley 21.040 (reforzada por Ley 21.819 en may. 2026) busca calidad, equidad y pertinencia territorial mediante un servicio especializado.",
+      "de_facto": "La literatura sobre gobernanza SLEP (CIAE/SciELO) advierte rigideces centralizadas y fragilidad financiera en la instalacion; en Aysen administrar 65 establecimientos dispersos en 108.494 km2 encarece drasticamente mantenimiento, calefaccion y transporte escolar rural."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Sesgo del Registro Social de Hogares frente al costo de vida austral y envejecimiento rural",
+      "de_jure": "El RSH (Ley 20.379) focaliza beneficios segun tramos socioeconomicos estandarizados para todo el pais.",
+      "de_facto": "Al no ponderar adecuadamente el costo de vida, flete y calefaccion en Aysen, la baja pobreza por ingresos (4,0%) oculta una pobreza multidimensional de 14,0% (hasta 22,2% en Guaitecas y 18,8% en Rio Ibanez) y un envejecimiento critico (Lago Verde 182,8)."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Exito cuantitativo del PEH frente a deficit cualitativo, campamentos y escasez de suelo",
+      "de_jure": "La Ley 21.450 y la LGUC promueven integracion social urbana y eliminacion del deficit habitacional.",
+      "de_facto": "Aunque Aysen supero la meta del PEH (129,2%; 1.671 viviendas), TECHO-Chile (2025-2026) y los datos MINVU/CASEN muestran que persisten 1.927 viviendas de deficit cuantitativo (19,6% en Lago Verde), 5.155 de deficit cualitativo (12,9%) y 10 campamentos (244 hogares) con fragilidad termica."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Superposicion en prevencion del delito (Ley 21.730) y brecha de proteccion rural ante VIF",
+      "de_jure": "La Ley 21.730 centraliza la politica de seguridad publica y la Ley 20.066 garantiza proteccion oportuna frente a la violencia intrafamiliar.",
+      "de_facto": "La BCN (2026) advierte posibles superposiciones de planificacion regional entre el nuevo Ministerio de Seguridad Publica y los GORE, mientras en Aysen la tasa de VIF (809,9/100k en 2024) supera sostenidamente al pais con cobertura limitada de centros especializados fuera de Coyhaique y Puerto Aysen."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "total_comites_ssr_apr_operativos (47), beneficiarios_ssr_apr_personas (28.833 = 28,6% poblacion) y cobertura_ssr_apr_familias_total (9.185 arranques)",
+      "valor_referencia": "Coyhaique 15 SSR (10.650 pers.); Melinka 551 arranques; vulnerabilidad por congelamiento invernal",
+      "normas_asociadas": ["ley_20998_ssr"],
+      "actores_responsables": ["doh_ssr_siss_aysen", "comites_ssr_apr_aysen"],
+      "lectura_gobernanza": "Mide la escala critica del agua potable rural comunitaria en Aysen y su exposicion a exigencias tarifarias y climaticas bajo la Ley 20.998."
+    },
+    {
+      "indicador_aysen_sistemico": "establecimientos_totales_slep (65: 55 escuelas/liceos + 10 VTF de 86-87 totales; traspaso 1-ene-2024)",
+      "valor_referencia": "Cobertura sobre 10 comunas y 108.494 km2 con alta ruralidad",
+      "normas_asociadas": ["ley_21040_slep", "ley_20370_lge"],
+      "actores_responsables": ["slep_mineduc_aysen", "comunidades_educativas_comites_vivienda"],
+      "lectura_gobernanza": "Conecta la reforma de desmunicipalizacion (y su ajuste Ley 21.819 de may. 2026) con la sostenibilidad operativa de la red escolar dispersa de Aysen."
+    },
+    {
+      "indicador_aysen_sistemico": "deficit_habitacional_cuantitativo (1.927 / 4,8%), deficit_cualitativo (5.155 / 12,9%), campamentos (10 / 244 hogares) y peh_cumplimiento (1.671 viviendas = 129,2%)",
+      "valor_referencia": "Coyhaique 1.128 deficit cuantitativo; Lago Verde 19,6%; Cochrane 8,1%; PEH prorrogado a dic. 2029",
+      "normas_asociadas": ["ley_21450_emergencia_habitacional", "dfl_458_lguc"],
+      "actores_responsables": ["minvu_serviu_aysen", "sernameg_municipios_aysen", "comunidades_educativas_comites_vivienda"],
+      "lectura_gobernanza": "Contrasta el sobrecumplimiento de metas PEH con la persistencia del deficit cualitativo termico y la precariedad en comunas aisladas."
+    },
+    {
+      "indicador_aysen_sistemico": "pobreza_ingresos_pct (4,0%) vs. pobreza_multidimensional_pct (14,0%; Guaitecas 22,2%, Rio Ibanez 18,8%, Lago Verde 18,0%) e indice_envejecimiento (66,2; Lago Verde 182,8)",
+      "valor_referencia": "Censo 2024: 100.745 habitantes (80,7% urbana / 19,3% rural; 29,0% pueblos originarios)",
+      "normas_asociadas": ["ley_20379_proteccion_social", "ley_20530_mdsf"],
+      "actores_responsables": ["mdsf_senama_aysen", "sernameg_municipios_aysen"],
+      "lectura_gobernanza": "Evidencia las limitaciones de los umbrales nacionales del RSH frente a carencias multidimensionales y envejecimiento acelerado en comunas extremas."
+    },
+    {
+      "indicador_aysen_sistemico": "vif_regional_serie_100k (691,6 vs. 608,2 Chile en 2023; 809,9 en 2024) vs. delitos_violentos_2024_100k (1.872,2 vs. 2.222,7 Chile)",
+      "valor_referencia": "Delitos vida/integridad bajaron de 973,9 (2024) a 902,1 (2025) vs. 1.003,2 Chile",
+      "normas_asociadas": ["ley_21730_ministerio_seguridad", "ley_20066_vif", "ley_18961_carabineros", "dl_2460_pdi"],
+      "actores_responsables": ["minseguridad_spd_aysen", "carabineros_pdi_fiscalia_aysen", "sernameg_municipios_aysen"],
+      "lectura_gobernanza": "Demuestra que la agenda regional de seguridad bajo la Ley 21.730 debe priorizar violencia intrafamiliar y cobertura preventiva rural por sobre modelos metropolitanos."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Fundacion Amulen",
+      "anio": 2025,
+      "titulo": "Pobres de Agua: Radiografia del agua rural y desafios de los Servicios Sanitarios Rurales",
+      "url_o_doi_verificado": "https://fundacionamulen.cl/wp-content/uploads/2025/11/Pobres-de-Agua.-Fundacion-Amulen.pdf",
+      "hallazgo_clave_aysen": "Diagnostica las brechas estructurales de acceso, infraestructura y gestion comunitaria en los Servicios Sanitarios Rurales bajo la Ley 20.998, advirtiendo sobrecarga tecnica sobre comites pequenos y necesidad de asistencia estatal sostenida.",
+      "sesgo_o_enfoque_declarado": "Fundacion chilena enfocada en pobreza hidrica rural; enfoque de derechos humanos al agua y sostenibilidad comunitaria.",
+      "brecha_que_documenta": "Carga regulatoria de la Ley 20.998 sobre comites SSR voluntarios y vulnerabilidad invernal"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista Fronteras del Derecho — Universidad de La Frontera (UFRO)",
+      "anio": 2023,
+      "titulo": "La transicion de los sistemas de agua potable rural a los servicios sanitarios rurales (Ley 20.998)",
+      "url_o_doi_verificado": "https://fdd.ufro.cl/index.php/fdd/article/view/3249",
+      "hallazgo_clave_aysen": "Analiza juridicamente los nudos criticos del traspaso desde APR informales a licenciatarias reguladas por la Ley 20.998 (tarifacion, sanciones SISS y requisitos tecnicos de acreditacion quinquenal).",
+      "sesgo_o_enfoque_declarado": "Articulo academico juridico revisado por pares (UFRO).",
+      "brecha_que_documenta": "Carga regulatoria de la Ley 20.998 sobre comites SSR voluntarios y vulnerabilidad invernal"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista Ensaio / SciELO (investigadores en gobernanza educacional Chile / CIAE-PUCV)",
+      "anio": 2021,
+      "titulo": "Gobernanza de los Servicios Locales en Educacion de Chile",
+      "url_o_doi_verificado": "https://www.scielo.br/j/ensaio/a/9sLthFqCGxq6sDLLq7nQ4DD/?lang=es&ilang=pt_BR",
+      "hallazgo_clave_aysen": "Evalua el diseno de gobernanza multinivel de la Ley 21.040 (SLEP), identificando tensiones entre conduccion centralizada de la DEP, financiamiento por asistencia y capacidades administrativas locales en territorios diversos.",
+      "sesgo_o_enfoque_declarado": "Articulo academico revisado por pares (SciELO / Ensaio); enfoque de politica y gestion educativa.",
+      "brecha_que_documenta": "Tension logistica y presupuestaria del SLEP Aysen en escuelas rurales dispersas"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "TECHO-Chile y Deficit Cero",
+      "anio": 2025,
+      "titulo": "Catastro Nacional de Campamentos 2024-2025 (Informe Completo)",
+      "url_o_doi_verificado": "https://cdn.techochile.org/catastro/CN24-25-informecompleto.pdf",
+      "hallazgo_clave_aysen": "Caracteriza la evolucion de asentamientos precarios en Chile con desagregacion especifica de materialidad de viviendas en los campamentos de la Region de Aysen, evidenciando precariedad termica y barreras de acceso a suelo urbano.",
+      "sesgo_o_enfoque_declarado": "ONG y centro de estudios de vivienda (TECHO-Chile / Deficit Cero); enfoque de derecho a la vivienda e integracion urbana.",
+      "brecha_que_documenta": "Exito cuantitativo del PEH frente a deficit cualitativo, campamentos y escasez de suelo"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "TECHO-Chile",
+      "anio": 2026,
+      "titulo": "Pobreza y vivienda en Chile: Lectura integrada desde la CASEN 2024 y la evidencia en campamentos",
+      "url_o_doi_verificado": "https://cl.techo.org/wp-content/uploads/sites/9/2026/06/202606-Informe-CASEN.pdf",
+      "hallazgo_clave_aysen": "Cruza los resultados de CASEN 2024 con la evidencia de campamentos, demostrando por que la baja pobreza por ingresos convive con altos deficits cualitativos habitacionales y vulnerabilidad multidimensional.",
+      "sesgo_o_enfoque_declarado": "Organizacion social de vivienda (TECHO-Chile); analisis empirico de encuestas oficiales y catastros.",
+      "brecha_que_documenta": "Sesgo del Registro Social de Hogares frente al costo de vida austral y envejecimiento rural"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Centro de Politicas Publicas UC y Fundacion Paz Ciudadana (Mesa de Seguridad)",
+      "anio": 2025,
+      "titulo": "Propuestas en seguridad publica: analisis institucional y prevencion del delito",
+      "url_o_doi_verificado": "https://politicaspublicas.uc.cl/content/uploads/2025/08/MESA-SEGURIDAD_DOCUMENTO-COMPLETO_PRESIDENCIALES-UC.pdf",
+      "hallazgo_clave_aysen": "Evalua el desempeno institucional en seguridad publica y la necesidad de coordinacion territorial efectiva y prevencion focalizada bajo el nuevo Ministerio de Seguridad Publica.",
+      "sesgo_o_enfoque_declarado": "Centro universitario de politicas publicas (PUC) y fundacion especializada (Paz Ciudadana).",
+      "brecha_que_documenta": "Superposicion en prevencion del delito (Ley 21.730) y brecha de proteccion rural ante VIF"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Biblioteca del Congreso Nacional de Chile — Asesoria Tecnica Parlamentaria",
+      "anio": 2026,
+      "titulo": "Gobiernos regionales y prevencion del delito bajo la Ley 21.730",
+      "url_o_doi_verificado": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/38696/1/BCN_Competencias_Gobiernos_Regionales_en_seguridad_def_1.pdf",
+      "hallazgo_clave_aysen": "Advierte que la implementacion de la Ley 21.730 genera zonas de posible superposicion de competencias entre el Ministerio de Seguridad Publica y los Gobiernos Regionales precisamente en las funciones de planificacion y coordinacion regional de prevencion del delito.",
+      "sesgo_o_enfoque_declarado": "Informe tecnico parlamentario neutral (BCN); analisis juridico-institucional.",
+      "brecha_que_documenta": "Superposicion en prevencion del delito (Ley 21.730) y brecha de proteccion rural ante VIF"
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_03",
+  "hub_numero": "III",
+  "hub_nombre": "Energia, Calefaccion (PDA) y Conectividad Digital",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-16",
+  "corrida": 3,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "dfl_4_lgse",
+      "jerarquia": "Decreto con Fuerza de Ley",
+      "numero": "4/20.018",
+      "nombre_oficial": "Fija texto refundido, coordinado y sistematizado del DFL N 1 de 1982, Ley General de Servicios Electricos",
+      "nombre_corto": "Ley General de Servicios Electricos (LGSE)",
+      "anio_promulgacion": 2007,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "258171",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=258171",
+      "resumen_operativo": "Regula la generacion, transmision y distribucion electrica en Chile. Sus articulos 173 y 174 fijan el regimen especial de Sistemas Medianos (capacidad instalada entre 1,5 MW y 200 MW), cuya planificacion de expansion y tarifas reguladas se determinan conjuntamente cada cuatro anos, y excluye del regimen de mercado competitivo a los Sistemas Aislados (<1,5 MW).",
+      "especificidad_aysen": "Aysen no esta conectada al Sistema Electrico Nacional (SEN): opera mediante Sistemas Medianos (Aysen, General Carrera, Puerto Cisnes, Palena) bajo monopolio vertical integrado de Edelaysen y Sistemas Aislados municipales (<1,5 MW) en Guaitecas, Tortel, O'Higgins, Melimoyu y Gala, con 61,0% de matriz termica diesel y tarifa BT1 21,1% mas cara que Santiago ($287,8 vs. $237,6 CLP/kWh)."
+    },
+    {
+      "id_norma_interna": "decreto_8t_2026",
+      "jerarquia": "Decreto Tarifario",
+      "numero": "8T",
+      "nombre_oficial": "Fija precios de nudo y plan de expansion de los Sistemas Medianos de Aysen, Palena, General Carrera y Puerto Cisnes",
+      "nombre_corto": "Decreto 8T Sistemas Medianos Aysen (2026)",
+      "anio_promulgacion": 2026,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1227288",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1227288",
+      "resumen_operativo": "Decreto del Ministerio de Energia (publicado el 19 de agosto de 2026) que determina el plan de expansion de generacion y transmision y los precios regulados para los Sistemas Medianos de Aysen, Palena, General Carrera y Puerto Cisnes conforme al Art. 174 de la LGSE.",
+      "especificidad_aysen": "Define directamente la trayectoria tarifaria y el ritmo de incorporacion de ERNC (18,98 MW en construccion en 2026 para llegar a 86,08 MW proyectados en 2027) y las obras de red necesarias para soportar una eventual electrificacion de la calefaccion urbana."
+    },
+    {
+      "id_norma_interna": "ley_21667",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.667",
+      "nombre_oficial": "Modifica diversos cuerpos legales en materia de estabilizacion tarifaria",
+      "nombre_corto": "Ley de Normalizacion Tarifaria y Subsidio Electrico",
+      "anio_promulgacion": 2024,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1203005",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1203005",
+      "resumen_operativo": "Normaliza el descongelamiento de tarifas electricas tras las leyes PEC (21.185) y MPC (21.472), regula el Fondo de Estabilizacion de Tarifas hasta 2032 y crea el Subsidio Electrico focalizado para hogares vulnerables (modificada el 31-jul-2026 para ampliar uso de remanentes y cobertura electrodependientes).",
+      "especificidad_aysen": "En Aysen alcanza a 13.448 hogares beneficiarios del Subsidio Electrico, amortiguando parcialmente una cuenta tipo de 180 kWh de $53.118 CLP, aunque resulta insuficiente si los hogares migran desde lena hacia calefaccion electrica."
+    },
+    {
+      "id_norma_interna": "ley_20928",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.928",
+      "nombre_oficial": "Establece mecanismos de equidad en las tarifas de servicios electricos",
+      "nombre_corto": "Ley de Equidad Tarifaria Residencial",
+      "anio_promulgacion": 2016,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "1091871",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1091871",
+      "resumen_operativo": "Crea el mecanismo de Equidad Tarifaria Residencial (ETR) para reducir las brechas extremas de costos de distribucion electrica entre comunas urbanas y rurales/extremas, ademas del reconocimiento a comunas intensivas en generacion.",
+      "especificidad_aysen": "Atenua la brecha de distribucion residencial en las comunas de Aysen, pero no corrige el alto costo base de generacion diesel ni protege a las MiPymes locales afectadas por la estructura tarifaria de Sistemas Medianos."
+    },
+    {
+      "id_norma_interna": "ley_21118",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.118",
+      "nombre_oficial": "Modifica la Ley General de Servicios Electricos, con el fin de incentivar el desarrollo de las generadoras residenciales",
+      "nombre_corto": "Ley de Generacion Distribuida (Netbilling)",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1125560",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1125560",
+      "resumen_operativo": "Eleva el limite de generacion distribuida para autoconsumo (Netbilling) hasta 300 kW e introduce la propiedad conjunta/comunitaria de equipamiento de generacion conectado a la red de distribucion (Art. 149 bis LGSE).",
+      "especificidad_aysen": "Habilita microproyectos fotovoltaicos y minihidro comunitarios en Aysen, pero su adopcion se ve limitada por restricciones tecnicas de inyeccion en redes debiles de Sistemas Medianos y Aislados."
+    },
+    {
+      "id_norma_interna": "ds_7_pda_coyhaique",
+      "jerarquia": "Decreto Supremo",
+      "numero": "7",
+      "nombre_oficial": "Establece Plan de Descontaminacion Atmosferica para la ciudad de Coyhaique y su zona circundante",
+      "nombre_corto": "PDA Coyhaique (MP2,5 y MP10)",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2019,
+      "estado": "vigente",
+      "bcn_id_norma": "1133992",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1133992",
+      "resumen_operativo": "Reemplazo el PDA de MP10 (2014) para abordar la saturacion por MP2,5 en Coyhaique (publicado el 17-jul-2019). Se estructura en 4 pilares: reacondicionamiento termico de viviendas, recambio de calefactores, calidad de lena/diversificacion energetica y gestion de episodios criticos (GEC).",
+      "especificidad_aysen": "Reconoce explicitamente que el Estado financia solo 26,7% de los costos del Plan (subsidios y fiscalizacion) mientras el 73,3% recae en los hogares emisores. En Aysen 92,8% de los hogares usa lena (334.274 m3 solidos/ano) y el recambio hacia pellet creo dependencia 100% de importacion maritima (20.000 ton/ano)."
+    },
+    {
+      "id_norma_interna": "ley_21499_biocombustibles",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.499",
+      "nombre_oficial": "Regula los Biocombustibles Solidos",
+      "nombre_corto": "Ley de Biocombustibles Solidos (Lena y Pellet)",
+      "anio_promulgacion": 2022,
+      "ultima_modificacion_anio": 2022,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1183783",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1183783",
+      "resumen_operativo": "Declara la lena, pellet, briquetas y astillas como combustibles regulados bajo el Ministerio de Energia y la SEC (modificando la Ley 18.410). Exige estandares de calidad (humedad maxima 25% para lena), inscripcion obligatoria de Centros de Procesamiento de Biomasa (CPB) y comercializadores, con vigencia progresiva diferida (1, 3 y 5 anos tras reglamento).",
+      "especificidad_aysen": "Intenta formalizar un mercado regional de lena con altisima informalidad (~850.000 m3 estereos/ano; consumo de 14 m3/ano en hogar urbano y 21 m3/ano en hogar rural), pero la falta de capital de trabajo para secado y la escasa dotacion fiscalizadora SEC limitan su cumplimiento efectivo."
+    },
+    {
+      "id_norma_interna": "ley_18410_sec",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "18.410",
+      "nombre_oficial": "Crea la Superintendencia de Electricidad y Combustibles",
+      "nombre_corto": "Ley Organica SEC",
+      "anio_promulgacion": 1985,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "29819",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29819",
+      "resumen_operativo": "Establece las atribuciones fiscalizadoras y sancionatorias de la SEC sobre seguridad, calidad y continuidad del suministro de electricidad, gas, combustibles liquidos y (desde la Ley 21.499) biocombustibles solidos.",
+      "especificidad_aysen": "Fiscaliza a Edelaysen, estaciones de combustible (sobrecosto 18,7% vs. Santiago) y ahora CPB de lena/pellet, pero con dotacion regional muy acotada frente a la dispersion territorial de Aysen."
+    },
+    {
+      "id_norma_interna": "ley_18168_telecom",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "18.168",
+      "nombre_oficial": "Ley General de Telecomunicaciones",
+      "nombre_corto": "Ley General de Telecomunicaciones",
+      "anio_promulgacion": 1982,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "29591",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29591",
+      "resumen_operativo": "Regula las concesiones, permisos, espectro radioelectrico y el Fondo de Desarrollo de las Telecomunicaciones (FDT) administrado por SUBTEL para subsidiar infraestructura digital en zonas rurales y extremas.",
+      "especificidad_aysen": "Sustento financiero de la Fibra Optica Austral (FOA: aterrizaje submarino CTR en Caleta Tortel FDT-2017-01, 14 POIITs terrestres Silica Networks FDT-2018-02), Fibra Tortel-O'Higgins (1S-2028) y Ultima Milla FDT-2025-03 para 33 localidades."
+    },
+    {
+      "id_norma_interna": "ley_21678_internet",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.678",
+      "nombre_oficial": "Establece el acceso a Internet como servicio publico de telecomunicaciones",
+      "nombre_corto": "Ley Internet como Servicio Publico",
+      "anio_promulgacion": 2024,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "1204651",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1204651",
+      "resumen_operativo": "Incorpora el acceso a Internet como servicio publico en la Ley 18.168 bajo principios de universalidad, continuidad, neutralidad tecnologica y uso compartido de infraestructura fisica; tipifica penalmente el dano malicioso a redes.",
+      "especificidad_aysen": "Clave para exigir continuidad y uso compartido de fibra en Aysen, donde pese al salto de FTTx (75,96% de 26.294 conexiones fijas a jun. 2026), el 21,48% depende de internet satelital (Starlink: 5.648 conexiones) por falta de ultima milla terrestre."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1982,
+        "hito": "DFL 1 (LGSE) y Ley 18.168 de Telecomunicaciones",
+        "impacto_aysen": "Instalaron el modelo privatizado de concesiones electricas y telecomunicaciones concebido para mercados competitivos centrales, dejando a Aysen en regimenes de excepcion aislada."
+      },
+      {
+        "anio": 2004,
+        "hito": "Ley Corta I incorpora el regimen de Sistemas Medianos (Arts. 173-174 LGSE)",
+        "impacto_aysen": "Regulo formalmente la planificacion y tarificacion cuadrienal de Edelaysen en Aysen, pero sin mecanismos agiles de competencia ni entrada rapida de ERNC."
+      },
+      {
+        "anio": 2014,
+        "hito": "Primer PDA de Coyhaique (MP10) y reemplazo por DS 7/2018 (MP2,5, pub. 2019)",
+        "impacto_aysen": "Posiciono a Coyhaique como caso emblema nacional de contaminacion por lena residencial, impulsando recambio de calefactores y aislacion termica."
+      },
+      {
+        "anio": 2017,
+        "hito": "Licitaciones FDT de Fibra Optica Austral (FOA 2017-2018)",
+        "impacto_aysen": "Rompio el historico aislamiento digital troncal con el aterrizaje submarino en Tortel y 14 POIITs terrestres, aunque manteniendo brechas de ultima milla."
+      },
+      {
+        "anio": 2022,
+        "hito": "Ley 21.499 de Biocombustibles Solidos y Leyes de estabilizacion tarifaria (2022-2024)",
+        "impacto_aysen": "Puso a la lena bajo supervigilancia SEC (vigencia progresiva) y creo el Subsidio Electrico (Ley 21.667, 13.448 hogares en Aysen)."
+      },
+      {
+        "anio": 2024,
+        "hito": "Ley 21.678 (Internet Servicio Publico) y Decreto 8T Sistemas Medianos Aysen (ago. 2026)",
+        "impacto_aysen": "Consagro el deber de universalidad digital y fijo el nuevo ciclo tarifario y de expansion ERNC 2026-2027 para los Sistemas Medianos de Aysen."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Reforma Legal Sistemas Medianos y Transicion Energetica (agenda Ministerio de Energia 2025-2026)",
+        "titulo": "Adecuacion legislativa del regimen de Sistemas Medianos (Arts. 173-174 LGSE) para facilitar integracion ERNC, almacenamiento y tarifas competitivas",
+        "estado": "En preparacion y discusion tecnica sectorial (destacada por SEREMI de Energia Aysen y CIEP en 2025)",
+        "url_congreso": "https://ciep.cl/inicio/2025/02/26/una-mirada-hacia-la-sustentabilidad-energetica-en-aysen/",
+        "relevancia_aysen": "Es el cuello de botella normativo senalado por autoridades regionales y CIEP para diversificar la matriz diesel (61%) y habilitar calefaccion electrica sin colapsar la red."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "minenergia_cne",
+      "nombre": "Ministerio de Energia (SEREMI Aysen) y Comision Nacional de Energia (CNE)",
+      "sigla": "MinEnergia / CNE",
+      "escala": "nacional",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Energia",
+      "presencia_en_aysen": "SEREMI de Energia en Coyhaique; CNE totalmente centralizada en Santiago (fija decretos tarifarios como el 8T)",
+      "instrumentos_clave": ["Decreto 8T Sistemas Medianos", "Subsidio Electrico Ley 21.667", "Mesa Regional del Pellet", "Plan de Modernizacion Biocombustibles Solidos"],
+      "url_oficial": "https://www.cne.cl/"
+    },
+    {
+      "id_actor": "sec_aysen",
+      "nombre": "Superintendencia de Electricidad y Combustibles - Direccion Regional Aysen",
+      "sigla": "SEC Aysen",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Energia (Ley 18.410)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique",
+      "instrumentos_clave": ["Fiscalizacion calidad de servicio electrico", "Control de humedad de lena y registro CPB (Ley 21.499)", "Seguridad de combustibles"],
+      "url_oficial": "https://www.sec.cl/"
+    },
+    {
+      "id_actor": "mma_sma_salud_pda",
+      "nombre": "SEREMI de Medio Ambiente, SMA y SEREMI de Salud Aysen",
+      "sigla": "MMA / SMA / Salud (PDA)",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "fiscalizador_sancionador", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerios de Medio Ambiente y Salud",
+      "presencia_en_aysen": "Oficinas regionales en Coyhaique (red SINCA y gestion GEC)",
+      "instrumentos_clave": ["PDA Coyhaique DS 7/2018", "Programa Recambio de Calefactores", "Fiscalizacion de episodios criticos y calderas"],
+      "url_oficial": "https://mma.gob.cl/"
+    },
+    {
+      "id_actor": "subtel_fdt",
+      "nombre": "Subsecretaria de Telecomunicaciones (SUBTEL) y Fondo de Desarrollo de las Telecomunicaciones",
+      "sigla": "SUBTEL / FDT",
+      "escala": "nacional",
+      "roles": ["rector_politica", "ejecutor_inversion", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Transportes y Telecomunicaciones",
+      "presencia_en_aysen": "Centralizado en Santiago (coordinacion regional via SEREMI MTT en Coyhaique)",
+      "instrumentos_clave": ["Licitaciones FDT (FOA, Ultima Milla FDT-2025-03)", "Fiscalizacion Ley 21.678 Internet Servicio Publico"],
+      "url_oficial": "https://www.subtel.gob.cl/"
+    },
+    {
+      "id_actor": "gore_subdere_municipios",
+      "nombre": "Gobierno Regional de Aysen (GORE), SUBDERE y Municipios de Sistemas Aislados",
+      "sigla": "GORE / Municipios Aislados",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "actor_territorial_social"],
+      "dependencia_jerarquica": "Gobierno Regional y Municipalidades autonomas",
+      "presencia_en_aysen": "Coyhaique y comunas aisladas (Guaitecas, Tortel, O'Higgins, Cisnes/Gala/Gaviota)",
+      "instrumentos_clave": ["Subsidio FNDR/SUBDERE a diesel para generacion municipal aislada ($358-$412 CLP/kWh)", "Cofinanciamiento Ultima Milla y PDA"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "edelaysen_saesa",
+      "nombre": "Empresa Electrica de Aysen S.A. (Edelaysen - Grupo Saesa)",
+      "sigla": "Edelaysen",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Empresa concesionaria privada verticalmente integrada",
+      "presencia_en_aysen": "Opera generacion, transmision y distribucion en los Sistemas Medianos de Aysen, General Carrera y Puerto Cisnes",
+      "instrumentos_clave": ["Operacion red electrica regional (67,1 MW instalados)", "Ejecucion plan de expansion Decreto 8T"],
+      "url_oficial": "https://www.gruposaesa.cl/edelaysen"
+    },
+    {
+      "id_actor": "operadores_telecom_aysen",
+      "nombre": "Operadores de Fibra y Satelite (CTR, Silica Networks, GTD, Entel/Movistar, Starlink)",
+      "sigla": "Operadores Telecom",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Concesionarios privados de telecomunicaciones",
+      "presencia_en_aysen": "Infraestructura troncal FOA (Tortel, 14 POIITs) y cable submarino GTD (Chacabuco); Starlink cubre 21,48% de accesos fijos",
+      "instrumentos_clave": ["Operacion troncal FOA y ultima milla", "Servicios FTTx y satelital LEO"],
+      "url_oficial": "https://www.subtel.gob.cl/"
+    },
+    {
+      "id_actor": "comites_electricos_ciudadania",
+      "nombre": "Comites Electricos Rurales, Productores de Lena y Hogares de Coyhaique",
+      "sigla": "Comites y Hogares",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones comunitarias y productores locales",
+      "presencia_en_aysen": "Coyhaique (32.000 hogares urbanos bajo PDA) y localidades aisladas (Melimoyu, Gala, Gaviota, Tortel, O'Higgins)",
+      "instrumentos_clave": ["Gestion local de microcentrales y sistemas aislados", "Demanda por calefaccion limpia asequible"],
+      "url_oficial": "https://pobrezaenergetica.cl/tag/aysen/"
+    },
+    {
+      "id_actor": "academia_redpe_ciep_infor",
+      "nombre": "Red de Pobreza Energetica (RedPE / U. de Chile / CR2), U. de Aysen, CIEP e INFOR",
+      "sigla": "RedPE / U. Aysen / CIEP / INFOR",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Universidades, centros de investigacion y redes academicas independientes",
+      "presencia_en_aysen": "CIEP y U. de Aysen con sede en Coyhaique; INFOR (Observatorio BES N 11) y RedPE/CR2 con trabajo empirico continuo en Coyhaique y sistemas aislados",
+      "instrumentos_clave": ["Estudios de pobreza energetica y MP2,5", "Catastro dendroenergetico INFOR", "Estudios de transicion energetica y microcentrales CIEP"],
+      "url_oficial": "https://ciep.cl/inicio/2025/02/26/una-mirada-hacia-la-sustentabilidad-energetica-en-aysen/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "minenergia_cne",
+      "destino": "edelaysen_saesa",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Fija cuadrienalmente tarifas reguladas y plan obligatorio de expansion de generacion y transmision (Decreto 8T/2026)",
+      "norma_habilitante_ref": "decreto_8t_2026"
+    },
+    {
+      "origen": "sec_aysen",
+      "destino": "edelaysen_saesa",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza continuidad y calidad de suministro electrico y sanciona cortes o incumplimientos tecnicos",
+      "norma_habilitante_ref": "ley_18410_sec"
+    },
+    {
+      "origen": "sec_aysen",
+      "destino": "comites_electricos_ciudadania",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza comercializadores y Centros de Procesamiento de Biomasa (humedad de lena <=25% con xilohigrometros)",
+      "norma_habilitante_ref": "ley_21499_biocombustibles"
+    },
+    {
+      "origen": "mma_sma_salud_pda",
+      "destino": "comites_electricos_ciudadania",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Restricciones de uso de lena en episodios criticos (PDA Coyhaique) donde 73,3% del costo recae en hogares sin alternativa limpia asequible ni stock garantizado de pellet",
+      "norma_habilitante_ref": "ds_7_pda_coyhaique"
+    },
+    {
+      "origen": "gore_subdere_municipios",
+      "destino": "comites_electricos_ciudadania",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Subsidia con recursos FNDR/SUBDERE la brecha de generacion diesel en comunas aisladas ($358-$412 CLP/kWh en Guaitecas, Tortel y O'Higgins)",
+      "norma_habilitante_ref": "dfl_4_lgse"
+    },
+    {
+      "origen": "subtel_fdt",
+      "destino": "operadores_telecom_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Adjudica subsidios FDT para troncal FOA, Fibra Tortel-O'Higgins (1S-2028) y Ultima Milla (33 localidades) y fiscaliza continuidad",
+      "norma_habilitante_ref": "ley_21678_internet"
+    },
+    {
+      "origen": "academia_redpe_ciep_infor",
+      "destino": "minenergia_cne",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Documenta pobreza energetica, limites tecnicos de Sistemas Medianos y alternativas de microcentrales renovables para reformar la LGSE",
+      "norma_habilitante_ref": "dfl_4_lgse"
+    },
+    {
+      "origen": "academia_redpe_ciep_infor",
+      "destino": "mma_sma_salud_pda",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique",
+      "norma_habilitante_ref": "ds_7_pda_coyhaique"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Plan de Expansion y Tarificacion Cuadrienal de Sistemas Medianos (Decreto 8T/2026)",
+      "categoria": "planificacion_territorial",
+      "responsable": "CNE / Ministerio de Energia",
+      "alcance_aysen": "Define inversiones obligatorias en generacion y transmision y precios regulados para los Sistemas Medianos operados por Edelaysen."
+    },
+    {
+      "nombre": "Plan de Descontaminacion Atmosferica de Coyhaique (DS 7/2018)",
+      "categoria": "planificacion_territorial",
+      "responsable": "SEREMI MMA / MINVU / SEREMI Salud / SMA",
+      "alcance_aysen": "Combina subsidios de aislacion termica (MINVU), recambio de calefactores (MMA), control de humedad de lena y gestion de episodios criticos."
+    },
+    {
+      "nombre": "Subsidio Electrico (Ley 21.667) y Equidad Tarifaria Residencial (Ley 20.928)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "Ministerio de Energia / TGR / MDSF",
+      "alcance_aysen": "Cubre 13.448 hogares vulnerables en Aysen, mitigando la tarifa BT1 de $287,8 CLP/kWh."
+    },
+    {
+      "nombre": "Glosas FNDR / SUBDERE de Subsidio Diesel a Sistemas Aislados",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "GORE Aysen / SUBDERE / Municipios",
+      "alcance_aysen": "Financia una brecha fiscal de $358-$412 CLP/kWh para mantener tarifas reguladas (~$265 CLP/kWh) sobre costos reales diesel de $620-$680 CLP/kWh en Guaitecas, Tortel y O'Higgins."
+    },
+    {
+      "nombre": "Registro de Centros de Procesamiento de Biomasa (CPB - Ley 21.499)",
+      "categoria": "permiso_habilitante",
+      "responsable": "SEC / Ministerio de Energia",
+      "alcance_aysen": "Instrumento de formalizacion y control de humedad (<=25%) para el mercado de 334.274 m3 solidos/ano de lena en Aysen."
+    },
+    {
+      "nombre": "Fondo de Desarrollo de las Telecomunicaciones (FDT - FOA y Ultima Milla)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "SUBTEL / GORE Aysen",
+      "alcance_aysen": "Subsidia conectividad troncal submarina/terrestre y 33 localidades de ultima milla (FDT-2025-03) donde no existe rentabilidad privada."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Cuello de botella electrico frente a la descontaminacion de Coyhaique",
+      "de_jure": "El PDA Coyhaique (DS 7/2018) promueve sustituir la calefaccion a lena hacia alternativas limpias como electricidad o pellet, mientras la LGSE planifica la expansion cada cuatro anos.",
+      "de_facto": "Migrar los 32.000 hogares urbanos a calefaccion electrica sin aislacion previa demandaria ~54,4 MW pico, saturando o duplicando la capacidad disponible del Sistema Mediano Aysen (50-59 MW), con una tarifa BT1 21,1% mayor a Santiago y 61% de matriz diesel."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Marco de Sistemas Medianos rigido y MiPymes desprotegidas",
+      "de_jure": "Los Arts. 173-174 de la LGSE aseguran planificacion centralizada desde la CNE en Santiago para sistemas de 1,5 a 200 MW.",
+      "de_facto": "Tanto la SEREMI de Energia como estudios del CIEP (2025) documentan que el modelo vertical integrado frena la entrada competitiva de ERNC locales, castiga a las MiPymes con tarifas altas y deja a localidades aisladas (Melimoyu, Puerto Gala) sin suministro 24/7."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Pobreza energetica y carga asimetrica del PDA sobre los hogares",
+      "de_jure": "El DS 7/2018 y la Ley 21.499 buscan erradicar la lena humeda (>25% humedad) y modernizar el mercado de biocombustibles.",
+      "de_facto": "El propio PDA reconoce que 73,3% del costo recae en los emisores (hogares) frente a 26,7% estatal. Estudios de RedPE/CR2 y SciELO (2020) muestran que la pobreza energetica y los quiebres invernales de stock de pellet (100% importado por cabotaje) impiden abandonar la lena informal (92,8% de los hogares)."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Dependencia cronica de subsidios diesel municipales en sistemas aislados",
+      "de_jure": "Los sistemas bajo 1,5 MW quedan fuera de la tarificacion de Sistemas Medianos, delegando su operacion a municipios o comites locales.",
+      "de_facto": "Guaitecas, Tortel y O'Higgins enfrentan costos reales de $620-$680 CLP/kWh por cabotaje de diesel, obligando a glosas anuales de emergencia del GORE/SUBDERE ($358-$412 CLP/kWh de subsidio) en vez de un marco permanente de microredes renovables."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Brecha de ultima milla digital compensada por gasto privado en Starlink",
+      "de_jure": "La Ley 21.678 consagra la universalidad y continuidad de Internet como servicio publico y el FDT financio la FOA.",
+      "de_facto": "Pese a que FTTx llega al 75,96% de las conexiones fijas (19.972), un 21,48% (5.648 conexiones) depende de Starlink pagado por los propios usuarios ante el rezago de proyectos de ultima milla y Fibra Tortel-O'Higgins (proyectada recien para 1S-2028)."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "potencia_pico_transicion_electrica (54,4 MW requeridos vs. 55 MW disponibles SMA) y fuentes_generacion_matriz_pct (61,0% diesel)",
+      "valor_referencia": "67,1 MW instalados regionales; 18,98 MW ERNC en construccion 2026; tarifa BT1 $287,8 CLP/kWh (+21,1% vs. Santiago)",
+      "normas_asociadas": ["dfl_4_lgse", "decreto_8t_2026", "ds_7_pda_coyhaique"],
+      "actores_responsables": ["minenergia_cne", "edelaysen_saesa", "mma_sma_salud_pda"],
+      "lectura_gobernanza": "Demuestra la descoordinacion estructural entre la meta ambiental del PDA (electrificar calefaccion) y el ritmo cuadrienal de expansion de los Sistemas Medianos."
+    },
+    {
+      "indicador_aysen_sistemico": "promedio_regional_calefaccion_lena_pct (92,8%), volumen_lena_infor_m3_solidos_ano (334.274) y demanda_pellet_ton_ano (20.000, 100% importado)",
+      "valor_referencia": "Consumo 14 m3/ano hogar urbano y 21 m3/ano rural; quiebres invernales de pellet",
+      "normas_asociadas": ["ds_7_pda_coyhaique", "ley_21499_biocombustibles", "ley_18410_sec"],
+      "actores_responsables": ["mma_sma_salud_pda", "sec_aysen", "comites_electricos_ciudadania"],
+      "lectura_gobernanza": "Conecta la implementacion gradual de la Ley 21.499 (CPB/SEC) con la vulnerabilidad logistica y de pobreza energetica de Coyhaique."
+    },
+    {
+      "indicador_aysen_sistemico": "subsidios_diesel_sistemas_aislados (costo real $620-$680 CLP/kWh; subsidio $358-$412 CLP/kWh)",
+      "valor_referencia": "Guaitecas ($640 real / $375 subsidio), Tortel ($680 / $412), O'Higgins ($620 / $358)",
+      "normas_asociadas": ["dfl_4_lgse", "ley_20928"],
+      "actores_responsables": ["gore_subdere_municipios", "minenergia_cne", "comites_electricos_ciudadania"],
+      "lectura_gobernanza": "Expone el vacio normativo de los sistemas <1,5 MW que obliga a subsidios fiscales recurrentes de diesel en vez de transicion a microredes ERNC."
+    },
+    {
+      "indicador_aysen_sistemico": "cobertura_subsidio_electrico_hogares_total_n (13.448 hogares)",
+      "valor_referencia": "Cuenta tipo 180 kWh = $53.118 CLP en Aysen",
+      "normas_asociadas": ["ley_21667", "ley_20928"],
+      "actores_responsables": ["minenergia_cne", "gore_subdere_municipios"],
+      "lectura_gobernanza": "Evalua el alcance de la mitigacion tarifaria frente al shock de costos energeticos y de kerosene (+$282/L en oct. 2026)."
+    },
+    {
+      "indicador_aysen_sistemico": "subtel_conexiones_fijas_jun2026 (26.294: FTTx 75,96% / Starlink 21,48%)",
+      "valor_referencia": "19.972 FTTx + 5.648 Starlink; 33 localidades pendientes de Ultima Milla FDT-2025-03",
+      "normas_asociadas": ["ley_18168_telecom", "ley_21678_internet"],
+      "actores_responsables": ["subtel_fdt", "operadores_telecom_aysen", "gore_subdere_municipios"],
+      "lectura_gobernanza": "Cuantifica la brecha entre la red troncal FOA y el acceso efectivo de ultima milla bajo la nueva exigencia de Internet como servicio publico."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Cadernos de Saude Publica / SciELO (investigadores en salud publica Chile)",
+      "anio": 2020,
+      "titulo": "Impacto del recambio de tecnologia de calefaccion en la concentracion atmosferica por MP2,5 y en las admisiones por urgencias respiratorias en Coyhaique, Chile",
+      "url_o_doi_verificado": "https://www.scielo.br/j/csp/a/ZCfvLxsbJZLJTqzkNQyDT3d/?lang=es&ilang=es",
+      "hallazgo_clave_aysen": "Evalua empiricamente el efecto del recambio de calefactores en Coyhaique sobre concentraciones de MP2,5 y urgencias respiratorias, demostrando avances parciales pero insuficientes mientras persistan viviendas sin aislacion y consumo de lena humeda.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica revisada por pares (DOI 10.1590/0102-311X00246118); enfoque epidemiologico y de salud ambiental.",
+      "brecha_que_documenta": "Pobreza energetica y carga asimetrica del PDA sobre los hogares"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Red de Pobreza Energetica (RedPE) / Centro de Ciencia del Clima y la Resiliencia (CR2)",
+      "anio": 2019,
+      "titulo": "Policy Paper N 3 — Serie Pobreza Energetica en Chile",
+      "url_o_doi_verificado": "https://www.cr2.cl/wp-content/uploads/2020/01/policypaper_redpe20191128.pdf",
+      "hallazgo_clave_aysen": "Define el marco conceptual multidimensional de pobreza energetica (acceso, calidad, asequibilidad, confiabilidad y confort termico) aplicado en campanas cientifico-ciudadanas con la U. de Aysen en Coyhaique.",
+      "sesgo_o_enfoque_declarado": "Red academica interdisciplinaria (RedPE / CR2 / U. de Chile); enfoque de justicia energetica y politica publica.",
+      "brecha_que_documenta": "Pobreza energetica y carga asimetrica del PDA sobre los hogares"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad de Chile (FONDECYT N 11180824, linea Anahi Urquiza / CR2)",
+      "anio": 2021,
+      "titulo": "El efecto de la pobreza energetica en la reduccion de contaminacion atmosferica por material particulado 2,5",
+      "url_o_doi_verificado": "https://repositorio.uchile.cl/bitstream/handle/2250/181155/El-efecto-de-la-pobreza-energetica-en-la-reduccion-de-contaminacion-atmosferica-por-material-particulado-2-5.pdf?sequence=3",
+      "hallazgo_clave_aysen": "Demuestra por que las medidas punitivas y de recambio de los PDA en el sur-austral fracasan o se ralentizan si no se resuelve la pobreza energetica estructural y el costo relativo de combustibles limpios.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica universitaria (Repositorio U. de Chile / FONDECYT); enfoque socioambiental.",
+      "brecha_que_documenta": "Pobreza energetica y carga asimetrica del PDA sobre los hogares"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Pizarro, T. — Facultad de Ciencias Medicas, Universidad de Santiago de Chile (USACH)",
+      "anio": 2020,
+      "titulo": "Politica Publica: Planes de Descontaminacion Atmosferica (PDA Coyhaique)",
+      "url_o_doi_verificado": "https://fcm.usach.cl/sites/fcm/files/paginas/columna.planes_de_descontaminacion_atmosfericas_final.tito_pizarro.pdf",
+      "hallazgo_clave_aysen": "Mapea los actores del PDA Coyhaique (poblacion, industria local, GORE/municipio, ministerios sectoriales y academia) y advierte la lentitud de resultados cuando faltan redes alternativas de gas o electricidad asequible.",
+      "sesgo_o_enfoque_declarado": "Documento academico de analisis de politicas publicas en salud (USACH).",
+      "brecha_que_documenta": "Cuello de botella electrico frente a la descontaminacion de Coyhaique"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Centro de Investigacion en Ecosistemas de la Patagonia (CIEP)",
+      "anio": 2025,
+      "titulo": "Una mirada hacia la sustentabilidad energetica en Aysen (Sistemas Medianos, Sistemas Aislados y Microcentrales)",
+      "url_o_doi_verificado": "https://ciep.cl/inicio/2025/02/26/una-mirada-hacia-la-sustentabilidad-energetica-en-aysen/",
+      "hallazgo_clave_aysen": "Sintetiza los estudios tecnicos y sociales de CIEP sobre Aysen: senala la urgencia de reformar el marco legal de Sistemas Medianos, documenta que Melimoyu y Puerto Gala no tienen electricidad 24 horas y evalua microcentrales renovables con comites electricos locales.",
+      "sesgo_o_enfoque_declarado": "Centro regional de investigacion cientifica aplicada (CIEP Coyhaique); enfoque de transicion energetica territorial.",
+      "brecha_que_documenta": "Marco de Sistemas Medianos rigido y MiPymes desprotegidas"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Estudio Socio-Tecnico Energetico de Aysen (ResearchGate)",
+      "anio": 2025,
+      "titulo": "Informe Fase 1 y 4: Caracterizacion Regimen Socio-Tecnico del Sistema Energetico de la Region de Aysen",
+      "url_o_doi_verificado": "https://www.researchgate.net/publication/392326010_Informe_Fase_1_y_4_Caracterizacion_Regimen_Socio-Tecnico_del_Sistema_Energetico_de_la_Region_de_Aysen",
+      "hallazgo_clave_aysen": "Caracteriza el regimen socio-tecnico electrico y termico de Aysen y formula propuestas concretas de reforma legal para los Sistemas Medianos.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica aplicada en estudios socio-tecnicos de transicion energetica.",
+      "brecha_que_documenta": "Marco de Sistemas Medianos rigido y MiPymes desprotegidas"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "SUBTEL (Informe Tecnico Regional de Conectividad)",
+      "anio": 2024,
+      "titulo": "Informe Region de Aysen 4T 2024: Fibra Optica Austral y Brecha Digital",
+      "url_o_doi_verificado": "https://www.subtel.gob.cl/wp-content/uploads/2024/12/Informe_Region_de_Aysen_4T_2024.pdf",
+      "hallazgo_clave_aysen": "Documenta el despliegue de los troncales terrestres de la Fibra Optica Austral en Aysen y las brechas comunales de conectividad pendientes de ultima milla.",
+      "sesgo_o_enfoque_declarado": "Reporte tecnico oficial sectorial (SUBTEL); incluido como linea base de evaluacion territorial FDT.",
+      "brecha_que_documenta": "Brecha de ultima milla digital compensada por gasto privado en Starlink"
+    }
+  ]
+}

@@ -272,7 +272,50 @@
     }
 
     bindMobileNavEvents();
+    iniciarGlosarioGlobal();
     return cabecera;
+  }
+
+  function iniciarGlosarioGlobal() {
+    if (typeof document === 'undefined' || !document.head || typeof document.querySelector !== 'function' || typeof document.createElement !== 'function') {
+      return;
+    }
+    try {
+      if (!document.querySelector('link[href*="glosario_tooltip.css"]')) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'css/glosario_tooltip.css';
+        document.head.appendChild(link);
+      }
+      if (!root.GlosarioTooltip && !document.querySelector('script[src*="glosario_tooltip.js"]')) {
+        var script = document.createElement('script');
+        script.src = 'js/glosario_tooltip.js';
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      var panel = document.querySelector('#mobileNavDrawer .mobile-nav-panel');
+      if (panel && !panel.querySelector('[data-open-glosario]')) {
+        var wrap = document.createElement('div');
+        wrap.style.marginTop = '16px';
+        wrap.style.paddingTop = '12px';
+        wrap.style.borderTop = '1px solid rgba(28, 27, 27, 0.09)';
+        var gBtn = document.createElement('button');
+        gBtn.type = 'button';
+        gBtn.className = 'glosario-trigger-btn';
+        gBtn.setAttribute('data-open-glosario', '');
+        gBtn.textContent = 'Glosario de siglas';
+        gBtn.style.width = '100%';
+        gBtn.style.justifyContent = 'center';
+        gBtn.addEventListener('click', function () {
+          closeMobileNav();
+          if (root.GlosarioTooltip && typeof root.GlosarioTooltip.openModal === 'function') {
+            root.GlosarioTooltip.openModal('');
+          }
+        });
+        wrap.appendChild(gBtn);
+        panel.appendChild(wrap);
+      }
+    } catch (_) {}
   }
 
   if (typeof document !== 'undefined') {

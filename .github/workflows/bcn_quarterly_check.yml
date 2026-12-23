@@ -1,0 +1,65 @@
+name: Chequeo trimestral BCN
+
+# Monitoreo trimestral automatico de reformas en leyes vigentes de BCN (Ley Chile).
+#
+# Corre el dia 1 de enero, abril, julio y octubre a las 08:00 UTC y puede
+# ejecutarse manualmente con `workflow_dispatch`.
+#
+# Politica editorial estricta:
+#   - NUNCA sobrescribe resumenes ni JSONs de `data/normativa/` automaticamente.
+#   - Si detecta una o mas reformas, abre (o actualiza) un GitHub Issue titulado
+#     "[Revisión Normativa] Reformas detectadas en BCN" para revision editorial.
+
+on:
+  schedule:
+    - cron: "0 8 1 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bcn-quarterly-check
+  cancel-in-progress: false
+
+jobs:
+  check-bcn:
+    name: Verificar reformas en 102 leyes BCN
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Consultar XML oficial BCN para las 102 normas unicas
+        id: bcn
+        run: |
+          python3 scripts/check_bcn_updates.py \
+            --output-md bcn_reformas_report.md \
+            --json-out bcn_reformas_result.json
+          CHANGES=$(python3 -c "import json; print('true' if json.load(open('bcn_reformas_result.json', encoding='utf-8')).get('changes_detected') else 'false')")
+          echo "changes_detected=$CHANGES" >> "$GITHUB_OUTPUT"
+          echo "Cambios detectados: $CHANGES"
+
+      - name: Abrir o comentar GitHub Issue si hay reformas
+        if: steps.bcn.outputs.changes_detected == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ISSUE_TITLE="[Revisión Normativa] Reformas detectadas en BCN"
+          EXISTING_ISSUE=$(gh issue list --state open --search "in:title \"${ISSUE_TITLE}\"" --json number --jq '.[0].number')
+
+          if [ -n "$EXISTING_ISSUE" ]; then
+            gh issue comment "$EXISTING_ISSUE" --body-file bcn_reformas_report.md
+            echo "Issue #${EXISTING_ISSUE} actualizado con nuevas reformas BCN."
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file bcn_reformas_report.md
+            echo "Issue creado: ${ISSUE_TITLE}"
+          fi

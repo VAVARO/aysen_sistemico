@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_07",
+  "hub_numero": "VII",
+  "hub_nombre": "Biodiversidad, Aguas, Glaciares, Cambio Climatico y Riesgos",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-18",
+  "corrida": 7,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "dfl_1122_codigo_aguas",
+      "jerarquia": "Decreto con Fuerza de Ley",
+      "numero": "1.122",
+      "nombre_oficial": "Fija Texto del Codigo de Aguas",
+      "nombre_corto": "Codigo de Aguas",
+      "anio_promulgacion": 1981,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "5605",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=5605",
+      "resumen_operativo": "Regula el dominio nacional de uso publico de las aguas terrestres, la constitucion y ejercicio de derechos de aprovechamiento (temporales desde 2022), las reservas de agua para subsistencia y preservacion ecosistemica (Art. 147 bis) y las potestades de fiscalizacion de la Direccion General de Aguas (DGA).",
+      "especificidad_aysen": "Rige las mayores reservas hidricas dulces de Chile (cuencas Baker, Pascua, Aysen, Palena y Cisnes), donde coexisten historicos derechos no consuntivos concentrados y nuevas prioridades legales de consumo humano y preservacion ecosistemica."
+    },
+    {
+      "id_norma_interna": "ley_21435_reforma_aguas",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.435",
+      "nombre_oficial": "Reforma el Codigo de Aguas",
+      "nombre_corto": "Reforma al Codigo de Aguas (Derecho Humano y Glaciares)",
+      "anio_promulgacion": 2022,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1174443",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1174443",
+      "resumen_operativo": "Consagra el acceso al agua potable y saneamiento como derecho humano esencial e irrenunciable (Art. 5), prohibe expresamente constituir derechos de aprovechamiento en glaciares, limita la temporalidad de nuevos derechos (hasta 30 anos) y obliga al Estado a proteger la integridad tierra-agua en territorios indigenas.",
+      "especificidad_aysen": "Impacta directamente a Aysen como region #1 de Chile en criosfera (10.301 glaciares; 39,4% del pais y 8.721,6 km2 = 41,5% de superficie glaciar), aunque no reemplaza la ausencia de una ley integral de proteccion de glaciares y ambiente periglaciar."
+    },
+    {
+      "id_norma_interna": "ley_21600_sbap",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.600",
+      "nombre_oficial": "Crea el Servicio de Biodiversidad y Areas Protegidas y el Sistema Nacional de Areas Protegidas",
+      "nombre_corto": "Ley SBAP (Biodiversidad y Areas Protegidas)",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2025,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1195666",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1195666",
+      "resumen_operativo": "Crea el SBAP con direcciones regionales, unifica la gestion de areas protegidas terrestres y marinas, establece clasificacion de ecosistemas amenazados, planes RECOGE de especies y prohibe la alteracion fisica de humedales que constituyan sitios prioritarios (Art. 41).",
+      "especificidad_aysen": "Reorganiza la conservacion sobre el 48,3% de bosque nativo regional (5,15 millones ha; 2,39 millones ha en SNASPE) y 64 especies de fauna nativa bajo amenaza directa (20 Proceso RCE, oct. 2026), en fase de instalacion institucional gradual."
+    },
+    {
+      "id_norma_interna": "ley_21455_cambio_climatico",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.455",
+      "nombre_oficial": "Ley Marco de Cambio Climatico",
+      "nombre_corto": "Ley Marco de Cambio Climatico",
+      "anio_promulgacion": 2022,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "1177286",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1177286",
+      "resumen_operativo": "Fija la meta legal de carbono neutralidad al 2050, crea los Comites Regionales para el Cambio Climatico (CORECC, DS 15), obliga a elaborar Planes de Accion Regional (PARCC), Planes de Accion Comunal (PACCC) y Planes Estrategicos de Recursos Hidricos en Cuencas (DS 58 MOP), e incorpora el concepto de carbono azul.",
+      "especificidad_aysen": "Habilita el CORECC Aysen y los Planes Estrategicos de Cuencas (Aysen, Baker, Palena), pero los 10 municipios rurales enfrentan escasez de equipos tecnicos para formular e implementar sus PACCC obligatorios."
+    },
+    {
+      "id_norma_interna": "ley_21364_senapred",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.364",
+      "nombre_oficial": "Establece el Sistema Nacional de Prevencion y Respuesta ante Desastres, sustituye ONEMI por SENAPRED",
+      "nombre_corto": "Ley SINAPRED / SENAPRED",
+      "anio_promulgacion": 2021,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "1163423",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1163423",
+      "resumen_operativo": "Crea el Sistema Nacional de Prevencion y Respuesta ante Desastres (SINAPRED) y el servicio descentralizado SENAPRED, instituye los COGRID (nacional, regional y comunal) y exige Planes de Reduccion del Riesgo de Desastres (RRD) y Planes de Emergencia en todos los niveles.",
+      "especificidad_aysen": "Articula la gestion de amenazas criticas en Aysen: 5 volcanes activos RNVV (Hudson #12 Cat. I, Melimoyu Cat. II, Mentolat, Maca, Cay + amenaza transregional Lautaro), vaciamientos de lagos glaciares (GLOFs en Baker/Cachet II), remociones en masa y aislamiento invernal."
+    },
+    {
+      "id_norma_interna": "ley_20600_tribunales_ambientales",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.600",
+      "nombre_oficial": "Crea los Tribunales Ambientales",
+      "nombre_corto": "Ley de Tribunales Ambientales (3 TA Valdivia)",
+      "anio_promulgacion": 2012,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1041361",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1041361",
+      "resumen_operativo": "Establece tres tribunales especializados integrados por dos ministros abogados y un ministro licenciado en ciencias para resolver reclamaciones contra resoluciones del SEA/SMA/MMA y demandas por dano ambiental; el Tercer Tribunal Ambiental (Valdivia) ejerce jurisdiccion desde Nuble hasta Magallanes.",
+      "especificidad_aysen": "Es la instancia judicial ambiental decisiva para Aysen, pero su asiento fisico en Valdivia (a mas de 900 km) impone barreras logisticas y de acceso a la justicia ambiental para comunidades locales y organizaciones rurales."
+    },
+    {
+      "id_norma_interna": "ley_20283_bosque_nativo",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.283",
+      "nombre_oficial": "Ley sobre Recuperacion del Bosque Nativo y Fomento Forestal",
+      "nombre_corto": "Ley de Bosque Nativo",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "274894",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=274894",
+      "resumen_operativo": "Exige plan de manejo aprobado por CONAF para toda corta de bosque nativo (Art. 5), prohibe la corta de arboles y arbustos nativos a menos de 500 metros de glaciares (Art. 17), protege especies amenazadas con informe SBAP (Art. 19) y crea un fondo concursable de bonificacion forestal.",
+      "especificidad_aysen": "Aplica sobre 5.152.384,3 ha de bosque nativo en Aysen (48,3% de la region: siempreverde, lenga, nire y cipres de las Guaitecas), pero enfrenta un 64,5% de informalidad en el mercado regional de lena (17,8 m3/hogar/ano)."
+    },
+    {
+      "id_norma_interna": "ley_21660_turberas",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.660",
+      "nombre_oficial": "Sobre Proteccion Ambiental de las Turberas",
+      "nombre_corto": "Ley de Proteccion de Turberas",
+      "anio_promulgacion": 2024,
+      "ultima_modificacion_anio": 2024,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1202472",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1202472",
+      "resumen_operativo": "Prohibe en todo el territorio nacional la extraccion de turba desde su publicacion (Art. 3) y exige planes de manejo sustentable para la recoleccion de cubierta vegetal de musgo Sphagnum magellanicum (Art. 4), con reglamento en elaboracion.",
+      "especificidad_aysen": "Clave para la Patagonia hiperhumeda de Aysen, donde las turberas de Sphagnum actuan como reservorios estrategicos de carbono y reguladores hidricos de cuencas, documentados por WCS Chile y CIEP (2026)."
+    },
+    {
+      "id_norma_interna": "ley_21202_humedales_urbanos",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.202",
+      "nombre_oficial": "Modifica Diversos Cuerpos Legales con el Objetivo de Proteger los Humedales Urbanos",
+      "nombre_corto": "Ley de Humedales Urbanos",
+      "anio_promulgacion": 2020,
+      "ultima_modificacion_anio": 2020,
+      "estado": "vigente",
+      "bcn_id_norma": "1141461",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1141461",
+      "resumen_operativo": "Permite al MMA declarar humedales urbanos (de oficio o a peticion municipal), obliga a incorporarlos como areas de proteccion natural en los instrumentos de planificacion territorial (Art. 60 LGUC) y somete al SEIA las obras que alteren sus flujos ecosistemicos.",
+      "especificidad_aysen": "Resguarda humedales periurbanos en Coyhaique y Puerto Aysen frente a la expansion inmobiliaria y rellenos, aunque su proteccion depende de que los PRC comunales se actualicen."
+    },
+    {
+      "id_norma_interna": "ley_19473_caza_fauna",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "19.473",
+      "nombre_oficial": "Sustituye Texto de la Ley N 4.601, sobre Caza, y Articulo 609 del Codigo Civil",
+      "nombre_corto": "Ley de Caza y Proteccion de Fauna Silvestre",
+      "anio_promulgacion": 1996,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "30840",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30840",
+      "resumen_operativo": "Prohibe la caza y captura de fauna silvestre amenazada (modificada por Ley 21.600) y faculta al SAG para regular y controlar especies exoticas declaradas daninas que afecten ecosistemas nativos.",
+      "especificidad_aysen": "Sustenta el control macrozonal del vison norteamericano (Neogale vison, presente en las 10 comunas de Aysen) y la barrera preventiva para evitar la colonizacion del castor canadiense (0 comunas colonizadas en Aysen)."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1981,
+        "hito": "DFL 1.122 (Codigo de Aguas) y Ley 19.473 (Ley de Caza, 1996)",
+        "impacto_aysen": "Establecieron un regimen de derechos de aprovechamiento perpetuos que facilito el acaparamiento hidroelectrico en cuencas de Aysen y sentaron las reglas de proteccion de fauna silvestre."
+      },
+      {
+        "anio": 2008,
+        "hito": "Ley 20.283 de Bosque Nativo y Ley 20.600 de Tribunales Ambientales (2012)",
+        "impacto_aysen": "Introdujeron prohibicion de corta a 500 m de glaciares y justicia ambiental especializada bajo el 3 Tribunal Ambiental de Valdivia."
+      },
+      {
+        "anio": 2020,
+        "hito": "Ley 21.202 de Humedales Urbanos y Ley 21.364 de SENAPRED (2021)",
+        "impacto_aysen": "Reforzaron la proteccion de humedales periurbanos y reemplazaron la ONEMI por un sistema formal de reduccion del riesgo de desastres frente a volcanes (Hudson) y GLOFs."
+      },
+      {
+        "anio": 2022,
+        "hito": "Ley 21.435 (Reforma Codigo de Aguas) y Ley 21.455 (Ley Marco de Cambio Climatico)",
+        "impacto_aysen": "Prohibieron nuevos derechos en glaciares, consagraron el derecho humano al agua y crearon los CORECC y Planes Estrategicos de Cuencas."
+      },
+      {
+        "anio": 2023,
+        "hito": "Ley 21.600 (Creacion SBAP) y Ley 21.660 (Proteccion de Turberas, 2024)",
+        "impacto_aysen": "Cerraron historicos vacios de conservacion de biodiversidad y prohibieron la extraccion de turba en la Patagonia hiperhumeda."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Proyecto de Ley de Proteccion de Glaciares (debate legislativo historico sin despacho definitivo)",
+        "titulo": "Proteccion integral de glaciares, glaciares rocosos y ambiente periglaciar frente a actividades extractivas y obras",
+        "estado": "Discusion legislativa entrampada durante mas de una decada (cubierta solo parcialmente por Ley 21.435 y Art. 17 Ley 20.283)",
+        "url_congreso": "https://www.latercera.com/que-pasa/noticia/una-decision-improvisada-cientificos-molestos-por-fin-de-unidad-de-glaciologia-de-la-dga-tras-15-anos-de-funcionamiento/D6KGW4HU7NDLPA4C4PWZNPMDXM/",
+        "relevancia_aysen": "Es la mayor deuda normativa para la region que concentra el 39,4% de los glaciares y el 41,5% de la superficie glaciar de Chile."
+      },
+      {
+        "boletin": "Reglamento de manejo sustentable de Sphagnum magellanicum (Ley 21.660) e instalacion regional del SBAP (Ley 21.600)",
+        "titulo": "Dictacion de reglamentos operativos de turberas, sitios prioritarios y traspaso organico CONAF-SBAP",
+        "estado": "En fase de implementacion reglamentaria y transicion institucional (2024-2026)",
+        "url_congreso": "https://www.bcn.cl/leychile/navegar?idNorma=1202472",
+        "relevancia_aysen": "Definira las reglas reales de fiscalizacion en terreno sobre 5,15 millones ha de bosque nativo y las turberas patagonicas."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "dga_aysen",
+      "nombre": "Direccion General de Aguas (DGA - MOP) — Direccion Regional Aysen",
+      "sigla": "DGA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador", "rector_politica"],
+      "dependencia_jerarquica": "Ministerio de Obras Publicas (DFL 1.122 / Ley 21.435)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique; gestiona red fluviometrica y ejecuta Inventario Publico de Glaciares (IPG 2022) y Planes de Cuencas (DS 58)",
+      "instrumentos_clave": ["Derechos de aprovechamiento y reservas de agua", "Inventario Publico de Glaciares (10.301 en Aysen)", "Planes Estrategicos de Recursos Hidricos en Cuencas"],
+      "url_oficial": "https://dga.mop.gob.cl/"
+    },
+    {
+      "id_actor": "mma_sbap_corecc_aysen",
+      "nombre": "SEREMI de Medio Ambiente, SBAP (en instalacion) y Comite Regional de Cambio Climatico (CORECC Aysen)",
+      "sigla": "MMA / SBAP / CORECC",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio del Medio Ambiente (Ley 21.600 / Ley 21.455)",
+      "presencia_en_aysen": "SEREMI MMA en Coyhaique y CORECC presidido por el Gobernador Regional",
+      "instrumentos_clave": ["PARCC Aysen", "20 Proceso RCE (154 taxones; 64 amenazados)", "Declaracion Humedales Urbanos y gestion SBAP"],
+      "url_oficial": "https://mma.gob.cl/"
+    },
+    {
+      "id_actor": "conaf_sag_aysen",
+      "nombre": "CONAF Aysen y Servicio Agricola y Ganadero (SAG Aysen)",
+      "sigla": "CONAF / SAG Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Agricultura (transicion parcial de areas protegidas hacia SBAP)",
+      "presencia_en_aysen": "Direcciones Regionales en Coyhaique y oficinas provinciales/areas protegidas",
+      "instrumentos_clave": ["Planes de manejo bosque nativo (5,15 M ha)", "Combate de incendios forestales", "Control macrozonal del vison y barrera anti-castor"],
+      "url_oficial": "https://www.conaf.cl/"
+    },
+    {
+      "id_actor": "senapred_cogrid_aysen",
+      "nombre": "SENAPRED Aysen y Comite Regional para la Gestion del Riesgo de Desastres (COGRID)",
+      "sigla": "SENAPRED / COGRID",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio del Interior / SINAPRED (Ley 21.364)",
+      "presencia_en_aysen": "Direccion Regional SENAPRED en Coyhaique; COGRID convocado por DPR con municipios y FF.AA.",
+      "instrumentos_clave": ["Plan Regional RRD y Planes de Emergencia", "Sistema de Alertas Tempranas (volcanes, GLOFs, remociones en masa)"],
+      "url_oficial": "https://www.senapred.cl/"
+    },
+    {
+      "id_actor": "sernageomin_rnvv_aysen",
+      "nombre": "SERNAGEOMIN — Red Nacional de Vigilancia Volcanica (RNVV / OVDAS) y Direccion Regional Aysen",
+      "sigla": "SERNAGEOMIN / RNVV",
+      "escala": "nacional",
+      "roles": ["fiscalizador_sancionador", "conocimiento_incidencia"],
+      "dependencia_jerarquica": "Ministerio de Mineria (DL 3.525)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique y monitoreo instrumental remoto OVDAS (Temuco) sobre 5 volcanes activos de Aysen",
+      "instrumentos_clave": ["Reportes de Actividad Volcanica (Hudson Cat. I, Melimoyu Cat. II, Mentolat, Maca, Cay)", "Mapas de peligros geologicos y remociones en masa"],
+      "url_oficial": "https://rnvv.sernageomin.cl/"
+    },
+    {
+      "id_actor": "sma_aysen",
+      "nombre": "Superintendencia del Medio Ambiente — Oficina Regional Aysen",
+      "sigla": "SMA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Organo autonomo vinculado via MMA (Ley 20.417)",
+      "presencia_en_aysen": "Oficina Regional en Coyhaique",
+      "instrumentos_clave": ["Fiscalizacion de planes de descontaminacion (97 episodios GEC Coyhaique 2026)", "Fiscalizacion de RCA y sanciones ambientales"],
+      "url_oficial": "https://portal.sma.gob.cl/"
+    },
+    {
+      "id_actor": "tercer_tribunal_ambiental",
+      "nombre": "Tercer Tribunal Ambiental de Chile (sede Valdivia)",
+      "sigla": "3 Tribunal Ambiental",
+      "escala": "nacional",
+      "roles": ["contralor_judicial"],
+      "dependencia_jerarquica": "Organo jurisdiccional especial autonomo (Ley 20.600)",
+      "presencia_en_aysen": "Centralizado en Valdivia (a >900 km de Coyhaique), con jurisdiccion exclusiva sobre Aysen en causas ambientales",
+      "instrumentos_clave": ["Sentencias en reclamaciones SEA/SMA/Humedales Urbanos", "Demandas por reparacion de dano ambiental"],
+      "url_oficial": "https://3ta.cl/"
+    },
+    {
+      "id_actor": "gore_municipios_aysen",
+      "nombre": "Gobierno Regional de Aysen (GORE) y 10 Municipalidades",
+      "sigla": "GORE / Municipios",
+      "escala": "provincial_comunal",
+      "roles": ["ejecutor_inversion", "actor_territorial_social"],
+      "dependencia_jerarquica": "GORE (preside CORECC) y Municipalidades autonomas (COGRID comunal y PACCC)",
+      "presencia_en_aysen": "Coyhaique y las 10 comunas (8 de 10 sin estaciones SINCA de calidad del aire)",
+      "instrumentos_clave": ["Presidencia CORECC y PARCC", "Planes Comunales de Cambio Climatico (PACCC) y RRD", "Solicitudes de Humedales Urbanos"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "comunidades_cuencas_productores",
+      "nombre": "Juntas de Vigilancia / Usuarios de Agua, Propietarios de Bosque Nativo y Comunidades Locales",
+      "sigla": "Usuarios Agua / Bosque / Comunidades",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones de usuarios de agua, pequenos propietarios forestales y comunidades rurales",
+      "presencia_en_aysen": "Cuencas Baker, Aysen, Palena y sectores rurales dependientes de bosque nativo y lena",
+      "instrumentos_clave": ["Inscripcion y regularizacion de derechos de agua (Ley 21.435)", "Planes de manejo forestal Ley 20.283 y manejo Sphagnum"],
+      "url_oficial": "https://dga.mop.gob.cl/"
+    },
+    {
+      "id_actor": "ong_conservacion_wcs_wwf_island",
+      "nombre": "WCS Chile, WWF Chile, Island Conservation y ONG Ambientales",
+      "sigla": "WCS / WWF / Island Conservation",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia", "actor_territorial_social"],
+      "dependencia_jerarquica": "ONG internacionales y nacionales de conservacion basadas en ciencia",
+      "presencia_en_aysen": "Trabajo activo en terreno en Patagonia/Aysen: Hoja de Ruta de Turberas (WCS) y Estrategia Control Vison (WCS/SAG/Island Conservation ago. 2026)",
+      "instrumentos_clave": ["Hoja de Ruta Conservacion Turberas", "Estrategia control especies exoticas invasoras", "Incidencia regulatoria SBAP y glaciares"],
+      "url_oficial": "https://chile.wcs.org/"
+    },
+    {
+      "id_actor": "academia_ciep_cr2_uach_uchile",
+      "nombre": "CIEP Coyhaique, CR2 (U. de Chile), Universidad Austral de Chile (UACh) y SOCHICRI",
+      "sigla": "CIEP / CR2 / UACh / SOCHICRI",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Centros de investigacion cientifica y universidades",
+      "presencia_en_aysen": "CIEP con sede en Coyhaique; UACh, CR2 y SOCHICRI con monitoreo continuo en Campo de Hielo Norte/Sur, turberas y cuencas",
+      "instrumentos_clave": ["Estudios de turberas y polen CIEP (2026)", "Investigacion GLOFs Campo de Hielo Norte (UACh)", "Analisis gobernanza climatica (CR2)"],
+      "url_oficial": "https://ciep.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "dga_aysen",
+      "destino": "comunidades_cuencas_productores",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Constituye derechos de aprovechamiento temporales, reserva caudales ecosistemicos/consumo humano, prohibe derechos en glaciares y lidera Planes de Cuencas (DS 58)",
+      "norma_habilitante_ref": "ley_21435_reforma_aguas"
+    },
+    {
+      "origen": "mma_sbap_corecc_aysen",
+      "destino": "gore_municipios_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Articula el CORECC Aysen para elaborar el PARCC y apoya a los 10 municipios en sus Planes de Accion Comunal de Cambio Climatico (PACCC) y humedales urbanos",
+      "norma_habilitante_ref": "ley_21455_cambio_climatico"
+    },
+    {
+      "origen": "conaf_sag_aysen",
+      "destino": "comunidades_cuencas_productores",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Aprueba y fiscaliza planes de manejo sobre 5,15 millones ha de bosque nativo (enfrentando 64,5% de informalidad en lena) y ejecuta control de vison en 10 comunas",
+      "norma_habilitante_ref": "ley_20283_bosque_nativo"
+    },
+    {
+      "origen": "sernageomin_rnvv_aysen",
+      "destino": "senapred_cogrid_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Provee monitoreo volcanico OVDAS (5 volcanes activos: Hudson Cat. I, Melimoyu Cat. II) y mapas de remocion en masa para activar alertas COGRID",
+      "norma_habilitante_ref": "ley_21364_senapred"
+    },
+    {
+      "origen": "senapred_cogrid_aysen",
+      "destino": "gore_municipios_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Coordina Planes Regionales y Comunales de Reduccion del Riesgo de Desastres (RRD) y respuesta ante emergencias volcanicas, GLOFs y temporales",
+      "norma_habilitante_ref": "ley_21364_senapred"
+    },
+    {
+      "origen": "tercer_tribunal_ambiental",
+      "destino": "sma_aysen",
+      "tipo_relacion": "apela_o_revisa",
+      "mecanismo_concreto": "Revisa desde Valdivia la legalidad de sanciones de la SMA, resoluciones del SEA/MMA (humedales urbanos) y resuelve demandas por dano ambiental en Aysen",
+      "norma_habilitante_ref": "ley_20600_tribunales_ambientales"
+    },
+    {
+      "origen": "sma_aysen",
+      "destino": "gore_municipios_aysen",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza medidas de planes de descontaminacion (97 episodios GEC Coyhaique en 2026) y cumplimiento de normas ambientales con brecha de estaciones en 8 comunas",
+      "norma_habilitante_ref": "ley_21455_cambio_climatico"
+    },
+    {
+      "origen": "ong_conservacion_wcs_wwf_island",
+      "destino": "conaf_sag_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Co-disena la Hoja de Ruta de Turberas (base de la Ley 21.660) y la Estrategia Macrozonal de Control de Vison (WCS/SAG/Island Conservation ago. 2026)",
+      "norma_habilitante_ref": "ley_21660_turberas"
+    },
+    {
+      "origen": "academia_ciep_cr2_uach_uchile",
+      "destino": "dga_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Genera evidencia glaciologica (GLOFs Campo de Hielo Norte, turberas CIEP) y alerta sobre la debilidad institucional tras el cierre de la Unidad de Glaciologia DGA",
+      "norma_habilitante_ref": "ley_21435_reforma_aguas"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Inventario Publico de Glaciares (IPG) y Planes Estrategicos de Recursos Hidricos en Cuencas (DS 58)",
+      "categoria": "planificacion_territorial",
+      "responsable": "DGA (MOP)",
+      "alcance_aysen": "Catastra 10.301 glaciares (8.721,6 km2; #1 de Chile) y planifica la seguridad hidrica de cuencas estrategicas como Baker y Aysen."
+    },
+    {
+      "nombre": "Plan de Accion Regional (PARCC) y Planes Comunales de Cambio Climatico (PACCC)",
+      "categoria": "planificacion_territorial",
+      "responsable": "CORECC (GORE / SEREMI MMA) y 10 Municipalidades",
+      "alcance_aysen": "Instrumentos obligatorios de la Ley 21.455 para adaptacion climatica, carbono azul y proteccion de sumideros naturales."
+    },
+    {
+      "nombre": "Sistema Nacional de Areas Protegidas (SNAP / SBAP) y Planes RECOGE",
+      "categoria": "planificacion_territorial",
+      "responsable": "SBAP / CONAF / MMA",
+      "alcance_aysen": "Gestiona 2,39 millones ha de bosque en SNASPE, humedales prioritarios y 64 especies de fauna nativa en categoria de amenaza directa."
+    },
+    {
+      "nombre": "Planes de Manejo de Bosque Nativo (Ley 20.283) y Manejo Sustentable de Turberas (Ley 21.660)",
+      "categoria": "permiso_habilitante",
+      "responsable": "CONAF / SAG / MMA",
+      "alcance_aysen": "Regulan el aprovechamiento de 5,15 millones ha de bosque nativo y prohiben la extraccion de turba en la Patagonia hiperhumeda."
+    },
+    {
+      "nombre": "Planes de Reduccion del Riesgo de Desastres (RRD) y Red Nacional de Vigilancia Volcanica (RNVV)",
+      "categoria": "planificacion_territorial",
+      "responsable": "SENAPRED / COGRID / SERNAGEOMIN OVDAS",
+      "alcance_aysen": "Cubren 5 volcanes activos regionales (Hudson Cat. I), vaciamientos glaciares (GLOFs) y emergencias hidrometeorologicas."
+    },
+    {
+      "nombre": "Reclamacion Judicial Ambiental y Demanda por Dano Ambiental (Ley 20.600)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Tercer Tribunal Ambiental (Valdivia)",
+      "alcance_aysen": "Control jurisdiccional especializado sobre actos de SEA/SMA/MMA y reparacion de danos ecologicos en toda la macrozona sur-austral."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Ausencia de Ley de Glaciares y debilidad institucional glaciologica en la region #1 de criosfera",
+      "de_jure": "La Ley 21.435 prohibe derechos de aprovechamiento en glaciares y la Ley 20.283 prohibe corta de bosque a 500 metros de ellos.",
+      "de_facto": "Pese a concentrar 10.301 glaciares (39,4% del pais y 41,5% de superficie glaciar), Chile carece de una Ley de Proteccion de Glaciares y ambiente periglaciar, y la comunidad cientifica (2023) cuestiono el desmantelamiento de la Unidad de Glaciologia de la DGA."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Informalidad forestal (64,5%) y expansion del vison en las 10 comunas",
+      "de_jure": "La Ley 20.283 exige planes de manejo para toda corta de bosque nativo y la Ley 19.473/21.600 protegen la fauna silvestre.",
+      "de_facto": "El 64,5% del mercado regional de lena opera en la informalidad sobre 5,15 millones ha de bosque nativo, y el vison norteamericano ya colonizo las 10 comunas amenazando a 64 especies nativas en categoria CR/EN/VU."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Justicia ambiental lejana (Valdivia) y vacio de monitoreo de aire en 8 de 10 comunas",
+      "de_jure": "La Ley 20.600 garantiza justicia ambiental especializada y la Ley 21.455 exige gestion climatica y ambiental en todas las comunas.",
+      "de_facto": "El 3 Tribunal Ambiental tiene asiento a mas de 900 km en Valdivia, 8 de 10 comunas carecen de estaciones SINCA continuas (mientras Coyhaique subio a 97 episodios GEC en 2026) y los municipios rurales carecen de equipos para sus PACCC."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Transicion institucional CONAF-SBAP y reglamentacion pendiente de turberas",
+      "de_jure": "Las Leyes 21.600 (SBAP) y 21.660 (Turberas) unifican la proteccion de biodiversidad y prohiben la extraccion de turba.",
+      "de_facto": "Mientras concluye el traspaso organico CONAF-SBAP y se dicta el reglamento de manejo sustentable de Sphagnum magellanicum, persiste fragmentacion operativa entre MMA, CONAF y SAG en terreno."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Alta exposicion multi-amenaza (volcanes, GLOFs) con limitada capacidad comunal RRD",
+      "de_jure": "La Ley 21.364 obliga a cada comuna a mantener Planes RRD y Planes de Emergencia actualizados.",
+      "de_facto": "Frente a volcanes de muy alto riesgo (Hudson #12 Cat. I, Melimoyu Cat. II) y vaciamientos glaciares en Campo de Hielo Norte/Sur (GLOFs documentados por UACh y DGA), las comunas aisladas dependen casi integramente de monitoreo centralizado OVDAS y respuesta regional SENAPRED."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "criosfera_ipg_2022_dga (10.301 glaciares = 39,4% pais; 8.721,6 km2 = 41,5% superficie glaciar; #1 nacional)",
+      "valor_referencia": "O'Higgins 772,5 km2, San Quintin 763,3 km2, San Rafael 711,0 km2, Jorge Montt 433,0 km2",
+      "normas_asociadas": ["dfl_1122_codigo_aguas", "ley_21435_reforma_aguas", "ley_20283_bosque_nativo"],
+      "actores_responsables": ["dga_aysen", "academia_ciep_cr2_uach_uchile"],
+      "lectura_gobernanza": "Expone la desproporcion entre el peso glaciologico mundial de Aysen y la ausencia de una Ley de Glaciares y de institucionalidad glaciologica robusta."
+    },
+    {
+      "indicador_aysen_sistemico": "bosque_nativo_total_ha (5.152.384,3 ha = 48,3% region; 2.387.525,4 ha en SNASPE) e informalidad_lena_pct (64,5%)",
+      "valor_referencia": "Siempreverde 2,55 M ha, Lenga 1,41 M ha, Cipres de las Guaitecas 308.091 ha; consumo 17,8 m3/hogar/ano",
+      "normas_asociadas": ["ley_20283_bosque_nativo", "ley_21600_sbap", "ley_21660_turberas"],
+      "actores_responsables": ["conaf_sag_aysen", "mma_sbap_corecc_aysen", "comunidades_cuencas_productores"],
+      "lectura_gobernanza": "Vincula la transicion CONAF-SBAP y la Ley 20.283 con la brecha estructural de informalidad dendroenergetica."
+    },
+    {
+      "indicador_aysen_sistemico": "fauna_conservacion_rce (154 taxones nativos; 64 en amenaza CR/EN/VU) y especies_exoticas_invasoras (vison en 10/10 comunas; castor 0/10)",
+      "valor_referencia": "20 Proceso RCE (DS 29/2025, oct. 2026); Estrategia WCS/SAG/Island Conservation ago. 2026",
+      "normas_asociadas": ["ley_21600_sbap", "ley_19473_caza_fauna"],
+      "actores_responsables": ["mma_sbap_corecc_aysen", "conaf_sag_aysen", "ong_conservacion_wcs_wwf_island"],
+      "lectura_gobernanza": "Demuestra la urgencia de financiamiento permanente para planes RECOGE y bioseguridad preventiva contra el castor."
+    },
+    {
+      "indicador_aysen_sistemico": "calidad_aire_sinca_emrp (solo 2/10 comunas con EMRP continua; Coyhaique 97 episodios GEC en 2026 vs. 73 en 2025)",
+      "valor_referencia": "8 comunas sin monitoreo continuo SINCA",
+      "normas_asociadas": ["ley_21455_cambio_climatico", "ley_21202_humedales_urbanos"],
+      "actores_responsables": ["mma_sbap_corecc_aysen", "sma_aysen", "gore_municipios_aysen"],
+      "lectura_gobernanza": "Evidencia el deficit de cobertura instrumental ambiental fuera del eje Coyhaique-Aysen."
+    },
+    {
+      "indicador_aysen_sistemico": "volcanismo_rnvv_sernageomin (5 volcanes activos: Hudson #12 Cat. I, Melimoyu Cat. II, Mentolat #35, Maca #39, Cay #63 + Lautaro transregional)",
+      "valor_referencia": "Ultima gran erupcion Hudson: 1991 (VEI >= 4); eventos GLOF recurrentes en Campo de Hielo Norte/Sur",
+      "normas_asociadas": ["ley_21364_senapred", "ley_21455_cambio_climatico"],
+      "actores_responsables": ["senapred_cogrid_aysen", "sernageomin_rnvv_aysen", "gore_municipios_aysen"],
+      "lectura_gobernanza": "Mide la carga tecnica y logistica que impone la Ley 21.364 sobre un territorio de alta exposicion volcanica y glaciar."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Wildlife Conservation Society (WCS Chile) y Ministerio del Medio Ambiente",
+      "anio": 2020,
+      "titulo": "Hoja de Ruta para la Conservacion y Gestion Sustentable de las Turberas de Chile",
+      "url_o_doi_verificado": "https://chile.wcs.org/Portals/134/Turberas/Hoja-Ruta-Turberas-VF2.pdf?ver=Q-Ef1L4AH9V3aGyMbGWsqw%3D%3D",
+      "hallazgo_clave_aysen": "Cuantifica entre 10.470 y 10.684 km2 de turberas en la Patagonia chilena (Los Rios a Magallanes), documenta la fragmentacion legal previa y sento las bases tecnicas que derivaron en la Ley 21.660 de Proteccion de Turberas.",
+      "sesgo_o_enfoque_declarado": "ONG internacional de conservacion basada en ciencia (WCS Chile); enfoque de mitigacion climatica y servicios ecosistemicos.",
+      "brecha_que_documenta": "Transicion institucional CONAF-SBAP y reglamentacion pendiente de turberas"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Centro de Investigacion en Ecosistemas de la Patagonia (CIEP Coyhaique)",
+      "anio": 2026,
+      "titulo": "El polen como registro del territorio: turberas de Aysen y mieles patagonicas",
+      "url_o_doi_verificado": "https://ciep.cl/inicio/2026/10/22/el-polen-como-registro-del-territorio-turberas-de-aysen-y-mieles-patagonicas/",
+      "hallazgo_clave_aysen": "Documenta la relevancia ecologica y de captura de carbono de las turberas de Sphagnum en la Patagonia hiperhumeda de Aysen como indicadores biologicos frente al cambio climatico.",
+      "sesgo_o_enfoque_declarado": "Centro regional de investigacion cientifica aplicada (CIEP Coyhaique).",
+      "brecha_que_documenta": "Transicion institucional CONAF-SBAP y reglamentacion pendiente de turberas"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Centro de Ciencia del Clima y la Resiliencia (CR2 — Universidad de Chile)",
+      "anio": 2014,
+      "titulo": "La Gobernanza del Cambio Climatico en Chile",
+      "url_o_doi_verificado": "https://www.cr2.cl/wp-content/uploads/2014/04/gobernanza_al_cc_3abril.pdf",
+      "hallazgo_clave_aysen": "Analiza las brechas de articulacion intersectorial y territorial en la gobernanza climatica y de registro glaciar en Chile que motivaron la creacion de la Ley Marco de Cambio Climatico (Ley 21.455).",
+      "sesgo_o_enfoque_declarado": "Centro cientifico FONDAP/ANID (CR2); enfoque interdisciplinario de politica climatica.",
+      "brecha_que_documenta": "Justicia ambiental lejana (Valdivia) y vacio de monitoreo de aire en 8 de 10 comunas"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad Austral de Chile (UACh — Cybertesis)",
+      "anio": 2019,
+      "titulo": "Caracterizacion y comparacion geomorfologica de rios afectados por el Vaciamiento de Lagos Glaciares (GLOF) en Campo de Hielo Patagonia Norte",
+      "url_o_doi_verificado": "http://cybertesis.uach.cl/tesis/uach/2019/fcm828c/doc/fcm828c.pdf",
+      "hallazgo_clave_aysen": "Caracteriza empiricamente el impacto hidrogeomorfologico de los vaciamientos subitos de lagos glaciares (GLOFs) en cuencas de Aysen ligadas al Campo de Hielo Patagonia Norte, riesgo critico para infraestructura y comunidades aguas abajo.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica universitaria (UACh); enfoque geomorfologico y de amenazas naturales.",
+      "brecha_que_documenta": "Alta exposicion multi-amenaza (volcanes, GLOFs) con limitada capacidad comunal RRD"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad de Chile — Repositorio Academico",
+      "anio": 2024,
+      "titulo": "Chile tierra de volcanes: gestion del riesgo de desastres y el rol descentralizado de SENAPRED",
+      "url_o_doi_verificado": "https://repositorio.uchile.cl/bitstream/handle/2250/208179/Chile-tierra-de-volcanes.pdf?sequence=1",
+      "hallazgo_clave_aysen": "Examina la arquitectura de gestion del riesgo volcanico bajo la Ley 21.364 (SENAPRED) y los desafios de preparacion territorial frente a volcanes activos de alto riesgo como el Hudson en Aysen.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica universitaria (U. de Chile); enfoque de gestion del riesgo de desastres.",
+      "brecha_que_documenta": "Alta exposicion multi-amenaza (volcanes, GLOFs) con limitada capacidad comunal RRD"
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "CSIRO / Direccion General de Aguas (DGA)",
+      "anio": 2009,
+      "titulo": "Estrategia Nacional de Glaciares — Fundamentos (casos Cachet 2 y Volcan Hudson 1991)",
+      "url_o_doi_verificado": "https://research.csiro.au/gestionrapel/wp-content/uploads/sites/79/2016/11/Estrategia-Nacional-de-Glaciares-Fundamentos-2009.pdf",
+      "hallazgo_clave_aysen": "Establece la linea base tecnico-cientifica de la criosfera chilena, documentando los vaciamientos del Lago Cachet 2 y la erupcion del Volcan Hudson (1991) en Aysen y la necesidad historica de una Ley de Glaciares.",
+      "sesgo_o_enfoque_declarado": "Documento tecnico-cientifico oficial (DGA / repositorio CSIRO).",
+      "brecha_que_documenta": "Ausencia de Ley de Glaciares y debilidad institucional glaciologica en la region #1 de criosfera"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Comunidad Cientifica Glaciologica / Reporte Tecnico (La Tercera Que Pasa)",
+      "anio": 2023,
+      "titulo": "Cientificos molestos por fin de Unidad de Glaciologia de la DGA tras 15 anos de funcionamiento",
+      "url_o_doi_verificado": "https://www.latercera.com/que-pasa/noticia/una-decision-improvisada-cientificos-molestos-por-fin-de-unidad-de-glaciologia-de-la-dga-tras-15-anos-de-funcionamiento/D6KGW4HU7NDLPA4C4PWZNPMDXM/",
+      "hallazgo_clave_aysen": "Documenta la alerta de la comunidad glaciologica chilena por el cierre de la Unidad de Glaciologia y Nieves de la DGA tras 15 anos, debilitando la capacidad tecnica estatal justo despues de promulgarse la reforma al Codigo de Aguas (Ley 21.435).",
+      "sesgo_o_enfoque_declarado": "Cobertura de divulgacion cientifica basada en declaraciones de glaciologos chilenos.",
+      "brecha_que_documenta": "Ausencia de Ley de Glaciares y debilidad institucional glaciologica en la region #1 de criosfera"
+    }
+  ]
+}

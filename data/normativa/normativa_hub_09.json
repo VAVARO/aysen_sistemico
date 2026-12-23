@@ -1,0 +1,688 @@
+{
+  "$schema": "https://aysensistemico.cl/schemas/normativa_hub_v1.json",
+  "version": "1.0.0",
+  "hub_id": "hub_09_cultura",
+  "hub_numero": "IX",
+  "hub_nombre": "Cultura, Patrimonio, Pueblos Originarios y Medios",
+  "region": "Región de Aysén del General Carlos Ibáñez del Campo",
+  "fecha_investigacion": "2026-12-19",
+  "corrida": 9,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "H09_N01",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.045",
+      "nombre_oficial": "Crea el Ministerio de las Culturas, las Artes y el Patrimonio",
+      "nombre_corto": "Ley Orgánica MINCAP y SERPAT",
+      "anio_promulgacion": 2017,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "1110097",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1110097",
+      "resumen_operativo": "Crea el Ministerio de las Culturas, las Artes y el Patrimonio (Subsecretarías de Culturas y de Patrimonio) y el Servicio Nacional del Patrimonio Cultural (SERPAT), institucionalizando la Estrategia Quinquenal Regional, el Fondo del Patrimonio Cultural y el reconocimiento oficial de patrimonios inmateriales.",
+      "especificidad_aysen": "Articula la SEREMI MINCAP y la Dirección Regional SERPAT en Coyhaique, que administran la Estrategia Quinquenal 2024-2029, el Museo Regional de Aysén (36.173 visitas en 2025, #12 nacional), 16 bibliotecas SNBP, 25 Puntos de Cultura Comunitaria (PCC) y fondos concursables (57 proyectos por >$1.007M en 2025)."
+    },
+    {
+      "id_norma_interna": "H09_N02",
+      "jerarquia": "Ley",
+      "numero": "Ley 17.288",
+      "nombre_oficial": "Legisla sobre Monumentos Nacionales; modifica las leyes 16.617 y 16.719; deroga el Decreto Ley 651, de 17 de octubre de 1925",
+      "nombre_corto": "Ley de Monumentos Nacionales (CMN)",
+      "anio_promulgacion": 1970,
+      "ultima_modificacion_anio": 2026,
+      "estado": "en_transicion",
+      "bcn_id_norma": "28892",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=28892",
+      "resumen_operativo": "Regula la tuición y protección de Monumentos Históricos, Zonas Típicas, Santuarios de la Naturaleza (en transición hacia SBAP Ley 21.600), Monumentos Públicos y sitios arqueológicos y paleontológicos (protegidos por el solo ministerio de la ley), exigiendo permisos del Consejo de Monumentos Nacionales.",
+      "especificidad_aysen": "Protege 16 declaratorias oficiales / 23 bienes en Aysén (12 MH incluyendo los 8 de la Sociedad Industrial de Aysén y el Baño de Ovejas, 1 Zona Típica en Caleta Tortel y 3 Santuarios como Capilla de Mármol), además de sitios arqueo-paleontológicos de clase mundial como Cueva Baño Nuevo 1, Paredón de las Manos y Formación Toqui (Chilesaurus diegosuarezi)."
+    },
+    {
+      "id_norma_interna": "H09_N03",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.253",
+      "nombre_oficial": "Establece Normas sobre Protección, Fomento y Desarrollo de los Indígenas, y Crea la Corporación Nacional de Desarrollo Indígena",
+      "nombre_corto": "Ley Indígena y CONADI",
+      "anio_promulgacion": 1993,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "30620",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30620",
+      "resumen_operativo": "Reconoce a los pueblos indígenas de Chile (incluidos Mapuche, Kawésqar y Selk'nam tras reforma 2023), crea CONADI y regula la constitución de Comunidades Indígenas (Art. 9), Asociaciones Indígenas funcionales (Art. 76), el Registro Público de Tierras Indígenas y fondos de desarrollo y cultura.",
+      "especificidad_aysen": "En Aysén el 29,0% de la población se autoidentifica indígena (29.230 personas, Censo 2024; 57,9% en Guaitecas), pero al carecer históricamente de títulos de merced estatales solo existen 47 Comunidades SIIC (490 familias, 0,93% del país), compensadas por 27 Asociaciones Indígenas funcionales (74 organizaciones totales)."
+    },
+    {
+      "id_norma_interna": "H09_N04",
+      "jerarquia": "Decreto",
+      "numero": "Decreto 236/2008 MRE",
+      "nombre_oficial": "Promulga el Convenio N° 169 sobre Pueblos Indígenas y Tribales en Países Independientes de la Organización Internacional del Trabajo",
+      "nombre_corto": "Convenio 169 de la OIT",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2008,
+      "estado": "vigente",
+      "bcn_id_norma": "279441",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=279441",
+      "resumen_operativo": "Tratado internacional con rango legal vinculante que obliga al Estado a consultar de buena fe a los pueblos indígenas mediante procedimientos apropiados cada vez que se prevean medidas legislativas o administrativas susceptibles de afectarles directamente.",
+      "especificidad_aysen": "Constituye el principal estándar jurídico invocado por comunidades Mapuche-Huilliche y canoeras en Aysén frente a concesiones acuícolas, proyectos del SEIA, áreas protegidas y la tramitación de las ECMPO Pu Wapi (~227.000 ha) y Antunen Rain (~394.000 ha)."
+    },
+    {
+      "id_norma_interna": "H09_N05",
+      "jerarquia": "Decreto",
+      "numero": "Decreto 66/2013 MDS",
+      "nombre_oficial": "Aprueba Reglamento que Regula el Procedimiento de Consulta Indígena en Virtud del Artículo 6 N° 1 Letra a) y N° 2 del Convenio N° 169 de la OIT",
+      "nombre_corto": "Reglamento de Consulta Indígena (DS 66)",
+      "anio_promulgacion": 2013,
+      "ultima_modificacion_anio": 2014,
+      "estado": "vigente",
+      "bcn_id_norma": "1059961",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1059961",
+      "resumen_operativo": "Establece el procedimiento administrativo estándar en cinco etapas para ejecutar procesos de consulta indígena por órganos de la Administración del Estado, fijando el umbral de susceptibilidad de afectación directa.",
+      "especificidad_aysen": "Su aplicación en Aysén es objeto de críticas documentadas por el INDH y Observatorio Ciudadano debido a plazos rígidos incompatibles con la dispersión insular del litoral y la exigencia de probar afectación directa con estándares restrictivos."
+    },
+    {
+      "id_norma_interna": "H09_N06",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.733",
+      "nombre_oficial": "Sobre Libertades de Opinión e Información y Ejercicio del Periodismo",
+      "nombre_corto": "Ley de Prensa y Pluralismo Informativo",
+      "anio_promulgacion": 2001,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "186049",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=186049",
+      "resumen_operativo": "Consagra la libertad de emitir opinión e informar sin censura previa, el principio de pluralismo informativo regional (art. 3), el secreto profesional periodístico, el depósito legal en la Biblioteca Nacional y la notificación de cambios de propiedad de medios a la FNE.",
+      "especificidad_aysen": "Regula la operación formal de prensa regional y medios digitales en Aysén, pero carece de mecanismos de sostenibilidad financiera para evitar la formación de desiertos informativos en las comunas rurales y australes fuera de Coyhaique."
+    },
+    {
+      "id_norma_interna": "H09_N07",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.433",
+      "nombre_oficial": "Crea los Servicios de Radiodifusión Comunitaria Ciudadana",
+      "nombre_corto": "Ley de Radios Comunitarias Ciudadanas",
+      "anio_promulgacion": 2010,
+      "ultima_modificacion_anio": 2015,
+      "estado": "vigente",
+      "bcn_id_norma": "1013004",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1013004",
+      "resumen_operativo": "Reserva un segmento del espectro FM (107.1 a 107.9 MHz en regiones) para concesiones de 10 años otorgadas a organizaciones sociales, juntas de vecinos y comunidades o asociaciones indígenas sin fines de lucro, con restricciones estrictas de potencia y financiamiento comercial.",
+      "especificidad_aysen": "Habilita radios locales e indígenas en localidades aisladas de Aysén donde la prensa escrita no llega, aunque los límites técnicos de potencia y las restricciones de menciones comerciales dificultan cubrir valles extensos y canales del archipiélago."
+    },
+    {
+      "id_norma_interna": "H09_N08",
+      "jerarquia": "Ley",
+      "numero": "Ley 18.985 Art. 8",
+      "nombre_oficial": "Establece Normas sobre Reforma Tributaria — Artículo 8° Ley de Donaciones con Fines Culturales (reformada por Ley 20.675)",
+      "nombre_corto": "Ley de Donaciones Culturales",
+      "anio_promulgacion": 1990,
+      "ultima_modificacion_anio": 2013,
+      "estado": "vigente",
+      "bcn_id_norma": "30353",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30353",
+      "resumen_operativo": "Otorga créditos tributarios de hasta 50% a empresas y contribuyentes que donen a proyectos culturales y patrimoniales aprobados por el Comité Calificador de Donaciones Privadas del MINCAP.",
+      "especificidad_aysen": "Presenta muy baja captura relativa en Aysén por la ausencia de casas matrices corporativas locales, perpetuando la dependencia del ecosistema cultural regional de fondos públicos (MINCAP, PAOCC y FNDR 8% del GORE)."
+    },
+    {
+      "id_norma_interna": "H09_N09",
+      "jerarquia": "Ley",
+      "numero": "Ley 17.336",
+      "nombre_oficial": "Propiedad Intelectual",
+      "nombre_corto": "Ley de Propiedad Intelectual y Derechos de Autor",
+      "anio_promulgacion": 1970,
+      "ultima_modificacion_anio": 2010,
+      "estado": "vigente",
+      "bcn_id_norma": "28933",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=28933",
+      "resumen_operativo": "Regula los derechos morales y patrimoniales de autores, artistas e intérpretes, el Registro de Propiedad Intelectual del DDI (SERPAT) y define en su artículo 11 el patrimonio cultural común, incluyendo expresiones folklóricas de autor desconocido.",
+      "especificidad_aysen": "Deja un vacío de resguardo colectivo para saberes tradicionales de Aysén (tejueleros de ciprés de las Guaitecas, carpinteros de ribera y expresiones indígenas), que caen en dominio público común al no existir protección sui generis de conocimientos tradicionales."
+    },
+    {
+      "id_norma_interna": "H09_N10",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.227",
+      "nombre_oficial": "Crea Fondo Nacional de Fomento del Libro y la Lectura, y Modifica Cuerpos Legales que Señala",
+      "nombre_corto": "Ley de Fomento del Libro y la Lectura",
+      "anio_promulgacion": 1993,
+      "ultima_modificacion_anio": 2017,
+      "estado": "vigente",
+      "bcn_id_norma": "30594",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30594",
+      "resumen_operativo": "Crea el Fondo Nacional de Fomento del Libro y la Lectura administrado por el MINCAP con distribución descentralizada y el Consejo Nacional del Libro para financiar edición, librerías, fomento lector y bibliotecas.",
+      "especificidad_aysen": "Sostiene editoriales patagónicas y complementa la red de 16 bibliotecas públicas fijas SNBP presentes en las 10 comunas de Aysén (31.221 préstamos físicos y 7.591 socios activos en 2024; 28.344 sesiones BiblioRedes)."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1970,
+        "hito": "Promulgación de la Ley 17.288 de Monumentos Nacionales y Ley 17.336 de Propiedad Intelectual",
+        "impacto_aysen": "Creó la protección legal automática para sitios arqueológicos y paleontológicos de Aysén y sentó las bases del Consejo de Monumentos Nacionales, aún con gestión altamente centralizada en Santiago."
+      },
+      {
+        "anio": 1993,
+        "hito": "Promulgación de la Ley Indígena (Ley 19.253) y Ley del Libro (Ley 19.227)",
+        "impacto_aysen": "Permitió la formalización jurídica de comunidades y asociaciones indígenas en Aysén (hoy 47 comunidades y 27 asociaciones) y el despliegue de bibliotecas públicas en las diez comunas."
+      },
+      {
+        "anio": 2001,
+        "hito": "Ley de Prensa (Ley 19.733) y posterior Ley de Radios Comunitarias (Ley 20.433 de 2010)",
+        "impacto_aysen": "Modernizó el marco de libertades informativas y reservó espectro FM para radios comunitarias, clave para la cohesión territorial de comunas sin prensa escrita local."
+      },
+      {
+        "anio": 2008,
+        "hito": "Ratificación del Convenio 169 OIT (Decreto 236/2008) y Reglamento DS 66/2013",
+        "impacto_aysen": "Elevó la consulta indígena a estándar obligatorio en proyectos ambientales, áreas protegidas y borde costero, interactuando estrechamente con la Ley Lafkenche (20.249) en el litoral de Aysén."
+      },
+      {
+        "anio": 2017,
+        "hito": "Creación del Ministerio de las Culturas y el SERPAT (Ley 21.045)",
+        "impacto_aysen": "Consolidó la SEREMI MINCAP y Dirección Regional SERPAT en Coyhaique, inaugurando el Museo Regional de Aysén (en las antiguas instalaciones de la SIA declaradas MH) y el registro regional de patrimonio inmaterial SIGPA."
+      },
+      {
+        "anio": 2024,
+        "hito": "Estrategia Quinquenal Regional 2024-2029, reforma Ley 17.288 (Leyes 21.677 y 21.850 de 2026) y avance del Boletín 12.712-24",
+        "impacto_aysen": "Amplió Puntos de Cultura Comunitaria (25 PCC) y transparencia de actas del CMN, mientras sigue pendiente la nueva Ley de Patrimonio Cultural que descentralice los consejos patrimoniales regionales."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "12.712-24",
+        "titulo": "Establece una nueva institucionalidad y perfecciona los mecanismos de protección del patrimonio cultural (Nueva Ley de Patrimonio Cultural)",
+        "estado": "Segundo trámite constitucional en el Senado (Comisiones de Cultura y Minería y Energía, discusión activa 2025-2026)",
+        "url_congreso": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=12712-24",
+        "relevancia_aysen": "Reemplazaría la Ley 17.288 de 1970 creando Consejos Regionales de Patrimonio con capacidad resolutiva local, reduciendo la centralización del CMN sobre los 23 bienes protegidos y permisos arqueológicos en Aysén."
+      },
+      {
+        "boletin": "16.293-24",
+        "titulo": "Modifica la Ley N° 17.288 sobre Monumentos Nacionales para crear la categoría patrimonial de Sitios de Memoria",
+        "estado": "En tramitación legislativa en el Congreso Nacional",
+        "url_congreso": "https://www.bcn.cl/leychile/navegar?idNorma=28892",
+        "relevancia_aysen": "Permitiría proteger formalmente espacios de memoria histórica regional y derechos humanos en Aysén con estándares diferenciados respecto de monumentos arquitectónicos tradicionales."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "ACT_MINCAP",
+      "nombre": "Ministerio de las Culturas, las Artes y el Patrimonio — SEREMI Aysén",
+      "sigla": "MINCAP Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "rector_politica",
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Ministerio de las Culturas, las Artes y el Patrimonio (Valparaíso/Santiago)",
+      "presencia_en_aysen": "SEREMI Regional en Coyhaique; Consejo Regional de las Culturas con participación de agentes culturales locales",
+      "instrumentos_clave": [
+        "Estrategia Quinquenal Regional 2024-2029",
+        "Fondos Cultura (Fondart, Libro, Música, Audiovisual), PAOCC y Red Cultura",
+        "Programa Puntos de Cultura Comunitaria (25 PCC en Aysén)"
+      ],
+      "url_oficial": "https://www.cultura.gob.cl/"
+    },
+    {
+      "id_actor": "ACT_SERPAT",
+      "nombre": "Servicio Nacional del Patrimonio Cultural — Dirección Regional Aysén",
+      "sigla": "SERPAT Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion",
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Subsecretaría del Patrimonio Cultural (MINCAP)",
+      "presencia_en_aysen": "Dirección Regional en Coyhaique; gestiona el Museo Regional de Aysén, la Biblioteca Regional y coordinación de 16 bibliotecas SNBP y SIGPA",
+      "instrumentos_clave": [
+        "Registro de Museos de Chile (16 inscritos / 27 Red Regional)",
+        "Sistema Nacional de Bibliotecas Públicas (16 fijas en 10/10 comunas)",
+        "Registro de Patrimonio Cultural Inmaterial (SIGPA) y Fondo del Patrimonio"
+      ],
+      "url_oficial": "https://www.patrimoniocultural.gob.cl/"
+    },
+    {
+      "id_actor": "ACT_CMN",
+      "nombre": "Consejo de Monumentos Nacionales (Oficina Técnica Regional Aysén)",
+      "sigla": "CMN",
+      "escala": "nacional",
+      "roles": [
+        "permisologia_habilitante",
+        "fiscalizador_sancionador"
+      ],
+      "dependencia_jerarquica": "Organismo técnico colegiado nacional adscrito al MINCAP (sede plenaria en Santiago)",
+      "presencia_en_aysen": "Oficina Técnica Regional reducida en Coyhaique; todas las declaratorias, permisos arqueológicos y autorizaciones de intervención se resuelven en el pleno nacional en Santiago",
+      "instrumentos_clave": [
+        "Declaratorias de Monumento Histórico, Zona Típica y Santuario de la Naturaleza (16 declaratorias / 23 bienes)",
+        "Permisos de excavación arqueológica y paleontológica (PAS 132 SEIA)",
+        "Normas de intervención en Zona Típica Caleta Tortel y Monumentos SIA"
+      ],
+      "url_oficial": "https://www.monumentos.gob.cl/"
+    },
+    {
+      "id_actor": "ACT_CONADI",
+      "nombre": "Corporación Nacional de Desarrollo Indígena — Oficina de Asuntos Indígenas Coyhaique",
+      "sigla": "CONADI Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion",
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Ministerio de Desarrollo Social y Familia (Dirección Nacional en Temuco)",
+      "presencia_en_aysen": "Oficina de Asuntos Indígenas en Coyhaique (sin Dirección Regional propia de rango pleno, dependiente administrativamente de la Dirección Regional Sur/Los Lagos)",
+      "instrumentos_clave": [
+        "Registro SIIC de 47 Comunidades y 27 Asociaciones Indígenas",
+        "Acreditación de calidad indígena y Fondos de Cultura y Desarrollo Indígena",
+        "Informes de uso consuetudinario en solicitudes ECMPO (Ley 20.249)"
+      ],
+      "url_oficial": "https://siic.conadi.cl/"
+    },
+    {
+      "id_actor": "ACT_GORE_CULTURA",
+      "nombre": "Gobierno Regional de Aysén y Consejo Regional (FNDR 8% Cultura y Patrimonio)",
+      "sigla": "GORE Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Autonomía constitucional regional",
+      "presencia_en_aysen": "Sede en Coyhaique con financiamiento directo a organizaciones de las 10 comunas",
+      "instrumentos_clave": [
+        "FNDR 8% Cultura, Patrimonio y Comunidad ($5.681M a 355 iniciativas en 2025)",
+        "Cofinanciamiento de infraestructura cultural y centros comunitarios",
+        "Fondo de Fomento de Medios de Comunicación Social Regionales (con SEGEGOB)"
+      ],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_MUNICIPIOS_CULTURA",
+      "nombre": "10 Municipalidades de Aysén y 6 Centros Culturales Municipales",
+      "sigla": "Municipios Aysén",
+      "escala": "provincial_comunal",
+      "roles": [
+        "ejecutor_inversion",
+        "actor_territorial_social"
+      ],
+      "dependencia_jerarquica": "Autonomía constitucional comunal (LOCM)",
+      "presencia_en_aysen": "Presencia en las 10 comunas; sostienen convenios de bibliotecas públicas SNBP y presupuestos culturales comunales ($1.292,9M anuales agregados)",
+      "instrumentos_clave": [
+        "Planes Municipales de Cultura (PMC) y Red Cultura",
+        "Gasto municipal Área 03 Cultura ($43.537/hab en Lago Verde vs. $11.850/hab en Coyhaique)",
+        "Gestión de centros culturales locales y fiestas costumbristas"
+      ],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_ORG_INDIGENAS",
+      "nombre": "Comunidades y Asociaciones Indígenas de Aysén (Mapuche-Huilliche y Pueblos Canoeros)",
+      "sigla": "Org. Indígenas Aysén",
+      "escala": "sociedad_civil_indigena",
+      "roles": [
+        "actor_territorial_social"
+      ],
+      "dependencia_jerarquica": "Organizaciones autónomas regidas por Ley 19.253 (47 Comunidades y 27 Asociaciones)",
+      "presencia_en_aysen": "Presencia en las 10 comunas (alta concentración en Guaitecas 57,9%, Tortel 40,2% Asoc. Menco, Cisnes 34,9%, Lago Verde 28,2% y Chile Chico 26,0%)",
+      "instrumentos_clave": [
+        "Ejercicio del derecho a consulta previa (Convenio 169 OIT)",
+        "Titularidad de solicitudes ECMPO Pu Wapi y Antunen Rain (~621.000 ha)",
+        "Revitalización lingüística, salud intercultural (Lawen) y memoria canoera"
+      ],
+      "url_oficial": "https://siic.conadi.cl/"
+    },
+    {
+      "id_actor": "ACT_MEDIOS_AYSEN",
+      "nombre": "Medios de Comunicación Regionales, Prensa Digital y Radios Comunitarias Ciudadanas",
+      "sigla": "Medios Locales Aysén",
+      "escala": "privado_gremial",
+      "roles": [
+        "actor_territorial_social",
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Emisoras privadas, cooperativas y concesionarias comunitarias fiscalizadas por SUBTEL y FNE",
+      "presencia_en_aysen": "Concentrados en Coyhaique y Puerto Aysén; presencia frágil o ausencia de medios propios en comunas rurales australes (desiertos informativos)",
+      "instrumentos_clave": [
+        "Concesiones FM comunitarias Ley 20.433",
+        "Fondo de Fomento de Medios de Comunicación Social Regionales",
+        "Cobertura informativa de emergencias y fiscalización pública local"
+      ],
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=186049"
+    },
+    {
+      "id_actor": "ACT_CULTORES_PCC",
+      "nombre": "Red de Museos de Aysén, Cultores de Patrimonio Inmaterial (SIGPA) y Puntos de Cultura Comunitaria",
+      "sigla": "Cultores y 25 PCC",
+      "escala": "sociedad_civil_indigena",
+      "roles": [
+        "actor_territorial_social"
+      ],
+      "dependencia_jerarquica": "Organizaciones comunitarias y asociaciones culturales (Ley 19.418 y Ley 20.500)",
+      "presencia_en_aysen": "Red de 27 museos locales (16 en RMC), 25 PCC y 313 cultores catastrados (45 tejueleros de ciprés, 28 carpinteros de ribera, 240 cultores camperos)",
+      "instrumentos_clave": [
+        "Planes de salvaguardia de patrimonio cultural inmaterial",
+        "Gestión de espacios comunitarios autogestionados y museos rurales",
+        "Postulación a Fondart Regional, PAOCC y FNDR 8%"
+      ],
+      "url_oficial": "https://ich.unesco.org/es/actividades/herencia-viva-aysen-00690"
+    },
+    {
+      "id_actor": "ACT_CIEP_UAYSEN_PAT",
+      "nombre": "Universidad de Aysén (Barómetro Regional y Patrimonio SIA) y CIEP (Arqueología y Patrimonio)",
+      "sigla": "UAysén / CIEP",
+      "escala": "academia_tercer_sector",
+      "roles": [
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Universidad estatal autónoma y corporación regional de investigación científica",
+      "presencia_en_aysen": "Campus en Coyhaique (UAysén custodia el Monumento Histórico Baño de Ovejas SIA) y laboratorios arqueológicos CIEP en Coyhaique",
+      "instrumentos_clave": [
+        "Barómetro Regional Patagonia (N=465, indicadores de cultura y cohesión)",
+        "Investigación arqueológica Holoceno y monitoreo patrimonial ANID",
+        "Educación patrimonial y vinculación con comunidades rurales"
+      ],
+      "url_oficial": "https://ciep.cl/inicio/arqueologia-y-patrimonio/"
+    },
+    {
+      "id_actor": "ACT_INDH_OBS",
+      "nombre": "Instituto Nacional de Derechos Humanos (Sede Aysén) y Observatorio Ciudadano",
+      "sigla": "INDH / Obs. Ciudadano",
+      "escala": "academia_tercer_sector",
+      "roles": [
+        "conocimiento_incidencia",
+        "contralor_judicial"
+      ],
+      "dependencia_jerarquica": "Corporación autónoma de derecho público (INDH) y ONG independiente de derechos humanos",
+      "presencia_en_aysen": "Sede regional INDH en Coyhaique; Observatorio Ciudadano con trabajo de monitoreo jurídico en la macrozona sur-austral",
+      "instrumentos_clave": [
+        "Informes de observación de procesos de consulta indígena (DS 66)",
+        "Monitoreo de cumplimiento del Convenio 169 OIT en Aysén",
+        "Acciones de protección de derechos culturales y lingüísticos"
+      ],
+      "url_oficial": "https://observatorio.cl/wp-content/uploads/2025/06/10-anos-ratificacion-convenio-169-oit-chile.pdf"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "ACT_MINCAP",
+      "destino": "ACT_CULTORES_PCC",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Adjudicación de Fondos Cultura (57 proyectos por >$1.007M en 2025), PAOCC (5 organizaciones) y financiamiento directo a 25 Puntos de Cultura Comunitaria",
+      "norma_habilitante_ref": "H09_N01"
+    },
+    {
+      "origen": "ACT_SERPAT",
+      "destino": "ACT_MUNICIPIOS_CULTURA",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Convenios operativos del Sistema Nacional de Bibliotecas Públicas (16 bibliotecas en 10/10 comunas), BiblioRedes y asistencia técnica a la Red de Museos de Aysén",
+      "norma_habilitante_ref": "H09_N10"
+    },
+    {
+      "origen": "ACT_CMN",
+      "destino": "ACT_MUNICIPIOS_CULTURA",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Autorización obligatoria para toda obra o mantención en Monumentos Históricos, Zona Típica Caleta Tortel y hallazgos arqueológicos/paleontológicos",
+      "norma_habilitante_ref": "H09_N02"
+    },
+    {
+      "origen": "ACT_CONADI",
+      "destino": "ACT_ORG_INDIGENAS",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Inscripción legal de 47 Comunidades y 27 Asociaciones Indígenas en SIIC, certificación de calidad indígena y emisión de informes de uso consuetudinario",
+      "norma_habilitante_ref": "H09_N03"
+    },
+    {
+      "origen": "ACT_GORE_CULTURA",
+      "destino": "ACT_CULTORES_PCC",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Asignación anual del FNDR 8% Cultura y Patrimonio ($5.681M distribuidos en 355 iniciativas regionales en 2025)",
+      "norma_habilitante_ref": "H09_N01"
+    },
+    {
+      "origen": "ACT_GORE_CULTURA",
+      "destino": "ACT_MEDIOS_AYSEN",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Cofinanciamiento del Fondo de Fomento de Medios de Comunicación Social Regionales (junto a SEGEGOB) para radios, prensa y portales locales",
+      "norma_habilitante_ref": "H09_N06"
+    },
+    {
+      "origen": "ACT_ORG_INDIGENAS",
+      "destino": "ACT_CMN",
+      "tipo_relacion": "consulta_vinculante",
+      "mecanismo_concreto": "Procesos de consulta previa (Convenio 169 OIT / DS 66) ante declaratorias patrimoniales, manejo de sitios arqueológicos y proyectos que afectan patrimonio indígena",
+      "norma_habilitante_ref": "H09_N04"
+    },
+    {
+      "origen": "ACT_ORG_INDIGENAS",
+      "destino": "ACT_CONADI",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Reclamos por ausencia de Dirección Regional plena de CONADI en Aysén, subrepresentación presupuestaria de tierras indígenas y lentitud en trámites ECMPO",
+      "norma_habilitante_ref": "H09_N05"
+    },
+    {
+      "origen": "ACT_CIEP_UAYSEN_PAT",
+      "destino": "ACT_SERPAT",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Investigación arqueológica Holoceno (CIEP-ANID), custodia académica del Monumento Histórico Baño de Ovejas SIA y medición de percepción cultural en Barómetro Regional (UAysén)",
+      "norma_habilitante_ref": "H09_N02"
+    },
+    {
+      "origen": "ACT_INDH_OBS",
+      "destino": "ACT_ORG_INDIGENAS",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Observación independiente de consultas indígenas en Aysén y documentación de brechas entre el DS 66/2013 y los estándares internacionales del Convenio 169 OIT",
+      "norma_habilitante_ref": "H09_N04"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Estrategia Quinquenal Regional de Culturas, Artes y Patrimonio Aysén 2024-2029",
+      "categoria": "planificacion_territorial",
+      "responsable": "MINCAP Aysén y Consejo Regional de las Culturas",
+      "alcance_aysen": "Define prioridades territoriales para reducir la brecha de participación cultural urbana (62,0% vs. 75,4% nacional ENPCCL 2024) y descentralizar oferta fuera de Coyhaique."
+    },
+    {
+      "nombre": "Fondos de Cultura MINCAP, PAOCC, Red Cultura y FNDR 8% Cultura del GORE Aysén",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "MINCAP Aysén y GORE Aysén",
+      "alcance_aysen": "Principales motores financieros del sector ($3.849,5M acumulados MINCAP 2022-2026 y $5.681M FNDR 8% en 2025 para 355 iniciativas), supliendo el bajo volumen de Donaciones Culturales."
+    },
+    {
+      "nombre": "Declaratorias y Permisos de Intervención del Consejo de Monumentos Nacionales (Ley 17.288)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Consejo de Monumentos Nacionales (CMN)",
+      "alcance_aysen": "Regula la conservación y modificación de los 23 bienes protegidos en Aysén (incluida la Zona Típica de pasarelas de ciprés de Caleta Tortel) y permisos arqueológicos PAS 132."
+    },
+    {
+      "nombre": "Procedimiento de Consulta Indígena (Convenio 169 OIT / DS 66) y Registro SIIC CONADI",
+      "categoria": "permiso_habilitante",
+      "responsable": "Órganos sectoriales del Estado y CONADI",
+      "alcance_aysen": "Acredita las 47 comunidades y 27 asociaciones indígenas de Aysén y habilita la consulta previa frente a medidas administrativas, áreas protegidas o proyectos de inversión."
+    },
+    {
+      "nombre": "Sistema de Información para la Gestión del Patrimonio Cultural Inmaterial (SIGPA) y Red SNBP",
+      "categoria": "planificacion_territorial",
+      "responsable": "SERPAT Aysén y Municipalidades",
+      "alcance_aysen": "Inventaria 313 cultores de oficios amenazados (45 tejueleros de ciprés, 28 carpinteros de ribera, 240 cultores camperos) y articula 16 bibliotecas públicas fijas en las 10 comunas."
+    },
+    {
+      "nombre": "Concesiones de Radiodifusión Comunitaria (Ley 20.433) y Fondo de Fomento de Medios Regionales",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "SUBTEL, SEGEGOB y GORE Aysén",
+      "alcance_aysen": "Sostienen el pluralismo informativo básico en la región, aunque insuficientes para revertir la ausencia de redacciones periodísticas estables en las comunas rurales australes."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Hipercentralización del Consejo de Monumentos Nacionales y estancamiento de la Nueva Ley de Patrimonio",
+      "de_jure": "La Ley 17.288 protege de pleno derecho monumentos históricos, zonas típicas y sitios arqueológicos y paleontológicos bajo tutela técnica del CMN.",
+      "de_facto": "Todas las decisiones vinculantes —desde mantención de pasarelas en la Zona Típica de Caleta Tortel hasta excavaciones en Paredón de las Manos o Formación Toqui— se resuelven en el pleno nacional en Santiago, mientras el Boletín 12.712-24 que crearía consejos regionales lleva más de siete años en trámite legislativo."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Asimetría jurídica indígena en Aysén: 29,0% de población autoidentificada sin Dirección Regional CONADI ni tierras tituladas",
+      "de_jure": "La Ley 19.253 y el Convenio 169 OIT garantizan reconocimiento territorial, institucionalidad de fomento y consulta previa en igualdad de condiciones para los pueblos indígenas.",
+      "de_facto": "Aysén posee un 29,0% de población indígena (29.230 personas; 57,9% en Guaitecas), pero al no haber existido títulos de merced coloniales/republicanos concentra apenas el 0,93% de las comunidades SIIC del país (47 comunidades y 27 asociaciones) y opera con una Oficina de Asuntos Indígenas dependiente de Los Lagos en vez de una Dirección Regional CONADI plena."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Paradoja de escala y concentración de fondos concursables en Coyhaique frente a desiertos culturales rurales",
+      "de_jure": "La Ley 21.045 consagra la equidad territorial y el acceso democrático a bienes y servicios culturales en comunas urbanas y rurales.",
+      "de_facto": "Mientras el gasto municipal per cápita parece alto en comunas despobladas ($43.537 en Lago Verde y $32.860 en Tortel) por efecto denominador del Censo 2024, el 55,9% de los fondos concursables MINCAP se concentra en Coyhaique, 4 comunas tienen 0 museos inscritos y la participación cultural urbana regional (62,0%) queda 13,4 puntos bajo el promedio nacional (75,4%)."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Desprotección regulatoria del patrimonio inmaterial maderero-marítimo (tejueleros y carpinteros de ribera)",
+      "de_jure": "La Ley 21.045 reconoce el patrimonio inmaterial y el SIGPA inventaria a cultores tradicionales para su salvaguardia.",
+      "de_facto": "La Ley 17.336 deja las expresiones folklóricas en dominio público común sin protección colectiva y las restricciones forestales sobre madera muerta de ciprés de las Guaitecas ponen en riesgo de extinción a los 45 maestros tejueleros y 28 carpinteros de ribera catastrados en el litoral."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Expansión de desiertos informativos locales y límites técnicos de la Ley 20.433 en territorios dispersos",
+      "de_jure": "La Ley 19.733 promueve el pluralismo informativo regional y la Ley 20.433 garantiza el espectro FM para radios comunitarias ciudadanas e indígenas.",
+      "de_facto": "La investigación académica documenta a Aysén como un territorio crítico de desiertos informativos: los medios se concentran en Coyhaique y Puerto Aysén, los límites de potencia y publicidad de la Ley 20.433 asfixian financieramente a las radios rurales y vastas zonas australes carecen de periodismo local independiente."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "Infraestructura patrimonial y cultural oficial (54 espacios: 16 museos RMC / 27 Red, 16 bibliotecas SNBP, 16 declaratorias CMN / 23 bienes, 6 centros culturales)",
+      "valor_referencia": "Museo Regional de Aysén: 36.173 visitas (2025, #12 nacional); SNBP: 31.221 préstamos físicos y 7.591 socios activos en 10/10 comunas; 23 bienes protegidos CMN",
+      "normas_asociadas": [
+        "H09_N01",
+        "H09_N02",
+        "H09_N10"
+      ],
+      "actores_responsables": [
+        "ACT_MINCAP",
+        "ACT_SERPAT",
+        "ACT_CMN",
+        "ACT_MUNICIPIOS_CULTURA"
+      ],
+      "lectura_gobernanza": "Las bibliotecas SNBP logran cobertura universal (10/10 comunas), pero la gestión de los 23 bienes CMN y 11 museos locales no inscritos en RMC sufre por la centralización de la Ley 17.288."
+    },
+    {
+      "indicador_aysen_sistemico": "Financiamiento cultural regional y concentración territorial (MINCAP, FNDR 8% y gasto municipal per cápita)",
+      "valor_referencia": "55,9% fondos concursables MINCAP en Coyhaique ($3.849,5M acumulados 2022-2026); FNDR 8% 2025: $5.681M en 355 iniciativas; Gasto municipal: $43.537/hab Lago Verde vs. $11.850/hab Coyhaique",
+      "normas_asociadas": [
+        "H09_N01",
+        "H09_N08"
+      ],
+      "actores_responsables": [
+        "ACT_MINCAP",
+        "ACT_GORE_CULTURA",
+        "ACT_MUNICIPIOS_CULTURA"
+      ],
+      "lectura_gobernanza": "Ante el bajo peso de Donaciones Culturales (Ley 18.985), el FNDR 8% del GORE y los 25 Puntos de Cultura Comunitaria operan como principales compensadores de la concentración de Fondart en la capital regional."
+    },
+    {
+      "indicador_aysen_sistemico": "Demografía indígena Censo 2024 y asimetría de registro CONADI SIIC",
+      "valor_referencia": "29,0% autoidentificación regional (29.230 personas; 57,9% Guaitecas); 47 Comunidades SIIC (490 familias, 0,93% nacional) + 27 Asociaciones funcionales = 74 organizaciones; ~621.000 ha solicitudes ECMPO",
+      "normas_asociadas": [
+        "H09_N03",
+        "H09_N04",
+        "H09_N05"
+      ],
+      "actores_responsables": [
+        "ACT_CONADI",
+        "ACT_ORG_INDIGENAS",
+        "ACT_INDH_OBS"
+      ],
+      "lectura_gobernanza": "Demuestra que el diseño legal de tierras indígenas de la Ley 19.253 dejó subrepresentada institucionalmente a Aysén, desplazando la reivindicación territorial hacia asociaciones funcionales y solicitudes ECMPO."
+    },
+    {
+      "indicador_aysen_sistemico": "Patrimonio cultural inmaterial en riesgo (SIGPA)",
+      "valor_referencia": "313 cultores catastrados: 45 maestros tejueleros de ciprés (en riesgo de extinción), 28 carpinteros de ribera (vulnerables) y 240 cultores camperos (38 clubes)",
+      "normas_asociadas": [
+        "H09_N01",
+        "H09_N09"
+      ],
+      "actores_responsables": [
+        "ACT_SERPAT",
+        "ACT_CULTORES_PCC",
+        "ACT_CIEP_UAYSEN_PAT"
+      ],
+      "lectura_gobernanza": "El reconocimiento simbólico en SIGPA resulta insuficiente mientras persistan trabas sectoriales de acceso a madera muerta y ausencia de protección de saberes colectivos en la Ley 17.336."
+    },
+    {
+      "indicador_aysen_sistemico": "Participación cultural ENPCCL 2024 y percepción ciudadana Barómetro Regional UAysén",
+      "valor_referencia": "ENPCCL 2024 urbana: 62,0% en Aysén vs. 75,4% nacional; Barómetro UAysén (N=465): nota B4_B = 4,04 (40,2% evaluación positiva), con 8 comunas rurales en semáforo muestral rojo (n<30)",
+      "normas_asociadas": [
+        "H09_N01",
+        "H09_N06",
+        "H09_N07"
+      ],
+      "actores_responsables": [
+        "ACT_MINCAP",
+        "ACT_MEDIOS_AYSEN",
+        "ACT_CIEP_UAYSEN_PAT"
+      ],
+      "lectura_gobernanza": "La brecha de 13,4 puntos en participación cultural y la escasa visibilidad mediática rural refuerzan la necesidad de fortalecer radios comunitarias (Ley 20.433) y programación cultural itinerante."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Observatorio Ciudadano (Chile)",
+      "anio": 2025,
+      "titulo": "El Convenio 169 de la OIT sobre Pueblos Indígenas y Tribales en Chile: Balance de su aplicación y derecho a la consulta",
+      "url_o_doi_verificado": "https://observatorio.cl/wp-content/uploads/2025/06/10-anos-ratificacion-convenio-169-oit-chile.pdf",
+      "hallazgo_clave_aysen": "Documenta los vacíos estructurales entre el estándar internacional del Convenio 169 OIT y su reglamentación chilena (DS 66/2013), destacando cómo la interpretación restrictiva de afectación directa limita la incidencia indígena en el sur austral y el borde costero.",
+      "sesgo_o_enfoque_declarado": "Organización de derechos humanos y defensa jurídica de derechos colectivos de pueblos indígenas.",
+      "brecha_que_documenta": "Incumplimiento parcial de estándares de consulta previa de buena fe y asimetría institucional CONADI."
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Instituto Nacional de Derechos Humanos (INDH)",
+      "anio": 2014,
+      "titulo": "Informe de Observación de Consulta Indígena (incluye talleres y observación territorial en la Región de Aysén)",
+      "url_o_doi_verificado": "https://bibliotecadigital.indh.cl/bitstreams/002da86b-1af1-4936-9214-68916f0c9e09/download",
+      "hallazgo_clave_aysen": "Sistematiza la observación directa de procesos de consulta en regiones como Aysén, identificando tensiones persistentes por asimetrías de información técnica, plazos insuficientes y falta de pertinencia geográfica en territorios aislados.",
+      "sesgo_o_enfoque_declarado": "Institución autónoma nacional de derechos humanos con mandato legal de observación imparcial.",
+      "brecha_que_documenta": "Rigidez procedimental del DS 66 frente a la dispersión territorial de comunidades indígenas en Aysén."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad de Granada (Repositorio Digibug)",
+      "anio": 2024,
+      "titulo": "El ecosistema mediático en Latinoamérica ante el desafío digital: desiertos informativos en la Región de Aysén",
+      "url_o_doi_verificado": "https://digibug.ugr.es/handle/10481/97515?locale-attribute=en",
+      "hallazgo_clave_aysen": "Identifica y analiza específicamente los desiertos informativos en la Región de Aysén, mostrando cómo la precariedad económica de los medios locales y la transición digital dejan a comunas periféricas sin cobertura periodística regular ni contrapeso informativo local.",
+      "sesgo_o_enfoque_declarado": "Investigación académica en periodismo, ecosistema mediático y geografía de la comunicación.",
+      "brecha_que_documenta": "Desiertos informativos rurales y déficit de sostenibilidad de medios locales bajo las Leyes 19.733 y 20.433."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "KOME — An International Journal of Pure Communication Inquiry",
+      "anio": 2023,
+      "titulo": "The Spread of News Deserts in Chile",
+      "url_o_doi_verificado": "https://folyoirat.ludovika.hu/index.php/kome/article/view/7416",
+      "hallazgo_clave_aysen": "Cartografía la expansión nacional de los desiertos informativos en Chile y relaciona el déficit de cobertura territorial en regiones extremas como Aysén con la visibilidad asimétrica de conflictos socioambientales y demandas ciudadanas.",
+      "sesgo_o_enfoque_declarado": "Artículo científico internacional revisado por pares en estudios de comunicación y democracia local.",
+      "brecha_que_documenta": "Concentración mediática metropolitana y fragilidad del pluralismo informativo regional."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Facultad de Arquitectura y Urbanismo, Universidad de Chile (Repositorio U. de Chile)",
+      "anio": 2024,
+      "titulo": "Astillero circular de Puerto Aysén: rescate de la carpintería de ribera como parte del patrimonio cultural inmaterial",
+      "url_o_doi_verificado": "https://repositorio.uchile.cl/handle/2250/200981",
+      "hallazgo_clave_aysen": "Analiza el valor patrimonial y la vulnerabilidad de la carpintería de ribera tradicional en el litoral de Aysén (Puerto Aysén, Puerto Aguirre, Melinka), evidenciando la falta de infraestructura de transmisión intergeneracional y apoyo normativo estable.",
+      "sesgo_o_enfoque_declarado": "Investigación proyectual y patrimonial universitaria orientada a la salvaguardia arquitectónica e inmaterial.",
+      "brecha_que_documenta": "Vulnerabilidad de oficios tradicionales maderero-navales frente a brechas de fomento y recambio generacional."
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "UNESCO (Patrimonio Cultural Inmaterial) y Dirección Regional SERPAT Aysén",
+      "anio": 2025,
+      "titulo": "Herencia Viva: Aysén — Registro y exhibición de portadores del Patrimonio Cultural Inmaterial reconocido en Aysén",
+      "url_o_doi_verificado": "https://ich.unesco.org/es/actividades/herencia-viva-aysen-00690",
+      "hallazgo_clave_aysen": "Visibiliza a escala internacional las expresiones del inventario de patrimonio inmaterial de Aysén (carpintería de ribera, bordado patagón, taba patagónica y trabajo en soga), subrayando la necesidad de salvaguardia activa liderada por los propios portadores.",
+      "sesgo_o_enfoque_declarado": "Organismo multilateral cultural (Convención UNESCO 2003 de Salvaguardia del Patrimonio Cultural Inmaterial).",
+      "brecha_que_documenta": "Distancia entre el reconocimiento registral de cultores y la sostenibilidad material de sus oficios."
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Centro de Investigación en Ecosistemas de la Patagonia (CIEP — Línea Arqueología y Patrimonio)",
+      "anio": 2025,
+      "titulo": "Exploradores en Aisén continental: evaluación de discontinuidades arqueológicas y monitoreo del registro patrimonial (Proyecto ANID 2021-2025)",
+      "url_o_doi_verificado": "https://ciep.cl/inicio/arqueologia-y-patrimonio/",
+      "hallazgo_clave_aysen": "Documenta la profundidad histórica de la ocupación humana del Holoceno en Aysén y evidencia que la preservación de sitios arqueológicos dispersos requiere monitoreo científico regional permanente y educación patrimonial local más allá del permiso centralizado del CMN.",
+      "sesgo_o_enfoque_declarado": "Centro de investigación científica regional con foco en arqueología, historia ambiental y vinculación territorial.",
+      "brecha_que_documenta": "Capacidad limitada de vigilancia y monitoreo arqueológico en terreno frente a la inmensa superficie de Aysén."
+    }
+  ]
+}

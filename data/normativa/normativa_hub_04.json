@@ -1,0 +1,569 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_04",
+  "hub_numero": "IV",
+  "hub_nombre": "Gobernanza Regional, Presupuesto y Descentralizacion",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-17",
+  "corrida": 4,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "dfl_1_19175_locgar",
+      "jerarquia": "Decreto con Fuerza de Ley (LOC)",
+      "numero": "1-19.175",
+      "nombre_oficial": "Fija el texto refundido, coordinado, sistematizado y actualizado de la Ley N 19.175, Organica Constitucional sobre Gobierno y Administracion Regional",
+      "nombre_corto": "LOCGAR (Gobierno y Administracion Regional)",
+      "anio_promulgacion": 2005,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "243771",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=243771",
+      "resumen_operativo": "Define la arquitectura dual del Estado en regiones: el Gobierno Regional (GORE), encabezado por el Gobernador Regional electo y el Consejo Regional (CORE) para administracion superior, planificacion territorial (ERD, PROT) e inversion FNDR; y la Delegacion Presidencial Regional (DPR) y Provinciales (DPP) para gobierno interior, seguridad publica y coordinacion de servicios sectoriales desconcentrados.",
+      "especificidad_aysen": "Estructura la coexistencia entre el GORE Aysen (Gobernador Marcelo Santana Vargas, 2025-2029, 14 consejeros regionales) y la DPR Aysen (Luz Maria Vicuna Figueroa, desde mar. 2026), en una region donde la inversion sectorial ministerial ($395.000 M$) quintuplica el FNDR vigente ($74.312 M$ en 2026)."
+    },
+    {
+      "id_norma_interna": "ley_21074_regionalizacion",
+      "jerarquia": "Ley Organica Constitucional",
+      "numero": "21.074",
+      "nombre_oficial": "Fortalecimiento de la Regionalizacion del Pais",
+      "nombre_corto": "Ley de Fortalecimiento de la Regionalizacion",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1115064",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1115064",
+      "resumen_operativo": "Reformo la LOCGAR introduciendo el procedimiento de transferencia de competencias desde ministerios a los GORE (a solicitud regional o por iniciativa presidencial), creo las tres nuevas divisiones de los GORE (Fomento e Industria, Infraestructura y Transporte, Desarrollo Social y Humano), consagro el Plan Regional de Ordenamiento Territorial (PROT) y la politica de zonas rezagadas.",
+      "especificidad_aysen": "Habilito el traspaso de competencias y el PROT en Aysen, pero el proceso de transferencia ha sido lento y sin autonomia tributaria propia; el PROT de Aysen sigue en tramite no vinculante mientras la Estrategia Regional de Desarrollo (ERD 2010-2030) esta desactualizada."
+    },
+    {
+      "id_norma_interna": "ley_21073_gobernadores",
+      "jerarquia": "Ley Organica Constitucional",
+      "numero": "21.073",
+      "nombre_oficial": "Regula la Eleccion de Gobernadores Regionales y Realiza Adecuaciones a Diversos Cuerpos Legales",
+      "nombre_corto": "Ley de Eleccion de Gobernadores Regionales",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1115503",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1115503",
+      "resumen_operativo": "Regulo la eleccion popular directa de Gobernadores Regionales (con umbral de 40% en primera vuelta), reemplazo la figura del Intendente por el Delegado Presidencial Regional (DPR) y transformo las gobernaciones provinciales en Delegaciones Presidenciales Provinciales (DPP).",
+      "especificidad_aysen": "Instalo legitimidad democratica directa en el GORE Aysen (54,37% / 33.883 votos en la eleccion 2024), pero consolidando un bicameralismo ejecutivo regional donde SEREMIs y servicios publicos clave siguen respondiendo jerarquicamente a sus ministerios y a la DPR."
+    },
+    {
+      "id_norma_interna": "dfl_1_18695_locm",
+      "jerarquia": "Decreto con Fuerza de Ley (LOC)",
+      "numero": "1-18.695",
+      "nombre_oficial": "Fija el texto refundido, coordinado y sistematizado de la Ley N 18.695, Organica Constitucional de Municipalidades",
+      "nombre_corto": "LOCM (Organica Constitucional de Municipalidades)",
+      "anio_promulgacion": 2006,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "251693",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=251693",
+      "resumen_operativo": "Establece la autonomia administrativa y financiera de las municipalidades, sus funciones privativas (PLADECO, Plan Regulador Comunal, aseo y ornato, transito) y compartidas (educacion, salud, fomento, gestion de riesgos y seguridad publica), y regula la composicion del Fondo Comun Municipal (Art. 14).",
+      "especificidad_aysen": "Las 10 municipalidades de Aysen administran territorios extensos y dispersos con presupuestos agregados de $84.820,68 M$ (2025), donde 7 de las 10 comunas rurales mantienen PRC desactualizados frente a loteos rurales (DL 3.516) y sufren un 65,0% de observacion o rechazo tecnico al postular proyectos al SNI."
+    },
+    {
+      "id_norma_interna": "decreto_2385_rentas_municipales",
+      "jerarquia": "Decreto Supremo (Texto Refundido DL)",
+      "numero": "2.385 (DL 3.063)",
+      "nombre_oficial": "Fija texto refundido y sistematizado del Decreto Ley N 3.063, de 1979, sobre Rentas Municipales",
+      "nombre_corto": "Ley de Rentas Municipales y FCM",
+      "anio_promulgacion": 1996,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "18967",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=18967",
+      "resumen_operativo": "Regula los ingresos propios permanentes municipales (patentes comerciales, industriales y profesionales, permisos de circulacion, derechos de aseo e impuesto territorial compartido) y la operatoria de aportes y distribucion del Fondo Comun Municipal (FCM) a traves de la Tesoreria General de la Republica.",
+      "especificidad_aysen": "Evidencia la fragilidad fiscal local en Aysen: los Ingresos Propios Permanentes (IPP) apenas suman $19.243,52 M$ frente a $41.753,32 M$ del FCM (dependencia promedio simple de 77,5% y ponderada de 68,5%), mientras las patentes acuicolas ($3.629,12 M$) se concentran en solo 3 comunas costeras (Cisnes, Aysen y Guaitecas)."
+    },
+    {
+      "id_norma_interna": "ley_21591_royalty_minero",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.591",
+      "nombre_oficial": "Sobre Royalty a la Mineria",
+      "nombre_corto": "Ley de Royalty Minero (FET, FCMI y FRPD)",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "1194982",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1194982",
+      "resumen_operativo": "Establece un nuevo impuesto especifico a la gran mineria (componente ad valorem y sobre margen operacional minero) cuya recaudacion alimenta tres fondos de descentralizacion fiscal: Fondo Regional para la Productividad y el Desarrollo (FRPD para GOREs), Fondo de Comunas Mineras (FCMI) y Fondo de Equidad Territorial (FET) para comunas altamente dependientes del FCM.",
+      "especificidad_aysen": "Aporta ingresos frescos de libre disposicion a los 10 municipios de Aysen via FET ($1.377,71 M$ en Fondo Puente 2024; $3.207,73 M$ en regimen pleno 2025; $1.652,0 M$ en primer semestre 2026) y al GORE via FRPD, pero ninguna comuna de Aysen califica para el FCMI ($0,0 M$)."
+    },
+    {
+      "id_norma_interna": "ley_20285_transparencia",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.285",
+      "nombre_oficial": "Sobre Acceso a la Informacion Publica",
+      "nombre_corto": "Ley de Transparencia y CPLT",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "276363",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=276363",
+      "resumen_operativo": "Consagra el principio de transparencia de la funcion publica, exige publicacion mensual obligatoria en sitios web (Transparencia Activa, Art. 7), garantiza el derecho ciudadano a solicitar informacion (Transparencia Pasiva, Art. 10) y crea el Consejo para la Transparencia (CPLT) como ente fiscalizador y sancionador autonomo.",
+      "especificidad_aysen": "En la fiscalizacion CPLT 2026 se observa una fractura institucional de 26,1 puntos en Aysen: mientras el GORE Aysen alcanzo 99,9% de cumplimiento (2 lugar nacional), los 10 municipios promediaron 73,8% (ultimo lugar nacional, puesto 16 de 16 frente a 88,5% pais)."
+    },
+    {
+      "id_norma_interna": "decreto_2421_ley_10336_cgr",
+      "jerarquia": "Decreto Supremo (Texto Refundido Ley)",
+      "numero": "2.421 (Ley 10.336)",
+      "nombre_oficial": "Fija el texto coordinado, sistematizado y refundido de la Ley de Organizacion y Atribuciones de la Contraloria General de la Republica",
+      "nombre_corto": "Ley Organica de la Contraloria General (CGR)",
+      "anio_promulgacion": 1964,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "18995",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=18995",
+      "resumen_operativo": "Regula la autonomia constitucional de la CGR para ejercer el control preventivo de juridicidad (toma de razon de decretos y resoluciones), la auditoria de inversion de fondos publicos, el examen y juzgamiento de cuentas, la contabilidad general de la Nacion y la emision de dictamenes vinculantes.",
+      "especificidad_aysen": "La Contraloria Regional de Aysen ejerce control decisivo sobre transferencias FNDR a fundaciones y municipios, toma de razon de instrumentos territoriales (como el PRICA Coyhaique-Aysen aprobado y publicado en oct. 2026) y auditorias a corporaciones y municipalidades."
+    },
+    {
+      "id_norma_interna": "dl_1263_administracion_financiera",
+      "jerarquia": "Decreto Ley",
+      "numero": "1.263",
+      "nombre_oficial": "Decreto Ley Organico de Administracion Financiera del Estado",
+      "nombre_corto": "Ley de Administracion Financiera del Estado (DIPRES)",
+      "anio_promulgacion": 1975,
+      "ultima_modificacion_anio": 2020,
+      "estado": "vigente",
+      "bcn_id_norma": "6536",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6536",
+      "resumen_operativo": "Establece la unidad del sistema presupuestario, la Cuenta Unica Fiscal y la rectoria exclusiva de la Direccion de Presupuestos (DIPRES / Ministerio de Hacienda) sobre formulacion, ejecucion, flexibilidad y control del gasto publico anual aprobado por la Ley de Presupuestos.",
+      "especificidad_aysen": "Somete el FNDR de Aysen a rigidas glosas anuales, marcos de caja y recortes centrales (ajuste del FNDR 2026 de $81.812 M$ inicial a $74.312 M$ vigente; acuerdo Hacienda 2027 por $80.748 M$), impidiendo autonomia plurianual o endeudamiento subnacional."
+    },
+    {
+      "id_norma_interna": "ds_43_2023_zonas_extremas",
+      "jerarquia": "Decreto Supremo",
+      "numero": "43",
+      "nombre_oficial": "Aprueba Reglamento que fija la Politica Nacional de Zonas Extremas",
+      "nombre_corto": "Politica Nacional de Zonas Extremas (PNZE 2023-2033)",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "1195801",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1195801",
+      "resumen_operativo": "Institucionaliza de manera permanente (horizonte decenal 2023-2033) la sucesora del PEDZE (DS 1.242/2014) para Arica y Parinacota, Aysen, Magallanes, Palena y territorios insulares. Entrega el liderazgo de elaboracion de planes al GORE y habilita criterios diferenciados de evaluacion social de proyectos en el SNI.",
+      "especificidad_aysen": "Es el principal salvavidas metodologico para Aysen ante el cuello de botella del SNI/MIDESO (solo 37,5% de aprobacion RS regional), pues permite evaluar infraestructura critica bajo criterio Costo-Eficiencia (CE) sin exigir VAN social positivo en comunas de baja densidad."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1975,
+        "hito": "DL 1.263 (Administracion Financiera) y DL 3.063 (Rentas Municipales, 1979)",
+        "impacto_aysen": "Consolidaron el centralismo presupuestario en Hacienda/DIPRES y un sistema municipal dependiente del Fondo Comun Municipal en territorios con escasa base tributaria propia como Aysen."
+      },
+      {
+        "anio": 1992,
+        "hito": "Ley 19.175 (LOCGAR) y creacion del FNDR regionalizado",
+        "impacto_aysen": "Creo los Gobiernos Regionales con personalidad juridica y patrimonio propio, pero encabezados por un Intendente designado por el Presidente y con presupuestos mayoritariamente sectoriales."
+      },
+      {
+        "anio": 2008,
+        "hito": "Ley 20.285 de Acceso a la Informacion Publica y creacion del CPLT",
+        "impacto_aysen": "Establecio estandares obligatorios de transparencia activa y pasiva que hoy revelan una fuerte asimetria de capacidad institucional entre el GORE Aysen (99,9%) y los municipios rurales (73,8%)."
+      },
+      {
+        "anio": 2014,
+        "hito": "Plan Especial de Desarrollo de Zonas Extremas (PEDZE, DS 1.242/2014) y paso a PNZE (DS 43/2023)",
+        "impacto_aysen": "Reconocio que la rentabilidad social estandar (VAN) del SNI castiga sistematicamente la baja densidad poblacional de Aysen, instalando una politica permanente decenal liderada por el GORE."
+      },
+      {
+        "anio": 2018,
+        "hito": "Leyes 21.073 y 21.074 (Eleccion de Gobernadores Regionales y Fortalecimiento de la Regionalizacion)",
+        "impacto_aysen": "Descentralizo politicamente la jefatura del GORE Aysen (primera eleccion 2021, segunda 2024), pero manteniendo la figura paralela de la DPR y sin aprobar simultaneamente rentas regionales propias."
+      },
+      {
+        "anio": 2023,
+        "hito": "Ley 21.591 de Royalty Minero (regimen puente 2024 y pleno 2025-2026)",
+        "impacto_aysen": "Inyecto recursos frescos de libre disposicion a los 10 municipios de Aysen via FET ($3.207,73 M$ en 2025) y al GORE via FRPD, aliviando parcialmente la asfixia financiera municipal."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Boletin N 13.815-05 / Proyecto Regiones Mas Fuertes (Descentralizacion Fiscal)",
+        "titulo": "Fortalece la descentralizacion financiera de los Gobiernos Regionales, moderniza su autonomia presupuestaria y crea mecanismos de responsabilidad fiscal y rentas regionales",
+        "estado": "En tramitacion legislativa y debate tecnico-academico (analizado por U. de Chile en 2025 y DIPRES/OCDE en 2025-2026)",
+        "url_congreso": "https://gobierno.uchile.cl/dam/jcr:0cc3dcb0-bd26-4165-a891-d080e7d442ec/BOLET%C3%8DN%20N%C2%B024.pdf",
+        "relevancia_aysen": "Busca corregir el desajuste entre descentralizacion politica y centralismo fiscal (solo 10,6% del gasto publico chileno es subnacional segun OCDE), dotando al GORE de flexibilidad presupuestaria plurianual y mayores controles de probidad."
+      },
+      {
+        "boletin": "Agenda de eliminacion/reforma de la Delegacion Presidencial Regional (DPR)",
+        "titulo": "Reforma constitucional y legal para resolver la dualidad ejecutiva entre Gobernador Regional electo y Delegado Presidencial Regional designado",
+        "estado": "Compromiso politico recurrente sin despacho legislativo definitivo a diciembre de 2026",
+        "url_congreso": "https://chiledescentralizado.cl/wp-content/uploads/2026/08/Avances-descentralizacion-260126.pdf",
+        "relevancia_aysen": "Definira quien coordina efectivamente a las SEREMIs sectoriales que ejecutan el 84% de la inversion publica en Aysen ($395.000 M$ sectorial vs. $74.312 M$ FNDR)."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "gore_core_aysen",
+      "nombre": "Gobierno Regional de Aysen (GORE) y Consejo Regional (CORE)",
+      "sigla": "GORE / CORE Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Organo constitucionalmente autonomo (DFL 1-19.175); Gobernador electo y 14 consejeros regionales",
+      "presencia_en_aysen": "Sede central en Coyhaique con cobertura sobre las 4 provincias y 10 comunas",
+      "instrumentos_clave": ["FNDR ($74.312 M$ vigente 2026)", "FRPD Royalty Minero", "Plan Zonas Extremas (DS 43/2023)", "ERD y PROT Aysen"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "dpr_dpp_aysen",
+      "nombre": "Delegacion Presidencial Regional de Aysen (DPR) y Delegaciones Provinciales (DPP)",
+      "sigla": "DPR / DPP Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio del Interior y Seguridad Publica (representante natural e inmediato del Presidente)",
+      "presencia_en_aysen": "DPR en Coyhaique y 3 DPP en Puerto Aysen, Chile Chico (General Carrera) y Cochrane (Capitan Prat)",
+      "instrumentos_clave": ["Coordinacion de SEREMIs y servicios sectoriales ($395.000 M$)", "Gobierno interior, orden publico y emergencias"],
+      "url_oficial": "https://dpraysen.dpr.gob.cl/"
+    },
+    {
+      "id_actor": "municipalidades_aysen",
+      "nombre": "10 Municipalidades de la Region de Aysen y Asociacion Regional de Municipalidades (AREMU)",
+      "sigla": "Municipios / AREMU Aysen",
+      "escala": "provincial_comunal",
+      "roles": ["ejecutor_inversion", "permisologia_habilitante", "actor_territorial_social"],
+      "dependencia_jerarquica": "Corporaciones autonomas de derecho publico (DFL 1-18.695)",
+      "presencia_en_aysen": "Coyhaique, Aysen, Cisnes, Guaitecas, Lago Verde, Rio Ibanez, Chile Chico, Cochrane, O'Higgins y Tortel",
+      "instrumentos_clave": ["Presupuestos municipales ($84.820,68 M$ agregados)", "PLADECO y PRC", "Cartera SECPLAN al SNI/FNDR", "Ejecucion FET Royalty Minero"],
+      "url_oficial": "https://www.sinim.gov.cl/"
+    },
+    {
+      "id_actor": "hacienda_dipres_tgr",
+      "nombre": "Ministerio de Hacienda, Direccion de Presupuestos (DIPRES) y Tesoreria General de la Republica (TGR)",
+      "sigla": "Hacienda / DIPRES / TGR",
+      "escala": "nacional",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio de Hacienda (DL 1.263)",
+      "presencia_en_aysen": "DIPRES centralizada en Santiago; SEREMI de Hacienda y Tesoreria Regional en Coyhaique",
+      "instrumentos_clave": ["Ley de Presupuestos y glosas FNDR", "Transferencias FCM ($41.753,32 M$) y Royalty Minero FET ($3.207,73 M$ en 2025)"],
+      "url_oficial": "https://www.dipres.gob.cl/"
+    },
+    {
+      "id_actor": "subdere_aysen",
+      "nombre": "Subsecretaria de Desarrollo Regional y Administrativo (SUBDERE - URS Aysen)",
+      "sigla": "SUBDERE",
+      "escala": "nacional",
+      "roles": ["rector_politica", "ejecutor_inversion"],
+      "dependencia_jerarquica": "Ministerio del Interior y Seguridad Publica",
+      "presencia_en_aysen": "Unidad Regional SUBDERE (URS) en Coyhaique",
+      "instrumentos_clave": ["Reglamento PNZE DS 43/2023", "Programas PMU y PMB", "Sistema Nacional de Informacion Municipal (SINIM)", "Asistencia tecnica a SECPLAN"],
+      "url_oficial": "https://www.subdere.gov.cl/"
+    },
+    {
+      "id_actor": "mideso_sni_aysen",
+      "nombre": "Ministerio de Desarrollo Social y Familia (SEREMI Aysen) — Sistema Nacional de Inversiones (SNI/BIP)",
+      "sigla": "MIDESO / SNI",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Desarrollo Social y Familia",
+      "presencia_en_aysen": "SEREMI MIDESO en Coyhaique (evaluacion ex-ante de iniciativas BIP)",
+      "instrumentos_clave": ["Recomendacion Satisfactoria (RS) en Banco Integrado de Proyectos (BIP)", "Metodologia Costo-Eficiencia PNZE"],
+      "url_oficial": "https://sni.gob.cl/"
+    },
+    {
+      "id_actor": "cgr_aysen",
+      "nombre": "Contraloria General de la Republica — Contraloria Regional de Aysen",
+      "sigla": "CGR Aysen",
+      "escala": "regional_aysen",
+      "roles": ["contralor_judicial", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Organo constitucional autonomo (Ley 10.336 / Decreto 2421)",
+      "presencia_en_aysen": "Contraloria Regional en Coyhaique",
+      "instrumentos_clave": ["Toma de razon de decretos y convenios FNDR", "Auditorias financieras a GORE y municipios", "Dictamenes juridicos vinculantes"],
+      "url_oficial": "https://www.contraloria.cl/"
+    },
+    {
+      "id_actor": "cplt_nacional",
+      "nombre": "Consejo para la Transparencia (CPLT)",
+      "sigla": "CPLT",
+      "escala": "nacional",
+      "roles": ["fiscalizador_sancionador", "contralor_judicial"],
+      "dependencia_jerarquica": "Corporacion autonoma de derecho publico (Ley 20.285)",
+      "presencia_en_aysen": "Centralizado en Santiago (fiscalizacion remota anual a GORE y los 10 municipios de Aysen)",
+      "instrumentos_clave": ["Fiscalizacion Transparencia Activa (GORE 99,9% vs. Municipios 73,8%)", "Resolucion de amparos y sanciones por incumplimiento"],
+      "url_oficial": "https://www.consejotransparencia.cl/"
+    },
+    {
+      "id_actor": "minvu_seremi_aysen",
+      "nombre": "SEREMI de Vivienda y Urbanismo (MINVU Aysen)",
+      "sigla": "SEREMI MINVU Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Vivienda y Urbanismo",
+      "presencia_en_aysen": "SEREMI en Coyhaique",
+      "instrumentos_clave": ["Plan Regulador Intercomunal Coyhaique-Aysen (PRICA, vigente oct. 2026)", "Asistencia y revision de PRC comunales"],
+      "url_oficial": "https://www.minvu.gob.cl/"
+    },
+    {
+      "id_actor": "cosoc_ciudadania_aysen",
+      "nombre": "Consejos de la Sociedad Civil (COSOC) y Organizaciones Territoriales de Aysen",
+      "sigla": "COSOC / Sociedad Civil",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Instancias consultivas autonomas (Ley 20.500 y LOCGAR/LOCM)",
+      "presencia_en_aysen": "COSOC del GORE Aysen, COSOC municipales y organizaciones sociales en Coyhaique y comunas rurales",
+      "instrumentos_clave": ["Participacion en consulta ERD/PROT/PLADECO", "Control social via solicitudes Ley 20.285"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "academia_think_tanks_descentralizacion",
+      "nombre": "Fundacion Chile Descentralizado, Espacio Publico, Facultad de Gobierno U. de Chile y OCDE",
+      "sigla": "Chile Descentralizado / Espacio Publico / UCh / OCDE",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Centros de estudio independientes, universidades y organismos internacionales",
+      "presencia_en_aysen": "Capitulo regional / monitoreo nacional comparado con capitulos especificos sobre descentralizacion fiscal y gobernanza subnacional",
+      "instrumentos_clave": ["Informe de Avance de la Descentralizacion 2025", "OECD Regional Outlook / Making Decentralisation Work in Chile", "Evaluacion Ley Regiones Mas Fuertes"],
+      "url_oficial": "https://chiledescentralizado.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "hacienda_dipres_tgr",
+      "destino": "gore_core_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Asigna y ajusta el marco anual del FNDR ($81.812 M$ inicial a $74.312 M$ vigente 2026) y transfiere recursos del FRPD Royalty Minero sujetos a glosas presupuestarias",
+      "norma_habilitante_ref": "dl_1263_administracion_financiera"
+    },
+    {
+      "origen": "hacienda_dipres_tgr",
+      "destino": "municipalidades_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Transfiere el Fondo Comun Municipal ($41.753,32 M$ en 2025; 77,5% de dependencia promedio) y las cuotas del Fondo de Equidad Territorial del Royalty Minero ($3.207,73 M$ en 2025)",
+      "norma_habilitante_ref": "ley_21591_royalty_minero"
+    },
+    {
+      "origen": "gore_core_aysen",
+      "destino": "dpr_dpp_aysen",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Tension estructural de competencias entre el Gobernador Regional electo (FNDR y planificacion) y la DPR designada (coordinacion de SEREMIs que ejecutan $395.000 M$ sectoriales)",
+      "norma_habilitante_ref": "dfl_1_19175_locgar"
+    },
+    {
+      "origen": "mideso_sni_aysen",
+      "destino": "municipalidades_aysen",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Evalua y otorga (o rechaza/observa) la Recomendacion Satisfactoria (RS) en el BIP para proyectos municipales postulados a FNDR (37,5% RS promedio; 65% rechazo/observacion en comunas rurales)",
+      "norma_habilitante_ref": "ds_43_2023_zonas_extremas"
+    },
+    {
+      "origen": "gore_core_aysen",
+      "destino": "municipalidades_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Aprueba en el CORE y transfiere recursos FNDR, FRIL y cartera PNZE para infraestructura comunal una vez obtenida la RS o elegibilidad tecnica",
+      "norma_habilitante_ref": "dfl_1_19175_locgar"
+    },
+    {
+      "origen": "cgr_aysen",
+      "destino": "gore_core_aysen",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Ejerce toma de razon de resoluciones y convenios de transferencia FNDR, audita ejecucion presupuestaria y fiscaliza instrumentos normativos (como el PRICA oct. 2026)",
+      "norma_habilitante_ref": "decreto_2421_ley_10336_cgr"
+    },
+    {
+      "origen": "cplt_nacional",
+      "destino": "municipalidades_aysen",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza anualmente el cumplimiento de Transparencia Activa (73,8% promedio municipal en Aysen en 2026, ultimo lugar nacional) y resuelve amparos ciudadanos",
+      "norma_habilitante_ref": "ley_20285_transparencia"
+    },
+    {
+      "origen": "subdere_aysen",
+      "destino": "gore_core_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Coordina el traspaso de competencias de la Ley 21.074 y la gobernanza de la Politica Nacional de Zonas Extremas (DS 43/2023)",
+      "norma_habilitante_ref": "ley_21074_regionalizacion"
+    },
+    {
+      "origen": "academia_think_tanks_descentralizacion",
+      "destino": "hacienda_dipres_tgr",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Produce evidencia comparada (OCDE, Chile Descentralizado, Espacio Publico, U. de Chile) sobre brecha fiscal subnacional y reforma Regiones Mas Fuertes",
+      "norma_habilitante_ref": "ley_21074_regionalizacion"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Fondo Nacional de Desarrollo Regional (FNDR) y Fondo Regional de Productividad y Desarrollo (FRPD)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "GORE / CORE Aysen y DIPRES",
+      "alcance_aysen": "Principal vehiculo de inversion decidida regionalmente ($74.312 M$ FNDR vigente 2026; ejecucion salto de 59,3% en 2024 a 92,0% en 2025), complementado por el FRPD del Royalty Minero."
+    },
+    {
+      "nombre": "Fondo Comun Municipal (FCM) y Fondo de Equidad Territorial (FET - Royalty Minero)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "TGR / SUBDERE / 10 Municipalidades",
+      "alcance_aysen": "Sostienen la operacion financiera local: $41.753,32 M$ de FCM (77,5% de dependencia promedio) mas $3.207,73 M$ de FET en 2025 ($1.652,0 M$ en 1S 2026)."
+    },
+    {
+      "nombre": "Politica Nacional de Zonas Extremas (PNZE 2023-2033, DS 43/2023)",
+      "categoria": "planificacion_territorial",
+      "responsable": "GORE Aysen / SUBDERE / MIDESO",
+      "alcance_aysen": "Plan decenal permanente que reemplaza al PEDZE y habilita evaluacion Costo-Eficiencia (CE) en el SNI para destrabar inversion en comunas aisladas."
+    },
+    {
+      "nombre": "Sistema Nacional de Inversiones (SNI / BIP — Recomendacion Satisfactoria RS)",
+      "categoria": "permiso_habilitante",
+      "responsable": "SEREMI MIDESO Aysen / DIPRES",
+      "alcance_aysen": "Filtro tecnico ex-ante obligatorio para proyectos de inversion publica; registra solo 37,5% de aprobacion RS regional y 65,0% de observaciones/rechazos en comunas rurales."
+    },
+    {
+      "nombre": "Plan Regulador Intercomunal Coyhaique-Aysen (PRICA) y Planes Reguladores Comunales (PRC)",
+      "categoria": "planificacion_territorial",
+      "responsable": "SEREMI MINVU / GORE / Municipalidades",
+      "alcance_aysen": "El PRICA entro en vigencia en octubre de 2026 (tomado de razon por CGR y publicado en D.O., normando 11 centros poblados), mientras 7 de 10 comunas rurales siguen con PRC desactualizados."
+    },
+    {
+      "nombre": "Estrategia Regional de Desarrollo (ERD) y Plan Regional de Ordenamiento Territorial (PROT)",
+      "categoria": "planificacion_territorial",
+      "responsable": "GORE / CORE Aysen",
+      "alcance_aysen": "Instrumentos rectores de la LOCGAR y Ley 21.074; en Aysen la ERD 2010-2030 requiere actualizacion urgente y el PROT permanece en tramite sin fuerza vinculante."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Descentralizacion politica sin autonomia fiscal ni mando sobre la inversion sectorial",
+      "de_jure": "Las Leyes 21.073 y 21.074 crearon un Gobernador Regional electo con patrimonio propio y atribuciones de desarrollo regional.",
+      "de_facto": "El 84% de la inversion publica en Aysen sigue decidiendose sectorialmente desde ministerios centrales ($395.000 M$ vs. $74.312 M$ FNDR vigente 2026), y el gasto subnacional chileno es de apenas 10,6% del total segun la OCDE, agravado por la dualidad ejecutiva GORE vs. DPR."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Dependencia cronica del FCM y asimetria extrema de rentas municipales",
+      "de_jure": "La Constitucion (Art. 122) y la LOCM garantizan autonomia financiera municipal y redistribucion solidaria via FCM.",
+      "de_facto": "Los 10 municipios de Aysen dependen en promedio un 77,5% del FCM (68,5% ponderado) con gastos corrientes cercanos al 79,6%, y las patentes acuicolas ($3.629,12 M$) se concentran en solo 3 comunas costeras (Cisnes, Aysen, Guaitecas), dejando en $0 a las 6 comunas interiores y Tortel."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Cuello de botella SNI/BIP que castiga a las SECPLAN rurales",
+      "de_jure": "El SNI asegura eficiencia tecnica del gasto publico y el DS 43/2023 habilita metodologias Costo-Eficiencia para zonas extremas.",
+      "de_facto": "La tasa regional de obtencion de RS es de solo 37,5% (45,0% Falta de Informacion, 15,0% Objetado Tecnico, 2,5% Incumple Norma), y las comunas rurales sufren un 65,0% de rechazo u observacion (apenas 1,8 proyectos RS/ano por comuna rural) por falta de equipos tecnicos en SECPLAN."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Fractura de transparencia activa entre GORE (99,9%) y municipios rurales (73,8%)",
+      "de_jure": "La Ley 20.285 exige los mismos estandares mensuales de Transparencia Activa a gobiernos regionales y municipalidades.",
+      "de_facto": "En 2026 el GORE Aysen obtuvo 99,9% (2 lugar nacional), pero los 10 municipios promediaron 73,8% (ultimo lugar del pais, puesto 16/16), mientras que 14 de 16 GOREs (incluido Aysen) aun no publicaban el reporte especifico del FRPD Royalty Minero exigido por la Ley de Presupuestos 2026."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Rezago de planificacion territorial frente a presion de parcelaciones rurales",
+      "de_jure": "La Ley 21.074 y la LOCM exigen armonizar ERD, PROT y PRC para ordenar el crecimiento urbano-rural.",
+      "de_facto": "Aunque el PRICA Coyhaique-Aysen entro en vigencia en octubre de 2026, la ERD 2010-2030 esta desactualizada, el PROT no es vinculante y 7 de 10 comunas rurales carecen de PRC actualizado frente a subdivisiones prediales del DL 3.516."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "inversion_sectorial_mm_clp ($395.000 M$) vs. fndr_2026_vigente_mm_clp ($74.312 M$) y ejecucion_fndr_pct (59,3% en 2024 a 92,0% en 2025)",
+      "valor_referencia": "FNDR inicial 2026 $81.812 M$; acuerdo Hacienda 2027 $80.748 M$; devengado 2025 $73.863 M$",
+      "normas_asociadas": ["dfl_1_19175_locgar", "dl_1263_administracion_financiera", "ley_21074_regionalizacion"],
+      "actores_responsables": ["gore_core_aysen", "hacienda_dipres_tgr", "dpr_dpp_aysen"],
+      "lectura_gobernanza": "Cuantifica la asimetria fiscal real entre la agenda decidida por el Gobernador electo y la inversion controlada por ministerios centrales y DIPRES."
+    },
+    {
+      "indicador_aysen_sistemico": "dependencia_fcm_promedio_pct (77,5% simple / 68,5% ponderada), ipp_total_mm_clp ($19.243,52 M$) y patentes_acuicolas_sinim_mm_clp ($3.629,12 M$)",
+      "valor_referencia": "Presupuesto municipal 2025 $84.820,68 M$; FCM $41.753,32 M$; gastos corrientes 79,6%; Cisnes $1.928,64 M$, Aysen $1.516,33 M$, Guaitecas $184,15 M$",
+      "normas_asociadas": ["dfl_1_18695_locm", "decreto_2385_rentas_municipales"],
+      "actores_responsables": ["municipalidades_aysen", "hacienda_dipres_tgr", "subdere_aysen"],
+      "lectura_gobernanza": "Expone la vulnerabilidad estructural de las arcas comunales y la concentracion geografica de rentas sectoriales en el litoral norte."
+    },
+    {
+      "indicador_aysen_sistemico": "royalty_minero_fet_aysen_mm_clp ($1.377,71 M$ en 2024; $3.207,73 M$ en 2025; $1.652,0 M$ en 1S 2026) y fcmi_mm_clp ($0,0 M$)",
+      "valor_referencia": "10 de 10 municipios beneficiados via FET; 0 comunas calificadas como Comuna Minera activa",
+      "normas_asociadas": ["ley_21591_royalty_minero"],
+      "actores_responsables": ["hacienda_dipres_tgr", "municipalidades_aysen", "gore_core_aysen"],
+      "lectura_gobernanza": "Mide el impacto efectivo del nuevo pilar de descentralizacion fiscal y la necesidad de trazabilidad en el gasto del FRPD y FET."
+    },
+    {
+      "indicador_aysen_sistemico": "sni_bip_tasa_aprobacion_rs_pct (37,5% promedio regional; 45,0% FI; 15,0% OT; 65,0% rechazo/observacion rural)",
+      "valor_referencia": "Promedio de 1,8 proyectos RS/ano por comuna rural",
+      "normas_asociadas": ["ds_43_2023_zonas_extremas", "dfl_1_18695_locm"],
+      "actores_responsables": ["mideso_sni_aysen", "municipalidades_aysen", "subdere_aysen", "gore_core_aysen"],
+      "lectura_gobernanza": "Vincula la brecha tecnica de las SECPLAN rurales con la urgencia de aplicar plenamente la metodologia Costo-Eficiencia de la PNZE."
+    },
+    {
+      "indicador_aysen_sistemico": "cplt_transparencia_activa_2026_pct (GORE Aysen 99,9% vs. Municipios Aysen 73,8%; ranking nacional 16 de 16)",
+      "valor_referencia": "Brecha interna de 26,1 puntos; promedio municipal pais 88,5%; Rio Ibanez 100%, Chile Chico entre los 10 peores del pais",
+      "normas_asociadas": ["ley_20285_transparencia", "decreto_2421_ley_10336_cgr"],
+      "actores_responsables": ["cplt_nacional", "gore_core_aysen", "municipalidades_aysen", "cgr_aysen"],
+      "lectura_gobernanza": "Demuestra que el deficit de probidad y transparencia en Aysen se concentra en la capacidad administrativa municipal mas que en el nivel regional."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "OCDE — Centre for Entrepreneurship, SMEs, Regions and Cities",
+      "anio": 2023,
+      "titulo": "OECD Regional Outlook 2023 — Country Profile: Chile",
+      "url_o_doi_verificado": "https://oecd-cfe-eds.github.io/ro2023-country-pages/tl2-chl.html",
+      "hallazgo_clave_aysen": "Documenta que los gobiernos subnacionales chilenos ejecutan solo el 10,6% del gasto publico total y recaudan el 14,5% de los ingresos totales, recomendando fortalecer la participacion de los GORE en el presupuesto y aprobar una ley de rentas regionales y descentralizacion fiscal.",
+      "sesgo_o_enfoque_declarado": "Organismo multilateral economico (OCDE); enfoque comparado de gobernanza multinivel y eficiencia fiscal.",
+      "brecha_que_documenta": "Descentralizacion politica sin autonomia fiscal ni mando sobre la inversion sectorial"
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "OCDE — Multi-level Governance Studies",
+      "anio": 2017,
+      "titulo": "Making Decentralisation Work in Chile: Towards Stronger Municipalities",
+      "url_o_doi_verificado": "https://www.oecd.org/en/publications/making-decentralisation-work-in-chile_9789264279049-en.html",
+      "hallazgo_clave_aysen": "Evalua las disparidades fiscales y de capital humano municipal en Chile, advirtiendo que los municipios rurales pequenos enfrentan dependencia cronica del FCM y carecen de capacidad tecnica para formular proyectos e implementar servicios complejos.",
+      "sesgo_o_enfoque_declarado": "Estudio oficial de gobernanza multinivel OCDE (DOI 10.1787/9789264279049-en).",
+      "brecha_que_documenta": "Dependencia cronica del FCM y asimetria extrema de rentas municipales"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Fundacion Chile Descentralizado... Desarrollado",
+      "anio": 2025,
+      "titulo": "Informe de Avance de la Descentralizacion en Chile 2025",
+      "url_o_doi_verificado": "https://chiledescentralizado.cl/wp-content/uploads/2026/08/Avances-descentralizacion-260126.pdf",
+      "hallazgo_clave_aysen": "Audita 675 leyes publicadas entre enero 2018 y marzo 2025: solo el 8% (51) incide en GORE, 13% (89) en municipalidades y 3% (21) en servicios desconcentrados, evidenciando estancamiento legislativo y baja coherencia entre planificacion regional y presupuesto.",
+      "sesgo_o_enfoque_declarado": "Fundacion civil pro-descentralizacion; enfoque de incidencia regionalista con metodologia de seguimiento legislativo.",
+      "brecha_que_documenta": "Descentralizacion politica sin autonomia fiscal ni mando sobre la inversion sectorial"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Espacio Publico",
+      "anio": 2021,
+      "titulo": "Proceso de Descentralizacion en Chile — Informe Final",
+      "url_o_doi_verificado": "https://espaciopublico.cl/wp-content/uploads/2021/05/Informe-Final-Descentralizacion-V4.pdf",
+      "hallazgo_clave_aysen": "Diagnostica los riesgos institucionales del dualismo entre Gobernador Regional electo y Delegado Presidencial Regional designado (dilucion de responsabilidad politica, superposicion operativa) y propone transitar hacia autonomia fiscal gradual con rendicion de cuentas.",
+      "sesgo_o_enfoque_declarado": "Centro de estudios independiente (think tank chileno); enfoque de politica publica e institucionalidad democratica.",
+      "brecha_que_documenta": "Descentralizacion politica sin autonomia fiscal ni mando sobre la inversion sectorial"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Facultad de Gobierno, Universidad de Chile",
+      "anio": 2025,
+      "titulo": "Boletin N 24: Analisis sobre Descentralizacion Fiscal y Proyecto Regiones Mas Fuertes",
+      "url_o_doi_verificado": "https://gobierno.uchile.cl/dam/jcr:0cc3dcb0-bd26-4165-a891-d080e7d442ec/BOLET%C3%8DN%20N%C2%B024.pdf",
+      "hallazgo_clave_aysen": "Examina los alcances y limites del proyecto Regiones Mas Fuertes sobre autonomia presupuestaria de los GORE, reglas de responsabilidad fiscal y controles tras las crisis de transferencias a fundaciones.",
+      "sesgo_o_enfoque_declarado": "Publicacion academica de analisis de politica publica (Facultad de Gobierno U. de Chile).",
+      "brecha_que_documenta": "Descentralizacion politica sin autonomia fiscal ni mando sobre la inversion sectorial"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista de Administracao Publica (RAP / SciELO)",
+      "anio": 2020,
+      "titulo": "Pilares necesarios para una descentralizacion autonoma (analisis del FCM y conflictos territoriales en Chile)",
+      "url_o_doi_verificado": "https://www.scielo.br/j/rap/a/y7GPGkm65vhMcnj85G4LMVL/?format=pdf&lang=es",
+      "hallazgo_clave_aysen": "Analiza como la dependencia estructural de los municipios chilenos respecto del Fondo Comun Municipal y fondos concursables centrales restringe la autonomia local y alimenta conflictos territoriales en regiones extremas como Aysen.",
+      "sesgo_o_enfoque_declarado": "Articulo academico revisado por pares (SciELO / RAP); enfoque de administracion publica comparada.",
+      "brecha_que_documenta": "Dependencia cronica del FCM y asimetria extrema de rentas municipales"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Consejo para la Transparencia (CPLT)",
+      "anio": 2026,
+      "titulo": "Reporte Global de Resultados de Fiscalizacion de Cumplimiento GORES 2026",
+      "url_o_doi_verificado": "https://www.consejotransparencia.cl/wp-content/uploads/2026/07/REPORTE-GLOBAL-DE-RESULTADOS-DE-FISCALIZACIO%CC%81N-DE-CUMPLIMIENTO-GORES-2026_v3.pdf",
+      "hallazgo_clave_aysen": "Confirma que el GORE Aysen lidero con 99,9% en Transparencia Activa 2026 (contrastando con 73,8% municipal regional), pero advierte que 14 de 16 GORE (incluido Aysen) aun no publicaban el informe especifico del FRPD Royalty Minero exigido por la Ley de Presupuestos 2026.",
+      "sesgo_o_enfoque_declarado": "Reporte oficial de organismo fiscalizador autonomo (CPLT); linea base empirica de probidad y rendicion de cuentas.",
+      "brecha_que_documenta": "Fractura de transparencia activa entre GORE (99,9%) y municipios rurales (73,8%)"
+    }
+  ]
+}

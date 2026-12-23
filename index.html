@@ -314,6 +314,11 @@
   </style>
 <script src="js/cabecera_global.js" defer></script>
   <link rel="stylesheet" href="css/apple-design.css">
+  <link rel="stylesheet" href="css/glosario_tooltip.css">
+  <link rel="stylesheet" href="css/actores_mapa.css">
+  <script src="data/aysen_normativa_rag.js" defer></script>
+  <script src="js/glosario_tooltip.js" defer></script>
+  <script src="js/actores_mapa.js" defer></script>
 </head>
 
 <body id="top" class="min-h-screen flex flex-col selection:bg-primary selection:text-white">
@@ -435,35 +440,58 @@
     <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between overflow-x-auto py-2.5 no-scrollbar gap-2 sm:gap-4">
         
-        <div class="flex items-center gap-1.5 p-1 bg-surface-alt/90 rounded-sm border border-border-subtle text-xs sm:text-sm font-medium">
-          <button 
-            id="tab-btn-nodos" 
-            onclick="switchTab('nodos')" 
-            class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 bg-primary text-white shadow-sm font-semibold"
-            aria-selected="true"
-          >
-            <span>Mapa de Hubs</span>
-            <span class="ml-0.5 text-xs font-mono bg-white/20 text-white px-1.5 py-0.5 rounded-sm font-bold" id="badge-count-nodos">41</span>
-          </button>
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div class="mode-switcher-bar" role="tablist" aria-label="Vista principal de Datos">
+            <button
+              id="mode-tab-indicadores"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="indicators-panel-group"
+              onclick="switchDataMode('indicadores')"
+              class="mode-switcher-btn"
+            >Indicadores</button>
+            <button
+              id="mode-tab-actores"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="view-actores"
+              onclick="switchDataMode('actores')"
+              class="mode-switcher-btn"
+            >Actores</button>
+          </div>
 
-          <button 
-            id="tab-btn-comunas" 
-            onclick="switchTab('comunas')" 
-            class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 text-on-surface hover:text-primary hover:bg-white/60"
-            aria-selected="false"
-          >
-            <span>Las 10 Comunas</span>
-            <span class="ml-0.5 text-xs font-mono bg-black/5 text-muted px-1.5 py-0.5 rounded-sm" id="badge-count-comunas">10</span>
-          </button>
+          <div id="indicators-subtabs-bar" class="flex items-center gap-1.5 p-1 bg-surface-alt/90 rounded-sm border border-border-subtle text-xs sm:text-sm font-medium">
+            <button 
+              id="tab-btn-nodos" 
+              onclick="switchTab('nodos')" 
+              class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 bg-primary text-white shadow-sm font-semibold"
+              aria-selected="true"
+            >
+              <span>Mapa de Hubs</span>
+              <span class="ml-0.5 text-xs font-mono bg-white/20 text-white px-1.5 py-0.5 rounded-sm font-bold" id="badge-count-nodos">41</span>
+            </button>
 
-          <button 
-            id="tab-btn-metodologia" 
-            onclick="scrollToMetodologia()" 
-            class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 text-on-surface hover:text-primary hover:bg-white/60"
-            aria-selected="false"
-          >
-            <span>Funcionamiento y Fuentes (38)</span>
-          </button>
+            <button 
+              id="tab-btn-comunas" 
+              onclick="switchTab('comunas')" 
+              class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 text-on-surface hover:text-primary hover:bg-white/60"
+              aria-selected="false"
+            >
+              <span>Las 10 Comunas</span>
+              <span class="ml-0.5 text-xs font-mono bg-black/5 text-muted px-1.5 py-0.5 rounded-sm" id="badge-count-comunas">10</span>
+            </button>
+
+            <button 
+              id="tab-btn-metodologia" 
+              onclick="scrollToMetodologia()" 
+              class="tab-button px-3.5 py-1.5 rounded-sm flex items-center gap-1.5 transition-colors duration-150 text-on-surface hover:text-primary hover:bg-white/60"
+              aria-selected="false"
+            >
+              <span>Funcionamiento y Fuentes (38)</span>
+            </button>
+          </div>
         </div>
 
         <div class="hidden md:flex items-center font-mono text-xs text-muted">
@@ -475,7 +503,7 @@
   </nav>
 
   <!-- CONTROLS & SUBFILTERS BAR -->
-  <section class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-5 pb-2" style="box-sizing: border-box; overflow-x: hidden;">
+  <section id="indicators-controls-section" class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-5 pb-2" style="box-sizing: border-box; overflow-x: hidden;">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       
       <!-- Chips de filtro por Hub -->
@@ -671,6 +699,66 @@
         <!-- Renderizado dinámico -->
       </div>
     </div>
+
+    <!-- SECCIÓN: MAPA DE ACTORES Y MARCO NORMATIVO (Carga diferida) -->
+    <section id="view-actores" class="hidden space-y-4" aria-label="Mapa interactivo de actores e instituciones">
+      <div class="flex flex-col gap-1">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-on-surface leading-tight">
+          Actores, Normativa y Brechas en <span class="text-primary">Aysén</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-on-surface/80 max-w-3xl leading-relaxed">
+          Quién decide, financia, otorga permisos o fiscaliza en cada ámbito de la región. Haz clic en cualquier institución o flecha para revisar su rol, indicadores relacionados, brechas entre ley y práctica, y fuentes verificadas en BCN y estudios.
+        </p>
+      </div>
+
+      <!-- Selector de ámbito: Vista regional + 10 Hubs -->
+      <div id="actores-scope-bar" class="actores-scope-bar" role="group" aria-label="Seleccionar ámbito o Hub"></div>
+
+      <!-- Filtros cortos sobre el grafo -->
+      <div id="actores-filter-bar" class="actores-filter-bar">
+        <div id="actores-filter-chips" class="actores-filter-chips" role="group" aria-label="Filtrar relaciones"></div>
+        <label id="toggle-decision-santiago-label" class="santiago-toggle" for="toggle-decision-santiago">
+          <input type="checkbox" id="toggle-decision-santiago" />
+          <span>Decisión en Santiago</span>
+        </label>
+      </div>
+
+      <!-- Grafo + Panel Lateral de 4 Bloques (fuentes siempre visibles) -->
+      <div class="actores-workspace">
+        <div class="actores-graph-card">
+          <div class="actores-graph-head">
+            <h3 id="actores-graph-title" class="actores-graph-title">Vista regional — Actores presentes en múltiples áreas</h3>
+            <span id="actores-graph-meta" class="actores-graph-meta">Cargando...</span>
+          </div>
+          <div class="actores-canvas-wrap">
+            <div id="actores-d3-canvas" style="width:100%;height:100%;"></div>
+            <div class="actores-zoom-controls" aria-label="Controles de zoom del grafo">
+              <button type="button" id="actores-zoom-in" class="actores-zoom-btn" aria-label="Acercar">+</button>
+              <button type="button" id="actores-zoom-out" class="actores-zoom-btn" aria-label="Alejar">−</button>
+              <button type="button" id="actores-zoom-reset" class="actores-zoom-btn" aria-label="Centrar grafo">1:1</button>
+            </div>
+          </div>
+          <div class="actores-legend" aria-label="Leyenda de categorías">
+            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#00357f;"></span>Gobierno y financiamiento</span>
+            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#1d6f8a;"></span>Permisos y regulación</span>
+            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#9a3412;"></span>Fiscalización y control</span>
+            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#2d6a4f;"></span>Territorio y comunidad</span>
+            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#5b4b8a;"></span>Ciencia y sociedad civil</span>
+            <span class="actores-legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.68rem;">Borde punteado: decisión fuera de Aysén</span>
+          </div>
+        </div>
+
+        <aside id="actores-detail-panel" class="actores-detail-panel" aria-live="polite" aria-label="Detalle del actor o relación seleccionada">
+          <p class="text-sm text-muted">Selecciona un actor o flecha para ver su ficha y fuentes.</p>
+        </aside>
+      </div>
+
+      <!-- Pie de vigencia honesto -->
+      <div id="actores-vigencia-footer" class="actores-vigencia-footer">
+        <span class="actores-vigencia-badge">Actualizado: dic 2026</span>
+        <span>Revisión trimestral automática: leyes vigentes en BCN (102 normas). Revisión semestral asistida: proyectos en trámite. Actualización por hito: estudios académicos, reportes del tercer sector y documentos internos.</span>
+      </div>
+    </section>
 
     <!-- ESTADO VACÍO (Si la búsqueda no da resultados) -->
     <div id="empty-state" class="hidden py-16 text-center max-w-md mx-auto">
@@ -1582,6 +1670,7 @@
       </div>
 
       <div class="flex items-center gap-6">
+        <button type="button" id="btn-open-glosario" class="glosario-trigger-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
         <a href="#top" class="inline-flex items-center gap-1 font-mono hover:text-primary transition-colors">
           <span class="font-mono text-xs">↑</span>
           <span>Volver arriba</span>
@@ -2336,6 +2425,86 @@
       if (nEl) nEl.textContent = (AppState.data.nodos || []).length;
       if (cEl) cEl.textContent = (AppState.data.comunas || []).length;
     }
+
+    // MODO PRINCIPAL DE LA SECCIÓN DE DATOS: INDICADORES (DEFAULT) VS ACTORES
+    function switchDataMode(mode) {
+      const isActores = mode === 'actores';
+      const btnInd = document.getElementById('mode-tab-indicadores');
+      const btnAct = document.getElementById('mode-tab-actores');
+      const subtabs = document.getElementById('indicators-subtabs-bar');
+      const controls = document.getElementById('indicators-controls-section');
+      const viewNodos = document.getElementById('view-nodos');
+      const viewComunas = document.getElementById('view-comunas');
+      const viewActores = document.getElementById('view-actores');
+      const emptyState = document.getElementById('empty-state');
+      const counter = document.getElementById('visible-items-counter');
+
+      if (btnInd) btnInd.setAttribute('aria-selected', isActores ? 'false' : 'true');
+      if (btnAct) btnAct.setAttribute('aria-selected', isActores ? 'true' : 'false');
+
+      if (isActores) {
+        if (subtabs) subtabs.classList.add('hidden');
+        if (controls) controls.classList.add('hidden');
+        if (viewNodos) { viewNodos.classList.add('hidden'); viewNodos.classList.remove('block'); }
+        if (viewComunas) { viewComunas.classList.add('hidden'); viewComunas.classList.remove('block'); }
+        if (emptyState) emptyState.classList.add('hidden');
+        if (counter) counter.textContent = '10 Hubs · 109 actores · 102 normas BCN';
+        if (viewActores) viewActores.classList.remove('hidden');
+        if (window.ActoresMapa && typeof window.ActoresMapa.mount === 'function') {
+          window.ActoresMapa.mount();
+        }
+      } else {
+        if (subtabs) subtabs.classList.remove('hidden');
+        if (controls) controls.classList.remove('hidden');
+        if (viewActores) viewActores.classList.add('hidden');
+        switchTab(AppState.activeTab || 'nodos', true);
+      }
+    }
+
+    // SALTO DESDE UN CHIP DE INDICADOR EN ACTORES HACIA LA PESTAÑA INDICADORES
+    function focusIndicatorFromActores(hubNumero, indicadorText) {
+      const hubId = (window.ActoresMapa && typeof window.ActoresMapa.getHubDataId === 'function')
+        ? window.ActoresMapa.getHubDataId(hubNumero)
+        : 'all';
+      AppState.activeCategoryFilter = hubId || 'all';
+      AppState.activeTab = 'nodos';
+      switchDataMode('indicadores');
+
+      const searchInput = document.getElementById('global-search-input');
+      const rawTerms = String(indicadorText || '')
+        .split(/[\s(),.:;/]+/)
+        .filter(t => t.length >= 4 && !/^(pct|total|valor|sobre|hasta|entre|anual|region|regional|aysen)$/i.test(t));
+
+      const hubNodes = (AppState.data.nodos || []).filter(n => hubId === 'all' || n.hub_id === hubId || n.hub === hubId);
+      let bestNode = null;
+      let bestScore = 0;
+      hubNodes.forEach(n => {
+        const hay = normSearchStr([n.titulo, n.nombre, n.descripcion, n.id, JSON.stringify(n.columnas || n.variables || '')].join(' '));
+        let score = 0;
+        rawTerms.forEach(term => {
+          if (hay.includes(normSearchStr(term))) score++;
+        });
+        if (score > bestScore) { bestScore = score; bestNode = n; }
+      });
+
+      if (searchInput && rawTerms.length && !bestNode) {
+        searchInput.value = rawTerms[0];
+        AppState.searchQuery = rawTerms[0];
+        renderActiveView();
+      } else if (searchInput) {
+        searchInput.value = '';
+        AppState.searchQuery = '';
+        renderActiveView();
+      }
+
+      if (bestNode && typeof openNodeDrawerById === 'function') {
+        setTimeout(() => openNodeDrawerById(bestNode.id), 120);
+      } else if (hubId && hubId !== 'all' && typeof openHubDrawerById === 'function') {
+        setTimeout(() => openHubDrawerById(hubId), 120);
+      }
+    }
+    window.switchDataMode = switchDataMode;
+    window.focusIndicatorFromActores = focusIndicatorFromActores;
 
     // CAMBIO DE PESTAÑAS PRINCIPALES (MAPA DE HUBS VS COMUNAS)
     function switchTab(tabId, preserveCategoryFilter = false) {

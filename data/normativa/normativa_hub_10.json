@@ -1,0 +1,689 @@
+{
+  "$schema": "https://aysensistemico.cl/schemas/normativa_hub_v1.json",
+  "version": "1.0.0",
+  "hub_id": "hub_10_ctci",
+  "hub_numero": "X",
+  "hub_nombre": "Ciencia, Tecnología, Conocimiento e Innovación (CTCi) y Educación Superior",
+  "region": "Región de Aysén del General Carlos Ibáñez del Campo",
+  "fecha_investigacion": "2026-12-20",
+  "corrida": 10,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "H10_N01",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.105",
+      "nombre_oficial": "Crea el Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+      "nombre_corto": "Ley Orgánica MinCiencia, ANID y Consejo Nacional CTCI",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2019,
+      "estado": "vigente",
+      "bcn_id_norma": "1121682",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1121682",
+      "resumen_operativo": "Estructura el sistema nacional de CTCI creando el Ministerio de Ciencia (con SEREMIs y coordinaciones macrozonales), la Agencia Nacional de Investigación y Desarrollo (ANID) en reemplazo de CONICYT, el Consejo Nacional de CTCI y la obligación de promover el acceso abierto a resultados financiados con fondos públicos.",
+      "especificidad_aysen": "Permitió instalar la SEREMI de Ciencia propia en Aysén (octubre de 2025) y canalizar 120 proyectos ANID por $17.326,8M CLP (incluyendo FIUT Etapa 2 de UAysén por $10.484M a 10 años y PATSER del CIEP por $2.750M), aunque el 31,6% del monto científico regional sigue capturado por enclaves extrarregionales."
+    },
+    {
+      "id_norma_interna": "H10_N02",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.091",
+      "nombre_oficial": "Sobre Educación Superior",
+      "nombre_corto": "Ley de Educación Superior (Subsecretaría, SES y Gratuidad)",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1118991",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1118991",
+      "resumen_operativo": "Crea la Subsecretaría de Educación Superior, la Superintendencia de Educación Superior (SES), el Sistema de Acceso centralizado y el marco legal de gratuidad y financiamiento estudiantil, fortaleciendo la fiscalización financiera y estatutaria de las IES.",
+      "especificidad_aysen": "Rige a los 2.924 estudiantes de educación superior matriculados en Aysén (SIES 2026: 65,8% técnico-profesional entre INACAP 1.187 y CFT Estatal 737; 34,2% universitario en UAysén con 1.000 estudiantes y solo 17 de postgrado en toda la región)."
+    },
+    {
+      "id_norma_interna": "H10_N03",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.094",
+      "nombre_oficial": "Sobre Universidades Estatales",
+      "nombre_corto": "Ley de Universidades Estatales",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1119253",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1119253",
+      "resumen_operativo": "Establece el régimen jurídico común de gobierno universitario (Consejo Superior, Rector, Consejo Universitario y Contraloría Universitaria), autonomía académica, control de la CGR, normas especiales de contratación pública (reformadas en feb-2026) y el Aporte Institucional Universidades Estatales.",
+      "especificidad_aysen": "Regula el retorno de la Universidad de Aysén a régimen regular autónomo bajo rectoría electa (2026-2030) y habilita su ámbito territorial preferente en Aysén y su postulación al financiamiento estructural FIUT."
+    },
+    {
+      "id_norma_interna": "H10_N04",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.842",
+      "nombre_oficial": "Crea las Universidades Estatales de la Región de O'Higgins y de la Región de Aysén",
+      "nombre_corto": "Ley de Creación de la Universidad de Aysén",
+      "anio_promulgacion": 2015,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1080237",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1080237",
+      "resumen_operativo": "Funda la Universidad de Aysén como universidad estatal autónoma con domicilio y quehacer preferente en la Región de Aysén, estableciendo sus plazos de acreditación obligatoria y la procedencia del administrador provisional en caso de crisis institucional.",
+      "especificidad_aysen": "Norma fundacional de la única universidad estatal regional, que tras superar su crisis financiera alcanza 1.000 estudiantes en 2026 (325 nuevos ingresos), consolida Campus Errázuriz y proyecta 8 laboratorios en el futuro Campus Río Coyhaique (23 ha), aunque aún sin carreras de Medicina."
+    },
+    {
+      "id_norma_interna": "H10_N05",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.910",
+      "nombre_oficial": "Crea Quince Centros de Formación Técnica Estatales",
+      "nombre_corto": "Ley de Centros de Formación Técnica Estatales",
+      "anio_promulgacion": 2016,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1088775",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1088775",
+      "resumen_operativo": "Crea una red nacional de CFT estatales descentralizados orientados al desarrollo productivo regional, definiendo su gobernanza, nombramiento de rector y obligación de acreditación ante la CNA (plazo ampliado a 10 años por Ley 21.544 y reformada en feb-2026).",
+      "especificidad_aysen": "Sustenta el CFT Estatal de la Región de Aysén emplazado en Puerto Aysén (737 estudiantes SIES 2026), único polo estatal de educación superior fuera de Coyhaique, clave para formación técnica acuícola, logística y energética."
+    },
+    {
+      "id_norma_interna": "H10_N06",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.800",
+      "nombre_oficial": "Crea el Administrador Provisional y Administrador de Cierre de Instituciones de Educación Superior y Establece Regulaciones en Materia de Administración Provisional de Sostenedores Educacionales",
+      "nombre_corto": "Ley de Administrador Provisional en Educación Superior",
+      "anio_promulgacion": 2014,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1072890",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1072890",
+      "resumen_operativo": "Faculta a la Superintendencia de Educación Superior a intervenir instituciones en crisis financiera o de gestión mediante un Administrador Provisional por hasta dos años para sanear su viabilidad y proteger la continuidad de estudios.",
+      "especificidad_aysen": "Fue aplicada directamente a la Universidad de Aysén entre enero de 2024 y el 15 de enero de 2026, logrando sanear un déficit de $3.000 millones y efectuar el traspaso ordenado a autoridades electas."
+    },
+    {
+      "id_norma_interna": "H10_N07",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.129",
+      "nombre_oficial": "Establece un Sistema Nacional de Aseguramiento de la Calidad de la Educación Superior",
+      "nombre_corto": "Ley de Aseguramiento de la Calidad (CNA)",
+      "anio_promulgacion": 2006,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "255323",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=255323",
+      "resumen_operativo": "Regula la acreditación institucional integral obligatoria y la acreditación de carreras y postgrados a cargo de la Comisión Nacional de Acreditación (CNA), condicionando el acceso a gratuidad y fondos competitivos.",
+      "especificidad_aysen": "La Universidad de Aysén opera en Nivel Básico (3 años) con tutoría de la Universidad de Tarapacá (UTA); avanzar a nivel Avanzado es requisito crítico para consolidar sus 5 nuevos programas de postgrado proyectados con el FIUT."
+    },
+    {
+      "id_norma_interna": "H10_N08",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.241",
+      "nombre_oficial": "Establece un Incentivo Tributario a la Inversión en Investigación y Desarrollo",
+      "nombre_corto": "Ley de Incentivo Tributario I+D (CORFO / SII)",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "268637",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=268637",
+      "resumen_operativo": "Otorga un crédito tributario contra el impuesto de primera categoría (35%) y deducción como gasto (65%) a empresas que inviertan en proyectos de I+D certificados por CORFO, en modalidad intramuros o contratando centros inscritos.",
+      "especificidad_aysen": "Tiene muy baja adopción entre empresas locales de Aysén (donde predominan micro y pequeñas firmas sin utilidades tributables de gran escala), por lo que la innovación productiva regional depende casi enteramente de subsidios directos CORFO CDPR ($2.534M en 2026) y FIA."
+    },
+    {
+      "id_norma_interna": "H10_N09",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.039",
+      "nombre_oficial": "Establece Normas Aplicables a los Privilegios Industriales y Protección de los Derechos de Propiedad Industrial",
+      "nombre_corto": "Ley de Propiedad Industrial (Marcas, Patentes y D.O.)",
+      "anio_promulgacion": 1991,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "30406",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30406",
+      "resumen_operativo": "Regula el registro y protección de marcas comerciales, patentes de invención, modelos de utilidad, indicaciones geográficas (I.G.) y denominaciones de origen (D.O.) en Chile.",
+      "especificidad_aysen": "Respalda el dinamismo comercial emergente de Aysén —que lideró el crecimiento nacional en marcas residentes ante INAPI en 2026 (252 registros, +63%)— y el proceso INIA–FIA para lograr Denominación de Origen de vinos australes en Chile Chico y Puerto Ibáñez."
+    },
+    {
+      "id_norma_interna": "H10_N10",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.254",
+      "nombre_oficial": "Crea el Instituto Nacional de Propiedad Industrial (texto refundido por DFL 3/2022)",
+      "nombre_corto": "Ley Orgánica de INAPI",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "270427",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=270427",
+      "resumen_operativo": "Crea el Instituto Nacional de Propiedad Industrial (INAPI) como servicio público descentralizado encargado del registro, custodia, estadísticas y transferencia de patentes y marcas, relacionado con el Ministerio de Economía.",
+      "especificidad_aysen": "INAPI opera centralizado en Santiago con tramitación digital; en Aysén los registros se concentran abrumadoramente en marcas comerciales frente a una escasa generación local de patentes de invención."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 2005,
+        "hito": "Creación del Centro de Investigación en Ecosistemas de la Patagonia (CIEP) y Ley CNA (20.129 de 2006)",
+        "impacto_aysen": "Instaló la primera masa crítica científica residente en Aysén (hoy 23 investigadores, 19 PhD) financiada conjuntamente por el GORE y CONICYT/ANID."
+      },
+      {
+        "anio": 2008,
+        "hito": "Ley de Incentivo Tributario I+D (20.241) y creación de INAPI (20.254)",
+        "impacto_aysen": "Modernizó los instrumentos nacionales de innovación y propiedad industrial, aunque su uso en Aysén quedó rezagado por el tamaño pyme del tejido empresarial local."
+      },
+      {
+        "anio": 2015,
+        "hito": "Creación de la Universidad de Aysén (Ley 20.842) y del CFT Estatal de Aysén (Ley 20.910 de 2016)",
+        "impacto_aysen": "Rompió la ausencia histórica de educación superior estatal propia en la región, abriendo campus en Coyhaique y Puerto Aysén."
+      },
+      {
+        "anio": 2018,
+        "hito": "Reforma integral de Educación Superior (Leyes 21.091 y 21.094) y creación de MinCiencia y ANID (Ley 21.105)",
+        "impacto_aysen": "Institucionalizó la gratuidad, la Superintendencia de Educación Superior y el sistema ANID, inicialmente bajo una SEREMI macrozonal austral radicada fuera de Coyhaique."
+      },
+      {
+        "anio": 2024,
+        "hito": "Instalación del Comité de Desarrollo Productivo Regional CORFO (CDPR) y Administración Provisional SES en UAysén",
+        "impacto_aysen": "Descentralizó decisiones de fomento e innovación hacia el GORE Aysén ($2.534M en 2026) mientras la Ley 20.800 permitió sanear la crisis financiera de UAysén ($3.000M déficit)."
+      },
+      {
+        "anio": 2025,
+        "hito": "Cierre de pregrado UACh Patagonia (ago-2025), nueva SEREMI de Ciencia Aysén (oct-2025), fin de Administración Provisional UAysén (ene-2026) y FIUT Etapa 2 ($10.484M)",
+        "impacto_aysen": "Reconfiguró el ecosistema regional: UAysén asumió el liderazgo universitario único en pregrado tras la salida de UACh, obtuvo el 1° lugar nacional FIUT Territorial y la región conquistó SEREMI propia de Ciencia."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "16.821-19 (refundido con 15.869-19)",
+        "titulo": "Regula los sistemas de inteligencia artificial en Chile (Proyecto de Ley de IA)",
+        "estado": "En tramitación legislativa en el Senado (Comisión de Desafíos del Futuro / discusión 2025-2026)",
+        "url_congreso": "https://tramitacion.senado.cl/appsenado/index.php?mo=tramitacion&ac=getDocto&iddocto=25236&tipodoc=docto_comision",
+        "relevancia_aysen": "Fija estándares éticos y regulatorios para proyectos tecnológicos emergentes con IA y sensores en Aysén (como los 4 proyectos Semilla Inicia aprobados por CDPR CORFO en nov-2026) y servicios públicos digitales."
+      },
+      {
+        "boletin": "17.169-04",
+        "titulo": "Crea un nuevo instrumento de Financiamiento Público para la Educación Superior (FES) y reorganiza deudas educativas",
+        "estado": "En tramitación legislativa en el Congreso Nacional (estudio en particular 2025-2026)",
+        "url_congreso": "https://microservicio-documentos.senado.cl/v1/archivos/86714c80-31b2-4516-97db-42a1898c3141?includeContent=true",
+        "relevancia_aysen": "Incide directamente en la sostenibilidad financiera de la matrícula regional (2.924 estudiantes SIES 2026) y en la capacidad de retención estudiantil de UAysén, INACAP y CFT Estatal."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "ACT_MINCIENCIA_AYSEN",
+      "nombre": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación — SEREMI Aysén",
+      "sigla": "MinCiencia Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "rector_politica"
+      ],
+      "dependencia_jerarquica": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación (Santiago)",
+      "presencia_en_aysen": "SEREMI Regional instalada en Coyhaique desde octubre de 2025 (autónoma respecto de la antigua macrozona sur-austral)",
+      "instrumentos_clave": [
+        "Política Nacional de CTCI y Estrategia Regional de Innovación",
+        "Observatorio Observa CTCI y Nodo Ciencia Austral (NCA)",
+        "Coordinación interinstitucional con GORE Aysén y centros regionales"
+      ],
+      "url_oficial": "https://minciencia.gob.cl/areas/estudios-y-estadisticas/observa/"
+    },
+    {
+      "id_actor": "ACT_ANID",
+      "nombre": "Agencia Nacional de Investigación y Desarrollo",
+      "sigla": "ANID",
+      "escala": "nacional",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+      "presencia_en_aysen": "Centralizada en Santiago; financia 120 proyectos en Aysén ($17.326,8M CLP), FIUT Etapa 2, PATSER CIEP, FONDEQUIP y FONDAP",
+      "instrumentos_clave": [
+        "FIUT Etapa 2 Territorial ($5.200M aporte ANID a UAysén)",
+        "Programas Regionales / PATSER ($2.750M CIEP R20F0002)",
+        "FONDECYT, FONDEF, FONDEQUIP (6 equipos en Aysén) y Becas Chile"
+      ],
+      "url_oficial": "https://anid.cl/"
+    },
+    {
+      "id_actor": "ACT_UAYSEN",
+      "nombre": "Universidad de Aysén",
+      "sigla": "UAysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion",
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Universidad estatal autónoma (Ley 20.842 y Ley 21.094)",
+      "presencia_en_aysen": "Casa Central y Campus Errázuriz en Coyhaique, futuro Campus Río Coyhaique (23 ha) y Estación Cerro Castillo; 1.000 estudiantes en 2026",
+      "instrumentos_clave": [
+        "FIUT Etapa 2 ($10.484M a 10 años: 8 laboratorios y 5 postgrados)",
+        "Equipamiento crítico FONDEQUIP/NCA ($1.295,86M)",
+        "Barómetro Regional Patagonia (N=465)"
+      ],
+      "url_oficial": "https://www.uaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_CIEP",
+      "nombre": "Centro de Investigación en Ecosistemas de la Patagonia",
+      "sigla": "CIEP",
+      "escala": "regional_aysen",
+      "roles": [
+        "conocimiento_incidencia",
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Corporación regional de derecho privado sin fines de lucro cofinanciada por GORE Aysén y ANID",
+      "presencia_en_aysen": "Sede y laboratorios en Coyhaique (23 investigadores [19 PhD], 47 personas totales)",
+      "instrumentos_clave": [
+        "Proyecto PATSER ANID R20F0002 ($2.750M) y Basal GORE 2026 (>$1.599M)",
+        "Geoportal Ciencia Austral y estudios energéticos/climáticos FNDR",
+        "Equipamiento científico crítico NCA ($330,35M)"
+      ],
+      "url_oficial": "https://ciep.cl/inicio/"
+    },
+    {
+      "id_actor": "ACT_CFT_INACAP",
+      "nombre": "CFT Estatal de la Región de Aysén e INACAP Sede Coyhaique",
+      "sigla": "CFT Estatal / INACAP",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "CFT Estatal (Ley 20.910, MINEDUC) e institución técnico-profesional privada sin fines de lucro",
+      "presencia_en_aysen": "CFT Estatal en Puerto Aysén (737 estudiantes) e INACAP en Coyhaique (1.187 estudiantes); concentran el 65,8% de la matrícula superior regional",
+      "instrumentos_clave": [
+        "Formación técnico-profesional vinculada a pesca, logística, energía y turismo",
+        "Articulación con liceos TP del SLEP Aysén",
+        "Capacitación laboral y educación continua"
+      ],
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=1088775"
+    },
+    {
+      "id_actor": "ACT_SES_CNA",
+      "nombre": "Superintendencia de Educación Superior (SES) y Comisión Nacional de Acreditación (CNA)",
+      "sigla": "SES / CNA",
+      "escala": "nacional",
+      "roles": [
+        "fiscalizador_sancionador",
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Organismos autónomos del Sistema Nacional de Aseguramiento de la Calidad (MINEDUC)",
+      "presencia_en_aysen": "Centralizados en Santiago; ejecutan auditorías, acreditación institucional y medidas de intervención (Administración Provisional UAysén 2024-2026)",
+      "instrumentos_clave": [
+        "Acreditación institucional obligatoria Ley 20.129 (UAysén Nivel Básico 3 años)",
+        "Supervigilancia financiera y Ley 20.800 de Administrador Provisional",
+        "Sistema de Información de Educación Superior (SIES)"
+      ],
+      "url_oficial": "https://www.cnachile.cl/"
+    },
+    {
+      "id_actor": "ACT_CDPR_CORFO",
+      "nombre": "Comité de Desarrollo Productivo Regional (CDPR) — CORFO y GORE Aysén",
+      "sigla": "CDPR CORFO / GORE",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion",
+        "rector_politica"
+      ],
+      "dependencia_jerarquica": "Gobierno Regional de Aysén (presidencia) y CORFO (Ministerio de Economía)",
+      "presencia_en_aysen": "Sede en Coyhaique y nueva oficina de acompañamiento en Puerto Aguirre (Plan Aysén Azul)",
+      "instrumentos_clave": [
+        "Presupuesto descentralizado CDPR ($2.534M en 2026, +34,4%)",
+        "59 proyectos CORFO Innova ($8.450M) y Plan Aysén Azul (>$7.500M)",
+        "Fondo de Innovación para la Competitividad Regional (FIC-R) y aporte GORE FIUT ($3.747M)"
+      ],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_INAPI",
+      "nombre": "Instituto Nacional de Propiedad Industrial",
+      "sigla": "INAPI",
+      "escala": "nacional",
+      "roles": [
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Ministerio de Economía, Fomento y Turismo",
+      "presencia_en_aysen": "Centralizado en Santiago con plataforma digital; registra 252 marcas residentes de Aysén en 2026 (+63%, #1 crecimiento nacional)",
+      "instrumentos_clave": [
+        "Registro de marcas comerciales y patentes de invención",
+        "Sello de Origen: Indicaciones Geográficas y Denominaciones de Origen",
+        "Programa de asistencia a inventores y estadísticas de propiedad industrial"
+      ],
+      "url_oficial": "https://www.inapi.cl/"
+    },
+    {
+      "id_actor": "ACT_CENTROS_SECT",
+      "nombre": "Institutos Tecnológicos Públicos (INIA Tamel Aike, IFOP Puerto Aysén, INFOR Patagonia y FIA)",
+      "sigla": "INIA / IFOP / INFOR / FIA",
+      "escala": "regional_aysen",
+      "roles": [
+        "conocimiento_incidencia",
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Ministerios de Agricultura (INIA, INFOR, FIA) y Economía (IFOP)",
+      "presencia_en_aysen": "Estaciones y laboratorios residentes en Coyhaique (INIA Tamel Aike, INFOR) y Puerto Aysén (nueva sede IFOP oct-2024)",
+      "instrumentos_clave": [
+        "1er Banco de Recursos Zoogenéticos de Chile (INIA Tamel Aike)",
+        "Innovación agraria FIA (244 ha cerezos Chile Chico, vitivinicultura austral, orujo cervecero)",
+        "Monitoreo pesquero-acuícola y oceanográfico IFOP"
+      ],
+      "url_oficial": "https://ciep.cl/inicio/"
+    },
+    {
+      "id_actor": "ACT_ENCLAVES_EXT",
+      "nombre": "Centros y Universidades Extrarregionales con Estaciones en Aysén (PUC, UACh, UdeC COPAS, Fundación MERI)",
+      "sigla": "Enclaves Científicos",
+      "escala": "academia_tercer_sector",
+      "roles": [
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Universidades nacionales y fundaciones privadas con casas matrices fuera de Aysén",
+      "presencia_en_aysen": "Estación Patagonia UC (Bahía Exploradores), Reserva Elemental Melimoyu (Fundación MERI, 16.000 ha), UACh Patagonia (solo investigación/postgrado tras cierre pregrado ago-2025) y nodos COPAS Coastal / INCAR2",
+      "instrumentos_clave": [
+        "52 proyectos ANID extrarregionales ($5.476,3M = 31,6% del total ANID)",
+        "Equipamiento científico compartido (SODAR-RASS UACh, IFCB UdeC)",
+        "Convenios de investigación oceanográfica y glaciológica"
+      ],
+      "url_oficial": "https://anid.cl/"
+    },
+    {
+      "id_actor": "ACT_CONSEJO_CTCI",
+      "nombre": "Consejo Nacional de Ciencia, Tecnología, Conocimiento e Innovación para el Desarrollo",
+      "sigla": "Consejo CTCI",
+      "escala": "nacional",
+      "roles": [
+        "conocimiento_incidencia",
+        "rector_politica"
+      ],
+      "dependencia_jerarquica": "Órgano asesor autónomo de la Presidencia de la República (Ley 21.105)",
+      "presencia_en_aysen": "Centralizado en Santiago; realiza talleres territoriales de prospectiva con UAysén y actores patagónicos",
+      "instrumentos_clave": [
+        "Estrategia Nacional de CTCI para el Desarrollo",
+        "Recomendaciones de descentralización de capacidades científicas",
+        "Evaluación prospectiva de ecosistemas regionales"
+      ],
+      "url_oficial": "https://consejoctci.cl/que-es-la-estrategia/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "ACT_ANID",
+      "destino": "ACT_UAYSEN",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Adjudicación del FIUT Etapa 2 Territorial ($5.200M aporte ANID dentro de $10.484M totales), proyectos FONDECYT y equipamiento FONDEQUIP ($1.295,86M)",
+      "norma_habilitante_ref": "H10_N01"
+    },
+    {
+      "origen": "ACT_ANID",
+      "destino": "ACT_CIEP",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Financiamiento basal competitivo PATSER R20F0002 ($2.750M), programas regionales y equipamiento FONDEQUIP para ecosistemas patagónicos",
+      "norma_habilitante_ref": "H10_N01"
+    },
+    {
+      "origen": "ACT_CDPR_CORFO",
+      "destino": "ACT_UAYSEN",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Cofinanciamiento GORE Aysén por $3.747M a 3 años para el FIUT Etapa 2, cartera FIC-R ($800M UAysén 2023) y Basal GORE CIEP (>$1.599M en 2026)",
+      "norma_habilitante_ref": "H10_N03"
+    },
+    {
+      "origen": "ACT_SES_CNA",
+      "destino": "ACT_UAYSEN",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Ejecución de la Administración Provisional (ene-2024 a ene-2026 bajo Ley 20.800), acreditación institucional CNA (Nivel Básico 3 años) y tutoría UTA",
+      "norma_habilitante_ref": "H10_N06"
+    },
+    {
+      "origen": "ACT_SES_CNA",
+      "destino": "ACT_CFT_INACAP",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Supervigilancia financiera y proceso obligatorio de acreditación institucional del CFT Estatal de Aysén y de INACAP bajo Ley 20.129 y Ley 20.910",
+      "norma_habilitante_ref": "H10_N07"
+    },
+    {
+      "origen": "ACT_MINCIENCIA_AYSEN",
+      "destino": "ACT_CDPR_CORFO",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Articulación entre la nueva SEREMI de Ciencia Aysén (oct-2025), la Estrategia Regional de Innovación y los subcomités de Innovación del CDPR CORFO ($2.534M en 2026)",
+      "norma_habilitante_ref": "H10_N01"
+    },
+    {
+      "origen": "ACT_INAPI",
+      "destino": "ACT_CENTROS_SECT",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Tramitación de registros de marcas (252 residentes en 2026) y solicitud de Denominación de Origen de vinos australes impulsada por INIA–FIA",
+      "norma_habilitante_ref": "H10_N09"
+    },
+    {
+      "origen": "ACT_ENCLAVES_EXT",
+      "destino": "ACT_ANID",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Tensión de extractivismo científico: 52 proyectos ANID ($5.476,3M, 31,6%) son ejecutados por instituciones con casa matriz fuera de Aysén, compitiendo por fondos y sin formar capital humano residente",
+      "norma_habilitante_ref": "H10_N01"
+    },
+    {
+      "origen": "ACT_CIEP",
+      "destino": "ACT_MINCIENCIA_AYSEN",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Aporte de datos abiertos vía Geoportal Ciencia Austral, Catastro de Equipamiento Crítico NCA 2026 y evidencia técnica para políticas energéticas, pesqueras y climáticas",
+      "norma_habilitante_ref": "H10_N01"
+    },
+    {
+      "origen": "ACT_CONSEJO_CTCI",
+      "destino": "ACT_MINCIENCIA_AYSEN",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Orientaciones estratégicas nacionales para descentralizar capacidades CTCI, reducir la brecha de personal I+D y fortalecer ecosistemas regionales",
+      "norma_habilitante_ref": "H10_N01"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Fondo de Financiamiento Estructural I+D+i Universitario Territorial (FIUT Etapa 2 UAysén)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "ANID, GORE Aysén y Universidad de Aysén",
+      "alcance_aysen": "Inversión de $10.484M a 10 años (1° lugar nacional línea Territorial: $5.200M ANID + $3.747M GORE + $1.537M UAysén) para 8 laboratorios en Campus Río Coyhaique y 5 postgrados."
+    },
+    {
+      "nombre": "Comité de Desarrollo Productivo Regional CORFO (CDPR) y Plan Aysén Azul",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "GORE Aysén y CORFO",
+      "alcance_aysen": "Descentraliza decisiones de fomento e innovación ($2.534M en 2026, +34,4%; 59 proyectos CORFO Innova por $8.450M) y despliega $7.500M en 36 meses para el litoral (Aysén, Cisnes, Guaitecas y Tortel)."
+    },
+    {
+      "nombre": "Programas Regionales ANID (PATSER CIEP) y Catastro FONDEQUIP / Nodo Ciencia Austral",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "ANID, GORE Aysén y CIEP",
+      "alcance_aysen": "Sostiene la investigación residente del CIEP ($2.750M PATSER + >$1.599M Basal GORE 2026) y 9 equipos científicos críticos activos por $1.683,06M en la región."
+    },
+    {
+      "nombre": "Acreditación Institucional CNA (Ley 20.129) y Supervigilancia SES (Leyes 21.091 y 20.800)",
+      "categoria": "permiso_habilitante",
+      "responsable": "Comisión Nacional de Acreditación y Superintendencia de Educación Superior",
+      "alcance_aysen": "Condiciona el acceso a gratuidad, becas y expansión de postgrados en UAysén (Nivel Básico 3 años) y en el CFT Estatal de Puerto Aysén."
+    },
+    {
+      "nombre": "Incentivo Tributario I+D (Ley 20.241) y Registro de Propiedad Industrial (Ley 19.039)",
+      "categoria": "permiso_habilitante",
+      "responsable": "CORFO, SII e INAPI",
+      "alcance_aysen": "Habilita deducciones tributarias a I+D privada (subutilizadas localmente) y registros de marcas/D.O. (252 marcas residentes en 2026 y denominación de origen vinos australes)."
+    },
+    {
+      "nombre": "Estrategia Nacional y Regional de CTCI y Política de Acceso Abierto ANID",
+      "categoria": "planificacion_territorial",
+      "responsable": "MinCiencia (SEREMI Aysén) y Consejo Nacional CTCI",
+      "alcance_aysen": "Orienta la convergencia entre investigación financiada con fondos públicos, datos abiertos (Geoportal Ciencia Austral) y desafíos territoriales de Aysén."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Persistencia de extractivismo científico extrarregional frente a baja masa crítica de investigadores residentes",
+      "de_jure": "La Ley 21.105 promueve el desarrollo científico descentralizado, la coordinación con gobiernos regionales y el acceso abierto al conocimiento generado con fondos públicos.",
+      "de_facto": "El 31,6% del financiamiento ANID ejecutado en Aysén (52 proyectos por $5.476,3M) corresponde a universidades y centros con casa matriz fuera de la región, mientras Aysén cuenta con solo 124 investigadores residentes (91 en Coyhaique y apenas 1 a 4 en cada comuna rural)."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Desierto de postgrado y alta concentración geográfica de la matrícula superior en dos ciudades",
+      "de_jure": "Las Leyes 20.842, 20.910 y 21.091 buscan asegurar acceso territorial equitativo a educación superior universitaria, técnica y de postgrado.",
+      "de_facto": "Tras el cierre del pregrado del Campus Patagonia UACh en agosto de 2025, los 2.924 estudiantes superiores de Aysén se concentran 100% en Coyhaique (2.187) y Puerto Aysén (737), con apenas 17 estudiantes de postgrado en toda la región y 0 carreras de Medicina."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Inadecuación de la Ley de Incentivo Tributario I+D (20.241) al tejido pyme austral",
+      "de_jure": "La Ley 20.241 incentiva la inversión privada en I+D mediante créditos fiscales del 35% contra el impuesto de primera categoría.",
+      "de_facto": "Las micro y pequeñas empresas de Aysén carecen de escala tributaria y departamentos propios de I+D para aprovechar el crédito fiscal, generando dependencia casi total de subsidios competitivos directos (CDPR CORFO y FIA) y baja generación local de patentes frente a marcas."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Fragilidad de sostenibilidad y mantenimiento de equipamiento científico crítico en zonas extremas",
+      "de_jure": "Los concursos FONDEQUIP de ANID financian la adquisición de equipamiento científico mayor para universidades y centros regionales.",
+      "de_facto": "El Catastro NCA 2026 identifica 9 equipos críticos por $1.683,06M en Aysén, pero documenta cuellos de botella de mantención y repuestos en zonas aisladas (como la limitante de mantenimiento del equipo Aqualog en CIEP), al no contemplar fondos basales de operación remota."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Tensión de gobernanza y financiamiento en universidades estatales jóvenes bajo estándares homogéneos CNA/SES",
+      "de_jure": "Las Leyes 20.129, 21.091 y 21.094 aplican criterios nacionales de acreditación y equilibrio presupuestario a todas las universidades estatales.",
+      "de_facto": "El modelo de financiamiento por arancel/matrícula castiga severamente a universidades de zonas extremas con baja escala demográfica, lo que detonó el déficit de $3.000M y la Administración Provisional SES (2024-2026) en UAysén, haciendo indispensable el giro hacia fondos estructurales como el FIUT."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "Cartera total CTCi y proporción de ciencia endógena vs. extrarregional (179 proyectos / $25.776,8M CLP)",
+      "valor_referencia": "120 proyectos ANID ($17.326,8M: 68 locales endógenos 68,4% vs. 52 extrarregionales 31,6%) + 59 CORFO Innova ($8.450,0M); 124 investigadores residentes",
+      "normas_asociadas": [
+        "H10_N01",
+        "H10_N08"
+      ],
+      "actores_responsables": [
+        "ACT_MINCIENCIA_AYSEN",
+        "ACT_ANID",
+        "ACT_CIEP",
+        "ACT_ENCLAVES_EXT"
+      ],
+      "lectura_gobernanza": "La instalación de la SEREMI de Ciencia Aysén (oct-2025) y el FIUT buscan revertir la fuga de conocimiento del 31,6% extrarregional y consolidar masa crítica residente."
+    },
+    {
+      "indicador_aysen_sistemico": "Matrícula SIES 2026 y cierre de pregrado UACh Patagonia",
+      "valor_referencia": "2.924 estudiantes totales (INACAP 1.187, UAysén 1.000, CFT Estatal 737): 65,8% técnica, 34,2% universitaria, solo 17 de postgrado y 0 en las 8 comunas rurales",
+      "normas_asociadas": [
+        "H10_N02",
+        "H10_N04",
+        "H10_N05"
+      ],
+      "actores_responsables": [
+        "ACT_UAYSEN",
+        "ACT_CFT_INACAP",
+        "ACT_SES_CNA"
+      ],
+      "lectura_gobernanza": "Consolida a UAysén y al CFT Estatal como pilares públicos exclusivos de la región tras la salida de pregrado UACh (ago-2025), elevando la urgencia de nuevos postgrados FIUT y formación a distancia."
+    },
+    {
+      "indicador_aysen_sistemico": "Saneamiento institucional UAysén, acreditación CNA y FIUT Etapa 2",
+      "valor_referencia": "Fin Administración Provisional SES (15-01-2026, déficit saneado $3.000M), acreditación CNA Nivel Básico 3 años, FIUT Etapa 2 por $10.484M a 10 años",
+      "normas_asociadas": [
+        "H10_N03",
+        "H10_N04",
+        "H10_N06",
+        "H10_N07"
+      ],
+      "actores_responsables": [
+        "ACT_UAYSEN",
+        "ACT_SES_CNA",
+        "ACT_ANID",
+        "ACT_CDPR_CORFO"
+      ],
+      "lectura_gobernanza": "Marca el paso desde la intervención correctiva de la Ley 20.800 hacia financiamiento basal estructural (ANID + GORE), indispensable para viabilizar universidades estatales de baja escala."
+    },
+    {
+      "indicador_aysen_sistemico": "Descentralización de fomento CDPR CORFO, Plan Aysén Azul y dinamismo INAPI 2026",
+      "valor_referencia": "CDPR CORFO: $2.534M en 2026 (+34,4%); Plan Aysén Azul: >$7.500M; INAPI 2026: 252 marcas residentes (+63%, #1 nacional); FIA: 244 ha cerezos / 660 ton y viñedos hacia D.O.",
+      "normas_asociadas": [
+        "H10_N08",
+        "H10_N09",
+        "H10_N10"
+      ],
+      "actores_responsables": [
+        "ACT_CDPR_CORFO",
+        "ACT_INAPI",
+        "ACT_CENTROS_SECT"
+      ],
+      "lectura_gobernanza": "Confirma que la innovación descentralizada vía CDPR y diferenciación de origen (Ley 19.039) rinde mejores resultados en Aysén que la franquicia tributaria I+D diseñada para grandes corporaciones."
+    },
+    {
+      "indicador_aysen_sistemico": "Equipamiento científico crítico NCA 2026 y percepción ciudadana Barómetro Regional",
+      "valor_referencia": "9 equipos activos = $1.683,06M (UAysén 4, CIEP 4 con limitante de mantención Aqualog, INIA 1); Barómetro N=465: 89,6% considera CTCi prioritaria y nota UAysén I8 = 5,08",
+      "normas_asociadas": [
+        "H10_N01",
+        "H10_N03"
+      ],
+      "actores_responsables": [
+        "ACT_UAYSEN",
+        "ACT_CIEP",
+        "ACT_MINCIENCIA_AYSEN"
+      ],
+      "lectura_gobernanza": "El alto respaldo ciudadano a la ciencia (89,6%) contrasta con el riesgo de obsolescencia del equipamiento FONDEQUIP sin glosas regionales de mantención."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "Comisión Económica para América Latina y el Caribe (CEPAL — Patricio Feres)",
+      "anio": 2021,
+      "titulo": "Impulsando cambios transformacionales para Chile a través de I+D+i: Desafíos para sectores estratégicos",
+      "url_o_doi_verificado": "https://www.cepal.org/sites/default/files/news/files/impulsando_cambios_transformacionales_para_chile_a_traves_de_idi_patricio_feres.pdf",
+      "hallazgo_clave_aysen": "Evidencia la brecha estructural de capital humano avanzado en Chile (2,96 personas en I+D por cada 1.000 trabajadores frente a 12,31 en la OCDE) y destaca la necesidad de articular polos regionales de innovación en sectores estratégicos como el turismo y recursos naturales en la Región de Aysén.",
+      "sesgo_o_enfoque_declarado": "Organismo multilateral de desarrollo productivo con enfoque en transformación estructural y políticas de innovación territorial.",
+      "brecha_que_documenta": "Subinversión estructural en I+D y escasez de investigadores por trabajador fuera de la Región Metropolitana."
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+      "anio": 2025,
+      "titulo": "Panorama de la educación 2025: Chile (Education at a Glance)",
+      "url_o_doi_verificado": "https://www.oecd.org/es/publications/panorama-de-la-educacion-2025_54c70261-es/chile_5443ccfb-es.html",
+      "hallazgo_clave_aysen": "Documenta que la brecha intergeneracional en titulación superior en Chile alcanza 43 puntos porcentuales (68% vs. 25% según nivel educativo parental) y que las tasas de titulación oportuna se ubican bajo el promedio OCDE, factores críticos en regiones de primera generación universitaria como Aysén.",
+      "sesgo_o_enfoque_declarado": "Organismo multilateral económico con metodología estadística comparada entre países miembros.",
+      "brecha_que_documenta": "Desigualdad de origen y vulnerabilidad de retención y titulación oportuna en educación superior regional."
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Consejo Nacional de Ciencia, Tecnología, Conocimiento e Innovación para el Desarrollo (Consejo CTCI)",
+      "anio": 2024,
+      "titulo": "Orientaciones Estratégicas y Plataforma Documental para la Descentralización de Capacidades CTCI en Chile",
+      "url_o_doi_verificado": "https://consejoctci.cl/orientaciones/",
+      "hallazgo_clave_aysen": "Identifica la descentralización efectiva de capacidades científicas y tecnológicas como condición habilitante para el desarrollo sostenible de Chile, proponiendo adaptar instrumentos de financiamiento a las asimetrías de escala de regiones extremas como Aysén y Magallanes.",
+      "sesgo_o_enfoque_declarado": "Órgano estratégico asesor intersectorial con enfoque de prospectiva y política pública de largo plazo.",
+      "brecha_que_documenta": "Asimetría de instrumentos competitivos nacionales frente a ecosistemas científicos regionales incipientes."
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Observa — Oficina de Estudios y Estadísticas, Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+      "anio": 2026,
+      "titulo": "Observatorio del Sistema CTCI: Encuestas de I+D, Innovación, EBCT y Financiamiento Estructural Universitario",
+      "url_o_doi_verificado": "https://minciencia.gob.cl/areas/estudios-y-estadisticas/observa/",
+      "hallazgo_clave_aysen": "Sistematiza la baja densidad de Empresas de Base Científica-Tecnológica (EBCT) y gasto empresarial en I+D en regiones australes, justificando la transición hacia fondos estructurales universitarios (FIUT) y redes compartidas de laboratorios.",
+      "sesgo_o_enfoque_declarado": "Observatorio estadístico oficial orientado a evaluación basada en evidencia de políticas CTCI.",
+      "brecha_que_documenta": "Baja adopción empresarial de I+D privada y necesidad de financiamiento estructural para universidades regionales."
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Centro de Investigación en Ecosistemas de la Patagonia (CIEP)",
+      "anio": 2026,
+      "titulo": "Geoportal Ciencia Austral y Proyecto PATSER: Ciencia Endógena y Transferencia Territorial en Aysén",
+      "url_o_doi_verificado": "https://ciep.cl/inicio/",
+      "hallazgo_clave_aysen": "Demuestra cómo la investigación residente en Aysén (ecosistemas terrestres, acuáticos, pesca artesanal, calidad del aire y patrimonio) genera datos abiertos de uso directo para decisiones públicas regionales, contrarrestando la ciencia meramente extractiva.",
+      "sesgo_o_enfoque_declarado": "Centro de investigación regional con mandato de pertinencia territorial y alianzas público-privadas en Patagonia.",
+      "brecha_que_documenta": "Brecha entre ciencia generada por enclaves externos y ciencia residente vinculada a gobernanza local."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista Izquierdas (SciELO Chile)",
+      "anio": 2021,
+      "titulo": "Monográfico Educación, reproducción y alternativas: análisis del proceso de creación de la Universidad de Aysén en Chile",
+      "url_o_doi_verificado": "https://www.scielo.cl/pdf/izquierdas/v50/0718-5049-izquierdas-50-2.pdf",
+      "hallazgo_clave_aysen": "Examina las tensiones políticas, sociales e institucionales en la génesis de la Universidad de Aysén (Ley 20.842), destacando la demanda regional por una universidad estatal con pertinencia territorial frente a los límites del modelo de financiamiento universitario chileno.",
+      "sesgo_o_enfoque_declarado": "Artículo académico revisado por pares desde las ciencias sociales y estudios críticos de educación superior.",
+      "brecha_que_documenta": "Tensiones entre mandato territorial estatal y restricciones de financiamiento y gobernanza de universidades nuevas."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad de Chile (Repositorio Académico U. de Chile)",
+      "anio": 2021,
+      "titulo": "Departamento de fortalecimiento institucional: un modelo de acompañamiento para universidades con menores años de acreditación",
+      "url_o_doi_verificado": "https://repositorio.uchile.cl/bitstream/handle/2250/182326/Departamento-de-fortalecimiento-institucional-un-modelo-de-acompanamiento.pdf?sequence=1",
+      "hallazgo_clave_aysen": "Analiza las dificultades estructurales que enfrentan las universidades jóvenes de menor escala para cumplir simultáneamente criterios homogéneos de acreditación CNA en docencia, gestión e investigación, fundamentando los mecanismos de tutoría estatal como el ejercido por UTA sobre UAysén.",
+      "sesgo_o_enfoque_declarado": "Investigación aplicada en gestión universitaria y aseguramiento de la calidad.",
+      "brecha_que_documenta": "Sobrecarga de cumplimiento normativo homogéneo sobre universidades estatales jóvenes de zonas extremas."
+    }
+  ]
+}

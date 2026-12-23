@@ -22,11 +22,14 @@
     integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4"
     crossorigin="anonymous" defer></script>
 
-  <!-- Datos, Wiki Compilada (Karpathy LLM-Wiki), Motor Semántico NL2Chart y Motor OmniRoute -->
+  <!-- Datos, Wiki Compilada (Karpathy LLM-Wiki), Normativa RAG, Glosario, Motor Semántico NL2Chart y Motor OmniRoute -->
   <script src="data/aysen_hubs_data.js" defer></script>
   <script src="data/aysen_wiki_compiled.js" defer></script>
+  <script src="data/aysen_normativa_rag.js" defer></script>
   <script src="js/nl2chart_engine.js" defer></script>
   <script src="js/omniroute_client.js" defer></script>
+  <link rel="stylesheet" href="css/glosario_tooltip.css">
+  <script src="js/glosario_tooltip.js" defer></script>
 
   <!-- Cabecera Global y Accesibilidad -->
   <link rel="stylesheet" href="js/cabecera_global.css">
@@ -737,6 +740,7 @@
             <h1 class="chat-header-title">Consultor Territorial de Aysén</h1>
             <p class="chat-header-sub consultor-subtitle">Consulta cifras comunales y series históricas 2015–2026 de las fuentes oficiales verificadas de la región.</p>
           </div>
+          <button type="button" id="btn-open-glosario" class="glosario-trigger-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
         </div>
 
         <div class="chat-messages" id="chatMessages">
@@ -1358,14 +1362,44 @@
         if (el) el.remove();
       }
 
+      function renderSafeReplyWithLinks(container, rawText) {
+        const text = String(rawText || '');
+        const mdLinkRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+        let lastIdx = 0;
+        let m;
+        while ((m = mdLinkRe.exec(text)) !== null) {
+          if (m.index > lastIdx) {
+            container.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+          }
+          const a = document.createElement('a');
+          a.href = m[2];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = m[1];
+          a.style.color = '#00357f';
+          a.style.fontWeight = '600';
+          a.style.textDecoration = 'underline';
+          a.style.textUnderlineOffset = '2px';
+          container.appendChild(a);
+          lastIdx = m.index + m[0].length;
+        }
+        if (lastIdx < text.length) {
+          container.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+      }
+
       function appendAssistantMessage(data) {
         const row = document.createElement('div');
         row.className = 'message-row message-assistant';
 
         const content = document.createElement('div');
         content.className = 'message-content';
-        content.textContent = data.reply || '';
+        renderSafeReplyWithLinks(content, data.reply || '');
         row.appendChild(content);
+
+        if (window.GlosarioTooltip && typeof window.GlosarioTooltip.decorateElement === 'function') {
+          window.GlosarioTooltip.decorateElement(content);
+        }
 
         // WP-C.2 y WP-D.1: Mostrar únicamente el nombre oficial de la institución y del registro (jamás snake_case)
         if (Array.isArray(data.sources) && data.sources.length > 0) {

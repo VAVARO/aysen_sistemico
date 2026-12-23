@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_01",
+  "hub_numero": "I",
+  "hub_nombre": "Turismo, SNASPE, ZOIT y Conservacion",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-15",
+  "corrida": 1,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "ley_20423",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.423",
+      "nombre_oficial": "Del Sistema Institucional para el Desarrollo del Turismo",
+      "nombre_corto": "Ley de Turismo",
+      "anio_promulgacion": 2010,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "1010960",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1010960",
+      "resumen_operativo": "Crea la Subsecretaria de Turismo y el Comite de Ministros del Turismo; regula la declaracion de Zonas de Interes Turistico (ZOIT), el Registro Nacional de Prestadores de Servicios Turisticos (RNPST) obligatorio para alojamientos y turismo aventura (Arts. 34-36), los estandares de seguridad (Art. 38), el Sello de Calidad (Art. 42) y las facultades de fiscalizacion de SERNATUR (Art. 46).",
+      "especificidad_aysen": "Modificada por la Ley 21.600 (Art. 153 N 3, D.O. 06-09-2023) para subordinar toda actividad turistica en areas protegidas a su objeto de proteccion y plan de manejo. En Aysen sustenta las 3 ZOIT oficiales (Chelenko, Aysen Patagonia Queulat y Provincia de los Glaciares) y la fiscalizacion del RNPST, aunque la capacidad inspectora regional es insuficiente frente a la informalidad estival (47,4%)."
+    },
+    {
+      "id_norma_interna": "ley_21600",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.600",
+      "nombre_oficial": "Crea el Servicio de Biodiversidad y Areas Protegidas y el Sistema Nacional de Areas Protegidas",
+      "nombre_corto": "Ley SBAP",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2025,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1195666",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1195666",
+      "resumen_operativo": "Crea el Servicio de Biodiversidad y Areas Protegidas (SBAP) dependiente del Ministerio del Medio Ambiente, unificando areas protegidas terrestres, marinas y privadas bajo el SNAP. Define el turismo ambientalmente responsable (Art. 2 N 34), regula concesiones turisticas y planes de manejo obligatorios, y establece direcciones regionales desconcentradas (Art. 8).",
+      "especificidad_aysen": "Impacto estructural maximo en Chile: Aysen concentra 19 unidades SNASPE que cubren ~54% del territorio regional. El traspaso desde CONAF al SBAP esta proyectado para marzo de 2027, y en abril de 2026 Aysen inicio en Raul Marin Balmaceda la primera actualizacion de un plan de manejo bajo esta ley. Tambien absorbe los Santuarios de la Naturaleza (como Capillas de Marmol)."
+    },
+    {
+      "id_norma_interna": "ley_19300",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "19.300",
+      "nombre_oficial": "Aprueba Ley sobre Bases Generales del Medio Ambiente",
+      "nombre_corto": "Ley de Bases del Medio Ambiente",
+      "anio_promulgacion": 1994,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "30667",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30667",
+      "resumen_operativo": "Establece el Sistema de Evaluacion de Impacto Ambiental (SEIA), la Evaluacion Ambiental Estrategica (EAE) para instrumentos de ordenamiento territorial (Art. 7 bis) y exige ingreso al SEIA (Art. 10 letra p) para la ejecucion de obras, programas o actividades en parques nacionales, reservas nacionales, monumentos naturales y santuarios de la naturaleza.",
+      "especificidad_aysen": "Es el filtro juridico decisivo para proyectos de infraestructura turistica, muelles, senderos concesionados y proyectos productivos (acuicultura, mineria, energia) en o alrededor de las 19 unidades protegidas y el Santuario de la Naturaleza Capillas de Marmol."
+    },
+    {
+      "id_norma_interna": "decreto_30_2016",
+      "jerarquia": "Decreto Supremo",
+      "numero": "30",
+      "nombre_oficial": "Aprueba el Reglamento que fija el procedimiento para la declaracion de Zonas de Interes Turistico",
+      "nombre_corto": "Reglamento ZOIT",
+      "anio_promulgacion": 2016,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "1097480",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1097480",
+      "resumen_operativo": "Regula la postulacion, declaracion, prorroga, evaluacion y extincion de las ZOIT bajo la Ley 20.423 (derogo el DS 172/2011). Exige un Plan de Accion, Mesa Publico-Privada, evaluacion de compatibilidad con instrumentos de planificacion territorial e informe del administrador de areas protegidas cuando el poligono incluye SNASPE/SNAP (Art. 6 letra h).",
+      "especificidad_aysen": "Fija el mecanismo de gobernanza (Mesas Publico-Privadas y Planes de Accion) de las 3 ZOIT de Aysen, cuya vigencia caduca si la mesa no solicita prorroga a tiempo (Art. 19) y cuya ejecucion efectiva sigue baja segun SERNATUR (37% en Queulat y 42% en Chelenko en el periodo evaluado)."
+    },
+    {
+      "id_norma_interna": "decreto_19_2019",
+      "jerarquia": "Decreto Supremo",
+      "numero": "19",
+      "nombre_oficial": "Aprueba el Reglamento para la aplicacion del Sistema de Clasificacion, Calidad y Seguridad de los Prestadores de Servicios Turisticos",
+      "nombre_corto": "Reglamento RNPST y Seguridad Turistica",
+      "anio_promulgacion": 2019,
+      "ultima_modificacion_anio": 2019,
+      "estado": "vigente",
+      "bcn_id_norma": "1130452",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1130452",
+      "resumen_operativo": "Derogo el antiguo Decreto 222/2011. Operativiza el Registro Nacional de Prestadores de Servicios Turisticos (RNPST), los requisitos obligatorios de seguridad para turismo aventura (rafting, montanismo, kayak, cabalgatas, navegacion) y el sistema de certificacion de calidad y sustentabilidad.",
+      "especificidad_aysen": "Crucial para la operacion segura de los 295 operadores de turismo aventura y 672 alojamientos registrados en Aysen, en un territorio de alta exposicion climatica y baja cobertura de rescate. La brecha de vigencia del RNPST en ZOIT (solo 31,6% vigentes en Chelenko y 11,8% en Queulat) evidencia debilidad en la renovacion y control."
+    },
+    {
+      "id_norma_interna": "decreto_50_2012",
+      "jerarquia": "Decreto Supremo",
+      "numero": "50",
+      "nombre_oficial": "Aprueba Reglamento que fija procedimiento para otorgamiento de concesiones turisticas en Areas Silvestres Protegidas del Estado",
+      "nombre_corto": "Reglamento Concesiones Turisticas ASP",
+      "anio_promulgacion": 2012,
+      "ultima_modificacion_anio": 2012,
+      "estado": "vigente",
+      "bcn_id_norma": "1039477",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1039477",
+      "resumen_operativo": "Regula la priorizacion y licitacion de concesiones turisticas en Areas Silvestres Protegidas del Estado conforme al Titulo V de la Ley 20.423. Prohibe concesionar sin Plan de Manejo vigente (Art. 4) y exige fomentar la participacion local y contratacion de proveedores aledanos (Art. 5).",
+      "especificidad_aysen": "Aysen ha sido region piloto en concesiones turisticas en parques (ej. PN Queulat, PN Patagonia, PN Cerro Castillo), pero la falta de planes de manejo actualizados y la transicion hacia el nuevo esquema de concesiones de la Ley 21.600 generan incertidumbre sobre plazos y participacion de comunidades portal."
+    },
+    {
+      "id_norma_interna": "ley_20930",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.930",
+      "nombre_oficial": "Establece el Derecho Real de Conservacion Medioambiental",
+      "nombre_corto": "Ley de Derecho Real de Conservacion",
+      "anio_promulgacion": 2016,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "1091906",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1091906",
+      "resumen_operativo": "Crea un derecho real voluntario, transferible e inscribible en el Conservador de Bienes Raices que permite gravar predios privados con obligaciones y restricciones permanentes de conservacion ambiental.",
+      "especificidad_aysen": "Herramienta clave para iniciativas de conservacion privada y corredores biologicos (como el Corredor del Huemul o predios colindantes a parques de la Ruta de los Parques en Aysen) que complementan el SNASPE sin requerir expropiacion estatal."
+    },
+    {
+      "id_norma_interna": "decreto_531_1967",
+      "jerarquia": "Tratado Internacional",
+      "numero": "531",
+      "nombre_oficial": "Promulga la Convencion para la Proteccion de la Flora, la Fauna y las Bellezas Escenicas Naturales de America",
+      "nombre_corto": "Convencion de Washington",
+      "anio_promulgacion": 1967,
+      "ultima_modificacion_anio": 1967,
+      "estado": "vigente",
+      "bcn_id_norma": "125338",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=125338",
+      "resumen_operativo": "Tratado interamericano ratificado por Chile que prohibe la explotacion comercial de recursos dentro de Parques Nacionales y exige ley de la Republica (o procedimiento equivalente estricto) para alterar sus limites.",
+      "especificidad_aysen": "Sustento juridico historico que impidio durante decadas la desafectacion arbitraria de parques en Aysen (como Laguna San Rafael o Bernardo O'Higgins) y ha sido invocado en litigios contra concesiones salmoneras y proyectos extractivos dentro de parques nacionales."
+    },
+    {
+      "id_norma_interna": "ley_18362",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "18.362",
+      "nombre_oficial": "Crea un Sistema Nacional de Areas Silvestres Protegidas del Estado",
+      "nombre_corto": "Ley SNASPE (historica)",
+      "anio_promulgacion": 1984,
+      "ultima_modificacion_anio": 2014,
+      "estado": "derogada_parcialmente",
+      "bcn_id_norma": "29777",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29777",
+      "resumen_operativo": "Definio las categorias de manejo del SNASPE (Parques, Reservas, Monumentos Naturales, Reservas de Regiones Virgenes), pero su Art. 39 condiciono su entrada en vigencia a la plena vigencia de la Ley 18.348 (que nunca ocurrio). Es reemplazada definitivamente por el SNAP de la Ley 21.600.",
+      "especificidad_aysen": "Explica la fragilidad juridica historica con que CONAF (corporacion de derecho privado) administro mas de 5,8 millones de hectareas fiscales protegidas en Aysen durante cuatro decadas."
+    },
+    {
+      "id_norma_interna": "dexe_202600141_zoit_chelenko",
+      "jerarquia": "Decreto Exento",
+      "numero": "202600141",
+      "nombre_oficial": "Decreto Exento que actualiza/prorroga poligono y vigencia de la Zona de Interes Turistico Chelenko",
+      "nombre_corto": "Decreto ZOIT Chelenko",
+      "anio_promulgacion": 2026,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1227514",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1227514",
+      "resumen_operativo": "Oficializa el poligono y coordenadas geograficas (SHP/KMZ) de la ZOIT Chelenko en la cuenca del Lago General Carrera (comunas de Chile Chico y Rio Ibanez), originada en la antigua ZOIT Lago General Carrera de 2001.",
+      "especificidad_aysen": "Cubre el mayor polo de prestadores de la provincia de General Carrera (922 inscritos historicos en RNPST), incluyendo el entorno del PN Cerro Castillo, Capillas de Marmol y Paso Jeinimeni (66,6% del flujo fronterizo regional)."
+    },
+    {
+      "id_norma_interna": "dexe_3_2018_zoit_queulat",
+      "jerarquia": "Decreto Exento",
+      "numero": "3",
+      "nombre_oficial": "Declara Zona de Interes Turistico Aysen Patagonia Queulat",
+      "nombre_corto": "Decreto ZOIT Aysen Patagonia Queulat",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1113499",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1113499",
+      "resumen_operativo": "Declara formalmente la ZOIT Aysen Patagonia Queulat en la zona norte de la region (comunas de Cisnes y Lago Verde), vinculada a un Plan de Accion y gobernanza territorial.",
+      "especificidad_aysen": "Articula el corredor Puyuhuapi, PN Queulat, Puerto Cisnes y Lago Verde; concentra la mayor visitacion SNASPE de Aysen (25.619 visitas en PN Queulat) pero registra la brecha mas severa de vigencia RNPST (11,8% vigentes)."
+    },
+    {
+      "id_norma_interna": "dexe_94_2018_zoit_glaciares",
+      "jerarquia": "Decreto Exento",
+      "numero": "94",
+      "nombre_oficial": "Declara Zona de Interes Turistico Provincia de los Glaciares",
+      "nombre_corto": "Decreto ZOIT Provincia de los Glaciares",
+      "anio_promulgacion": 2018,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "1115683",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1115683",
+      "resumen_operativo": "Declara formalmente la ZOIT Provincia de los Glaciares abarcando las comunas de Cochrane, Tortel y O'Higgins en la provincia de Capitan Prat.",
+      "especificidad_aysen": "Integra el extremo sur de la Carretera Austral (PN Patagonia, Rio Baker, Caleta Tortel, Villa O'Higgins y Campos de Hielo), donde el aislamiento y la baja densidad de prestadores (171 en toda la provincia) tensionan la ejecucion de infraestructura."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1967,
+        "hito": "Ratificacion de la Convencion de Washington (Decreto 531)",
+        "impacto_aysen": "Asento el estandar juridico internacional que impide la explotacion comercial en Parques Nacionales, protegiendo las grandes unidades creadas en Aysen desde mediados del siglo XX."
+      },
+      {
+        "anio": 1984,
+        "hito": "Promulgacion de la Ley 18.362 (SNASPE) con vigencia suspendida",
+        "impacto_aysen": "Dejo a CONAF administrando mas de la mitad del territorio de Aysen bajo un marco institucional hibrido (corporacion de derecho privado con potestades publicas limitadas y sin planta fiscalizadora robusta)."
+      },
+      {
+        "anio": 2010,
+        "hito": "Ley 20.423 crea la institucionalidad moderna del turismo",
+        "impacto_aysen": "Instauro el RNPST obligatorio, la figura renovada de ZOIT (reglamentada en 2016 por DS 30) y el regimen de concesiones turisticas en ASP (DS 50/2012), abriendo el desarrollo turistico de Aysen pero sin transferir atribuciones vinculantes a las mesas ZOIT."
+      },
+      {
+        "anio": 2017,
+        "hito": "Acuerdo Estado de Chile - Tompkins Conservation y Ruta de los Parques (2017-2018)",
+        "impacto_aysen": "Reclasifico reservas a Parques Nacionales (como Cerro Castillo y Patagonia) e incorporo tierras donadas, consolidando el eje conservacion-turismo de naturaleza y detonando transiciones rurales en comunidades portal."
+      },
+      {
+        "anio": 2023,
+        "hito": "Publicacion de la Ley 21.600 que crea el SBAP y el SNAP",
+        "impacto_aysen": "Tras mas de una decada de tramitacion (Boletin 9404-12), unifica la gestion de areas protegidas bajo un servicio publico dependiente del MMA, modifica la Ley 20.423 (Art. 153) y fija la transicion operativa desde CONAF."
+      },
+      {
+        "anio": 2026,
+        "hito": "Despliegue territorial SBAP en Aysen y actualizacion ZOIT Chelenko",
+        "impacto_aysen": "En abril de 2026 Aysen inicia en Raul Marin Balmaceda la primera actualizacion de un plan de manejo bajo Ley 21.600, y en agosto de 2026 se dicta el Decreto Exento 202600141 para la ZOIT Chelenko, en la antesala del traspaso definitivo CONAF-SBAP previsto para marzo de 2027."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "18491-03",
+        "titulo": "Modifica la Ley N 20.423, del sistema institucional para el desarrollo del turismo",
+        "estado": "En tramitacion legislativa (Senado, ingresado en 2025)",
+        "url_congreso": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18491-03",
+        "relevancia_aysen": "Apunta a actualizar la institucionalidad y herramientas de fomento y gobernanza turistica de la Ley 20.423, donde regiones extremas como Aysen demandan mayor pertinencia territorial y financiamiento estable para sus ZOIT."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "subturismo",
+      "nombre": "Subsecretaria de Turismo (Ministerio de Economia, Fomento y Turismo)",
+      "sigla": "SUBTURISMO",
+      "escala": "nacional",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Economia, Fomento y Turismo",
+      "presencia_en_aysen": "Centralizado en Santiago (opera en la region mediante SEREMI de Economia y SERNATUR Aysen)",
+      "instrumentos_clave": ["Politica Nacional de Turismo", "Declaratoria y prorroga de ZOIT (DS 30)", "Secretaria Ejecutiva Comite de Ministros del Turismo"],
+      "url_oficial": "https://www.subturismo.gob.cl/"
+    },
+    {
+      "id_actor": "sernatur_aysen",
+      "nombre": "Servicio Nacional de Turismo - Direccion Regional Aysen",
+      "sigla": "SERNATUR Aysen",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "fiscalizador_sancionador", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Economia, Fomento y Turismo",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique y oficinas de informacion turistica locales",
+      "instrumentos_clave": ["RNPST", "Fiscalizacion de seguridad turismo aventura (DS 19)", "Sellos Q y S", "Secretaria tecnica Mesas ZOIT"],
+      "url_oficial": "https://www.sernatur.cl/"
+    },
+    {
+      "id_actor": "sbap",
+      "nombre": "Servicio de Biodiversidad y Areas Protegidas",
+      "sigla": "SBAP",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio del Medio Ambiente",
+      "presencia_en_aysen": "En despliegue regional progresivo (Ley 21.600 Art. 8; traspaso definitivo de unidades CONAF proyectado para marzo de 2027)",
+      "instrumentos_clave": ["SNAP", "Planes de Manejo de Areas Protegidas", "Concesiones y permisos turisticos en ASP", "Permisos de alteracion de humedales"],
+      "url_oficial": "https://sbap.gob.cl/"
+    },
+    {
+      "id_actor": "conaf_aysen",
+      "nombre": "Corporacion Nacional Forestal - Direccion Regional Aysen",
+      "sigla": "CONAF Aysen",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Agricultura (en traspaso de funciones ASP hacia SBAP/MMA)",
+      "presencia_en_aysen": "Direccion Regional en Coyhaique y 41 guardaparques permanentes distribuidos en 10 de las 19 unidades SNASPE",
+      "instrumentos_clave": ["Administracion operativa SNASPE", "Planes de Manejo", "Concesiones turisticas DS 50", "Control de acceso y visitacion"],
+      "url_oficial": "https://www.conaf.cl/"
+    },
+    {
+      "id_actor": "gore_aysen",
+      "nombre": "Gobierno Regional de Aysen y Consejo Regional",
+      "sigla": "GORE / CORE Aysen",
+      "escala": "regional_aysen",
+      "roles": ["ejecutor_inversion", "rector_politica"],
+      "dependencia_jerarquica": "Organo descentralizado regional (Gobernador Regional electo)",
+      "presencia_en_aysen": "Sede en Coyhaique con cobertura en las 10 comunas",
+      "instrumentos_clave": ["FNDR turismo e infraestructura", "PEDZE / Plan de Zonas Extremas", "PROT Aysen", "Estrategia Regional de Desarrollo"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "sea_sma_aysen",
+      "nombre": "Servicio de Evaluacion Ambiental (SEA) y Superintendencia del Medio Ambiente (SMA) - Oficinas Regionales Aysen",
+      "sigla": "SEA / SMA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Institucionalidad Ambiental (Ley 19.300 y Ley 20.417)",
+      "presencia_en_aysen": "Oficinas regionales en Coyhaique; litigios ambientales escalan al 3 Tribunal Ambiental en Valdivia",
+      "instrumentos_clave": ["Evaluacion SEIA Art. 10 letra p", "Resoluciones de Calificacion Ambiental (RCA)", "Fiscalizacion y sanciones ambientales"],
+      "url_oficial": "https://www.sea.gob.cl/"
+    },
+    {
+      "id_actor": "municipios_comunidades_portal",
+      "nombre": "Municipalidades de Aysen y Red de Comunidades Portal de la Patagonia",
+      "sigla": "10 Municipios / Red Portal",
+      "escala": "provincial_comunal",
+      "roles": ["actor_territorial_social", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Corporaciones autonomas de derecho publico (LOCM)",
+      "presencia_en_aysen": "Presente en las 10 comunas de Aysen (Coyhaique, Aysen, Cisnes, Guaitecas, Lago Verde, Chile Chico, Rio Ibanez, Cochrane, O'Higgins, Tortel)",
+      "instrumentos_clave": ["Patentes comerciales y turisticas", "PLADETUR y PRC", "Gobernanza local Mesas ZOIT", "Estrategia Comunidades Portal"],
+      "url_oficial": "https://www.subturismo.gob.cl/desarrollo-de-destinos-y-gestion-territorial/zonas-de-interes-turistico/zoit-declaradas/"
+    },
+    {
+      "id_actor": "gremios_turismo_aysen",
+      "nombre": "Camaras de Turismo locales y Mesas Publico-Privadas ZOIT",
+      "sigla": "Gremios y Mesas ZOIT",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Asociaciones gremiales autonomas",
+      "presencia_en_aysen": "Activas en Coyhaique, Puerto Aysen, Puyuhuapi, Puerto Tranquilo, Chile Chico, Cochrane, Tortel y Villa O'Higgins",
+      "instrumentos_clave": ["Directorios y Mesas Publico-Privadas ZOIT", "Operacion de servicios de alojamiento, guiaje y turismo aventura"],
+      "url_oficial": "https://www.sernatur.cl/"
+    },
+    {
+      "id_actor": "ciep_aysen",
+      "nombre": "Centro de Investigacion en Ecosistemas de la Patagonia (Area Turismo Sustentable)",
+      "sigla": "CIEP",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Corporacion regional de investigacion cientifica (GORE Aysen / ANID / Universidades)",
+      "presencia_en_aysen": "Sede permanente en Coyhaique (Jose de Moraleda 16)",
+      "instrumentos_clave": ["Investigacion aplicada en uso publico de ASP", "Turismo cientifico", "Gobernanza Reserva de la Biosfera Laguna San Rafael"],
+      "url_oficial": "https://ciep.cl/inicio/turismo-sustentable/"
+    },
+    {
+      "id_actor": "rewilding_chile",
+      "nombre": "Fundacion Rewilding Chile (legado Tompkins Conservation) y Programa Ruta de los Parques",
+      "sigla": "Rewilding Chile",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia", "actor_territorial_social"],
+      "dependencia_jerarquica": "Fundacion privada sin fines de lucro",
+      "presencia_en_aysen": "Presencia territorial activa en torno al PN Patagonia (Cochrane/Chile Chico) y PN Cerro Castillo",
+      "instrumentos_clave": ["Programa Amigos de los Parques", "Estrategia Ruta de los Parques de la Patagonia", "Formacion de guias de turismo y conservacion"],
+      "url_oficial": "https://www.rewildingchile.org/"
+    },
+    {
+      "id_actor": "terram_cep_tercer_sector",
+      "nombre": "Fundacion Terram y Centro de Estudios Publicos (CEP)",
+      "sigla": "Terram / CEP",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "ONG ambiental y centro de estudios independientes",
+      "presencia_en_aysen": "Base en Santiago con seguimiento sistematico de politicas de conservacion, SBAP y Patagonia",
+      "instrumentos_clave": ["Reportes de analisis regulatorio SBAP (Ley 21.600)", "Evaluacion de brechas de conservacion y turismo en la Ruta de los Parques"],
+      "url_oficial": "https://www.terram.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "subturismo",
+      "destino": "municipios_comunidades_portal",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Comite de Ministros del Turismo aprueba, prorroga o extingue la declaratoria de ZOIT y sus Planes de Accion con participacion de alcaldes",
+      "norma_habilitante_ref": "decreto_30_2016"
+    },
+    {
+      "origen": "sernatur_aysen",
+      "destino": "gremios_turismo_aysen",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Supervisa inscripcion obligatoria en RNPST, cumplimiento de estandares de seguridad de turismo aventura y uso de Sellos Q y S",
+      "norma_habilitante_ref": "decreto_19_2019"
+    },
+    {
+      "origen": "sbap",
+      "destino": "conaf_aysen",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Traspaso institucional progresivo de las 19 unidades SNASPE, planes de manejo y dotacion de guardaparques desde CONAF al SBAP hacia marzo de 2027",
+      "norma_habilitante_ref": "ley_21600"
+    },
+    {
+      "origen": "conaf_aysen",
+      "destino": "gremios_turismo_aysen",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Otorga y fiscaliza concesiones turisticas y permisos de operacion dentro de Parques y Reservas sujetos a Plan de Manejo vigente",
+      "norma_habilitante_ref": "decreto_50_2012"
+    },
+    {
+      "origen": "gore_aysen",
+      "destino": "sernatur_aysen",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Asigna recursos FNDR y PEDZE para promocion turistica, infraestructura habilitante de ZOIT y proyectos de comunidades portal",
+      "norma_habilitante_ref": "ley_20423"
+    },
+    {
+      "origen": "sea_sma_aysen",
+      "destino": "gremios_turismo_aysen",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Evalua pertinencia e ingreso obligatorio al SEIA (Art. 10 letra p) para obras turisticas o productivas en areas protegidas y fiscaliza RCA",
+      "norma_habilitante_ref": "ley_19300"
+    },
+    {
+      "origen": "municipios_comunidades_portal",
+      "destino": "conaf_aysen",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Tension entre restricciones de conservacion (reclasificacion de reservas a parques, regulacion de uso publico) y expectativas locales de acceso, ganaderia y desarrollo economico",
+      "norma_habilitante_ref": "ley_21600"
+    },
+    {
+      "origen": "ciep_aysen",
+      "destino": "gore_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Produce evidencia cientifica sobre capacidad de carga, transicion rural, turismo cientifico y gobernanza de areas protegidas que alimenta decisiones regionales",
+      "norma_habilitante_ref": "ley_21600"
+    },
+    {
+      "origen": "rewilding_chile",
+      "destino": "municipios_comunidades_portal",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Impulsa capacitacion de guias locales, articulacion de la Ruta de los Parques y vinculacion comunitaria alrededor de parques nacionales",
+      "norma_habilitante_ref": "ley_20930"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Zonas de Interes Turistico (ZOIT) y sus Planes de Accion",
+      "categoria": "planificacion_territorial",
+      "responsable": "SUBTURISMO / SERNATUR / Mesas Publico-Privadas",
+      "alcance_aysen": "3 ZOIT vigentes (Chelenko, Aysen Patagonia Queulat, Provincia de los Glaciares) que cubren 7 de las 10 comunas de la region, aunque sin presupuesto propio asegurado ni caracter vinculante sobre otros ministerios."
+    },
+    {
+      "nombre": "Planes de Manejo de Areas Protegidas (SNASPE / SNAP)",
+      "categoria": "planificacion_territorial",
+      "responsable": "CONAF en transicion al SBAP",
+      "alcance_aysen": "Condicion legal obligatoria (DS 50 Art. 4 y Ley 21.600) para autorizar uso publico y concesiones turisticas en las 19 unidades protegidas de Aysen."
+    },
+    {
+      "nombre": "Registro Nacional de Prestadores de Servicios Turisticos (RNPST) y Sellos Q / S",
+      "categoria": "permiso_habilitante",
+      "responsable": "SERNATUR",
+      "alcance_aysen": "Obligatorio para alojamientos y turismo aventura; registra 1.728 prestadores en Aysen pero con alta tasa de no vigencia en ZOIT y solo 71 sellos Q/S (4,1%)."
+    },
+    {
+      "nombre": "Concesiones Turisticas en Areas Silvestres Protegidas (DS 50 / Ley 21.600)",
+      "categoria": "permiso_habilitante",
+      "responsable": "CONAF / SBAP / Comite de Ministros del Turismo",
+      "alcance_aysen": "Habilita inversion privada en servicios de alojamiento, navegacion y soporte al visitante dentro de parques priorizados con exigencia de encadenamiento local."
+    },
+    {
+      "nombre": "FNDR Turismo y Plan Especial de Desarrollo de Zonas Extremas (PEDZE)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "GORE Aysen / CORE / SUBDERE",
+      "alcance_aysen": "Principal motor financiero de infraestructura habilitante (senderos, muelles, conectividad vial y digital, promocion), compensando el bajo presupuesto sectorial de SERNATUR y CONAF."
+    },
+    {
+      "nombre": "Derecho Real de Conservacion (Ley 20.930) y Beneficios Tributarios de Donaciones Ambientales (Ley 21.440)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "Propietarios privados / MMA / SII",
+      "alcance_aysen": "Permiten articular conservacion privada voluntaria en corredores biologicos y zonas de amortiguacion de parques en Aysen."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Subdotacion critica de guardaparques en la region mas protegida de Chile",
+      "de_jure": "La Ley 21.600 y el DS 50 exigen gestion activa, planes de manejo y control de turismo ambientalmente responsable en todas las unidades del sistema.",
+      "de_facto": "Aysen tiene 19 unidades SNASPE (54% de su superficie), pero solo 41 guardaparques permanentes concentrados en 10 unidades; 9 unidades carecen de presencia permanente, dejando amplias zonas sin control efectivo de capacidad de carga ni fiscalizacion."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "ZOIT sin presupuesto propio ni poder vinculante sobre usos incompatibles",
+      "de_jure": "La Ley 20.423 y el DS 30 posicionan a la ZOIT como herramienta prioritaria de fomento y coordinacion territorial mediante Mesas Publico-Privadas.",
+      "de_facto": "El Informe Nacional ZOIT 2025 de SERNATUR muestra ejecuciones bajas de los Planes de Accion (37% en Aysen Patagonia Queulat y 42% en Chelenko). La literatura academica (Redalyc/CIEP) documenta que la ZOIT no frena concesiones mineras, acuicolas o parcelaciones rurales incompatibles, y depende de fondos concursables externos."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Alta informalidad estival y deterioro de vigencia del RNPST",
+      "de_jure": "Los articulos 34, 38 y 46 de la Ley 20.423 y el DS 19 obligan al registro vigente de alojamientos y operadores de turismo aventura bajo fiscalizacion de SERNATUR.",
+      "de_facto": "La informalidad laboral en verano alcanza 47,4% y en el RNPST solo 31,6% de los inscritos en ZOIT Chelenko y 11,8% en ZOIT Queulat mantienen registro vigente, exponiendo a visitantes y operadores formales a competencia desleal y riesgos de seguridad."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Transicion institucional CONAF -> SBAP y fragmentacion en atractivos fuera de SNASPE",
+      "de_jure": "La Ley 21.600 unifica la administracion de areas protegidas terrestres, marinas y Santuarios de la Naturaleza bajo el SBAP.",
+      "de_facto": "Mientras avanza el traspaso (hasta marzo de 2027), persiste la superposicion entre CONAF, MMA, Bienes Nacionales, DIRECTEMAR y municipios en atractivos masivos fuera de casetas SNASPE (como Capillas de Marmol o Glaciar Exploradores, que explican gran parte de los 273.900 visitantes regionales frente a 86.117 ingresos SNASPE)."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Transicion rural acelerada y asimetria en la captura de valor local",
+      "de_jure": "El DS 50 (Art. 5) y la Estrategia Comunidades Portal promueven beneficios socioeconomicos locales en torno a los parques nacionales.",
+      "de_facto": "Estudios de CIEP (Blair, Bosak y Gale, 2019; Gale y Ednie, 2020) y Terram (2026) documentan gentrificacion rural, alzas de precio de suelo en localidades portal (ej. Villa Cerro Castillo) y concentracion de servicios turisticos en Coyhaique/Puerto Montt frente a la escasez de oferta formal en localidades aisladas."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "guardaparques_permanentes_aysen (41) / unidades_con_guardaparques_permanentes (10 de 19)",
+      "valor_referencia": "41 guardaparques para 19 unidades (54% del territorio); 9 unidades sin dotacion permanente",
+      "normas_asociadas": ["ley_21600", "ley_18362", "decreto_531_1967"],
+      "actores_responsables": ["conaf_aysen", "sbap"],
+      "lectura_gobernanza": "Cuantifica la brecha operativa critica que hereda el SBAP en el traspaso previsto para marzo de 2027."
+    },
+    {
+      "indicador_aysen_sistemico": "rnpst_brecha_vigencia_zoit (chelenko_vigentes_pct: 31,6%; queulat_vigentes_pct: 11,8%)",
+      "valor_referencia": "291/922 vigentes en Chelenko; 36/307 vigentes en Aysen Patagonia Queulat",
+      "normas_asociadas": ["ley_20423", "decreto_19_2019", "decreto_30_2016", "dexe_202600141_zoit_chelenko", "dexe_3_2018_zoit_queulat"],
+      "actores_responsables": ["sernatur_aysen", "gremios_turismo_aysen", "municipios_comunidades_portal"],
+      "lectura_gobernanza": "Mide directamente el incumplimiento de renovacion del RNPST obligatorio y la debilidad de fiscalizacion de SERNATUR en zonas priorizadas."
+    },
+    {
+      "indicador_aysen_sistemico": "economia_act_turismo.informalidad_verano_pct (47,4%) y total_sellos_calidad_q_y_sustentabilidad_s (71 de 1.728)",
+      "valor_referencia": "47,4% informalidad estival; solo 4,1% de prestadores con Sello Q o S",
+      "normas_asociadas": ["ley_20423", "decreto_19_2019"],
+      "actores_responsables": ["sernatur_aysen", "municipios_comunidades_portal"],
+      "lectura_gobernanza": "Evidencia que los incentivos voluntarios (Sellos Q/S, Art. 42 Ley 20.423) y la fiscalizacion actual no logran formalizar la temporada alta (dic-mar)."
+    },
+    {
+      "indicador_aysen_sistemico": "visitantes_anuales_snaspe_conaf (86.117) vs visitantes_atractivos_totales_regional (273.900)",
+      "valor_referencia": "68,6% de la visitacion regional ocurre fuera de controles SNASPE",
+      "normas_asociadas": ["ley_21600", "ley_19300", "decreto_50_2012"],
+      "actores_responsables": ["conaf_aysen", "sbap", "sea_sma_aysen", "municipios_comunidades_portal"],
+      "lectura_gobernanza": "Refleja la presion sobre sitios no administrados por CONAF (como Santuario Capillas de Marmol o Glaciar Exploradores), donde urgen planes de manejo bajo el nuevo SNAP."
+    },
+    {
+      "indicador_aysen_sistemico": "tasa_ocupacion_anual_habitaciones_emat_pct (24,5%) vs tasa_ocupacion_fechas_pico_sernatur_ene_2026_pct (76,5%)",
+      "valor_referencia": "Estacionalidad extrema: 12%-17% en invierno vs >75% en picos de verano",
+      "normas_asociadas": ["ley_20423", "decreto_30_2016"],
+      "actores_responsables": ["subturismo", "sernatur_aysen", "gore_aysen"],
+      "lectura_gobernanza": "Justifica instrumentos diferenciados de fomento FNDR/PEDZE y la reforma en curso a la Ley 20.423 (Boletin 18491-03) para desestacionalizar la demanda."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Blair, H., Bosak, K., & Gale, T. (CIEP / University of Montana)",
+      "anio": 2019,
+      "titulo": "Protected Areas, Tourism, and Rural Transition in Aysen, Chile",
+      "url_o_doi_verificado": "https://www.mdpi.com/2071-1050/11/24/7087",
+      "hallazgo_clave_aysen": "Analiza el caso de Cerro Castillo tras la reclasificacion a Parque Nacional, el PEDZE y la declaratoria ZOIT, documentando como la transicion desde ganaderia hacia turismo de naturaleza genera oportunidades economicas pero tambien gentrificacion rural, tensiones por uso del suelo y brechas entre comunidades portal y decisiones centralizadas.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica revisada por pares (Sustainability, MDPI, DOI 10.3390/su11247087); enfoque socioecologico y de estudios rurales.",
+      "brecha_que_documenta": "Transicion rural acelerada y asimetria en la captura de valor local"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Bourlon, F., Gale, T., Adiego, A., Alvarez-Barra, V., & Salazar, A. (CIEP / PUC)",
+      "anio": 2021,
+      "titulo": "Grounding Sustainable Tourism in Science - A Geographic Approach",
+      "url_o_doi_verificado": "https://www.mdpi.com/2071-1050/13/13/7455",
+      "hallazgo_clave_aysen": "Demuestra con evidencia empirica de Aysen como el turismo cientifico articulado entre investigadores, comunidades locales y operadores permite diversificar la oferta, reducir la estacionalidad y fortalecer la conservacion del patrimonio natural frente a modelos de turismo masivo.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica revisada por pares (Sustainability, MDPI, DOI 10.3390/su13137455); enfoque geografico y de turismo sustentable.",
+      "brecha_que_documenta": "Estacionalidad extrema y falta de diferenciacion territorial en politicas nacionales de turismo"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Redalyc / Revista de Ciencias Sociales y Turismo (estudio de gobernanza ZOIT)",
+      "anio": 2020,
+      "titulo": "Gobernanza para el desarrollo sustentable en destinos turisticos: el caso de la ZOIT Aysen Patagonia Queulat",
+      "url_o_doi_verificado": "https://www.redalyc.org/journal/1807/180766099012/html/",
+      "hallazgo_clave_aysen": "Examina el modelo de directorio y gobernanza implementado en la ZOIT Aysen Patagonia Queulat, identificando fragilidades en la articulacion publico-privada, baja capacidad ejecutiva autonoma y dependencia de voluntades institucionales para cumplir el Plan de Accion.",
+      "sesgo_o_enfoque_declarado": "Articulo academico indexado en Redalyc; enfoque de gobernanza turistica territorial.",
+      "brecha_que_documenta": "ZOIT sin presupuesto propio ni poder vinculante sobre usos incompatibles"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Centro de Estudios Publicos (CEP) - Puntos de Referencia N 700",
+      "anio": 2024,
+      "titulo": "Implementacion de la Ley 21.600 y los desafios para lograr la conservacion efectiva en Chile",
+      "url_o_doi_verificado": "https://expedientes.mma.gob.cl/publico/documentos/883/descargar",
+      "hallazgo_clave_aysen": "Evalua los retos regulatorios y financieros de instalar el SBAP, destacando la necesidad de articular los 95 santuarios de la naturaleza privados (y su traspaso bajo Ley 21.600), los incentivos de la Ley 21.440 y criterios de biodiversidad en los PROT y la EAE para alcanzar la meta 30x30.",
+      "sesgo_o_enfoque_declarado": "Centro de estudios de politicas publicas (CEP); enfoque economico-institucional y de eficiencia regulatoria.",
+      "brecha_que_documenta": "Transicion institucional CONAF -> SBAP y financiamiento de la conservacion"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Fundacion Terram",
+      "anio": 2026,
+      "titulo": "17 parques en 11,8 millones de hectareas: El desafio de construir la ruta de naturaleza mas importante del mundo en la Patagonia chilena",
+      "url_o_doi_verificado": "https://www.terram.cl/17-parques-en-118-millones-de-hectareas-el-desafio-de-construir-la-ruta-de-naturaleza-mas-importante-del-mundo-en-la-patagonia-chilena/",
+      "hallazgo_clave_aysen": "Documenta la brecha territorial de la Ruta de los Parques en la Patagonia chilena: mientras la estrategia apunta a hacer de la conservacion el eje productivo, la mayoria de los servicios turisticos se concentra en Coyhaique, Puerto Montt y Punta Arenas, dejando zonas apartadas de Aysen con oferta e infraestructura escasas.",
+      "sesgo_o_enfoque_declarado": "ONG ambiental independiente (Fundacion Terram); enfoque de politica ambiental y desarrollo sustentable.",
+      "brecha_que_documenta": "Asimetria territorial en oferta de servicios y coordinacion interregional"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "SERNATUR (Informe Tecnico Oficial de Seguimiento ZOIT)",
+      "anio": 2026,
+      "titulo": "Informe Nacional Estado de Avance ZOIT 2025 (periodo 2024)",
+      "url_o_doi_verificado": "https://www.sernatur.cl/wp-content/uploads/2026/03/Informe-Nacional-Estado-de-Avance-ZOIT_periodo2024.pdf",
+      "hallazgo_clave_aysen": "Entrega la evaluacion cuantitativa oficial del avance de los Planes de Accion ZOIT, evidenciando rezagos de ejecucion en Aysen Patagonia Queulat (37%) y Chelenko (42%) frente a los compromisos formales adquiridos.",
+      "sesgo_o_enfoque_declarado": "Reporte tecnico oficial de evaluacion sectorial (SERNATUR); incluido como contraste empirico de gestion de las ZOIT.",
+      "brecha_que_documenta": "ZOIT sin presupuesto propio ni poder vinculante sobre usos incompatibles"
+    }
+  ]
+}

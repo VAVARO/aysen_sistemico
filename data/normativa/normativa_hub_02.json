@@ -1,0 +1,594 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "hub_id": "hub_02",
+  "hub_numero": "II",
+  "hub_nombre": "Pesca, Acuicultura y Borde Costero",
+  "region": "Aysen del General Carlos Ibanez del Campo (CL-XI)",
+  "fecha_investigacion": "2026-12-16",
+  "corrida": 2,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "ds_430_lgpa",
+      "jerarquia": "Decreto Supremo (Texto Refundido de Ley)",
+      "numero": "430",
+      "nombre_oficial": "Fija el texto refundido, coordinado y sistematizado de la Ley N 18.892, de 1989 y sus modificaciones, Ley General de Pesca y Acuicultura",
+      "nombre_corto": "Ley General de Pesca y Acuicultura (LGPA)",
+      "anio_promulgacion": 1992,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "13315",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=13315",
+      "resumen_operativo": "Regula la preservacion de recursos hidrobiologicos, la pesca extractiva artesanal e industrial, los registros pesqueros, las areas de manejo (AMERB) y las concesiones de acuicultura otorgadas por 25 anos renovables (incluyendo causales de caducidad por inactividad del Art. 142 y enfoque ecosistemico del Art. 1 B).",
+      "especificidad_aysen": "Marco central para las 745 concesiones acuicolas (245 centros operativos en rotacion) y las 13.820 ton/ano de desembarque artesanal en Aysen. Su Art. 142 sobre caducidades por no operacion y su relacion con areas protegidas (312 concesiones en SNASPE) constituyen el mayor foco de litigio ambiental y administrativo de la region."
+    },
+    {
+      "id_norma_interna": "ley_21752",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.752",
+      "nombre_oficial": "Fija un nuevo fraccionamiento entre el sector pesquero artesanal e industrial",
+      "nombre_corto": "Ley de Fraccionamiento Pesquero",
+      "anio_promulgacion": 2025,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1214470",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1214470",
+      "resumen_operativo": "Establece nuevos porcentajes de fraccionamiento de las cuotas globales de captura entre pesca artesanal e industrial (incluyendo reineta 90%/10%, congrio dorado y raya fuera de unidad de pesqueria 97%/3%, y redefinicion de merluza del sur), entrando su Art. 6 en vigencia el 1 de enero de 2026.",
+      "especificidad_aysen": "Reconfigura el acceso artesanal a la merluza del sur (Merluccius australis) en la macrozona Los Lagos-Magallanes. En enero de 2026 la Resolucion Exenta 03042/2025 de SUBPESCA detono un fuerte conflicto en Aysen al distribuir el aumento artesanal segun criterio historico en vez de disponibilidad de biomasa, pese a que cruceros IFOP 2025 acreditan mayor rendimiento artesanal en Aysen (207 g/anz) que en Los Lagos (155 g/anz)."
+    },
+    {
+      "id_norma_interna": "ley_20249_lafkenche",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.249",
+      "nombre_oficial": "Crea el Espacio Costero Marino de los Pueblos Originarios",
+      "nombre_corto": "Ley Lafkenche (ECMPO)",
+      "anio_promulgacion": 2008,
+      "ultima_modificacion_anio": 2008,
+      "estado": "vigente",
+      "bcn_id_norma": "269291",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=269291",
+      "resumen_operativo": "Crea los Espacios Costeros Marinos de Pueblos Originarios (ECMPO) destinados de forma indefinida a comunidades indigenas que acrediten uso consuetudinario ante CONADI (Art. 6), sujetos a aprobacion de la CRUBC y a un Plan de Administracion intersectorial. Resguarda derechos de concesiones ya otorgadas con anterioridad pero suspende nuevos tramites superpuestos.",
+      "especificidad_aysen": "Aysen concentra dos de las solicitudes mas extensas y controvertidas del pais —Pu Wapi (227.000 ha en Cisnes) y Antunen Rain (393.000 ha en Islas Huichas/Aysen), sumando 620.000 ha—, rechazadas por la CRUBC Aysen en 2024 y judicializadas mediante recursos de reclamacion y proteccion."
+    },
+    {
+      "id_norma_interna": "dfl_340_1960",
+      "jerarquia": "Decreto con Fuerza de Ley",
+      "numero": "340",
+      "nombre_oficial": "Decreto con Fuerza de Ley N 340 sobre Concesiones Maritimas",
+      "nombre_corto": "Ley de Concesiones Maritimas",
+      "anio_promulgacion": 1960,
+      "ultima_modificacion_anio": 1991,
+      "estado": "vigente",
+      "bcn_id_norma": "5473",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=5473",
+      "resumen_operativo": "Entrega al Ministerio de Defensa Nacional (Subsecretaria para las Fuerzas Armadas / ex Subsecretaria de Marina) el control, fiscalizacion y supervigilancia de toda la costa, mar territorial, rios y lagos navegables, y el otorgamiento, renovacion y caducidad de concesiones maritimas y de acuicultura.",
+      "especificidad_aysen": "Centraliza en Santiago (SSFFAA) el otorgamiento y declaracion de caducidades de las concesiones maritimas y acuicolas en los canales y fiordos de Aysen, generando rezagos administrativos documentados por la Contraloria."
+    },
+    {
+      "id_norma_interna": "decreto_475_pnubc",
+      "jerarquia": "Decreto Supremo",
+      "numero": "475",
+      "nombre_oficial": "Establece Politica Nacional de Uso del Borde Costero del Litoral de la Republica y crea Comision Nacional que indica",
+      "nombre_corto": "Politica Nacional de Uso del Borde Costero (PNUBC)",
+      "anio_promulgacion": 1995,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "13662",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=13662",
+      "resumen_operativo": "Define el borde costero (terrenos de playa fiscales de 80 m, playa, bahias, golfos, canales y mar territorial), promueve la zonificacion de usos preferentes y crea la institucionalidad CNUBC/CRUBC (actualizada en septiembre de 2025 mediante Decreto 152).",
+      "especificidad_aysen": "Aysen fue una de las dos primeras regiones del pais en contar con zonificacion oficial del borde costero (DS 153/2004 MINDEF), pero su desactualizacion frente al auge salmonero, las ECMPO y las areas protegidas marinas mantiene fuertes tensiones en la CRUBC Aysen."
+    },
+    {
+      "id_norma_interna": "ley_20434_acuicultura",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.434",
+      "nombre_oficial": "Modifica la Ley General de Pesca y Acuicultura en materia de acuicultura",
+      "nombre_corto": "Reforma Acuicola post-ISA (Barrios / ACS)",
+      "anio_promulgacion": 2010,
+      "ultima_modificacion_anio": 2010,
+      "estado": "vigente",
+      "bcn_id_norma": "1012014",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1012014",
+      "resumen_operativo": "Reforma estructural tras la crisis del virus ISA: crea las Agrupaciones de Concesiones de Salmonidos (ACS o barrios), fija densidades de cultivo (Art. 86 bis), descansos sanitarios coordinados, hipoteca sobre concesiones y crea la Subdireccion Nacional de Acuicultura en SERNAPESCA.",
+      "especificidad_aysen": "Reordeno el archipielago de Aysen en barrios sanitarios (ACS-17 a ACS-35) con rotacion productiva (245 centros operativos sobre 745 concesiones) y facilito la concentracion financiera de concesiones (top 3 holdings controlan 51,68% y top 5 el 70,07% en Aysen)."
+    },
+    {
+      "id_norma_interna": "ley_20657_pesca",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "20.657",
+      "nombre_oficial": "Modifica en el ambito de la sustentabilidad de recursos hidrobiologicos, acceso a la actividad pesquera industrial y artesanal y regulaciones para la investigacion y fiscalizacion, la Ley General de Pesca y Acuicultura",
+      "nombre_corto": "Ley de Sustentabilidad Pesquera (ex Ley Longueira)",
+      "anio_promulgacion": 2013,
+      "ultima_modificacion_anio": 2025,
+      "estado": "vigente",
+      "bcn_id_norma": "1048776",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1048776",
+      "resumen_operativo": "Introdujo los Comites Cientificos Tecnicos (CCT) vinculantes para fijar cuotas globales hacia el Rendimiento Maximo Sostenible, el control de descarte y las Licencias Transables de Pesca (LTP clase A y B); su fraccionamiento historico fue reformado por la Ley 21.752.",
+      "especificidad_aysen": "El CCT de Recursos Demersales Zona Sur Austral (con base cientifica IFOP) define el rango biologico de la merluza del sur y congrio dorado, insumo clave que los pescadores de Aysen invocan en sus reclamos de distribucion regional."
+    },
+    {
+      "id_norma_interna": "ds_320_rama",
+      "jerarquia": "Decreto Supremo",
+      "numero": "320",
+      "nombre_oficial": "Reglamento Ambiental para la Acuicultura",
+      "nombre_corto": "RAMA",
+      "anio_promulgacion": 2001,
+      "ultima_modificacion_anio": 2018,
+      "estado": "vigente",
+      "bcn_id_norma": "192512",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=192512",
+      "resumen_operativo": "Fija estandares ambientales minimos para centros de cultivo, exigencia de condiciones aerobicas en el fondo marino (Informes Ambientales INFAs), planes de contingencia frente a mortalidades masivas y escapes de salmones.",
+      "especificidad_aysen": "Instrumento tecnico principal para evaluar el estado anaerobico de fondos en fiordos y canales de baja renovacion de agua en Aysen y Guaitecas, donde las mortalidades masivas por floraciones algales nocivas (FAN) representan un riesgo recurrente."
+    },
+    {
+      "id_norma_interna": "ds_319_resa",
+      "jerarquia": "Decreto Supremo",
+      "numero": "319",
+      "nombre_oficial": "Aprueba Reglamento de medidas de proteccion, control y erradicacion de enfermedades de alto riesgo para las especies hidrobiologicas",
+      "nombre_corto": "RESA",
+      "anio_promulgacion": 2001,
+      "ultima_modificacion_anio": 2020,
+      "estado": "vigente",
+      "bcn_id_norma": "194194",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=194194",
+      "resumen_operativo": "Regula la bioseguridad, vigilancia epidemiologica, emergencias sanitarias, transporte de peces vivos, desinfeccion y manejo de enfermedades de alto riesgo (como virus ISA, SRS/Piscirickettsia salmonis y caligidosis).",
+      "especificidad_aysen": "Rige la operacion sanitaria de los 18+ barrios salmoneros de Aysen, donde el uso de antibioticos contra SRS y el control de brotes en centros de cultivo impactan ecosistemas y fauna silvestre de los canales australes."
+    },
+    {
+      "id_norma_interna": "ley_21027_caletas",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.027",
+      "nombre_oficial": "Regula el desarrollo integral y armonico de caletas pesqueras a nivel nacional y fija normas para su declaracion y asignacion",
+      "nombre_corto": "Ley de Caletas Pesqueras",
+      "anio_promulgacion": 2017,
+      "ultima_modificacion_anio": 2021,
+      "estado": "vigente",
+      "bcn_id_norma": "1108357",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1108357",
+      "resumen_operativo": "Permite destinar caletas pesqueras artesanales por hasta 30 anos a organizaciones de pescadores artesanales, habilitando actividades conexas (turismo, gastronomia, comercializacion) mediante planes de administracion.",
+      "especificidad_aysen": "Herramienta clave para consolidar derechos territoriales y diversificacion economica en las caletas aisladas de Aysen (Melinka, Repollal, Puerto Aguirre, Caleta Andrade, Puerto Cisnes, Puerto Gala, Puerto Gaviota, Puyuhuapi y Caleta Tortel)."
+    },
+    {
+      "id_norma_interna": "ley_21600_sbap_ref",
+      "jerarquia": "Ley Ordinaria",
+      "numero": "21.600",
+      "nombre_oficial": "Crea el Servicio de Biodiversidad y Areas Protegidas y el Sistema Nacional de Areas Protegidas",
+      "nombre_corto": "Ley SBAP (cruce concesiones en ASP)",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2025,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1195666",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1195666",
+      "resumen_operativo": "Prohibe el otorgamiento de nuevas concesiones con fines comerciales o industriales incompatibles en parques y reservas del SNAP y exige planes de manejo vinculantes para evaluar compatibilidad ecologica de usos preexistentes.",
+      "especificidad_aysen": "Choca frontalmente con la realidad de 312 concesiones acuicolas dentro de areas protegidas en Aysen (237 en RN Las Guaitecas, 63 en PN Isla Magdalena y 12 en RN Katalalixar), convirtiendo la relocalizacion y caducidad en el nudo regulatorio mas complejo del borde costero regional."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1960,
+        "hito": "DFL 340 entrega el borde costero al Ministerio de Defensa",
+        "impacto_aysen": "Asento un regimen centralizado de concesiones maritimas bajo la autoridad militar/defensa, desconectado de la planificacion regional."
+      },
+      {
+        "anio": 1991,
+        "hito": "Ley General de Pesca y Acuicultura (DS 430/1992) y PNUBC (DS 475/1995)",
+        "impacto_aysen": "Abrio el otorgamiento masivo de concesiones salmoneras en el litoral de Aysen (incluyendo espacios luego reconocidos dentro de la RN Las Guaitecas y PN Isla Magdalena) y dio pie a la zonificacion costera regional de 2004 (DS 153)."
+      },
+      {
+        "anio": 2008,
+        "hito": "Ley Lafkenche (Ley 20.249) crea las ECMPO",
+        "impacto_aysen": "Introdujo el reconocimiento de usos consuetudinarios indigenas en el maritorio, pero sus plazos largos y el efecto suspensivo sobre nuevos tramites derivaron anos despues en polarizacion dentro de la CRUBC Aysen."
+      },
+      {
+        "anio": 2010,
+        "hito": "Reforma post-virus ISA (Ley 20.434) y posterior Ley 20.657 (2013)",
+        "impacto_aysen": "Impulso la expansion salmonera hacia Aysen bajo el esquema de barrios (ACS) e hipoteca de concesiones (facilitando consolidacion en grandes holdings), mientras la Ley 20.657 instauro Comites Cientificos y cuotas industriales cuestionadas por la pesca artesanal."
+      },
+      {
+        "anio": 2023,
+        "hito": "Ley 21.600 (SBAP) y auditorias CGR (2024) sobre caducidades no declaradas",
+        "impacto_aysen": "Expuso la inaccion administrativa de SSFFAA frente a decenas de concesiones acuicolas con causales legales de caducidad por inactividad en Aysen, en paralelo al rechazo en CRUBC (2024) de las ECMPO Pu Wapi y Antunen Rain."
+      },
+      {
+        "anio": 2025,
+        "hito": "Ley 21.752 de Fraccionamiento Pesquero (vigencia 2026) y reformas de caducidad acuicola (dic. 2026)",
+        "impacto_aysen": "En enero de 2026 la asignacion regional de merluza del sur bajo Res. Ex. 03042/2025 genero reclamos artesanales en Aysen; en diciembre de 2026 reformas legislativas que suspendieron o extinguieron caducidades en tramite de 48 concesiones salmoneras (incluyendo RN Las Guaitecas) reavivaron el debate socioambiental."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "Reforma Ley Lafkenche / Nueva Ley General de Acuicultura (agenda legislativa 2025-2026)",
+        "titulo": "Discusion parlamentaria sobre reforma a los plazos y admisibilidad de ECMPO (Ley 20.249) y nueva Ley General de Acuicultura separada de la LGPA",
+        "estado": "En discusion legislativa y comisiones tecnicas del Senado (insumado por Informe Tecnico N 1 Senado, julio 2025)",
+        "url_congreso": "https://microservicio-documentos.senado.cl/v1/archivos/7929c978-07db-4da5-b130-7f02c541ddee?includeContent=true",
+        "relevancia_aysen": "Define el futuro de las relocalizaciones salmoneras fuera de SNASPE y las reglas de coexistencia entre comunidades indigenas, pesca artesanal y salmonicultura en los fiordos de Aysen."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "subpesca",
+      "nombre": "Subsecretaria de Pesca y Acuicultura (Direccion Zonal Aysen)",
+      "sigla": "SUBPESCA",
+      "escala": "nacional",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Economia, Fomento y Turismo",
+      "presencia_en_aysen": "Sede central en Valparaiso con Direccion Zonal de Pesca y Acuicultura en Coyhaique/Puerto Aysen",
+      "instrumentos_clave": ["Cuotas globales y fraccionamiento (Ley 21.752)", "Resoluciones tecnicas de acuicultura y ACS", "Evaluacion de admisibilidad ECMPO y AMERB"],
+      "url_oficial": "https://www.subpesca.cl/"
+    },
+    {
+      "id_actor": "sernapesca_aysen",
+      "nombre": "Servicio Nacional de Pesca y Acuicultura - Direccion Regional Aysen",
+      "sigla": "SERNAPESCA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Economia, Fomento y Turismo",
+      "presencia_en_aysen": "Direccion Regional en Puerto Aysen y oficinas en Coyhaique, Puerto Cisnes y Melinka",
+      "instrumentos_clave": ["Fiscalizacion RAMA y RESA", "Control de desembarque y trazabilidad artesanal", "Reportes de uso de antibioticos, mortalidades y escapes", "Informes de inactividad para caducidad"],
+      "url_oficial": "https://www.sernapesca.cl/"
+    },
+    {
+      "id_actor": "ssffaa_mindef",
+      "nombre": "Subsecretaria para las Fuerzas Armadas (Ministerio de Defensa Nacional)",
+      "sigla": "SSFFAA / MINDEF",
+      "escala": "nacional",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Ministerio de Defensa Nacional",
+      "presencia_en_aysen": "Centralizado en Santiago (sin oficina resolutiva regional; actua en terreno via DIRECTEMAR)",
+      "instrumentos_clave": ["Otorgamiento, renovacion, transferencia y caducidad de concesiones acuicolas y maritimas (DFL 340)", "Destinaciones ECMPO y caletas"],
+      "url_oficial": "https://www.ssffaa.cl/"
+    },
+    {
+      "id_actor": "directemar_aysen",
+      "nombre": "Direccion General del Territorio Maritimo y de Marina Mercante (Gobernacion Maritima de Aysen)",
+      "sigla": "DIRECTEMAR / Armada",
+      "escala": "regional_aysen",
+      "roles": ["fiscalizador_sancionador", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Armada de Chile / Ministerio de Defensa Nacional",
+      "presencia_en_aysen": "Gobernacion Maritima en Puerto Aysen y Capitanias de Puerto (Chacabuco, Cisnes, Melinka, Aguirre, Lago General Carrera, Baker)",
+      "instrumentos_clave": ["Policia maritima y control de zarpes", "Fiscalizacion de concesiones maritimas y contaminacion marina", "Seguridad de naves y buzos"],
+      "url_oficial": "https://www.directemar.cl/"
+    },
+    {
+      "id_actor": "sma_sea_aysen",
+      "nombre": "Superintendencia del Medio Ambiente (SMA) y Servicio de Evaluacion Ambiental (SEA) - Aysen",
+      "sigla": "SMA / SEA Aysen",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante", "fiscalizador_sancionador"],
+      "dependencia_jerarquica": "Institucionalidad Ambiental (Ley 19.300 / Ley 20.417)",
+      "presencia_en_aysen": "Oficinas regionales en Coyhaique; control judicial en 3 Tribunal Ambiental (Valdivia)",
+      "instrumentos_clave": ["Evaluacion SEIA de centros salmoneros", "Fiscalizacion de sobreproduccion y RCA", "Sanciones y revocacion de RCA"],
+      "url_oficial": "https://portal.sma.gob.cl/"
+    },
+    {
+      "id_actor": "crubc_gore_aysen",
+      "nombre": "Comision Regional de Uso del Borde Costero (CRUBC) presidida por GORE Aysen",
+      "sigla": "CRUBC / GORE Aysen",
+      "escala": "regional_aysen",
+      "roles": ["rector_politica", "permisologia_habilitante"],
+      "dependencia_jerarquica": "Instancia colegiada regional (GORE, SEREMIs, municipios costeros, Armada, pescadores, sector privado)",
+      "presencia_en_aysen": "Sesiona en Coyhaique / Aysen",
+      "instrumentos_clave": ["Votacion vinculante de solicitudes ECMPO (Ley 20.249)", "Zonificacion de Uso del Borde Costero (PNUBC)"],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "conadi_aysen",
+      "nombre": "Corporacion Nacional de Desarrollo Indigena (Oficina Aysen)",
+      "sigla": "CONADI",
+      "escala": "regional_aysen",
+      "roles": ["permisologia_habilitante"],
+      "dependencia_jerarquica": "Ministerio de Desarrollo Social y Familia",
+      "presencia_en_aysen": "Oficina de Asuntos Indigenas en Coyhaique (dependencia administrativa de direccion sur/nacional)",
+      "instrumentos_clave": ["Informe de acreditacion de uso consuetudinario en solicitudes ECMPO (Art. 6 Ley 20.249)"],
+      "url_oficial": "https://www.conadi.gob.cl/"
+    },
+    {
+      "id_actor": "ifop_cct",
+      "nombre": "Instituto de Fomento Pesquero (IFOP) y Comite Cientifico Tecnico Zona Sur Austral",
+      "sigla": "IFOP / CCT",
+      "escala": "nacional",
+      "roles": ["conocimiento_incidencia", "rector_politica"],
+      "dependencia_jerarquica": "Corporacion de derecho privado asesora del Estado / CCT autonomo bajo Ley 20.657",
+      "presencia_en_aysen": "Base zonal en Puerto Montt/Coyhaique con monitoreos hidroacusticos y pesqueros en Aysen",
+      "instrumentos_clave": ["Cruceros de evaluacion de biomasa de merluza del sur", "Rangos biologicos vinculantes de cuota global"],
+      "url_oficial": "https://www.ifop.cl/"
+    },
+    {
+      "id_actor": "holdings_salmoneros_gremios",
+      "nombre": "Holdings Salmoneros (AquaChile, Mowi, Multi X y otros 10 grupos) y SalmonChile / Consejo del Salmon",
+      "sigla": "Industria Salmonera",
+      "escala": "privado_gremial",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Empresas privadas nacionales y transnacionales (34,12% capital extranjero en Aysen)",
+      "presencia_en_aysen": "745 concesiones en Aysen, Cisnes, Guaitecas y Tortel; oficinas operativas en Puerto Chacabuco/Aysen y casas matrices en Puerto Montt/Santiago/Noruega",
+      "instrumentos_clave": ["Operacion de 245 centros en rotacion", "Incidencia gremial en CRUBC y Congreso"],
+      "url_oficial": "https://www.salmonchile.cl/"
+    },
+    {
+      "id_actor": "pesca_artesanal_comunidades",
+      "nombre": "Sindicatos de Pescadores Artesanales y Comunidades Indigenas Costeras (Pu Wapi, Antunen Rain)",
+      "sigla": "Artesanales y Comunidades",
+      "escala": "sociedad_civil_indigena",
+      "roles": ["actor_territorial_social"],
+      "dependencia_jerarquica": "Organizaciones sindicales y comunidades indigenas autonomas",
+      "presencia_en_aysen": "Caletas de Melinka, Repollal, Puerto Aguirre, Puerto Cisnes, Puerto Gala, Puerto Gaviota, Puerto Aysen y Tortel",
+      "instrumentos_clave": ["Solicitudes ECMPO", "Administracion de Caletas (Ley 21.027) y AMERB", "Movilizacion e impugnacion administrativa de cuotas"],
+      "url_oficial": "https://www.subpesca.cl/"
+    },
+    {
+      "id_actor": "cgr_tribunales",
+      "nombre": "Contraloria General de la Republica (CGR) y 3 Tribunal Ambiental / Corte Suprema",
+      "sigla": "CGR / 3 TA / CS",
+      "escala": "nacional",
+      "roles": ["contralor_judicial"],
+      "dependencia_jerarquica": "Organos autonomos constitucionales y Poder Judicial",
+      "presencia_en_aysen": "Contraloria Regional en Coyhaique; 3 Tribunal Ambiental en Valdivia y Corte Suprema en Santiago",
+      "instrumentos_clave": ["Auditorias sobre caducidades no declaradas por SSFFAA", "Reclamaciones ambientales contra SMA/SEA", "Recursos de proteccion sobre votaciones CRUBC/ECMPO"],
+      "url_oficial": "https://www.contraloria.cl/"
+    },
+    {
+      "id_actor": "academia_ongs_marinas",
+      "nombre": "Academia (UACh, U. de Concepcion, CIEP) y ONGs/Periodismo de Investigacion (Fundacion Terram, WWF Chile, CIPER Chile)",
+      "sigla": "Academia / Terram / WWF / CIPER",
+      "escala": "academia_tercer_sector",
+      "roles": ["conocimiento_incidencia"],
+      "dependencia_jerarquica": "Universidades, ONGs ambientales y medios de investigacion independientes",
+      "presencia_en_aysen": "Monitoreo cientifico y ambiental permanente sobre los fiordos y areas protegidas de Aysen",
+      "instrumentos_clave": ["Estudios sobre impactos de salmonicultura en Patagonia", "Fiscalizacion ciudadana de caducidades y concesiones en SNASPE"],
+      "url_oficial": "https://www.terram.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "ssffaa_mindef",
+      "destino": "holdings_salmoneros_gremios",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Otorga, renueva, transfiere y debe declarar la caducidad por inactividad (Art. 142 LGPA) de las 745 concesiones acuicolas en Aysen",
+      "norma_habilitante_ref": "dfl_340_1960"
+    },
+    {
+      "origen": "sernapesca_aysen",
+      "destino": "holdings_salmoneros_gremios",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Fiscaliza condiciones sanitarias (RESA), ambientales (RAMA/INFAs), uso de antibioticos, escapes y mortalidades masivas",
+      "norma_habilitante_ref": "ds_320_rama"
+    },
+    {
+      "origen": "sma_sea_aysen",
+      "destino": "holdings_salmoneros_gremios",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Formula cargos y sanciona sobreproduccion de biomasa e incumplimientos de RCA en centros de cultivo (incluidos los ubicados en SNASPE)",
+      "norma_habilitante_ref": "ley_21600_sbap_ref"
+    },
+    {
+      "origen": "directemar_aysen",
+      "destino": "pesca_artesanal_comunidades",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Ejerce policia maritima, control de zarpes, seguridad de embarcaciones y buzos, y fiscalizacion de infracciones en ECMPO (Art. 15 Ley 20.249)",
+      "norma_habilitante_ref": "dfl_340_1960"
+    },
+    {
+      "origen": "subpesca",
+      "destino": "pesca_artesanal_comunidades",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Distribucion regional del aumento artesanal de merluza del sur 2026 (Res. Ex. 03042/2025) basada en criterio historico en vez de disponibilidad de biomasa IFOP",
+      "norma_habilitante_ref": "ley_21752"
+    },
+    {
+      "origen": "conadi_aysen",
+      "destino": "crubc_gore_aysen",
+      "tipo_relacion": "consulta_vinculante",
+      "mecanismo_concreto": "Emite el informe de acreditacion de uso consuetudinario que habilita la votacion de solicitudes ECMPO ante la CRUBC Aysen",
+      "norma_habilitante_ref": "ley_20249_lafkenche"
+    },
+    {
+      "origen": "crubc_gore_aysen",
+      "destino": "pesca_artesanal_comunidades",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Rechazo en 2024 de las solicitudes ECMPO Pu Wapi (227.000 ha) y Antunen Rain (393.000 ha), derivando en judicializacion y polarizacion entre comunidades indigenas, pescadores y salmoneros",
+      "norma_habilitante_ref": "ley_20249_lafkenche"
+    },
+    {
+      "origen": "cgr_tribunales",
+      "destino": "ssffaa_mindef",
+      "tipo_relacion": "apela_o_revisa",
+      "mecanismo_concreto": "Auditorias de Contraloria (2024) ordenaron tramitar caducidades pendientes por inactividad de concesiones acuicolas, tensionadas luego por reformas legislativas de diciembre de 2026",
+      "norma_habilitante_ref": "ds_430_lgpa"
+    },
+    {
+      "origen": "ifop_cct",
+      "destino": "subpesca",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Determina rangos biologicos vinculantes de captura y reporta distribucion espacial de biomasa de merluza del sur en Aysen",
+      "norma_habilitante_ref": "ley_20657_pesca"
+    },
+    {
+      "origen": "academia_ongs_marinas",
+      "destino": "sma_sea_aysen",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Aporta evidencia cientifica sobre impactos en fiordos y areas protegidas y fiscaliza publicamente sobreproduccion y procesos de caducidad",
+      "norma_habilitante_ref": "ley_21600_sbap_ref"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Concesiones de Acuicultura y Agrupaciones de Concesiones de Salmonidos (ACS / Barrios)",
+      "categoria": "permiso_habilitante",
+      "responsable": "SSFFAA / SUBPESCA / SERNAPESCA",
+      "alcance_aysen": "745 concesiones (25 anos renovables, hipotecables) agrupadas en barrios ACS-17 a ACS-35 con 245 centros operativos en rotacion; 312 se emplazan dentro de SNASPE."
+    },
+    {
+      "nombre": "Zonificacion del Uso del Borde Costero (ZUBC Aysen - DS 153/2004)",
+      "categoria": "planificacion_territorial",
+      "responsable": "CRUBC / GORE Aysen / CNUBC",
+      "alcance_aysen": "Define usos preferentes en el litoral de Aysen, pero lleva mas de dos decadas sin renovacion integral frente a la escala actual de la salmonicultura, el SNAP y las ECMPO."
+    },
+    {
+      "nombre": "Espacios Costeros Marinos de Pueblos Originarios (ECMPO)",
+      "categoria": "planificacion_territorial",
+      "responsable": "CONADI / SUBPESCA / CRUBC / SSFFAA",
+      "alcance_aysen": "620.000 ha solicitadas en Pu Wapi y Antunen Rain; el efecto suspensivo de tramites paralelos y los rechazos en CRUBC 2024 han convertido el instrumento en un foco de judicializacion."
+    },
+    {
+      "nombre": "Cuotas Globales de Captura, Fraccionamiento (Ley 21.752) y AMERB",
+      "categoria": "permiso_habilitante",
+      "responsable": "SUBPESCA / CCT / SERNAPESCA",
+      "alcance_aysen": "Regulan las 13.820 ton/ano de desembarque artesanal en Aysen, con especial conflictividad en la distribucion interregional de merluza del sur."
+    },
+    {
+      "nombre": "Informes Ambientales (INFAs - RAMA) y Resoluciones de Calificacion Ambiental (RCA)",
+      "categoria": "permiso_habilitante",
+      "responsable": "SERNAPESCA / SEA / SMA",
+      "alcance_aysen": "Condicionan la operacion de centros de cultivo a condiciones aerobicas del fondo marino y limites de biomasa autorizados."
+    },
+    {
+      "nombre": "Destinaciones de Caletas Pesqueras (Ley 21.027)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "SUBPESCA / SSFFAA / DOP-MOP / GORE Aysen",
+      "alcance_aysen": "Habilitan administracion a 30 anos e infraestructura portuaria para caletas aisladas del litoral aysenino (Melinka, Aguirre, Cisnes, Gala, Gaviota, Tortel)."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "312 concesiones salmoneras dentro de Areas Protegidas y caducidades bloqueadas",
+      "de_jure": "La Ley 21.600 (SBAP) exige compatibilidad estricta con planes de manejo del SNAP y el Art. 142 de la LGPA ordena caducar concesiones acuicolas sin operacion prolongada.",
+      "de_facto": "Aysen mantiene 312 concesiones dentro de SNASPE (237 en RN Las Guaitecas, 63 en PN Isla Magdalena, 12 en RN Katalalixar). Tras auditorias de la Contraloria (2024) por caducidades no cursadas por SSFFAA, reformas legales de diciembre de 2026 (documentadas por CIPER Chile) frenaron la caducidad en tramite de 48 concesiones, profundizando la brecha entre proteccion ambiental y practica regulatoria."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Colision institucional en el borde costero: 5 organismos sin ventanilla unica",
+      "de_jure": "La PNUBC (DS 475/1995) promueve una gestion sistemica y armonica del borde costero.",
+      "de_facto": "El litoral de Aysen esta fragmentado entre SSFFAA (concesiones), SUBPESCA (regulacion), SERNAPESCA (sanidad), SMA/SBAP (ambiente/parques), CONADI (uso consuetudinario) y CRUBC (votacion politica). El rechazo en 2024 de las ECMPO Pu Wapi y Antunen Rain (620.000 ha) expuso que el sistema carece de mecanismos tempranos de resolucion de conflictos."
+    },
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Asignacion centralizada de cuotas que castiga la biomasa real de Aysen",
+      "de_jure": "La Ley 21.752 busca acceso equitativo entre pesca artesanal e industrial basado en disponibilidad sustentable del recurso.",
+      "de_facto": "La Res. Ex. 03042/2025 de SUBPESCA distribuyo el aumento artesanal 2026 de merluza del sur reproduciendo porcentajes historicos que favorecen a Los Lagos, pese a que los cruceros IFOP 2025 ubican el foco principal de biomasa al sur de Isla Guamblin y muestran un rendimiento artesanal 33,5% mayor en Aysen (207 vs. 155 g/anz)."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Asimetria fiscalizadora frente a una industria altamente concentrada y dispersa en fiordos",
+      "de_jure": "SERNAPESCA, SMA y DIRECTEMAR deben fiscalizar en terreno 245 centros operativos, sobreproduccion, antibioticos y escapes.",
+      "de_facto": "La topografia archipielagica de Aysen encarece y limita las inspecciones presenciales, mientras 3 holdings concentran el 51,68% de las concesiones (y 5 el 70,07%). La literatura cientifica (Redalyc/Science 2021; MDPI 2021) advierte debilidades historicas en el SEIA acuicola y alto uso de antibioticos."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Zonificacion del Borde Costero obsoleta (DS 153/2004)",
+      "de_jure": "La PNUBC concibe la zonificacion costera como instrumento dinamico de ordenamiento territorial.",
+      "de_facto": "Como senala el diagnostico juridico del proyecto GEF Gobernanza MMA (2024), Aysen opera con una zonificacion de hace mas de 20 anos, anterior a la Ley Lafkenche (2008), la reforma post-ISA (2010) y la Ley SBAP (2023), lo que fuerza decisiones caso a caso bajo alta conflictividad."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "concesiones_acuicolas_areas_protegidas (312 totales: 237 RN Las Guaitecas, 63 PN Isla Magdalena, 12 RN Katalalixar)",
+      "valor_referencia": "41,9% del total regional de concesiones acuicolas (312 de 745) esta dentro de SNASPE",
+      "normas_asociadas": ["ley_21600_sbap_ref", "ds_430_lgpa", "dfl_340_1960"],
+      "actores_responsables": ["ssffaa_mindef", "sma_sea_aysen", "cgr_tribunales"],
+      "lectura_gobernanza": "Nucleo del conflicto juridico-ambiental entre produccion salmonera, planes de manejo SBAP y caducidades por inactividad (Art. 142 LGPA)."
+    },
+    {
+      "indicador_aysen_sistemico": "holdings_salmoneros_resumen (top_3: 51,68%; top_5: 70,07%; capital_extranjero: 34,12%)",
+      "valor_referencia": "AquaChile 210 (28,19%), Mowi 95 (12,75%), Multi X 80 (10,74%) sobre 745 concesiones",
+      "normas_asociadas": ["ley_20434_acuicultura", "ds_430_lgpa", "dfl_340_1960"],
+      "actores_responsables": ["holdings_salmoneros_gremios", "subpesca", "sernapesca_aysen"],
+      "lectura_gobernanza": "Refleja el efecto concentrador del regimen de concesiones indefinidas/renovables e hipotecables creado en 2010 tras la crisis del virus ISA."
+    },
+    {
+      "indicador_aysen_sistemico": "solicitudes_ecmpo_ley_lafkenche (620.000 ha: Pu Wapi 227.000 ha + Antunen Rain 393.000 ha)",
+      "valor_referencia": "2 megasolicitudes rechazadas por CRUBC Aysen en 2024 y judicializadas",
+      "normas_asociadas": ["ley_20249_lafkenche", "decreto_475_pnubc"],
+      "actores_responsables": ["crubc_gore_aysen", "conadi_aysen", "pesca_artesanal_comunidades", "cgr_tribunales"],
+      "lectura_gobernanza": "Evidencia la paralisis del ordenamiento costero cuando colisionan usos consuetudinarios, concesiones preexistentes y una ZUBC de 2004 desactualizada."
+    },
+    {
+      "indicador_aysen_sistemico": "desembarque_artesanal_total_ton_anual (13.820 ton/ano)",
+      "valor_referencia": "Concentrado en Guaitecas (5.650 t), Aysen (4.850 t), Cisnes (3.200 t) y Tortel (120 t)",
+      "normas_asociadas": ["ley_21752", "ley_20657_pesca", "ley_21027_caletas"],
+      "actores_responsables": ["subpesca", "ifop_cct", "pesca_artesanal_comunidades", "sernapesca_aysen"],
+      "lectura_gobernanza": "Conecta directamente con el reclamo 2026 de pescadores de Aysen contra la Res. Ex. 03042/2025 por la cuota de merluza del sur."
+    },
+    {
+      "indicador_aysen_sistemico": "centros_salmonicolas_operativos_rotacion (245 de 745 concesiones; 32,9% en operacion simultanea)",
+      "valor_referencia": "Barrios ACS-17 a ACS-35 con descansos sanitarios coordinados",
+      "normas_asociadas": ["ley_20434_acuicultura", "ds_320_rama", "ds_319_resa"],
+      "actores_responsables": ["sernapesca_aysen", "subpesca", "sma_sea_aysen"],
+      "lectura_gobernanza": "Muestra la brecha estructural entre concesiones otorgadas y centros activos, espacio donde se mezclan descansos sanitarios legitimos con concesiones inactivas sujetas a caducidad."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Rebolledo-Leiva et al. (Sustainability, MDPI)",
+      "anio": 2021,
+      "titulo": "The Environmental Impact Assessment in Aquaculture Projects in Chile (1994-2019)",
+      "url_o_doi_verificado": "https://www.mdpi.com/2071-1050/13/16/9006",
+      "hallazgo_clave_aysen": "Evalua 5.323 proyectos acuicolas ingresados al SEIA chileno entre 1994 y 2019 mediante 14 indicadores, evidenciando brechas en participacion ciudadana, evaluacion de impactos acumulativos y estandares internacionales frente al aumento de conflictos socioambientales.",
+      "sesgo_o_enfoque_declarado": "Investigacion academica revisada por pares (DOI 10.3390/su13169006); enfoque de evaluacion de impacto ambiental.",
+      "brecha_que_documenta": "Asimetria fiscalizadora frente a una industria altamente concentrada y dispersa en fiordos"
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Estudio en Redalyc (citando a Navedo & Vargas-Chacoff, Science 2021; Carranza et al., 2020)",
+      "anio": 2022,
+      "titulo": "Geographical Colonization of Salmon Farming in Southern Chile",
+      "url_o_doi_verificado": "https://www.redalyc.org/journal/339/33970946006/html/",
+      "hallazgo_clave_aysen": "Analiza el desplazamiento geografico de licencias salmoneras desde Los Lagos hacia Aysen (tras el brote ISA de 2013) y Magallanes, documentando el alto uso de antibioticos, conflictos con comunidades indigenas costeras y tensiones con la conservacion de la biodiversidad patagonica.",
+      "sesgo_o_enfoque_declarado": "Articulo academico indexado en Redalyc; enfoque socioecologico y de geografia critica.",
+      "brecha_que_documenta": "312 concesiones salmoneras dentro de Areas Protegidas y caducidades bloqueadas"
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Donoso Astudillo, G. — Informe Tecnico N 1 para el Senado de Chile",
+      "anio": 2025,
+      "titulo": "Ley N 20.249, que crea el Espacio Costero Marino de los Pueblos Originarios: antecedentes y estado de tramite de ECMPO",
+      "url_o_doi_verificado": "https://microservicio-documentos.senado.cl/v1/archivos/7929c978-07db-4da5-b130-7f02c541ddee?includeContent=true",
+      "hallazgo_clave_aysen": "Sistematiza el estado nacional de tramitacion de ECMPO hasta junio de 2025 (290.406,49 ha destinadas y solo 17 con convenio de uso aprobado a nivel pais), evidenciando el cuello de botella procesal que alimenta la conflictividad en regiones como Aysen.",
+      "sesgo_o_enfoque_declarado": "Informe tecnico parlamentario (Senado de Chile); enfoque juridico-estadistico de politica publica.",
+      "brecha_que_documenta": "Colision institucional en el borde costero: 5 organismos sin ventanilla unica"
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "Puschel, L. — Proyecto GEF Gobernanza Marino-Costera (MMA / FAO)",
+      "anio": 2024,
+      "titulo": "Informe de analisis y diagnostico juridico sobre la reglamentacion de gobernanza marino-costera en Chile",
+      "url_o_doi_verificado": "https://gefgobernanza.mma.gob.cl/wp-content/uploads/2024/08/Informe-asesoria-juridica_Lorna-Puschel-vf-julio-2024.pdf",
+      "hallazgo_clave_aysen": "Analiza las superposiciones normativas entre ZUBC (destacando a Aysen, DS 153/2004, como una de las unicas dos regiones con zonificacion decretada), ECMPO (Ley 20.249), concesiones maritimas y areas marinas protegidas.",
+      "sesgo_o_enfoque_declarado": "Asesoria juridica de proyecto internacional GEF-MMA; enfoque de gobernanza ecosistemica marina.",
+      "brecha_que_documenta": "Zonificacion del Borde Costero obsoleta (DS 153/2004)"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Fundacion Terram",
+      "anio": 2022,
+      "titulo": "Cultivo de salmones en Areas Marinas Protegidas",
+      "url_o_doi_verificado": "https://www.terram.cl/cultivo-de-salmones-en-areas-marinas-protegidas-el-polemico-proyecto-que-el-gobierno-de-pinera-presento-antes-de-dejar-el-mando/",
+      "hallazgo_clave_aysen": "Cuestiona la incompatibilidad entre acuicultura intensiva de salmones y los objetivos de conservacion de areas protegidas marinas y costeras en la Patagonia chilena.",
+      "sesgo_o_enfoque_declarado": "ONG ambiental independiente (Fundacion Terram); enfoque de incidencia y proteccion ambiental.",
+      "brecha_que_documenta": "312 concesiones salmoneras dentro de Areas Protegidas y caducidades bloqueadas"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "CIPER Chile (Periodismo de Investigacion)",
+      "anio": 2026,
+      "titulo": "Radiografia del perdonazo a las concesiones salmoneras",
+      "url_o_doi_verificado": "https://www.ciperchile.cl/2026/12/03/radiografia-del-perdonazo-a-las-concesiones-salmoneras-que-entrego-la-megarreforma-de-kast/",
+      "hallazgo_clave_aysen": "Investiga el impacto de la reforma de diciembre de 2026 que freno la caducidad por no uso de 48 concesiones salmoneras en tramite —incluyendo concesiones en la Reserva Nacional Las Guaitecas en Aysen— pese a los reparos previos de la Contraloria.",
+      "sesgo_o_enfoque_declarado": "Centro de investigacion periodistica independiente (CIPER Chile); enfoque de fiscalizacion publica y transparencia.",
+      "brecha_que_documenta": "312 concesiones salmoneras dentro de Areas Protegidas y caducidades bloqueadas"
+    },
+    {
+      "tipo_fuente": "reporte_ong_fundacion",
+      "autores_institucion": "Radio Bio-Bio Investigacion / SUBPESCA (Res. Ex. 03042/2025)",
+      "anio": 2026,
+      "titulo": "Aysen en alerta: pescadores rechazan nuevas cuotas de merluza del sur bajo Ley 21.752",
+      "url_o_doi_verificado": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/01/10/aysen-en-alerta-pescadores-rechazan-nuevas-cuotas-de-merluza-y-critican-al-ejecutivo.shtml",
+      "hallazgo_clave_aysen": "Documenta la contradiccion entre el crucero hidroacustico IFOP 2025 (biomasa total 117.237 t, foco principal al sur de Isla Guamblin, rendimiento artesanal 207 g/anz en Aysen vs. 155 g/anz en Los Lagos) y la asignacion historica aplicada por SUBPESCA en 2026.",
+      "sesgo_o_enfoque_declarado": "Investigacion periodistica basada en informes tecnicos IFOP y resolucion oficial SUBPESCA.",
+      "brecha_que_documenta": "Asignacion centralizada de cuotas que castiga la biomasa real de Aysen"
+    }
+  ]
+}

@@ -1,0 +1,917 @@
+{
+  "$schema": "https://aysensistemico.cl/schemas/normativa_consolidado_maestro_v1.json",
+  "version": "1.0.0",
+  "proyecto": "Aysén Sistémico — Capa Normativa, Gobernanza y Mapa de Actores",
+  "region": "Región de Aysén del General Carlos Ibáñez del Campo",
+  "fecha_consolidacion": "2026-12-20",
+  "corrida": 11,
+  "auditoria_integridad": {
+    "hubs_auditados": 10,
+    "errores_esquema_o_nulos": 0,
+    "errores_url_bcn_o_doi": 0,
+    "errores_referencias_huerfanas": 0,
+    "total_normas_registradas": 105,
+    "normas_bcn_unicas_verificadas": 102,
+    "total_actores_registrados": 109,
+    "total_interacciones_dirigidas": 93,
+    "total_instrumentos_gobernanza": 60,
+    "total_brechas_de_jure_de_facto": 50,
+    "total_cruces_metricas_aysen_sistemico": 50,
+    "total_evidencia_academica_y_tercer_sector": 69,
+    "distribucion_brechas": {
+      "capacidad_fiscalizadora": 13,
+      "vacios_normativos": 15,
+      "superposicion_competencias": 9,
+      "centralismo": 13
+    },
+    "distribucion_evidencia_independiente": {
+      "paper_academico": 29,
+      "think_tank": 13,
+      "reporte_ong_fundacion": 17,
+      "organismo_internacional": 10
+    },
+    "distribucion_tipos_relacion": {
+      "otorga_permiso": 13,
+      "fiscaliza": 15,
+      "coordina_o_comite": 12,
+      "financia": 22,
+      "conflicto_o_tension": 10,
+      "evidencia_e_incidencia": 17,
+      "consulta_vinculante": 2,
+      "apela_o_revisa": 2
+    }
+  },
+  "indice_maestro_hubs": [
+    {
+      "hub_numero": "I",
+      "hub_id": "hub_01",
+      "hub_nombre": "Turismo, SNASPE, ZOIT y Conservacion",
+      "archivo_json": "normativa_hub_01.json",
+      "archivo_md": "hub_01_normativa.md",
+      "normas_count": 12,
+      "actores_count": 11,
+      "interacciones_count": 9,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 6
+    },
+    {
+      "hub_numero": "II",
+      "hub_id": "hub_02",
+      "hub_nombre": "Pesca, Acuicultura y Borde Costero",
+      "archivo_json": "normativa_hub_02.json",
+      "archivo_md": "hub_02_normativa.md",
+      "normas_count": 11,
+      "actores_count": 12,
+      "interacciones_count": 10,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "III",
+      "hub_id": "hub_03",
+      "hub_nombre": "Energia, Calefaccion (PDA) y Conectividad Digital",
+      "archivo_json": "normativa_hub_03.json",
+      "archivo_md": "hub_03_normativa.md",
+      "normas_count": 10,
+      "actores_count": 9,
+      "interacciones_count": 8,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "IV",
+      "hub_id": "hub_04",
+      "hub_nombre": "Gobernanza Regional, Presupuesto y Descentralizacion",
+      "archivo_json": "normativa_hub_04.json",
+      "archivo_md": "hub_04_normativa.md",
+      "normas_count": 10,
+      "actores_count": 11,
+      "interacciones_count": 9,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "V",
+      "hub_id": "hub_05",
+      "hub_nombre": "Economia, Inversion, Mineria y Estructura Productiva",
+      "archivo_json": "normativa_hub_05.json",
+      "archivo_md": "hub_05_normativa.md",
+      "normas_count": 10,
+      "actores_count": 11,
+      "interacciones_count": 9,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "VI",
+      "hub_id": "hub_06",
+      "hub_nombre": "Desarrollo Social, Vivienda, Educacion, Agua Rural y Seguridad",
+      "archivo_json": "normativa_hub_06.json",
+      "archivo_md": "hub_06_normativa.md",
+      "normas_count": 11,
+      "actores_count": 11,
+      "interacciones_count": 9,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "VII",
+      "hub_id": "hub_07",
+      "hub_nombre": "Biodiversidad, Aguas, Glaciares, Cambio Climatico y Riesgos",
+      "archivo_json": "normativa_hub_07.json",
+      "archivo_md": "hub_07_normativa.md",
+      "normas_count": 10,
+      "actores_count": 11,
+      "interacciones_count": 9,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "VIII",
+      "hub_id": "hub_08_salud",
+      "hub_nombre": "Salud, Red Asistencial y Determinantes Territoriales",
+      "archivo_json": "normativa_hub_08.json",
+      "archivo_md": "hub_08_normativa.md",
+      "normas_count": 11,
+      "actores_count": 11,
+      "interacciones_count": 10,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "IX",
+      "hub_id": "hub_09_cultura",
+      "hub_nombre": "Cultura, Patrimonio, Pueblos Originarios y Medios",
+      "archivo_json": "normativa_hub_09.json",
+      "archivo_md": "hub_09_normativa.md",
+      "normas_count": 10,
+      "actores_count": 11,
+      "interacciones_count": 10,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    },
+    {
+      "hub_numero": "X",
+      "hub_id": "hub_10_ctci",
+      "hub_nombre": "Ciencia, Tecnología, Conocimiento e Innovación (CTCi) y Educación Superior",
+      "archivo_json": "normativa_hub_10.json",
+      "archivo_md": "hub_10_normativa.md",
+      "normas_count": 10,
+      "actores_count": 11,
+      "interacciones_count": 10,
+      "instrumentos_count": 6,
+      "brechas_count": 5,
+      "cruces_metricas_count": 5,
+      "evidencia_independiente_count": 7
+    }
+  ],
+  "normas_transversales_multi_hub": [
+    {
+      "bcn_id_norma": "1195666",
+      "numero": "21.600",
+      "nombre_corto": "Ley SBAP (Biodiversidad y Areas Protegidas)",
+      "hubs": [
+        "I",
+        "II",
+        "VII"
+      ],
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1195666",
+      "estado": "en_transicion"
+    },
+    {
+      "bcn_id_norma": "30667",
+      "numero": "19.300",
+      "nombre_corto": "Ley de Bases del Medio Ambiente (SEIA)",
+      "hubs": [
+        "I",
+        "V"
+      ],
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30667",
+      "estado": "vigente"
+    }
+  ],
+  "grafo_transversal_actores_multi_hub": {
+    "nodos_canonicos": [
+      {
+        "id_canonico": "CAN_GORE_AYSEN",
+        "nombre": "Gobierno Regional de Aysén y Consejo Regional (GORE / CORE)",
+        "sigla": "GORE Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VII",
+          "VIII",
+          "IX",
+          "X"
+        ],
+        "centralidad_hubs": 9,
+        "roles_consolidados": [
+          "actor_territorial_social",
+          "ejecutor_inversion",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.goreaysen.cl/"
+      },
+      {
+        "id_canonico": "CAN_MUNICIPIOS",
+        "nombre": "10 Municipalidades de la Región de Aysén (AREMU)",
+        "sigla": "Municipios Aysén",
+        "escala": "provincial_comunal",
+        "hubs_presentes": [
+          "I",
+          "III",
+          "IV",
+          "VI",
+          "VII",
+          "IX"
+        ],
+        "centralidad_hubs": 6,
+        "roles_consolidados": [
+          "actor_territorial_social",
+          "ejecutor_inversion",
+          "permisologia_habilitante"
+        ],
+        "url_oficial": "https://www.goreaysen.cl/"
+      },
+      {
+        "id_canonico": "CAN_CIEP",
+        "nombre": "Centro de Investigación en Ecosistemas de la Patagonia",
+        "sigla": "CIEP",
+        "escala": "academia_tercer_sector",
+        "hubs_presentes": [
+          "I",
+          "III",
+          "VII",
+          "IX",
+          "X"
+        ],
+        "centralidad_hubs": 5,
+        "roles_consolidados": [
+          "conocimiento_incidencia",
+          "ejecutor_inversion"
+        ],
+        "url_oficial": "https://ciep.cl/inicio/"
+      },
+      {
+        "id_canonico": "CAN_SMA",
+        "nombre": "Superintendencia del Medio Ambiente (Oficina Regional Aysén)",
+        "sigla": "SMA Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "I",
+          "II",
+          "III",
+          "V",
+          "VII"
+        ],
+        "centralidad_hubs": 5,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "fiscalizador_sancionador",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://portal.sma.gob.cl/"
+      },
+      {
+        "id_canonico": "CAN_TERRAM_ONG",
+        "nombre": "ONGs Ambientales y de Derechos (Fundación Terram, FIMA, WWF, CODESA)",
+        "sigla": "Terram / FIMA / WWF",
+        "escala": "academia_tercer_sector",
+        "hubs_presentes": [
+          "I",
+          "II",
+          "V",
+          "VII"
+        ],
+        "centralidad_hubs": 4,
+        "roles_consolidados": [
+          "actor_territorial_social",
+          "conocimiento_incidencia"
+        ],
+        "url_oficial": "https://www.terram.cl/"
+      },
+      {
+        "id_canonico": "CAN_UAYSEN",
+        "nombre": "Universidad de Aysén",
+        "sigla": "UAysén",
+        "escala": "academia_tercer_sector",
+        "hubs_presentes": [
+          "III",
+          "VIII",
+          "IX",
+          "X"
+        ],
+        "centralidad_hubs": 4,
+        "roles_consolidados": [
+          "actor_territorial_social",
+          "conocimiento_incidencia",
+          "ejecutor_inversion"
+        ],
+        "url_oficial": "https://www.uaysen.cl/"
+      },
+      {
+        "id_canonico": "CAN_CGR",
+        "nombre": "Contraloría General de la República (Contraloría Regional Aysén)",
+        "sigla": "CGR Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "II",
+          "IV",
+          "VIII"
+        ],
+        "centralidad_hubs": 3,
+        "roles_consolidados": [
+          "contralor_judicial",
+          "fiscalizador_sancionador"
+        ],
+        "url_oficial": "https://www.contraloria.cl/"
+      },
+      {
+        "id_canonico": "CAN_MMA_SBAP",
+        "nombre": "Ministerio del Medio Ambiente y Servicio de Biodiversidad y Áreas Protegidas",
+        "sigla": "MMA / SBAP",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "I",
+          "III",
+          "VII"
+        ],
+        "centralidad_hubs": 3,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "fiscalizador_sancionador",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://mma.gob.cl/"
+      },
+      {
+        "id_canonico": "CAN_SEA",
+        "nombre": "Servicio de Evaluación Ambiental y COEVA Aysén",
+        "sigla": "SEA / COEVA Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "I",
+          "II",
+          "V"
+        ],
+        "centralidad_hubs": 3,
+        "roles_consolidados": [
+          "fiscalizador_sancionador",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.sea.gob.cl/"
+      },
+      {
+        "id_canonico": "CAN_3TA",
+        "nombre": "Tercer Tribunal Ambiental (Sede Valdivia, Jurisdicción Aysén)",
+        "sigla": "3° Tribunal Ambiental",
+        "escala": "nacional",
+        "hubs_presentes": [
+          "II",
+          "VII"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "contralor_judicial"
+        ],
+        "url_oficial": "https://3ta.cl/"
+      },
+      {
+        "id_canonico": "CAN_CONADI",
+        "nombre": "Corporación Nacional de Desarrollo Indígena (Oficina Coyhaique)",
+        "sigla": "CONADI Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "II",
+          "IX"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "permisologia_habilitante"
+        ],
+        "url_oficial": "https://siic.conadi.cl/"
+      },
+      {
+        "id_canonico": "CAN_CONAF",
+        "nombre": "Corporación Nacional Forestal (CONAF Aysén)",
+        "sigla": "CONAF Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "I",
+          "VII"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "fiscalizador_sancionador",
+          "permisologia_habilitante"
+        ],
+        "url_oficial": "https://www.conaf.cl/"
+      },
+      {
+        "id_canonico": "CAN_CORFO",
+        "nombre": "Corporación de Fomento de la Producción / CDPR Aysén",
+        "sigla": "CORFO / CDPR",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "V",
+          "X"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.corfo.cl/"
+      },
+      {
+        "id_canonico": "CAN_IFOP",
+        "nombre": "Instituto de Fomento Pesquero (Sede Puerto Aysén)",
+        "sigla": "IFOP",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "II",
+          "X"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "conocimiento_incidencia",
+          "ejecutor_inversion",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.ifop.cl/"
+      },
+      {
+        "id_canonico": "CAN_MINVU",
+        "nombre": "Ministerio de Vivienda y Urbanismo / SERVIU Aysén",
+        "sigla": "MINVU / SERVIU",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "IV",
+          "VI"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.minvu.gob.cl/"
+      },
+      {
+        "id_canonico": "CAN_SEREMI_SALUD",
+        "nombre": "SEREMI de Salud de Aysén",
+        "sigla": "SEREMI Salud Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "III",
+          "VIII"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "ejecutor_inversion",
+          "fiscalizador_sancionador",
+          "permisologia_habilitante",
+          "rector_politica"
+        ],
+        "url_oficial": "https://www.gob.cl/ministerios/ministerio-de-salud/"
+      },
+      {
+        "id_canonico": "CAN_SERNAGEOMIN",
+        "nombre": "Servicio Nacional de Geología y Minería (Oficina Coyhaique / RNVV)",
+        "sigla": "SERNAGEOMIN",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "V",
+          "VII"
+        ],
+        "centralidad_hubs": 2,
+        "roles_consolidados": [
+          "conocimiento_incidencia",
+          "fiscalizador_sancionador",
+          "permisologia_habilitante"
+        ],
+        "url_oficial": "https://www.sernageomin.cl/"
+      },
+      {
+        "id_canonico": "CAN_DPR",
+        "nombre": "Delegación Presidencial Regional y Delegaciones Provinciales de Aysén",
+        "sigla": "DPR / DPP Aysén",
+        "escala": "regional_aysen",
+        "hubs_presentes": [
+          "IV"
+        ],
+        "centralidad_hubs": 1,
+        "roles_consolidados": [
+          "fiscalizador_sancionador",
+          "rector_politica"
+        ],
+        "url_oficial": "https://dplaysen.dpp.gob.cl/"
+      }
+    ],
+    "aristas_inter_hub": [
+      {
+        "origen_canonico": "CAN_TERRAM_ONG",
+        "destino_canonico": "CAN_SMA",
+        "hubs": [
+          "II",
+          "V"
+        ],
+        "tipos_relacion": [
+          "conflicto_o_tension",
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub II] Aporta evidencia cientifica sobre impactos en fiordos y areas protegidas y fiscaliza publicamente sobreproduccion y procesos de caducidad",
+          "[Hub V] Denuncia elusion y prospecciones mineras irregulares (Cerro Bayo) y exige reformas a la SMA y garantias de no regresion frente a la Ley 21.770"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_3TA",
+        "destino_canonico": "CAN_SMA",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "apela_o_revisa"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Revisa desde Valdivia la legalidad de sanciones de la SMA, resoluciones del SEA/MMA (humedales urbanos) y resuelve demandas por dano ambiental en Aysen"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CGR",
+        "destino_canonico": "CAN_GORE_AYSEN",
+        "hubs": [
+          "IV"
+        ],
+        "tipos_relacion": [
+          "fiscaliza"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub IV] Ejerce toma de razon de resoluciones y convenios de transferencia FNDR, audita ejecucion presupuestaria y fiscaliza instrumentos normativos (como el PRICA oct. 2026)"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CIEP",
+        "destino_canonico": "CAN_GORE_AYSEN",
+        "hubs": [
+          "I"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub I] Produce evidencia cientifica sobre capacidad de carga, transicion rural, turismo cientifico y gobernanza de areas protegidas que alimenta decisiones regionales"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CIEP",
+        "destino_canonico": "CAN_MMA_SBAP",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CIEP",
+        "destino_canonico": "CAN_SEREMI_SALUD",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CIEP",
+        "destino_canonico": "CAN_SMA",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CONADI",
+        "destino_canonico": "CAN_GORE_AYSEN",
+        "hubs": [
+          "II"
+        ],
+        "tipos_relacion": [
+          "consulta_vinculante"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub II] Emite el informe de acreditacion de uso consuetudinario que habilita la votacion de solicitudes ECMPO ante la CRUBC Aysen"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_CORFO",
+        "destino_canonico": "CAN_UAYSEN",
+        "hubs": [
+          "X"
+        ],
+        "tipos_relacion": [
+          "financia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub X] Cofinanciamiento GORE Aysén por $3.747M a 3 años para el FIUT Etapa 2, cartera FIC-R ($800M UAysén 2023) y Basal GORE CIEP (>$1.599M en 2026)"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_GORE_AYSEN",
+        "destino_canonico": "CAN_DPR",
+        "hubs": [
+          "IV"
+        ],
+        "tipos_relacion": [
+          "conflicto_o_tension"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub IV] Tension estructural de competencias entre el Gobernador Regional electo (FNDR y planificacion) y la DPR designada (coordinacion de SEREMIs que ejecutan $395.000 M$ sectoriales)"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_GORE_AYSEN",
+        "destino_canonico": "CAN_MUNICIPIOS",
+        "hubs": [
+          "IV"
+        ],
+        "tipos_relacion": [
+          "financia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub IV] Aprueba en el CORE y transfiere recursos FNDR, FRIL y cartera PNZE para infraestructura comunal una vez obtenida la RS o elegibilidad tecnica"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_GORE_AYSEN",
+        "destino_canonico": "CAN_UAYSEN",
+        "hubs": [
+          "X"
+        ],
+        "tipos_relacion": [
+          "financia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub X] Cofinanciamiento GORE Aysén por $3.747M a 3 años para el FIUT Etapa 2, cartera FIC-R ($800M UAysén 2023) y Basal GORE CIEP (>$1.599M en 2026)"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_MMA_SBAP",
+        "destino_canonico": "CAN_CONAF",
+        "hubs": [
+          "I"
+        ],
+        "tipos_relacion": [
+          "coordina_o_comite"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub I] Traspaso institucional progresivo de las 19 unidades SNASPE, planes de manejo y dotacion de guardaparques desde CONAF al SBAP hacia marzo de 2027"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_MMA_SBAP",
+        "destino_canonico": "CAN_GORE_AYSEN",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "coordina_o_comite"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Articula el CORECC Aysen para elaborar el PARCC y apoya a los 10 municipios en sus Planes de Accion Comunal de Cambio Climatico (PACCC) y humedales urbanos"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_MMA_SBAP",
+        "destino_canonico": "CAN_MUNICIPIOS",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "coordina_o_comite"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Articula el CORECC Aysen para elaborar el PARCC y apoya a los 10 municipios en sus Planes de Accion Comunal de Cambio Climatico (PACCC) y humedales urbanos"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_MUNICIPIOS",
+        "destino_canonico": "CAN_CONAF",
+        "hubs": [
+          "I"
+        ],
+        "tipos_relacion": [
+          "conflicto_o_tension"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub I] Tension entre restricciones de conservacion (reclasificacion de reservas a parques, regulacion de uso publico) y expectativas locales de acceso, ganaderia y desarrollo economico"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_SMA",
+        "destino_canonico": "CAN_GORE_AYSEN",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "fiscaliza"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Fiscaliza medidas de planes de descontaminacion (97 episodios GEC Coyhaique en 2026) y cumplimiento de normas ambientales con brecha de estaciones en 8 comunas"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_SMA",
+        "destino_canonico": "CAN_MUNICIPIOS",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "fiscaliza"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Fiscaliza medidas de planes de descontaminacion (97 episodios GEC Coyhaique en 2026) y cumplimiento de normas ambientales con brecha de estaciones en 8 comunas"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_TERRAM_ONG",
+        "destino_canonico": "CAN_CONAF",
+        "hubs": [
+          "VII"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub VII] Co-disena la Hoja de Ruta de Turberas (base de la Ley 21.660) y la Estrategia Macrozonal de Control de Vison (WCS/SAG/Island Conservation ago. 2026)"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_TERRAM_ONG",
+        "destino_canonico": "CAN_SEA",
+        "hubs": [
+          "II"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub II] Aporta evidencia cientifica sobre impactos en fiordos y areas protegidas y fiscaliza publicamente sobreproduccion y procesos de caducidad"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_UAYSEN",
+        "destino_canonico": "CAN_MMA_SBAP",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_UAYSEN",
+        "destino_canonico": "CAN_SEREMI_SALUD",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      },
+      {
+        "origen_canonico": "CAN_UAYSEN",
+        "destino_canonico": "CAN_SMA",
+        "hubs": [
+          "III"
+        ],
+        "tipos_relacion": [
+          "evidencia_e_incidencia"
+        ],
+        "mecanismos_ejemplo": [
+          "[Hub III] Evalua el impacto epidemiologico del recambio de calefactores en MP2,5 y urgencias respiratorias en Coyhaique"
+        ]
+      }
+    ]
+  },
+  "patrones_estructurales_gobernanza_aysen": [
+    {
+      "id_patron": "PAT_01",
+      "titulo": "Centralismo normativo y de permisos frente a escala demográfica extrema",
+      "hubs_afectados": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "sintesis": "Decisiones críticas sobre concesiones marítimas (SSFFAA), monumentos (CMN), energía (CNE/tarificación Sistemas Medianos), acreditación y presupuesto (DIPRES) se resuelven en Santiago bajo estándares homogéneos que castigan la dispersión de 100.745 habitantes en 108.494 km2."
+    },
+    {
+      "id_patron": "PAT_02",
+      "titulo": "Asimetría entre expansión de mandatos legales y capacidad fiscalizadora en terreno",
+      "hubs_afectados": [
+        "I",
+        "II",
+        "III",
+        "V",
+        "VI",
+        "VII",
+        "VIII"
+      ],
+      "sintesis": "Leyes recientes (SBAP 21.600, Cambio Climático 21.455, Reforma Código de Aguas 21.435, Seguridad Pública 21.730, Cierre de Faenas 20.551) amplían exigencias de fiscalización sobre SMA, DGA, SERNAPESCA, SERNAGEOMIN y SEREMI Salud con dotaciones locales mínimas frente a fiordos, canales y 51% del territorio bajo SNASPE."
+    },
+    {
+      "id_patron": "PAT_03",
+      "titulo": "Dependencia financiera estructural del GORE Aysén como compensador multisectorial",
+      "hubs_afectados": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VII",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "sintesis": "El GORE Aysén aparece en 9 de los 10 Hubs: cofinancia infraestructura hospitalaria ($195.000M), ciencia estructural (FIUT $3.747M y Basal CIEP), innovación productiva (CDPR CORFO y Plan Aysén Azul), cultura (FNDR 8% $5.681M) y subsidios de zonas extremas (PNZE DS 43/2023), supliendo vacíos de mercado y de inversión sectorial."
+    },
+    {
+      "id_patron": "PAT_04",
+      "titulo": "Superposición de competencias en borde costero, aguas, áreas protegidas y emergencias",
+      "hubs_afectados": [
+        "I",
+        "II",
+        "IV",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ],
+      "sintesis": "En el litoral y cuencas convergen sin ventanilla única SUBPESCA, SSFFAA, DIRECTEMAR, CONADI (ECMPO), SBAP/CONAF, DGA y CRUBC, mientras en salud insular Melinka depende operativamente de SAMU Reloncaví (Los Lagos) y en riesgo volcánico/glaciar las alertas se articulan desde el OVDAS en Temuco."
+    },
+    {
+      "id_patron": "PAT_05",
+      "titulo": "Brecha de implementación de derechos exigibles (salud mental, agua rural, consulta indígena y pluralismo)",
+      "hubs_afectados": [
+        "II",
+        "VI",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "sintesis": "Existen marcos garantistas de jure (GES, Ley 21.331 Salud Mental, Ley 20.998 SSR, Convenio 169 OIT, Ley 19.733 Prensa) que chocan de facto con el suicidio #1 de Chile (19,9/100k), falta de plantas de tratamiento rurales, ausencia de Dirección Regional CONADI plena, desiertos informativos y solo 17 estudiantes de postgrado en la región."
+    }
+  ]
+}

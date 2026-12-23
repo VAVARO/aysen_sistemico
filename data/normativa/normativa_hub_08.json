@@ -1,0 +1,710 @@
+{
+  "$schema": "https://aysensistemico.cl/schemas/normativa_hub_v1.json",
+  "version": "1.0.0",
+  "hub_id": "hub_08_salud",
+  "hub_numero": "VIII",
+  "hub_nombre": "Salud, Red Asistencial y Determinantes Territoriales",
+  "region": "Región de Aysén del General Carlos Ibáñez del Campo",
+  "fecha_investigacion": "2026-12-19",
+  "corrida": 8,
+  "normas_vigentes": [
+    {
+      "id_norma_interna": "H08_N01",
+      "jerarquia": "DFL",
+      "numero": "DFL 1/2005",
+      "nombre_oficial": "Fija texto refundido, coordinado y sistematizado del Decreto Ley N° 2.763, de 1979 y de las Leyes N° 18.933 y N° 18.469",
+      "nombre_corto": "Ley Orgánica de Salud (MINSAL, Servicios de Salud, FONASA, SIS e ISP)",
+      "anio_promulgacion": 2005,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "249177",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=249177",
+      "resumen_operativo": "Estructura la institucionalidad sanitaria chilena separando la rectoría y autoridad sanitaria (MINSAL y SEREMI de Salud) de la gestión de redes asistenciales (Servicios de Salud y hospitales autogestionados), el aseguramiento público (FONASA), la fiscalización (Superintendencia de Salud) y la referencia técnica (ISP).",
+      "especificidad_aysen": "En Aysén el Servicio de Salud Aysén (SSA) concentra el 100% de la red pública hospitalaria (5 hospitales, 213 camas de diseño) y el 100% de la Atención Primaria (DAP SSA), al no existir salud municipalizada ni clínicas privadas de hospitalización general."
+    },
+    {
+      "id_norma_interna": "H08_N02",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.966",
+      "nombre_oficial": "Establece un Régimen de Garantías en Salud",
+      "nombre_corto": "Ley GES / AUGE y Responsabilidad Sanitaria",
+      "anio_promulgacion": 2004,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "229834",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=229834",
+      "resumen_operativo": "Crea las Garantías Explícitas en Salud (acceso, oportunidad, protección financiera y calidad) exigibles ante FONASA e ISAPRE, y fija en su artículo 38 la responsabilidad civil de los órganos sanitarios estatales por falta de servicio, previa mediación obligatoria.",
+      "especificidad_aysen": "Aysén registraba 524 garantías GES retrasadas con una mediana de 88 días al T3 2026 (SIGTE Glosa 06) y una tasa GES oncológica de 149,6 por 100.000 habitantes mayores de 15 años, donde el cumplimiento de oportunidad depende de derivaciones aéreas o interregionales."
+    },
+    {
+      "id_norma_interna": "H08_N03",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.584",
+      "nombre_oficial": "Regula los Derechos y Deberes que Tienen las Personas en Relación con Acciones Vinculadas a su Atención en Salud",
+      "nombre_corto": "Ley de Derechos y Deberes de los Pacientes",
+      "anio_promulgacion": 2012,
+      "ultima_modificacion_anio": 2026,
+      "estado": "vigente",
+      "bcn_id_norma": "1039348",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1039348",
+      "resumen_operativo": "Consagra el derecho a trato digno, información oportuna, consentimiento informado, reserva de ficha clínica, compañía y pertinencia cultural en salud (art. 7), estableciendo procedimientos de reclamo ante prestadores y la Superintendencia de Salud.",
+      "especificidad_aysen": "Sustenta convenios interculturales locales como la derivación desde el Hospital Regional Coyhaique al programa Lawen y la implementación de estrategias de comunicación inclusiva, aunque su exigibilidad rural enfrenta barreras de acceso geográfico."
+    },
+    {
+      "id_norma_interna": "H08_N04",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.378",
+      "nombre_oficial": "Establece Estatuto de Atención Primaria de Salud Municipal",
+      "nombre_corto": "Estatuto de Atención Primaria de Salud Municipal",
+      "anio_promulgacion": 1995,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "30745",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=30745",
+      "resumen_operativo": "Regula la carrera funcionaria, financiamiento per cápita y gestión de establecimientos de Atención Primaria administrados por municipalidades o corporaciones municipales.",
+      "especificidad_aysen": "Constituye una excepción estructural en Aysén: es la única región del país con 0% de APS municipalizada; sus 4 CESFAM, 4 CECOSF, 27 Postas de Salud Rural (PSR) y 9 Estaciones Médico Rurales (EMR) operan bajo administración directa del SSA."
+    },
+    {
+      "id_norma_interna": "H08_N05",
+      "jerarquia": "DFL",
+      "numero": "DFL 725/1968",
+      "nombre_oficial": "Código Sanitario",
+      "nombre_corto": "Código Sanitario",
+      "anio_promulgacion": 1968,
+      "ultima_modificacion_anio": 2024,
+      "estado": "vigente",
+      "bcn_id_norma": "5595",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=5595",
+      "resumen_operativo": "Cuerpo normativo matriz de la salud pública chilena: otorga facultades de policía sanitaria, vigilancia epidemiológica, alertas sanitarias, control de alimentos, marea roja, residuos, agua potable y ejercicio de profesiones médicas a la SEREMI de Salud e ISP.",
+      "especificidad_aysen": "Habilita el control de contingencias críticas en Aysén como brotes de hantavirus (5 casos y 1 fallecimiento con 20% de letalidad en agosto de 2026), marea roja en el litoral de Guaitecas y Cisnes, y fiscalización sanitaria de servicios rurales."
+    },
+    {
+      "id_norma_interna": "H08_N06",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.331",
+      "nombre_oficial": "Del Reconocimiento y Protección de los Derechos de las Personas en la Atención de Salud Mental",
+      "nombre_corto": "Ley de Salud Mental",
+      "anio_promulgacion": 2021,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "1159383",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1159383",
+      "resumen_operativo": "Establece el modelo de atención comunitaria e intersectorial en salud mental con enfoque de derechos humanos, regula la hospitalización psiquiátrica involuntaria como último recurso y exige financiamiento progresivo y rehabilitación inclusiva.",
+      "especificidad_aysen": "Altamente tensionada en Aysén, que lidera la tasa nacional de mortalidad por suicidio (19,9 por 100.000 habitantes; 28,1 en adolescentes 15-19 años frente a 6,6 nacional) contando con solo 2 COSAM para diez comunas extensamente dispersas."
+    },
+    {
+      "id_norma_interna": "H08_N07",
+      "jerarquia": "Ley",
+      "numero": "Ley 20.850",
+      "nombre_oficial": "Crea un Sistema de Protección Financiera para Diagnósticos y Tratamientos de Alto Costo y Rinde Homenaje Póstumo a Don Luis Ricarte Soto Gallegos",
+      "nombre_corto": "Ley Ricarte Soto",
+      "anio_promulgacion": 2015,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "1078148",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1078148",
+      "resumen_operativo": "Crea un fondo universal administrado por FONASA para cubrir medicamentos, alimentos y dispositivos médicos de alto costo para beneficiarios de todos los sistemas previsionales, siempre que se otorguen en prestadores acreditados de la red.",
+      "especificidad_aysen": "La exigencia de prestadores acreditados de alta complejidad obliga frecuentemente a pacientes de Aysén con patologías poco frecuentes o de alto costo a derivaciones hacia Puerto Montt, Valdivia o Santiago, asumiendo costos indirectos de traslado."
+    },
+    {
+      "id_norma_interna": "H08_N08",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.258",
+      "nombre_oficial": "Crea la Ley Nacional del Cáncer, que Rinde Homenaje Póstumo al Doctor Claudio Mora",
+      "nombre_corto": "Ley Nacional del Cáncer",
+      "anio_promulgacion": 2020,
+      "ultima_modificacion_anio": 2022,
+      "estado": "vigente",
+      "bcn_id_norma": "1149004",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1149004",
+      "resumen_operativo": "Establece el Plan Nacional del Cáncer, la Red Oncológica Nacional de centros de alta, mediana y baja complejidad, el Fondo Nacional del Cáncer y el Registro Nacional de Cáncer con notificación obligatoria desagregada por región.",
+      "especificidad_aysen": "Clave para la carga epidemiológica regional: Aysén presenta tasas críticas de mortalidad por cáncer gástrico (18,4/100k, con 64% de prevalencia de Helicobacter pylori) y cáncer de vesícula biliar (18,29/100k), con resolución oncológica avanzada todavía dependiente de la macrozona sur."
+    },
+    {
+      "id_norma_interna": "H08_N09",
+      "jerarquia": "Ley",
+      "numero": "Ley 19.664",
+      "nombre_oficial": "Establece Normas Especiales para Profesionales Funcionarios que Indica de los Servicios de Salud y Modifica la Ley N° 15.076",
+      "nombre_corto": "Ley Médica y Etapa de Destinación y Formación (EDF)",
+      "anio_promulgacion": 2000,
+      "ultima_modificacion_anio": 2016,
+      "estado": "vigente",
+      "bcn_id_norma": "155848",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=155848",
+      "resumen_operativo": "Regula la carrera de médicos cirujanos, dentistas, bioquímicos y químico-farmacéuticos en los Servicios de Salud, estructurando la Etapa de Destinación y Formación (EDF), la Planta Superior, la asignación de zona (art. 45) y los estímulos para especialistas.",
+      "especificidad_aysen": "Es el mecanismo legal que sostiene la dotación médica en hospitales comunitarios (Cisnes, Chile Chico, Cochrane) y postas rurales, pero no logra cerrar la brecha estructural entre 5,54 médicos RNPI por 1.000 hab y solo 1,80 médicos efectivos en la red pública SSA."
+    },
+    {
+      "id_norma_interna": "H08_N10",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.541",
+      "nombre_oficial": "Modifica la Normativa que Indica para Autorizar a los Prestadores de Salud a Efectuar Atenciones mediante Telemedicina",
+      "nombre_corto": "Ley de Telemedicina y Salud Digital",
+      "anio_promulgacion": 2023,
+      "ultima_modificacion_anio": 2023,
+      "estado": "vigente",
+      "bcn_id_norma": "1190336",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1190336",
+      "resumen_operativo": "Modifica el DFL 1/2005 y la Ley 20.584 para autorizar permanentemente prestaciones de salud a distancia mediante TIC, facultando a la Subsecretaría de Redes Asistenciales a coordinar la telemedicina y exigiendo estándares de seguridad de datos clínicos.",
+      "especificidad_aysen": "Da respaldo jurídico a la estrategia de tele-ECG implementada en el 100% de las 27 Postas de Salud Rural de Aysén desde octubre de 2025 y a las interconsultas de Hospital Digital para mitigar traslados de hasta 14 horas desde Guaitecas o 10 horas desde O'Higgins."
+    },
+    {
+      "id_norma_interna": "H08_N11",
+      "jerarquia": "Ley",
+      "numero": "Ley 21.674",
+      "nombre_oficial": "Modifica el Decreto con Fuerza de Ley N° 1, de 2005, del Ministerio de Salud, en las Materias que Indica, Crea un Nuevo Modelo de Atención en el FONASA, Otorga Facultades y Modifica las Normas que Señala",
+      "nombre_corto": "Ley Corta de Isapres y Modalidad de Cobertura Complementaria FONASA",
+      "anio_promulgacion": 2024,
+      "ultima_modificacion_anio": 2024,
+      "estado": "en_transicion",
+      "bcn_id_norma": "1203779",
+      "url_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=1203779",
+      "resumen_operativo": "Implementa los fallos de la Corte Suprema sobre tabla de factores y precios GES en ISAPRE, fortalece a la Superintendencia de Salud y crea en FONASA la Modalidad de Cobertura Complementaria (MCC) mediante convenios con aseguradoras y prestadores privados.",
+      "especificidad_aysen": "En Aysén el impacto práctico de la MCC de FONASA está acotado por la inexistencia de clínicas privadas de hospitalización general en la región, por lo que los afiliados que migran desde ISAPRE presionan directamente la capacidad instalada del SSA."
+    }
+  ],
+  "evolucion_normativa": {
+    "hitos_historicos": [
+      {
+        "anio": 1968,
+        "hito": "Promulgación del Código Sanitario (DFL 725)",
+        "impacto_aysen": "Estableció las atribuciones de vigilancia epidemiológica y policía sanitaria que hoy permiten enfrentar zoonosis críticas como el hantavirus y floraciones de marea roja en el litoral austral."
+      },
+      {
+        "anio": 1979,
+        "hito": "Creación del Sistema Nacional de Servicios de Salud y FONASA (DL 2.763)",
+        "impacto_aysen": "Dio origen al Servicio de Salud Aysén como gestor territorial descentralizado, posteriormente refundido en el DFL 1/2005 tras la reforma de autoridad sanitaria de 2004."
+      },
+      {
+        "anio": 1995,
+        "hito": "Estatuto de Atención Primaria Municipal (Ley 19.378) sin traspaso en Aysén",
+        "impacto_aysen": "Mientras el resto de Chile municipalizó su APS, las diez comunas de Aysén mantuvieron sus postas y consultorios bajo administración directa del SSA, preservando integración vertical pero restando gestión sanitaria local a los municipios."
+      },
+      {
+        "anio": 2004,
+        "hito": "Reforma AUGE/GES (Ley 19.966) y Ley Médica EDF (Ley 19.664 de 2000)",
+        "impacto_aysen": "Institucionalizó garantías exigibles de oportunidad y consolidó los médicos en Etapa de Destinación y Formación (EDF) como columna vertebral de los hospitales comunitarios de Cisnes, Chile Chico y Cochrane."
+      },
+      {
+        "anio": 2020,
+        "hito": "Ciclo normativo de especialidad y digitalización: Ley del Cáncer (2020), Salud Mental (2021) y Telemedicina (2023)",
+        "impacto_aysen": "Habilitó instrumentos críticos para las tres mayores brechas de Aysén: mortalidad oncológica digestiva, tasa de suicidio líder en Chile y telemedicina en las 27 Postas de Salud Rural."
+      },
+      {
+        "anio": 2025,
+        "hito": "Convenio de Programación GORE Aysén–MINSAL ($195.000M), tele-ECG en 100% de PSR, nuevo Hospital de Chile Chico y auditorías CGR 2026",
+        "impacto_aysen": "Permitió inaugurar la UPC Pediátrica del HRC (jun-2026), el nuevo Hospital de Chile Chico (feb-2026) y la acreditación del Hospital de Cochrane (may-2026), mientras la CGR auditó los traslados aeromédicos en abril y agosto de 2026."
+      }
+    ],
+    "proyectos_en_tramite": [
+      {
+        "boletin": "17.003-11",
+        "titulo": "Establece la Ley Integral de Salud Mental y modifica los cuerpos legales que indica",
+        "estado": "En tramitación legislativa (Comisión de Salud del Senado / discusión particular 2025-2026)",
+        "url_congreso": "https://microservicio-documentos.senado.cl/v1/archivos/2176bca8-65c8-4c5a-b379-01d29295f1d8?includeContent=true",
+        "relevancia_aysen": "Fortalece la prevención del suicidio, el enfoque comunitario en APS e incorpora el alto riesgo de suicidio en niños, niñas y adolescentes al seguro SANNA (Ley 21.063), atacando directamente la tasa de suicidio adolescente de Aysén (28,1/100k)."
+      },
+      {
+        "boletin": "13.863-11",
+        "titulo": "Reforma el Fondo Nacional de Salud y crea un Plan de Salud Universal",
+        "estado": "En tramitación legislativa en el Congreso Nacional",
+        "url_congreso": "https://www.bcn.cl/leychile/navegar?idNorma=249177",
+        "relevancia_aysen": "Busca rediseñar la gobernanza de FONASA y los mecanismos de financiamiento y cobertura de listas de espera No GES, donde el SSA acumula 14.751 consultas de especialidad y 3.608 cirugías pendientes al T3 2026."
+      }
+    ]
+  },
+  "actores": [
+    {
+      "id_actor": "ACT_MINSAL",
+      "nombre": "Ministerio de Salud (Subsecretarías de Salud Pública y de Redes Asistenciales)",
+      "sigla": "MINSAL",
+      "escala": "nacional",
+      "roles": [
+        "rector_politica",
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Presidencia de la República",
+      "presencia_en_aysen": "Centralizado en Santiago; opera territorialmente mediante SEREMI de Salud Aysén y el Servicio de Salud Aysén",
+      "instrumentos_clave": [
+        "Estrategia Nacional de Salud",
+        "Decreto GES y Plan Nacional del Cáncer",
+        "Convenio de Programación GORE–MINSAL ($195.000M)"
+      ],
+      "url_oficial": "https://www.minsal.cl/"
+    },
+    {
+      "id_actor": "ACT_SSA",
+      "nombre": "Servicio de Salud Aysén (Dirección de Atención Primaria DAP y SAMU Aysén)",
+      "sigla": "SSA",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion",
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Subsecretaría de Redes Asistenciales (MINSAL)",
+      "presencia_en_aysen": "Sede regional en Coyhaique; administra directamente los 5 hospitales públicos, 4 CESFAM, 4 CECOSF, 27 PSR, 9 EMR y 2 COSAM",
+      "instrumentos_clave": [
+        "Gestión integral de red pública (0% APS municipal)",
+        "Sistema SAMU y contratos de aeroevacuación",
+        "Gestión SIGTE de listas de espera y rondas médicas rurales"
+      ],
+      "url_oficial": "https://ssaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_HRC",
+      "nombre": "Hospital Regional Coyhaique (Establecimiento Autogestionado en Red)",
+      "sigla": "HRC",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Servicio de Salud Aysén (autonomía técnica y financiera bajo DFL 1/2005)",
+      "presencia_en_aysen": "Coyhaique; único hospital de alta complejidad de la región (141 camas con nueva UPC Pediátrica jun-2026 y 4 pabellones)",
+      "instrumentos_clave": [
+        "Resolución terciaria regional y hemodiálisis (18 sillones)",
+        "Convenio intercultural Lawen",
+        "Referencia y contraderivación macroregional hacia Puerto Montt y Valdivia"
+      ],
+      "url_oficial": "https://hospitalcoyhaique.cl/"
+    },
+    {
+      "id_actor": "ACT_SEREMI_SALUD",
+      "nombre": "Secretaría Regional Ministerial de Salud de Aysén",
+      "sigla": "SEREMI Salud Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "rector_politica",
+        "permisologia_habilitante",
+        "fiscalizador_sancionador"
+      ],
+      "dependencia_jerarquica": "Subsecretaría de Salud Pública (MINSAL)",
+      "presencia_en_aysen": "Oficina regional en Coyhaique y oficinas provinciales/sectoriales en Puerto Aysén, Chile Chico y Cochrane",
+      "instrumentos_clave": [
+        "Autorizaciones sanitarias de establecimientos y alimentos",
+        "Vigilancia epidemiológica (hantavirus, marea roja, suicidio)",
+        "Sumarios sanitarios y COMPIN regional"
+      ],
+      "url_oficial": "https://www.gob.cl/ministerios/ministerio-de-salud/"
+    },
+    {
+      "id_actor": "ACT_FONASA",
+      "nombre": "Fondo Nacional de Salud",
+      "sigla": "FONASA",
+      "escala": "nacional",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Servicio público descentralizado relacionado con el MINSAL",
+      "presencia_en_aysen": "Sucursal regional en Coyhaique y punto de atención en Puerto Aysén; alta dependencia de trámites digitales en comunas australes",
+      "instrumentos_clave": [
+        "Financiamiento PPV/GRD y Copago Cero en red pública",
+        "Administración financiera GES y Ley Ricarte Soto",
+        "Modalidad de Cobertura Complementaria (Ley 21.674)"
+      ],
+      "url_oficial": "https://www.fonasa.gob.cl/"
+    },
+    {
+      "id_actor": "ACT_SIS",
+      "nombre": "Superintendencia de Salud",
+      "sigla": "SIS",
+      "escala": "nacional",
+      "roles": [
+        "fiscalizador_sancionador",
+        "permisologia_habilitante"
+      ],
+      "dependencia_jerarquica": "Organismo fiscalizador autónomo relacionado con el MINSAL",
+      "presencia_en_aysen": "Agencia regional en Coyhaique (Intendencia de Prestadores y de Fondos); procesos de acreditación ejecutados por entidades acreditadoras nacionales",
+      "instrumentos_clave": [
+        "Acreditación obligatoria de prestadores institucionales (Hospitales HRC y Cochrane)",
+        "Registro Nacional de Prestadores Individuales (RNPI)",
+        "Fiscalización de cumplimiento GES y Ley 20.584"
+      ],
+      "url_oficial": "https://www.superdesalud.gob.cl/"
+    },
+    {
+      "id_actor": "ACT_ISP",
+      "nombre": "Instituto de Salud Pública de Chile",
+      "sigla": "ISP",
+      "escala": "nacional",
+      "roles": [
+        "permisologia_habilitante",
+        "fiscalizador_sancionador",
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Servicio público descentralizado relacionado con el MINSAL",
+      "presencia_en_aysen": "Centralizado en Santiago; actúa como laboratorio nacional de referencia para confirmación de hantavirus, marea roja y vigilancia farmacológica de muestras enviadas desde Aysén",
+      "instrumentos_clave": [
+        "Laboratorio Nacional y de Referencia Epidemiológica",
+        "Registro sanitario de medicamentos y dispositivos médicos",
+        "Control de calidad de laboratorios clínicos"
+      ],
+      "url_oficial": "https://www.ispch.cl/"
+    },
+    {
+      "id_actor": "ACT_GORE_AYSEN",
+      "nombre": "Gobierno Regional de Aysén y Consejo Regional",
+      "sigla": "GORE Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "ejecutor_inversion"
+      ],
+      "dependencia_jerarquica": "Autonomía constitucional regional (Gobernador Regional electo)",
+      "presencia_en_aysen": "Sede en Coyhaique con cobertura de inversión en las 10 comunas",
+      "instrumentos_clave": [
+        "Convenio de Programación GORE–MINSAL ($195.000M, jul-2025)",
+        "Cofinanciamiento FNDR de postas rurales, ambulancias y equipamiento clínico",
+        "Programas regionales de resolución de listas de espera y salud mental"
+      ],
+      "url_oficial": "https://www.goreaysen.cl/"
+    },
+    {
+      "id_actor": "ACT_CGR_AYSEN",
+      "nombre": "Contraloría Regional de Aysén",
+      "sigla": "CGR Aysén",
+      "escala": "regional_aysen",
+      "roles": [
+        "contralor_judicial",
+        "fiscalizador_sancionador"
+      ],
+      "dependencia_jerarquica": "Contraloría General de la República (autonomía constitucional)",
+      "presencia_en_aysen": "Contraloría Regional en Coyhaique",
+      "instrumentos_clave": [
+        "Auditorías a contratos de traslados aeromédicos del SSA (abril y agosto 2026)",
+        "Control de legalidad de licitaciones hospitalarias y convenios",
+        "Fiscalización de registro SIGTE y probidad administrativa"
+      ],
+      "url_oficial": "https://www.contraloria.cl/"
+    },
+    {
+      "id_actor": "ACT_COLMED_AYSEN",
+      "nombre": "Colegio Médico de Chile — Consejo Regional Coyhaique",
+      "sigla": "COLMED Coyhaique",
+      "escala": "privado_gremial",
+      "roles": [
+        "actor_territorial_social",
+        "conocimiento_incidencia"
+      ],
+      "dependencia_jerarquica": "Asociación gremial autónoma (Colegio Médico de Chile A.G.)",
+      "presencia_en_aysen": "Consejo Regional en Coyhaique con médicos EDF y especialistas en las 4 provincias",
+      "instrumentos_clave": [
+        "Mesas de negociación de incentivos y retención Ley 19.664",
+        "Incidencia técnica en déficit de pabellones, ECMO y camas sociosanitarias",
+        "Monitoreo gremial de condiciones de seguridad en rondas rurales"
+      ],
+      "url_oficial": "https://www.colegiomedico.cl/"
+    },
+    {
+      "id_actor": "ACT_ACAD_SOC_SALUD",
+      "nombre": "Universidad de Aysén, Escuela de Salud Pública U. de Chile y Consejos Consultivos de Usuarios",
+      "sigla": "UAysén / ESP-UChile / CCU",
+      "escala": "academia_tercer_sector",
+      "roles": [
+        "conocimiento_incidencia",
+        "actor_territorial_social"
+      ],
+      "dependencia_jerarquica": "Universidades estatales autónomas y consejos participativos de la red SSA",
+      "presencia_en_aysen": "UAysén en Coyhaique (forma Enfermería y Obstetricia, con 0 carreras de Medicina); Consejos Consultivos en hospitales y CESFAM; investigación aplicada desde ESP-UChile y UNAB",
+      "instrumentos_clave": [
+        "Evaluación independiente de coordinación asistencial SSA y determinantes sociales",
+        "Participación ciudadana consultiva en cuentas públicas y calidad (Ley 20.500)",
+        "Formación de profesionales de salud no médicos con arraigo regional"
+      ],
+      "url_oficial": "https://www.uaysen.cl/"
+    }
+  ],
+  "interacciones": [
+    {
+      "origen": "ACT_MINSAL",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Transferencia presupuestaria anual, asignación de plazas médicas EDF/PAO y cofinanciamiento del Convenio de Programación GORE–MINSAL ($195.000M)",
+      "norma_habilitante_ref": "H08_N01"
+    },
+    {
+      "origen": "ACT_FONASA",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Pago por Grupos Relacionados por Diagnóstico (GRD), Prestaciones Valoradas (PPV), Copago Cero y financiamiento GES/Ricarte Soto para la red pública de Aysén",
+      "norma_habilitante_ref": "H08_N02"
+    },
+    {
+      "origen": "ACT_GORE_AYSEN",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "financia",
+      "mecanismo_concreto": "Cofinanciamiento FNDR del Convenio de Programación GORE–MINSAL para reposición de hospitales comunitarios, postas rurales, ambulancias y equipamiento de alta complejidad",
+      "norma_habilitante_ref": "H08_N01"
+    },
+    {
+      "origen": "ACT_SIS",
+      "destino": "ACT_HRC",
+      "tipo_relacion": "otorga_permiso",
+      "mecanismo_concreto": "Acreditación obligatoria de calidad para otorgar prestaciones GES y fiscalización de cumplimiento de plazos de oportunidad y Ley 20.584",
+      "norma_habilitante_ref": "H08_N02"
+    },
+    {
+      "origen": "ACT_SEREMI_SALUD",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Autorización sanitaria de establecimientos asistenciales, vigilancia epidemiológica de brotes (hantavirus, marea roja) y control de residuos hospitalarios",
+      "norma_habilitante_ref": "H08_N05"
+    },
+    {
+      "origen": "ACT_ISP",
+      "destino": "ACT_SEREMI_SALUD",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Confirmación diagnóstica de referencia nacional para muestras de hantavirus, toxinas marinas y vigilancia microbiológica enviadas desde Aysén",
+      "norma_habilitante_ref": "H08_N05"
+    },
+    {
+      "origen": "ACT_CGR_AYSEN",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "fiscaliza",
+      "mecanismo_concreto": "Auditorías financieras y de cumplimiento a contratos de traslados aeromédicos (abril y agosto 2026), licitaciones de infraestructura y gestión de listas de espera SIGTE",
+      "norma_habilitante_ref": "H08_N01"
+    },
+    {
+      "origen": "ACT_SSA",
+      "destino": "ACT_HRC",
+      "tipo_relacion": "coordina_o_comite",
+      "mecanismo_concreto": "Articulación de referencia y contraderivación entre las 27 PSR, 4 CESFAM, 4 hospitales comunitarios/mediana complejidad y el HRC, además de derivación interregional desde Melinka vía SAMU Reloncaví",
+      "norma_habilitante_ref": "H08_N10"
+    },
+    {
+      "origen": "ACT_COLMED_AYSEN",
+      "destino": "ACT_MINSAL",
+      "tipo_relacion": "conflicto_o_tension",
+      "mecanismo_concreto": "Demandas por brecha de especialistas efectivos (1,80/1.000 hab en SSA), ausencia de equipo ECMO en HRC, bloqueo de camas por pacientes sociosanitarios y condiciones de retención Ley 19.664",
+      "norma_habilitante_ref": "H08_N09"
+    },
+    {
+      "origen": "ACT_ACAD_SOC_SALUD",
+      "destino": "ACT_SSA",
+      "tipo_relacion": "evidencia_e_incidencia",
+      "mecanismo_concreto": "Estudios de coordinación de red asistencial (ESP-UChile), diagnósticos de depresión y suicidio (UNAB/UNICEF) y participación de Consejos Consultivos de Usuarios en mejora de trato y pertinencia rural",
+      "norma_habilitante_ref": "H08_N03"
+    }
+  ],
+  "instrumentos": [
+    {
+      "nombre": "Convenio de Programación GORE Aysén–MINSAL ($195.000 millones)",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "GORE Aysén y MINSAL / Servicio de Salud Aysén",
+      "alcance_aysen": "Instrumento plurianual firmado el 30-07-2025 que financia reposición de hospitales comunitarios (como Chile Chico), postas rurales, equipamiento crítico (UPC Pediátrica HRC) y ampliación de la red APS en las 10 comunas."
+    },
+    {
+      "nombre": "Régimen de Garantías Explícitas en Salud (GES) y Ley Ricarte Soto",
+      "categoria": "financiamiento_subsidio",
+      "responsable": "MINSAL, FONASA y Superintendencia de Salud",
+      "alcance_aysen": "Asegura acceso, oportunidad y protección financiera para 87+ problemas de salud prioritarios y tratamientos de alto costo; en Aysén requiere compras de servicios y derivaciones aéreas a la macrozona sur cuando el HRC carece de subespecialidad."
+    },
+    {
+      "nombre": "Plan de Red Asistencial Integrada SSA y Estrategia de Telemedicina Rural (Tele-ECG / Hospital Digital)",
+      "categoria": "planificacion_territorial",
+      "responsable": "Servicio de Salud Aysén y Subsecretaría de Redes Asistenciales",
+      "alcance_aysen": "Organiza la referencia desde 27 PSR (100% con tele-ECG desde oct-2025), 9 EMR, 4 CESFAM y 4 CECOSF hacia los 5 hospitales públicos, complementado por rondas médicas marítimas, terrestres y aéreas."
+    },
+    {
+      "nombre": "Sistema de Regulación SAMU y Convenios de Aeroevacuación Primaria y Secundaria",
+      "categoria": "planificacion_territorial",
+      "responsable": "Servicio de Salud Aysén y Centro Regulador SAMU Reloncaví (para Melinka)",
+      "alcance_aysen": "Sostiene 454 aeroevacuaciones primarias intrarregionales y 45 secundarias interregionales al año para suplir tiempos de traslado terrestre/marítimo de hasta 14 horas (Guaitecas) o 10 horas (O'Higgins)."
+    },
+    {
+      "nombre": "Acreditación Obligatoria de Prestadores Institucionales y Registro RNPI",
+      "categoria": "permiso_habilitante",
+      "responsable": "Superintendencia de Salud",
+      "alcance_aysen": "Condición habilitante para otorgar prestaciones GES en el Hospital Regional Coyhaique y hospitales acreditados como Lord Cochrane (acreditado el 14-05-2026) y para certificar títulos médicos en la región."
+    },
+    {
+      "nombre": "Autorización Sanitaria y Alerta Epidemiológica del Código Sanitario",
+      "categoria": "permiso_habilitante",
+      "responsable": "SEREMI de Salud Aysén e Instituto de Salud Pública (ISP)",
+      "alcance_aysen": "Habilita el funcionamiento de recintos de salud, farmacias, plantas de agua potable y alimentos, además de decretar medidas sanitarias frente a hantavirus y marea roja."
+    }
+  ],
+  "brechas_gobernanza_aysen": [
+    {
+      "tipo_brecha": "centralismo",
+      "titulo": "Monopolio público asistencial sin APS municipalizada ni red privada hospitalaria de respaldo",
+      "de_jure": "El DFL 1/2005 y la Ley 19.378 presumen un ecosistema mixto donde municipios gestionan la Atención Primaria con financiamiento per cápita y los prestadores privados complementan la oferta mediante FONASA MLE/MCC o compras de servicios GES.",
+      "de_facto": "Aysén opera con 0% de salud municipalizada y 0 clínicas privadas de hospitalización general: toda la carga recae sobre los 5 hospitales y la DAP del SSA. Esto impide aplicar la Modalidad de Cobertura Complementaria (Ley 21.674) en terreno y deja al sistema sin válvula de escape ante sobrecargas o bloqueo de ~30 camas por pacientes sociosanitarios."
+    },
+    {
+      "tipo_brecha": "capacidad_fiscalizadora",
+      "titulo": "Asimetría entre dotación médica registrada (RNPI) y dotación efectiva en la red pública SSA",
+      "de_jure": "La Ley 19.664 establece asignaciones de zona, becas de especialidad (PAO) y estímulos de permanencia para garantizar cobertura médica y de especialistas en zonas extremas.",
+      "de_facto": "Aunque Aysén figura con 5,54 médicos RNPI por 1.000 habitantes (sobre el 3,91 nacional), la dotación efectiva en la red pública SSA es de apenas 1,80 por 1.000 habitantes (bajando a 0,78 en O'Higgins y 0,82 en Lago Verde), agravada por la ausencia de carreras de Medicina en la Universidad de Aysén y alta rotación de profesionales EDF."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Derecho exigible de oportunidad GES frente a aislamiento extremo, déficit de ECMO y costos de traslado",
+      "de_jure": "La Ley 19.966 y la Ley 21.258 garantizan acceso oportuno, confirmación diagnóstica y cobertura financiera oncológica y crítica en igualdad de condiciones en todo el territorio nacional.",
+      "de_facto": "El HRC carece de equipo ECMO (en agosto de 2026 un brote de 5 casos de hantavirus registró 1 fallecimiento) y la red depende de 454 aeroevacuaciones primarias y 45 secundarias anuales. Los retrasos alcanzan 14.751 consultas No GES (mediana 159 días), 3.608 cirugías No GES (262 días) y 524 garantías GES (88 días), mientras la normativa no cubre plenamente los costos de alojamiento y acompañante en derivaciones fuera de la región."
+    },
+    {
+      "tipo_brecha": "vacios_normativos",
+      "titulo": "Crisis epidemiológica de salud mental y suicidio adolescente frente a baja densidad comunitaria",
+      "de_jure": "La Ley 21.331 consagra el acceso integral, comunitario y oportuno a salud mental con enfoque de derechos y prevención territorial.",
+      "de_facto": "Aysén exhibe la tasa de mortalidad por suicidio más alta de Chile (19,9/100k general y 28,1/100k en adolescentes de 15-19 años, más de cuatro veces el 6,6 nacional) y la mayor tasa de violencia severa hacia adolescentes (18,3%, SITAN UNICEF 2025), pero dispone de solo 2 COSAM y déficit estructural de camas psiquiátricas infanto-juveniles y especialistas en provincias australes."
+    },
+    {
+      "tipo_brecha": "superposicion_competencias",
+      "titulo": "Fragmentación interregional en emergencias insulares (Melinka–SAMU Reloncaví) y fragilidad en contratación aeromédica",
+      "de_jure": "El DFL 1/2005 manda a los Servicios de Salud a colaborar y complementarse en red asegurando continuidad de atención y estricto control financiero.",
+      "de_facto": "Las llamadas al 131 y aeroevacuaciones de Melinka (comuna de Guaitecas, Región de Aysén) son reguladas por el Centro Regulador SAMU Reloncaví (Puerto Montt, Región de Los Lagos) hacia Castro y Puerto Montt, generando doble dependencia administrativa. A la vez, la CGR ejecutó dos auditorías en 2026 (abril y agosto) por debilidades de control en los contratos de traslados aeromédicos del SSA."
+    }
+  ],
+  "cruce_metricas_hub": [
+    {
+      "indicador_aysen_sistemico": "Red hospitalaria y APS 100% SSA (5 hospitales, 213 camas diseño / 174 agudas, 27 PSR, 4 CESFAM, 4 CECOSF, 0% APS municipal)",
+      "valor_referencia": "213 camas totales (141 HRC con UPC Pediátrica jun-2026; 56 Puerto Aysén; 8 Cisnes; 7 Chile Chico; 7 Cochrane) y ~30 camas bloqueadas por casos sociosanitarios",
+      "normas_asociadas": [
+        "H08_N01",
+        "H08_N04",
+        "H08_N11"
+      ],
+      "actores_responsables": [
+        "ACT_SSA",
+        "ACT_HRC",
+        "ACT_GORE_AYSEN",
+        "ACT_MINSAL"
+      ],
+      "lectura_gobernanza": "La inaplicabilidad práctica de la Ley 19.378 (APS municipal) y la ausencia de clínicas privadas convierten al SSA y al Convenio GORE–MINSAL ($195.000M) en el único soporte sanitario de la región."
+    },
+    {
+      "indicador_aysen_sistemico": "Listas de espera SIGTE No GES y retrasos GES (Glosa 06 MINSAL / CIPS-UDD T3 2026)",
+      "valor_referencia": "14.751 CNE No GES (159 días mediana), 3.608 IQ No GES (262 días), 6.870 odontología (242 días) y 524 retrasos GES (88 días)",
+      "normas_asociadas": [
+        "H08_N02",
+        "H08_N03",
+        "H08_N09"
+      ],
+      "actores_responsables": [
+        "ACT_SSA",
+        "ACT_HRC",
+        "ACT_FONASA",
+        "ACT_SIS"
+      ],
+      "lectura_gobernanza": "Pese a la exigibilidad legal del GES (Ley 19.966), los 8 pabellones regionales y la escasez de subespecialistas sitúan a Aysén entre las regiones con mayores tasas quirúrgicas pendientes del país."
+    },
+    {
+      "indicador_aysen_sistemico": "Aeroevacuaciones SAMU y tiempos de derivación territorial",
+      "valor_referencia": "454 aeroevacuaciones primarias (96 en Guaitecas, 72 en Cisnes, 54 en Cochrane) + 45 secundarias interregionales; hasta 14 horas de traslado desde Guaitecas y 10 horas desde O'Higgins",
+      "normas_asociadas": [
+        "H08_N01",
+        "H08_N05",
+        "H08_N10"
+      ],
+      "actores_responsables": [
+        "ACT_SSA",
+        "ACT_CGR_AYSEN",
+        "ACT_SEREMI_SALUD"
+      ],
+      "lectura_gobernanza": "El aislamiento convierte al transporte aeromédico y la telemedicina (Ley 21.541, 100% tele-ECG en PSR) en prestaciones esenciales de soporte vital, bajo escrutinio permanente de la CGR (auditorías abril y agosto 2026)."
+    },
+    {
+      "indicador_aysen_sistemico": "Mortalidad por suicidio general y adolescente y red de salud mental",
+      "valor_referencia": "Suicidio general 19,9/100k (#1 Chile; 20 fallecidos en 2024); suicidio adolescente 15-19 años 28,1/100k (vs. 6,6 Chile); solo 2 COSAM regionales",
+      "normas_asociadas": [
+        "H08_N06",
+        "H08_N03"
+      ],
+      "actores_responsables": [
+        "ACT_SSA",
+        "ACT_SEREMI_SALUD",
+        "ACT_MINSAL",
+        "ACT_ACAD_SOC_SALUD"
+      ],
+      "lectura_gobernanza": "Evidencia la distancia entre los principios comunitarios de la Ley 21.331 y la dotación efectiva de salud mental en comunas rurales, haciendo urgente la aprobación del Boletín 17.003-11 con enfoque territorial."
+    },
+    {
+      "indicador_aysen_sistemico": "Carga de cáncer digestivo y brecha de dotación médica efectiva",
+      "valor_referencia": "Cáncer gástrico 18,4/100k (64% prevalencia H. pylori), cáncer de vesícula 18,29/100k; 5,54 médicos RNPI vs. 1,80 efectivos SSA por 1.000 hab (UAysén: 0 carreras de Medicina)",
+      "normas_asociadas": [
+        "H08_N08",
+        "H08_N07",
+        "H08_N09"
+      ],
+      "actores_responsables": [
+        "ACT_MINSAL",
+        "ACT_SSA",
+        "ACT_HRC",
+        "ACT_COLMED_AYSEN",
+        "ACT_ACAD_SOC_SALUD"
+      ],
+      "lectura_gobernanza": "La Ley Nacional del Cáncer (21.258) y la Ley Médica (19.664) aún no logran territorializar la resolutividad oncológica ni formar médicos propios en Aysén, perpetuando la dependencia de derivaciones externas."
+    }
+  ],
+  "evidencia_academica_y_tercer_sector": [
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Manrique García, D. y Medina Gay, S. (Universidad Academia de Humanismo Cristiano — Mundo Agrario, UNLP-CONICET)",
+      "anio": 2026,
+      "titulo": "Salud pública en zonas rurales extremas del Sur Austral de Chile: Entre desafíos y realidades",
+      "url_o_doi_verificado": "https://doi.org/10.24215/15155994e326",
+      "hallazgo_clave_aysen": "Documenta mediante etnografía y cartografía de determinación social en el sur austral chileno (Palena y referencia a zonas extremas de Aysén y Magallanes) cómo el modelo centralizado de políticas sanitarias falla al imponer instrumentos estandarizados sin pertinencia rural ni flexibilidad normativa en APS.",
+      "sesgo_o_enfoque_declarado": "Enfoque cualitativo-etnográfico desde el trabajo social crítico y la determinación social de la salud en zonas extremas.",
+      "brecha_que_documenta": "Rigidez normativa centralista del modelo de APS y desajuste de protocolos clínicos urbanos frente a la realidad rural-insular austral."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Escuela de Salud Pública, Facultad de Medicina, Universidad de Chile (Repositorio Académico U. de Chile)",
+      "anio": 2025,
+      "titulo": "Caracterización de los procesos y las prácticas vinculadas a la coordinación de la atención en la Red del Servicio de Salud Aysén a través de las experiencias y percepciones desde sus niveles asistenciales",
+      "url_o_doi_verificado": "https://repositorio.uchile.cl/handle/2250/206128",
+      "hallazgo_clave_aysen": "Analiza directamente a informantes clave de la red del Servicio de Salud Aysén y concluye que, pese a administrar el 100% de la red pública regional, persisten nudos críticos de coordinación clínica entre la APS rural y el nivel hospitalario en referencia, contraderivación y continuidad de cuidados.",
+      "sesgo_o_enfoque_declarado": "Investigación académica de posgrado en gestión y coordinación de redes asistenciales públicas.",
+      "brecha_que_documenta": "Brechas internas de articulación entre APS y hospitales dentro de la red única del SSA."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Revista Chilena de Neuro-Psiquiatría (SONEPSYN / SciELO Chile)",
+      "anio": 2026,
+      "titulo": "Tendencias de los intentos de suicidio en pacientes en Chile y distribución regional de mortalidad por suicidio",
+      "url_o_doi_verificado": "https://www.scielo.cl/pdf/rchnp/v64n3/0717-9227-rchnp-64-03-00354.pdf",
+      "hallazgo_clave_aysen": "Confirma epidemiológicamente que la mortalidad por suicidio en Chile es aproximadamente cuatro veces mayor en hombres que en mujeres y que las tasas más elevadas del país se concentran en las regiones de Los Lagos y Aysén, exigiendo vigilancia activa y prevención territorial.",
+      "sesgo_o_enfoque_declarado": "Artículo científico revisado por pares con enfoque epidemiológico-psiquiátrico clínico.",
+      "brecha_que_documenta": "Concentración territorial extrema de la mortalidad por suicidio en el sur austral y brecha de respuesta preventiva."
+    },
+    {
+      "tipo_fuente": "paper_academico",
+      "autores_institucion": "Universidad Andrés Bello (Repositorio Institucional UNAB)",
+      "anio": 2022,
+      "titulo": "Factores Asociados a la Depresión en la población de la región de Aysén",
+      "url_o_doi_verificado": "https://repositorio.unab.cl/bitstreams/6d519470-06be-46d3-8181-dcb44548a6e3/download",
+      "hallazgo_clave_aysen": "Evalúa factores biopsicosociodemográficos de depresión en la muestra regional de Aysén (104.000 km2 de alta dispersión poblacional), encontrando la mayor prevalencia de sintomatología depresiva severa en jóvenes de 18 a 29 años (14,7%), más del doble que en adultos de 30-59 años (6,5%).",
+      "sesgo_o_enfoque_declarado": "Estudio cuantitativo observacional basado en microdatos de encuesta nacional desagregada para Aysén.",
+      "brecha_que_documenta": "Vulnerabilidad concentrada en salud mental juvenil y barreras de oportunidad derivadas de la dispersión territorial de Aysén."
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "UNICEF Chile",
+      "anio": 2025,
+      "titulo": "Análisis de Situación de la Niñez y Adolescencia en Chile (SITAN 2025)",
+      "url_o_doi_verificado": "https://www.unicef.org/chile/media/13176/file/SITAN%202025.pdf",
+      "hallazgo_clave_aysen": "Sitúa a la Región de Aysén en el primer lugar nacional de exposición severa de adolescentes a violencia (18,3% sufrió al menos 10 situaciones de violencia en el último año, frente al 13,6% nacional), vinculando estos determinantes sociales directamente con el crítico desempeño chileno en salud mental infantil en la OCDE.",
+      "sesgo_o_enfoque_declarado": "Diagnóstico multilateral con enfoque de derechos de la niñez y adolescencia.",
+      "brecha_que_documenta": "Determinantes sociales de violencia y salud mental adolescente que desbordan la capacidad sectorial de los 2 COSAM de Aysén."
+    },
+    {
+      "tipo_fuente": "think_tank",
+      "autores_institucion": "Centro de Políticas Públicas e Innovación en Salud — Universidad del Desarrollo (CIPS–UDD)",
+      "anio": 2026,
+      "titulo": "Informe Listas de Espera 2026 (a partir de Glosa 06 MINSAL y Visor Ciudadano)",
+      "url_o_doi_verificado": "https://gobierno.udd.cl/noticias/2026/09/listas-de-espera-se-registra-disminucion-en-retrasos-ges-y-aumento-en-intervenciones-quirurgicas-no-ges-en-un-ano/",
+      "hallazgo_clave_aysen": "Identifica a Aysén entre las cinco regiones con las tasas más elevadas de intervenciones quirúrgicas No GES pendientes del país (junto a Biobío, Osorno, Ñuble y Los Ríos), evidenciando que la reducción de retrasos GES coexiste con un crecimiento sostenido de la espera quirúrgica No GES.",
+      "sesgo_o_enfoque_declarado": "Centro de estudios universitario en políticas públicas de salud con énfasis en gestión y eficiencia de redes.",
+      "brecha_que_documenta": "Desigualdad regional persistente en resolutividad quirúrgica No GES y asimetría entre patologías garantizadas y no garantizadas."
+    },
+    {
+      "tipo_fuente": "organismo_internacional",
+      "autores_institucion": "Organización Panamericana de la Salud (OPS/OMS Chile) y OCDE",
+      "anio": 2026,
+      "titulo": "Sistematización Encuentro Nacional por la Formación en Salud y Atención Primaria en Chile / Panorama de la Salud ALC 2026",
+      "url_o_doi_verificado": "https://www.paho.org/sites/default/files/2026/04/chile-atencion-primaria.pdf",
+      "hallazgo_clave_aysen": "Advierte que las brechas de dignidad sanitaria en Chile abarcan tiempos de espera, infraestructura y determinantes sociales (costos de transporte y acceso), señalando que la salud mental explica cerca del 19% de la carga de enfermedad (AVISA) y requiere reorientar la formación de recursos humanos hacia la APS territorial.",
+      "sesgo_o_enfoque_declarado": "Organismo técnico internacional de salud pública orientado a cobertura sanitaria universal y fortalecimiento de la APS.",
+      "brecha_que_documenta": "Desacople entre la formación de recursos humanos en salud, la carga de enfermedad mental y las barreras socioeconómicas de acceso en territorios periféricos."
+    }
+  ]
+}

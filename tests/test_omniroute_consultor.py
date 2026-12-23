@@ -1828,6 +1828,138 @@ class TestOmniRouteConsultor(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, f"Error en test_31:\n{proc.stderr}\n{proc.stdout}")
         self.assertIn("MULTI_ACTOR_10_HUBS_AND_LAB_BRIDGE_OK", proc.stdout)
 
+    def test_32_evals_e24_a_e27_normativa_glosario_citas(self):
+        """E24-E27: consultas de salud, pesca, cultura y ciencia expanden siglas, citan BCN y estudios reales sin inventar idNorma."""
+        node_script = r"""
+        const assert = require('assert');
+        const fs = require('fs');
+        const vm = require('vm');
+
+        const ctx = {
+            window: {},
+            global: {},
+            console,
+            location: { protocol: 'http:', hostname: 'localhost', href: 'http://localhost/consultor.html' },
+            URL,
+            URLSearchParams,
+            fetch: async () => { throw new Error('offline-test'); }
+        };
+        ctx.window = ctx;
+        ctx.global = ctx;
+
+        vm.runInNewContext(fs.readFileSync('data/aysen_hubs_data.js', 'utf8'), ctx);
+        vm.runInNewContext(fs.readFileSync('data/aysen_wiki_compiled.js', 'utf8'), ctx);
+        vm.runInNewContext(fs.readFileSync('data/aysen_normativa_rag.js', 'utf8'), ctx);
+        vm.runInNewContext(fs.readFileSync('js/nl2chart_engine.js', 'utf8'), ctx);
+        vm.runInNewContext(fs.readFileSync('js/omniroute_client.js', 'utf8'), ctx);
+        const client = ctx.OmniRouteClient.init(ctx.AYSEN_HUBS_DATA);
+        const validIds = new Set(ctx.AYSEN_NORMATIVA_RAG.validBcnIdNormas.map(String));
+        const allStudyUrls = new Set();
+        Object.values(ctx.AYSEN_NORMATIVA_RAG.studiesByHub).forEach(arr => {
+            arr.forEach(s => { if (s.url) allStudyUrls.add(s.url); });
+        });
+
+        const evalCases = [
+            {
+                id: 'E24',
+                q: '¿Qué leyes regulan la salud pública, las garantías GES y la salud mental en Aysén y qué brechas existen en el SSA y MINSAL?',
+                expectedHub: 'VIII',
+                expectedSiglaExp: ['Garantías Explícitas en Salud', 'Servicio de Salud Aysén', 'Ministerio de Salud']
+            },
+            {
+                id: 'E25',
+                q: '¿Qué marco legal regula las concesiones salmoneras, la pesca artesanal y las ECMPO en Aysén según SUBPESCA y SERNAPESCA?',
+                expectedHub: 'II',
+                expectedSiglaExp: []
+            },
+            {
+                id: 'E26',
+                q: '¿Qué normas rigen el patrimonio cultural, el CMN y los derechos de pueblos indígenas con CONADI en Aysén?',
+                expectedHub: 'IX',
+                expectedSiglaExp: ['Consejo de Monumentos Nacionales', 'Corporación Nacional de Desarrollo Indígena']
+            },
+            {
+                id: 'E27',
+                q: '¿Qué leyes e instituciones financian la ciencia, el FIUT, ANID, UAysén y CIEP en Aysén?',
+                expectedHub: 'X',
+                expectedSiglaExp: []
+            },
+            {
+                id: 'LAW_21600',
+                q: '¿Qué establece la Ley 21.600 en Aysén?',
+                expectedHub: 'I',
+                mustIncludeIdNorma: '1195666',
+                expectedSiglaExp: ['Servicio de Biodiversidad y Áreas Protegidas']
+            },
+            {
+                id: 'DFL_1_2005',
+                q: '¿Qué regula el DFL 1/2005 en salud en Aysén?',
+                expectedHub: 'VIII',
+                mustIncludeIdNorma: '249177',
+                expectedSiglaExp: []
+            }
+        ];
+
+        (async () => {
+            for (const tc of evalCases) {
+                client.resetConversationState();
+                const res = await client.query(tc.q);
+                assert.strictEqual(res.relatedHub, tc.expectedHub, `${tc.id}: hub esperado ${tc.expectedHub}, got ${res.relatedHub}`);
+                assert(!res.reply.includes('undefined'), `${tc.id}: reply contiene undefined -> ${res.reply}`);
+
+                // (a) Verificar expansion en primera mencion ("Nombre Completo (SIGLA)") para cada sigla del glosario presente
+                assert(/\([A-Z][A-Za-z]{1,10}\)|,\s*[A-Z]{2,10}\)/.test(res.reply),
+                    `${tc.id}: debe expandir siglas en primera mención -> ${res.reply}`);
+                const normTxt = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                const replyNorm = normTxt(res.reply);
+                for (const exp of tc.expectedSiglaExp) {
+                    if (replyNorm.includes(normTxt(exp))) continue;
+                    // Verificar siglas presentes en el texto en prosa (fuera de titulos/URLs de enlaces markdown)
+                    const plain = res.reply.replace(/\[[^\]]+\]\(https?:\/\/[^\s)]+\)/g, '').replace(/https?:\/\/[^\s)]+/g, '');
+                    const entry = ctx.AYSEN_NORMATIVA_RAG.glosario.entradas.find(e => e.nombre_completo === exp);
+                    if (entry && new RegExp(`(?<![A-Za-zÀ-ÿ])${entry.sigla}(?![A-Za-zÀ-ÿ])`).test(plain)) {
+                        assert.fail(`${tc.id}: sigla ${entry.sigla} aparece sin expandir (${exp}) -> ${res.reply}`);
+                    }
+                }
+                assert(!/\b(Ley\s+Ley|DFL\s+DFL|DS\s+DS|DL\s+DL)\b/i.test(res.reply),
+                    `${tc.id}: prefijo de norma duplicado -> ${res.reply}`);
+
+                // (b) Al menos un enlace BCN verificado y un estudio real
+                const bcnMatches = Array.from(res.reply.matchAll(/https:\/\/www\.bcn\.cl\/leychile\/navegar\?idNorma=(\d+)/g));
+                assert(bcnMatches.length >= 1, `${tc.id}: falta enlace BCN en reply -> ${res.reply}`);
+
+                const studyFound = Array.from(allStudyUrls).some(u => res.reply.includes(u) || (res.sources || []).some(s => s.url === u));
+                assert(studyFound, `${tc.id}: falta URL de estudio verificada -> ${res.reply}`);
+
+                if (tc.mustIncludeIdNorma) {
+                    assert(bcnMatches.some(m => m[1] === tc.mustIncludeIdNorma),
+                        `${tc.id}: debe citar idNorma=${tc.mustIncludeIdNorma}, got ${bcnMatches.map(m => m[1])}`);
+                }
+
+                // (c) Cero idNorma inventados
+                for (const m of bcnMatches) {
+                    assert(validIds.has(String(m[1])), `${tc.id}: idNorma inventado o no verificado: ${m[1]}`);
+                }
+                for (const s of (res.sources || [])) {
+                    const sm = String(s.url || '').match(/idNorma=(\d+)/);
+                    if (sm) assert(validIds.has(sm[1]), `${tc.id}: source idNorma no verificado: ${sm[1]}`);
+                }
+            }
+
+            // Verificar que stripUnverifiedBcnLinks elimina un idNorma ficticio
+            const sanitized = client.NormativaRagRetriever.stripUnverifiedBcnLinks(
+                'Ver [Ley Ficticia](https://www.bcn.cl/leychile/navegar?idNorma=999999999) y [Ley 21.600](https://www.bcn.cl/leychile/navegar?idNorma=1195666).'
+            );
+            assert(!sanitized.includes('999999999'), 'Debe eliminar idNorma inventado');
+            assert(sanitized.includes('1195666'), 'Debe conservar idNorma verificado');
+
+            console.log('EVALS_E24_E27_OK');
+        })().catch(err => { console.error(err); process.exit(1); });
+        """
+        proc = subprocess.run(["node", "-e", node_script], cwd=ROOT_DIR, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, f"Error en test_32 (E24-E27):\n{proc.stderr}\n{proc.stdout}")
+        self.assertIn("EVALS_E24_E27_OK", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
