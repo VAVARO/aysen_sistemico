@@ -7,10 +7,12 @@
  * 2. Construye un índice invertido ponderado en memoria (integrando
  *    `NL2ChartEngine` / `data/nl_lexicon_aysen.json` cuando están disponibles).
  * 3. Recupera el subconjunto exacto de datos (RAG Context) para cada consulta
- *    y lo inyecta en la memoria del LLM (`http://localhost:20128/v1/chat/completions`),
- *    manteniendo memoria conversacional multi-turno (`conversationState`).
- * 4. Si el servidor LLM local no está disponible, sintetiza la respuesta
- *    directamente desde el paquete de memoria recuperado (cero cifras estáticas).
+ *    y lo inyecta en la memoria del LLM (Cloudflare Worker en producción,
+ *    OmniRoute local únicamente en `localhost` / `127.0.0.1`), manteniendo
+ *    memoria conversacional multi-turno (`conversationState`).
+ * 4. En pruebas locales offline sintetiza la respuesta desde el paquete de
+ *    memoria recuperado; en producción reporta errores HTTP/red/timeout con
+ *    mensaje claro en español y opción de reintento.
  */
 (function (root, factory) {
   'use strict';
@@ -24,15 +26,29 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (global) {
   'use strict';
 
+  const PROD_WORKER_URL = 'https://aysen-llm-proxy.alvaroidecb.workers.dev';
+  function isLocalDevHost() {
+    try {
+      if (typeof window === 'undefined' || !window.location) return false;
+      const h = window.location.hostname;
+      return h === 'localhost' || h === '127.0.0.1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  const IS_LOCAL_HOST = isLocalDevHost();
   const DEFAULT_CONFIG = {
-    endpoint: 'http://localhost:20128/v1/chat/completions',
-    endpointUrl: 'http://localhost:20128/v1',
-    apiKey: 'sk-omniroute-aysen-local',
+    endpoint: IS_LOCAL_HOST ? 'http://localhost:20128/v1/chat/completions' : PROD_WORKER_URL,
+    endpointUrl: IS_LOCAL_HOST ? 'http://localhost:20128/v1' : PROD_WORKER_URL,
     model: 'omniroute-default',
     temperature: 0.15,
-    maxTokens: 1800,
-    timeoutMs: 12000,
-    maxHistoryTurns: 6,
+    maxTokens: 2500,
+    timeoutMs: 18500,
+    maxHistoryTurns: 5,
+    maxHistoryMessages: 12,
+    surfaceRemoteErrors: false,
+    preferLiveLLM: false,
     lexiconUrl: 'data/nl_lexicon_aysen.json'
   };
 
@@ -10741,10 +10757,16 @@
       ensureInitialized();
 
       const memoryPacket = retrieveMemoryForQuery(userText);
+      const preferLive = Boolean(_config.preferLiveLLM);
 
-      // Consultas normativas / legales / citas BCN resueltas vía RAG híbrido verificado (0 idNorma inventados)
-      if (NormativaRagRetriever.isNormativeQuery(userText)) {
-        const normRes = NormativaRagRetriever.searchHybrid(userText, { hubHint: memoryPacket.relatedHub, topK: 3 });
+      // Enriquecimiento normativo BCN
+      const isNorm = NormativaRagRetriever.isNormativeQuery(userText);
+      const normRes = isNorm
+        ? NormativaRagRetriever.searchHybrid(userText, { hubHint: memoryPacket.relatedHub, topK: 4 })
+        : null;
+
+      // Modo determinista (tests Node / offline o cuando preferLiveLLM === false)
+      if (!preferLive) {
         if (normRes && (normRes.exactLaws.length || normRes.laws.length)) {
           const isExplicitPureLaw = normRes.exactLaws.length > 0 || /\b(que\s+leyes|que\s+normas|marco\s+legal|marco\s+normativo|que\s+establece\s+la\s+ley|que\s+regula\s+el\s+dfl|que\s+regula\s+la\s+ley)\b/i.test(normalizeText(userText));
           if (isExplicitPureLaw) {
@@ -10760,50 +10782,169 @@
             return normResult;
           }
         }
+
+        if (
+          (memoryPacket.reconciledResult && !memoryPacket.reconciledResult.isContextualBridge) ||
+          memoryPacket.isDeterministicDirect
+        ) {
+          const directRes = synthesizeFromMemoryPacket(memoryPacket);
+          _conversationMemory.push({ role: 'user', content: userText });
+          _conversationMemory.push({ role: 'assistant', content: directRes.reply });
+          return directRes;
+        }
       }
 
-      // Resolución directa determinista para temas reconciliados, guardrails, holdings, series temporales, rankings/sumas y multi-gráficos
-      if (
-        (memoryPacket.reconciledResult && !memoryPacket.reconciledResult.isContextualBridge) ||
-        memoryPacket.isDeterministicDirect
-      ) {
-        const directRes = synthesizeFromMemoryPacket(memoryPacket);
-        _conversationMemory.push({ role: 'user', content: userText });
-        _conversationMemory.push({ role: 'assistant', content: directRes.reply });
-        return directRes;
+      function buildCompactLivePrompts(packet, normResObj, rawQuestion) {
+        const qNorm = normalizeText(rawQuestion);
+        const sysPrompt =
+          'Eres el Consultor de Aysén Sistémico. Responde en español claro, sobrio y directo, en 1 a 3 párrafos breves (prosa natural, SIN JSON, SIN bloques de código y SIN nombres internos de variables ni archivos).\n' +
+          'Reglas estrictas:\n' +
+          '1. Usa ÚNICAMENTE los datos, cifras y URLs BCN presentes en el contexto. Si un dato no existe (ej. desempleo comunal trimestral, precio m2 en Puerto Río Tranquilo, PIB comunal), dilo con claridad y no inventes números.\n' +
+          '2. Refuta explícitamente premisas falsas, infraestructuras inexistentes (ej. metro subterráneo en Coyhaique, puente a Melinka), comunas fuera de Aysén o leyes inventadas (ej. Ley 99.999).\n' +
+          '3. No confundas dependencia del Fondo Común Municipal con mala gestión (en comunas muy poco pobladas es un efecto estructural de escala fiscal).\n' +
+          '4. No confundas correlación territorial sobre N = 10 comunas con causalidad.\n' +
+          '5. Nunca sumes porcentajes ni tasas comunales entre sí (son variables intensivas; corresponde promediar o ponderar).\n' +
+          '6. Si una localidad no es comuna (ej. Puyuhuapi pertenece a Cisnes, Puerto Río Tranquilo a Río Ibáñez, Melinka a Guaitecas), corrígelo explícitamente.\n' +
+          '7. Cita solo las URLs de BCN listadas en el contexto; nunca inventes idNorma.';
+
+        const sections = [];
+        const allComunas = (_memoryIndex && Array.isArray(_memoryIndex.comunas)) ? _memoryIndex.comunas : [];
+        const asksMayor = /\balcalde|alcaldesa|municipio\s+de\s+|quien\s+gobierna\b/i.test(qNorm);
+        const asksBaro = /\bbarometro|encuesta|percepcion|rechaza|certeza\s+estadistica|100%\b/i.test(qNorm);
+        const asksSumPct = /\bsuma\b/i.test(qNorm) && /\b(porcentaje|pct|%|fcm|tasa)\b/i.test(qNorm);
+
+        // Localidades detectadas (ej. Puyuhuapi -> Cisnes)
+        if (Array.isArray(packet.matchedLocalidades) && packet.matchedLocalidades.length > 0) {
+          const locLines = packet.matchedLocalidades.map(loc => {
+            const com = allComunas.find(c => normalizeText(c.nombre || c.nombre_comuna || '') === normalizeText(loc.comunaName || ''));
+            const alc = com && (com.alcalde || com.nombre_alcalde) ? ` · Alcalde/sa: ${com.alcalde || com.nombre_alcalde}` : '';
+            return `- ${loc.name} NO es una comuna; pertenece a la comuna de ${loc.comunaName}${alc}.`;
+          });
+          sections.push('LOCALIDADES DETECTADAS:\n' + locLines.join('\n'));
+        }
+
+        // Comunas filtradas o resumen compacto de las 10 comunas
+        const candKeys = (packet.candidateVars || []).slice(0, 2).map(v => v.key).filter(Boolean);
+        const baseComunas = (Array.isArray(packet.matchedComunas) && packet.matchedComunas.length > 0)
+          ? packet.matchedComunas
+          : allComunas;
+        if (baseComunas.length > 0) {
+          const rows = baseComunas.slice(0, 10).map(c => {
+            const name = c.nombre || c.nombre_comuna || c.id;
+            const parts = [name];
+            if (typeof c.poblacion_censo_2024 === 'number') parts.push(`pob ${c.poblacion_censo_2024}`);
+            if (typeof c.dependencia_fcm_pct === 'number' && /fcm|fondo comun|dependencia|tortel/i.test(qNorm)) {
+              parts.push(`FCM ${c.dependencia_fcm_pct}%`);
+            }
+            if (typeof c.concesiones_salmon === 'number' && /salmon|concesion|acuicol|mp2\.?5|contaminacion|aire/i.test(qNorm)) {
+              parts.push(`concesiones ${c.concesiones_salmon}`);
+            }
+            if (typeof c.dias_criticos_aire === 'number' && /mp2\.?5|contaminacion|aire|lena/i.test(qNorm)) {
+              parts.push(`días MP2.5 ${c.dias_criticos_aire}`);
+            }
+            candKeys.forEach(k => {
+              const v = c[k];
+              if (typeof v === 'number' && !parts.some(p => p.includes(String(v)))) {
+                parts.push(`${k}: ${v}`);
+              }
+            });
+            if (asksMayor && (c.alcalde || c.nombre_alcalde)) {
+              parts.push(`alcalde: ${c.alcalde || c.nombre_alcalde}`);
+            }
+            return `- ${parts.join(' | ')}`;
+          });
+          sections.push('DATOS COMUNALES (Aysén, 10 comunas):\n' + rows.join('\n'));
+        }
+
+        if (packet.reconciledResult && packet.reconciledResult.reply) {
+          sections.push('HECHOS Y LIMITACIONES VERIFICADAS:\n' + String(packet.reconciledResult.reply).slice(0, 1500));
+        }
+
+        if (asksBaro) {
+          sections.push('CAUTELA MUESTRAL BARÓMETRO DE AYSÉN: La muestra es n < 30 en 8 comunas rurales (incluidas Tortel y O\'Higgins); NO permite inferencias estadísticas comunales ni afirmar rechazos o apoyos del 100%.');
+        }
+
+        if (asksSumPct) {
+          sections.push('REGLA ESTADÍSTICA: Los porcentajes comunales (como dependencia FCM) NO son aditivos; sumarlos produce una cifra sin significado. Usar promedio simple (77,5%) o promedio ponderado regional (68,5%).');
+        }
+
+        if (isNorm && normResObj && (normResObj.exactLaws.length || normResObj.laws.length)) {
+          const lawsList = (normResObj.exactLaws.length ? normResObj.exactLaws : normResObj.laws)
+            .slice(0, 5)
+            .map(l => `- ${l.numero ? 'Ley ' + l.numero + ' ' : ''}${l.nombre_corto || l.nombre_oficial} | ${l.url_bcn || ''}`)
+            .join('\n');
+          sections.push('LEYES BCN VERIFICADAS RELEVANTES:\n' + lawsList);
+        }
+
+        let userPrompt = sections.join('\n\n') + `\n\nPREGUNTA: ${rawQuestion}`;
+        if (userPrompt.length > 5500) {
+          userPrompt = userPrompt.slice(0, 5200) + `\n\nPREGUNTA: ${rawQuestion}`;
+        }
+        return { systemPrompt: sysPrompt, userPromptWithMemory: userPrompt };
       }
 
-      const { systemPrompt, userPromptWithMemory } = buildMemoryGroundedPrompts(memoryPacket);
+      const builtPrompts = preferLive
+        ? buildCompactLivePrompts(memoryPacket, normRes, userText)
+        : buildMemoryGroundedPrompts(memoryPacket);
+      const systemPrompt = builtPrompts.systemPrompt;
+      const userPromptWithMemory = builtPrompts.userPromptWithMemory;
 
+      const maxTotalMsgs = Math.min(12, Math.max(2, Number(_config.maxHistoryMessages) || 12));
+      const maxHistorySlice = preferLive
+        ? Math.min(6, Math.max(0, maxTotalMsgs - 2))
+        : Math.max(0, maxTotalMsgs - 2);
+      const historySlice = maxHistorySlice > 0
+        ? _conversationMemory.slice(-maxHistorySlice).map(m => ({
+            role: m.role,
+            content: preferLive ? String(m.content || '').slice(0, 400) : String(m.content || '')
+          }))
+        : [];
       const messages = [
         { role: 'system', content: systemPrompt },
-        ..._conversationMemory.slice(-_config.maxHistoryTurns * 2),
+        ...historySlice,
         { role: 'user', content: userPromptWithMemory }
-      ];
+      ].slice(-12);
 
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), _config.timeoutMs) : null;
+      const timeoutMs = Number(_config.timeoutMs) || 18500;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      const isProdWorker = !/\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(String(_config.endpoint || ''));
 
-      try {
-        const response = await fetch(_config.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+      const payloadBody = isProdWorker
+        ? {
+            messages,
+            temperature: 0.15,
+            max_tokens: 2500
+          }
+        : {
             model: _config.model,
             temperature: _config.temperature,
             max_tokens: _config.maxTokens,
             messages
-          }),
+          };
+
+      try {
+        // Sin cabecera de autenticacion en el cliente; el proxy gestiona las credenciales en servidor.
+        const response = await fetch(_config.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payloadBody),
           signal: controller ? controller.signal : undefined
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          const httpErr = new Error(`HTTP ${response.status}`);
+          httpErr.statusCode = response.status;
+          throw httpErr;
         }
 
         const data = await response.json();
         const rawContent = data?.choices?.[0]?.message?.content || '';
-        if (!rawContent) throw new Error('Empty LLM response');
+        if (!rawContent) {
+          const emptyErr = new Error('Respuesta vacía del servicio');
+          emptyErr.errorType = 'EMPTY';
+          throw emptyErr;
+        }
 
         const parsed = extractJsonFromResponse(rawContent) || {
           reply: rawContent.trim(),
@@ -10843,7 +10984,35 @@
         _conversationMemory.push({ role: 'assistant', content: finalResult.reply });
 
         return finalResult;
-      } catch (_) {
+      } catch (err) {
+        if (_config.surfaceRemoteErrors) {
+          const isAbort = err && (err.name === 'AbortError' || /abort|timeout|espera/i.test(String(err.message || '')));
+          const status = err && err.statusCode ? Number(err.statusCode) : 0;
+          let errorType = 'NETWORK';
+          let friendlyMsg = 'No fue posible conectar con el servicio de consultas en este momento. Revisa tu conexión e intenta nuevamente.';
+          if (isAbort) {
+            errorType = 'TIMEOUT';
+            friendlyMsg = 'La consulta tardó más de 18 segundos en responder. Puedes reintentar ahora.';
+          } else if (status === 403) {
+            errorType = 'HTTP_403';
+            friendlyMsg = 'El servicio de consultas rechazó la solicitud (HTTP 403). Verifica que estés accediendo desde el sitio oficial e intenta nuevamente.';
+          } else if (status === 502 || status === 503 || status === 504) {
+            errorType = 'HTTP_502';
+            friendlyMsg = `El servicio de análisis no está disponible temporalmente (HTTP ${status}). Intenta nuevamente en unos segundos.`;
+          } else if (status >= 400) {
+            errorType = `HTTP_${status}`;
+            friendlyMsg = `No se pudo completar la consulta (HTTP ${status}). Puedes reintentar ahora.`;
+          }
+          return {
+            error: true,
+            retryable: true,
+            errorType,
+            statusCode: status || null,
+            reply: friendlyMsg,
+            chart: { render: false, emptyReason: friendlyMsg },
+            sources: []
+          };
+        }
         const fallbackResult = synthesizeFromMemoryPacket(memoryPacket);
         _conversationMemory.push({ role: 'user', content: userText });
         _conversationMemory.push({ role: 'assistant', content: fallbackResult.reply });

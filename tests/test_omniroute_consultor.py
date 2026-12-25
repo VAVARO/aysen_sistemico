@@ -56,14 +56,16 @@ class TestOmniRouteConsultor(unittest.TestCase):
                 )
 
     def test_03_cabecera_global_incluye_consultor(self):
-        """Verifica que js/cabecera_global.js declare el enlace 'Consultor de Datos' hacia consultor.html."""
+        """Verifica que js/cabecera_global.js declare la marca Aysén Sistémico y exactamente 4 entradas primarias + footer secundario."""
         with open(self.cabecera_path, "r", encoding="utf-8") as f:
             content = f.read()
+        self.assertIn("Aysén Sistémico", content, "cabecera_global.js debe declarar la marca 'Aysén Sistémico'")
         self.assertIn("consultor.html", content, "cabecera_global.js debe enlazar consultor.html")
-        self.assertIn("Consultor de Datos", content, "cabecera_global.js debe tener la etiqueta 'Consultor de Datos'")
-        # Mantener los 5 enlaces estándar inalterados
-        for label in ["Portada", "Visualizador de Complejidad", "Datos de Aysén", "Laboratorio Sistémico", "LinkedIn"]:
-            self.assertIn(label, content, f"cabecera_global.js debe conservar el enlace '{label}'")
+        self.assertIn("actores.html", content, "cabecera_global.js debe enlazar actores.html")
+        for label in ["Indicadores", "Actores y Normativa", "Laboratorio", "Consultor"]:
+            self.assertIn(label, content, f"cabecera_global.js debe incluir la entrada primaria '{label}'")
+        for sec in ["Portada", "Complejidad", "LinkedIn"]:
+            self.assertIn(sec, content, f"cabecera_global.js debe incluir el enlace secundario '{sec}'")
 
     def test_04_consultor_html_estructura_y_layout(self):
         """Verifica que consultor.html cumpla con el layout de 100vh y los dos paneles."""
@@ -82,11 +84,14 @@ class TestOmniRouteConsultor(unittest.TestCase):
         self.assertIn("panel-evidence", html)
         self.assertIn("consultorCanvas", html)
 
-        # 4 consultas sugeridas
-        self.assertIn("¿Cuáles son las comunas con mayor dependencia del Fondo Común Municipal", html)
-        self.assertIn("Muéstrame la evolución histórica de las visitas a Parques Nacionales", html)
-        self.assertIn("Cruza el porcentaje de hogares que calefaccionan con leña", html)
-        self.assertIn("¿Qué comunas concentran la biomasa de salmonicultura", html)
+        # Estado inicial limpio sin preguntas precargadas ni filtración de código
+        self.assertIn('id="consultorWelcome"', html)
+        self.assertIn('class="consultor-body is-idle"', html)
+        self.assertNotIn("suggestion-card", html)
+        self.assertNotIn("Consultas Territoriales Verificadas", html)
+        html_visible = re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.DOTALL | re.IGNORECASE)
+        self.assertNotIn("window.AYSEN_HUBS_DATA", html_visible)
+        self.assertIn("preferLiveLLM: true", html)
 
         # Controles y boton de Laboratorio
         self.assertIn("btnViewChart", html)
@@ -1959,6 +1964,114 @@ class TestOmniRouteConsultor(unittest.TestCase):
         proc = subprocess.run(["node", "-e", node_script], cwd=ROOT_DIR, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, f"Error en test_32 (E24-E27):\n{proc.stderr}\n{proc.stdout}")
         self.assertIn("EVALS_E24_E27_OK", proc.stdout)
+
+    def test_33_sprint15_worker_proxy_resilience_updates_and_citation(self):
+        """Verifica Sprint 15: Worker Cloudflare en producción, max_tokens=2500, <=12 mensajes, sin Authorization, errores 403/502/timeout con Reintentar, Últimas actualizaciones y Copiar referencia técnica."""
+        with open(self.consultor_path, "r", encoding="utf-8") as f:
+            con_html = f.read()
+        with open(self.laboratorio_path, "r", encoding="utf-8") as f:
+            lab_html = f.read()
+        with open(self.client_path, "r", encoding="utf-8") as f:
+            cli_js = f.read()
+
+        # Worker URL, parámetros y ausencia de Authorization
+        self.assertIn("https://aysen-llm-proxy.alvaroidecb.workers.dev", con_html)
+        self.assertIn("https://aysen-llm-proxy.alvaroidecb.workers.dev", cli_js)
+        self.assertIn("max_tokens: 2500", cli_js)
+        self.assertIn("temperature: 0.15", cli_js)
+        self.assertIn("slice(-12)", cli_js)
+        self.assertNotIn("sk-omniroute-aysen-local", cli_js)
+        self.assertNotIn("Authorization", cli_js)
+
+        # Resiliencia UX en Consultor
+        self.assertIn("Reintentar", con_html)
+        self.assertIn("appendRetryableErrorMessage", con_html)
+        self.assertIn("18 segundos", con_html)
+        self.assertIn("HTTP 403", cli_js)
+        self.assertIn("surfaceRemoteErrors", con_html)
+
+        # Bloque Últimas actualizaciones y botón Copiar referencia técnica en Consultor y Laboratorio
+        for name, txt in [("consultor.html", con_html), ("laboratorio.html", lab_html)]:
+            self.assertIn("Últimas actualizaciones", txt, f"Falta 'Últimas actualizaciones' en {name}")
+            self.assertIn("serviceUpdatesBar", txt, f"Falta #serviceUpdatesBar en {name}")
+            self.assertIn("Copiar referencia técnica", txt, f"Falta 'Copiar referencia técnica' en {name}")
+
+        # Nota metodológica exacta y <details> Más opciones en Laboratorio
+        self.assertIn("Nota metodológica: Correlaciones exploratorias calculadas sobre N = 10 comunas; interpretar como asociación territorial, no causalidad.", lab_html)
+        self.assertIn('id="labMoreOptionsDetails"', lab_html)
+        self.assertIn("Más opciones", lab_html)
+
+        # Validar en Node que en producción envía POST sin Authorization, <=12 msgs y maneja 403/502/timeout
+        node_script = r"""
+        const fs = require('fs');
+        const assert = require('assert');
+        const vm = require('vm');
+        const calls = [];
+        let mockStatus = 200;
+        let mockBody = { choices: [{ message: { content: 'Síntesis territorial de prueba desde Worker.' } }] };
+        let mockAbort = false;
+
+        const dataSb = { window: {} };
+        dataSb.window = dataSb;
+        vm.runInNewContext(fs.readFileSync('data/aysen_hubs_data.js', 'utf8'), dataSb);
+
+        global.window = { location: { hostname: 'vavaro.github.io', href: 'https://vavaro.github.io/aysen_sistemico/consultor.html' } };
+        global.fetch = async (url, opts) => {
+            calls.push({ url, opts });
+            if (mockAbort) { const e = new Error('aborted'); e.name = 'AbortError'; throw e; }
+            return {
+                ok: mockStatus >= 200 && mockStatus < 300,
+                status: mockStatus,
+                json: async () => mockBody
+            };
+        };
+
+        delete require.cache[require.resolve('./js/omniroute_client.js')];
+        const client = require('./js/omniroute_client.js');
+        client.init(dataSb.AYSEN_HUBS_DATA, {
+            endpoint: 'https://aysen-llm-proxy.alvaroidecb.workers.dev',
+            surfaceRemoteErrors: true,
+            timeoutMs: 18500
+        });
+
+        (async () => {
+            const hist = [];
+            for (let i = 0; i < 16; i++) hist.push({ role: i % 2 === 0 ? 'user' : 'assistant', content: 'turno ' + i });
+            const okRes = await client.askConsultant('Redacta una breve síntesis interpretativa abierta sobre los desafíos de conectividad e infraestructura en la región', hist);
+            assert.strictEqual(okRes.error, undefined);
+            assert(calls.length === 1, 'Debe haber llamado al Worker');
+            assert.strictEqual(calls[0].url, 'https://aysen-llm-proxy.alvaroidecb.workers.dev');
+            assert.strictEqual(calls[0].opts.method, 'POST');
+            assert.strictEqual(calls[0].opts.headers.Authorization, undefined);
+            const sent = JSON.parse(calls[0].opts.body);
+            assert.strictEqual(sent.temperature, 0.15);
+            assert.strictEqual(sent.max_tokens, 2500);
+            assert(sent.messages.length <= 12, 'messages debe tener <= 12 items, tuvo ' + sent.messages.length);
+
+            mockStatus = 403;
+            const r403 = await client.query('Interpreta libremente las tensiones institucionales del desarrollo austral en perspectiva comparada');
+            assert.strictEqual(r403.error, true);
+            assert.strictEqual(r403.retryable, true);
+            assert(r403.reply.includes('403'));
+
+            mockStatus = 502;
+            const r502 = await client.query('Analiza qualitativamente la relación entre gobernanza regional y aislamiento geográfico en Aysén');
+            assert.strictEqual(r502.error, true);
+            assert(r502.reply.includes('502'));
+
+            mockStatus = 200;
+            mockAbort = true;
+            const rTo = await client.query('Propón una reflexión editorial abierta sobre las oportunidades territoriales de Aysén');
+            assert.strictEqual(rTo.error, true);
+            assert.strictEqual(rTo.errorType, 'TIMEOUT');
+            assert(rTo.reply.includes('18 segundos'));
+
+            console.log('SPRINT15_WORKER_OK');
+        })().catch(e => { console.error(e); process.exit(1); });
+        """
+        proc = subprocess.run(["node", "-e", node_script], cwd=ROOT_DIR, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, f"Error en test_33:\n{proc.stderr}\n{proc.stdout}")
+        self.assertIn("SPRINT15_WORKER_OK", proc.stdout)
 
 
 if __name__ == "__main__":

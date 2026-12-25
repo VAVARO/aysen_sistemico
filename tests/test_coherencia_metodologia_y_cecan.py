@@ -122,8 +122,9 @@ class TestLimpiezaHeaderYEliminacionBarraRuta(unittest.TestCase):
         self.assertNotIn("id=\"btnBackToGrid\"", header_inner,
                          "#btnBackToGrid no debe ocupar espacio en el header global de 56px")
 
-        # Enlaces estandar de la cabecera global
-        for label in ["Portada", "Visualizador de Complejidad", "Datos de Aysén", "Laboratorio Sistémico", "LinkedIn"]:
+        # Enlaces estandar de la cabecera global (Sprint 15: marca Aysén Sistémico + 4 entradas)
+        self.assertIn("Aysén Sistémico", header_inner, "Marca 'Aysén Sistémico' debe estar en el header global")
+        for label in ["Indicadores", "Actores y Normativa", "Laboratorio", "Consultor"]:
             self.assertIn(label, header_inner, f"Enlace '{label}' debe estar en el header global")
 
 

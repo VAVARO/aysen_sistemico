@@ -1,609 +1,698 @@
 /* ==========================================================================
- * css/actores_mapa.css — Pestaña Actores en la Sección de Datos (index.html)
- * Identidad Editorial Austral: Cobalto #00357f, papel #fcf9f8, sin emojis
- * ========================================================================== */
+   css/actores_mapa.css — Rediseño Editorial de Actores y Normativa (Sprint 15)
+   Cuaderno Editorial y Cartográfico Austral:
+     - 3 columnas fijas de tarjetas (5 / 5 / 5) en escritorio
+     - Bloque continuo "Ley vs. práctica" a ancho completo con filtro por actor
+     - Índice compacto de leyes BCN con tabla responsiva (@container)
+   Foco visible cobalto, overflow-wrap limpio, propiedades de transición explícitas.
+   ========================================================================== */
 
-.mode-switcher-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px;
-  background: #f0ebe5;
-  border: 1px solid rgba(28, 27, 27, 0.12);
-  border-radius: 3px;
+:root {
+  --act-paper: #fcf9f8;
+  --act-surface: #ffffff;
+  --act-subtle: #f4efec;
+  --act-ink: #1c1b1b;
+  --act-muted: #4a4745;
+  --act-rule: rgba(28, 27, 27, 0.12);
+  --act-cobalt: #00357f;
+  --act-cobalt-mid: #0059c5;
+  --act-cobalt-soft: rgba(0, 53, 127, 0.08);
+  --act-accent-warn: #9a3412;
+  --act-accent-warn-bg: #fff7ed;
+  --act-radius: 4px;
 }
 
-.mode-switcher-btn {
-  padding: 6px 14px;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  color: #4a4745;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1.2;
-  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-              color 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.mode-switcher-btn:hover {
-  color: #00357f;
-  background: rgba(255, 255, 255, 0.65);
-}
-
-.mode-switcher-btn[aria-selected="true"] {
-  background: #00357f;
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 53, 127, 0.22);
-}
-
-.mode-switcher-btn:focus-visible {
-  outline: 2px solid #00357f;
-  outline-offset: 2px;
-}
-
-/* Barra de ámbito (Vista regional + 10 Hubs) */
-.actores-scope-bar {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 2px 0 6px;
-  scrollbar-width: thin;
-}
-
-.actores-scope-btn {
-  flex-shrink: 0;
-  padding: 6px 11px;
-  border: 1px solid rgba(28, 27, 27, 0.14);
-  border-radius: 2px;
-  background: #ffffff;
-  color: #1c1b1b;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.77rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.actores-scope-btn:hover {
-  border-color: #00357f;
-  color: #00357f;
-}
-
-.actores-scope-btn[aria-pressed="true"] {
-  background: #00357f;
-  border-color: #00357f;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.actores-scope-btn.is-regional {
-  border-color: rgba(0, 53, 127, 0.42);
-  font-weight: 600;
-}
-
-/* Barra de filtros cortos */
-.actores-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  background: #ffffff;
-  border: 1px solid rgba(28, 27, 27, 0.09);
-  border-radius: 3px;
-}
-
-.actores-filter-chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.actores-filter-chip {
-  padding: 5px 10px;
-  border: 1px solid rgba(28, 27, 27, 0.14);
-  border-radius: 2px;
-  background: #fcf9f8;
-  color: #4a4745;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.actores-filter-chip:hover {
-  border-color: #00357f;
-  color: #00357f;
-}
-
-.actores-filter-chip[aria-pressed="true"] {
-  background: #00357f;
-  border-color: #00357f;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Interruptor Decisión en Santiago */
-.santiago-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #1c1b1b;
-  cursor: pointer;
-  user-select: none;
-  padding: 4px 10px;
-  border: 1px solid rgba(154, 52, 18, 0.32);
-  border-radius: 2px;
-  background: #fff7ed;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.santiago-toggle input {
-  accent-color: #9a3412;
-  width: 14px;
-  height: 14px;
-  cursor: pointer;
-}
-
-.santiago-toggle.active {
-  background: #9a3412;
-  border-color: #9a3412;
-  color: #ffffff;
-}
-
-/* Layout principal Grafo + Panel Lateral */
-.actores-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 1080px) {
-  .actores-workspace {
-    grid-template-columns: 1fr;
-  }
-}
-
-.actores-graph-card {
-  background: #ffffff;
-  border: 1px solid rgba(28, 27, 27, 0.1);
-  border-radius: 3px;
-  overflow: hidden;
+.actores-page {
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  gap: 44px;
 }
 
-.actores-graph-head {
-  padding: 10px 14px;
-  border-bottom: 1px solid rgba(28, 27, 27, 0.08);
+/* Cabecera editorial de la página */
+.actores-hero {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--act-rule);
+  padding-bottom: 22px;
+}
+
+.actores-hero-top {
+  display: flex;
   flex-wrap: wrap;
-  background: #fcf9f8;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
 }
 
-.actores-graph-title {
-  margin: 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #1c1b1b;
-}
-
-.actores-graph-meta {
+.actores-kicker {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  color: #66625f;
-}
-
-.actores-canvas-wrap {
-  position: relative;
-  width: 100%;
-  height: 540px;
-  min-height: 440px;
-  background-color: #fcf9f8;
-  background-image: radial-gradient(rgba(0, 53, 127, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  overflow: hidden;
-}
-
-@media (max-width: 640px) {
-  .actores-canvas-wrap {
-    height: 420px;
-    min-height: 360px;
-  }
-}
-
-.actores-zoom-controls {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 5;
-}
-
-.actores-zoom-btn {
-  width: 30px;
-  height: 30px;
-  border: 1px solid rgba(28, 27, 27, 0.16);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #1c1b1b;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
   font-weight: 600;
-  cursor: pointer;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--act-cobalt);
+}
+
+.actores-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--act-ink);
+  margin: 4px 0 0;
+}
+
+.actores-lead {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--act-muted);
+  max-width: 780px;
+  margin: 0;
+}
+
+.actores-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
-
-.actores-zoom-btn:hover {
-  background: #00357f;
-  border-color: #00357f;
-  color: #ffffff;
-}
-
-.actores-legend {
-  padding: 9px 14px;
-  border-top: 1px solid rgba(28, 27, 27, 0.08);
-  background: #ffffff;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  font-size: 0.72rem;
-  color: #4a4745;
-}
-
-.actores-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.actores-legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.actores-node-group {
-  cursor: pointer;
-}
-
-.actores-node-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  fill: #1c1b1b;
-  pointer-events: none;
-  text-anchor: middle;
-}
-
-.actores-edge-path {
-  fill: none;
-  stroke-linecap: round;
-  transition: stroke-opacity 160ms ease, stroke-width 160ms ease;
-}
-
-.actores-edge-hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 14px;
-  cursor: pointer;
-}
-
-/* Panel Lateral de 4 Bloques Siempre Visibles */
-.actores-detail-panel {
-  background: #ffffff;
-  border: 1px solid rgba(28, 27, 27, 0.12);
-  border-top: 3px solid #00357f;
-  border-radius: 3px;
-  padding: 16px 18px;
+/* Encabezado común de cada uno de los 3 bloques verticales */
+.actores-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: 700px;
-  overflow-y: auto;
+  scroll-margin-top: 72px;
 }
 
-@media (max-width: 1080px) {
-  .actores-detail-panel {
-    max-height: none;
-  }
-}
-
-.actores-detail-head {
-  border-bottom: 1px solid rgba(28, 27, 27, 0.09);
+.actores-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  border-bottom: 2px solid var(--act-ink);
   padding-bottom: 10px;
 }
 
-.actores-detail-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.actores-cat-badge {
+.actores-section-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.67rem;
-  font-weight: 600;
-  color: #ffffff;
-  padding: 2px 7px;
-  border-radius: 2px;
-}
-
-.actores-sede-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.67rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 2px;
-  border: 1px solid rgba(28, 27, 27, 0.18);
-  color: #1c1b1b;
-  background: #f5f0ea;
-}
-
-.actores-sede-badge.is-external {
-  background: #fff7ed;
-  border-color: #9a3412;
-  color: #9a3412;
-}
-
-.actores-detail-title {
-  margin: 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.18rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #1c1b1b;
-  line-height: 1.28;
-}
-
-.actores-detail-sub {
-  margin: 4px 0 0;
-  font-size: 0.78rem;
-  color: #66625f;
-}
-
-.actores-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(28, 27, 27, 0.08);
-}
-
-.actores-block:first-of-type {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.actores-block-title {
-  margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.73rem;
-  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #00357f;
+  color: var(--act-cobalt);
+  display: block;
+  margin-bottom: 2px;
 }
 
-.actores-block-text {
+.actores-section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--act-ink);
   margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.5;
-  color: #1c1b1b;
 }
 
-.actores-instruments-list {
+.actores-section-sub {
+  font-size: 0.86rem;
+  color: var(--act-muted);
   margin: 4px 0 0;
-  padding-left: 16px;
-  font-size: 0.78rem;
-  color: #4a4745;
+  max-width: 720px;
   line-height: 1.45;
 }
 
-.actores-official-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #00357f;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  width: fit-content;
+/* ==========================================================================
+   BLOQUE 1: MAPA DE ACTORES — 3 COLUMNAS FIJAS (5 / 5 / 5 TARJETAS)
+   ========================================================================== */
+.actores-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
 }
 
-/* Bloque 2: Chips de Indicadores relacionados */
-.actores-ind-chips {
+.actores-column {
+  background: var(--act-surface);
+  border: 1px solid var(--act-rule);
+  border-radius: var(--act-radius);
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px;
+  min-width: 0;
 }
 
-.actores-ind-chip {
-  text-align: left;
-  padding: 8px 10px;
-  border: 1px solid rgba(0, 53, 127, 0.22);
-  border-radius: 3px;
-  background: #f6f8fc;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: background-color 140ms ease, border-color 140ms ease;
+.actores-col-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--act-rule);
 }
 
-.actores-ind-chip:hover {
-  background: #eaf0fa;
-  border-color: #00357f;
+.actores-col-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--act-ink);
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
-.actores-ind-chip-name {
+.actores-col-desc {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: #00357f;
+  color: var(--act-muted);
+  margin: 4px 0 0;
+  line-height: 1.4;
 }
 
-.actores-ind-chip-val {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.71rem;
-  color: #4a4745;
-}
-
-/* Bloque 3: Ley vs. práctica (2 columnas) */
-.actores-gap-list {
+.actores-cards-stack {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.actores-gap-card {
-  border: 1px solid rgba(28, 27, 27, 0.1);
-  border-radius: 3px;
-  overflow: hidden;
-  background: #fcf9f8;
+.actor-card {
+  width: 100%;
+  text-align: left;
+  background: var(--act-surface);
+  border: 1px solid rgba(28, 27, 27, 0.11);
+  border-radius: var(--act-radius);
+  padding: 12px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.actores-gap-head {
-  padding: 6px 10px;
-  background: #f0ebe5;
-  font-size: 0.77rem;
-  font-weight: 600;
-  color: #1c1b1b;
-  border-bottom: 1px solid rgba(28, 27, 27, 0.08);
-}
-
-.actores-gap-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-@media (max-width: 520px) {
-  .actores-gap-cols {
-    grid-template-columns: 1fr;
+@media (hover: hover) and (pointer: fine) {
+  .actor-card:hover {
+    background: #fcfbfa;
+    border-color: rgba(0, 53, 127, 0.45);
   }
 }
 
-.actores-gap-col {
-  padding: 8px 10px;
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: #363331;
+.actor-card:active {
+  transform: scale(0.985);
 }
 
-.actores-gap-col + .actores-gap-col {
-  border-left: 1px solid rgba(28, 27, 27, 0.08);
+.actor-card:focus-visible {
+  outline: 2px solid var(--act-cobalt-mid);
+  outline-offset: 2px;
+}
+
+.actor-card.is-selected {
+  background: #f2f6fc;
+  border-color: var(--act-cobalt);
+  box-shadow: 0 1px 6px rgba(0, 53, 127, 0.12);
+  opacity: 1;
+}
+
+.actor-card.is-connected {
   background: #ffffff;
+  border-color: rgba(0, 89, 197, 0.45);
+  box-shadow: 0 0 0 1px rgba(0, 89, 197, 0.12);
+  opacity: 1;
 }
 
-.actores-gap-col-label {
-  display: block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #66625f;
-  margin-bottom: 3px;
+.actor-card.is-dimmed {
+  opacity: 0.42;
 }
 
-/* Bloque 4: Fuentes siempre visibles (sin acordeón) */
-.actores-sources-sub {
-  margin: 4px 0 2px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #4a4745;
-}
-
-.actores-source-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.actor-card-top {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.actores-source-item {
-  padding: 7px 9px;
-  border: 1px solid rgba(28, 27, 27, 0.09);
-  border-radius: 3px;
-  background: #fcf9f8;
-  font-size: 0.75rem;
-  line-height: 1.4;
+.actor-card-name {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--act-ink);
+  line-height: 1.28;
+  overflow-wrap: break-word;
 }
 
-.actores-source-link {
-  color: #00357f;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.actores-source-meta {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.7rem;
-  color: #66625f;
-}
-
-.actores-state-tag {
-  display: inline-block;
-  margin-left: 6px;
+.actor-card-badge {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.62rem;
-  padding: 1px 5px;
+  font-weight: 600;
+  color: var(--act-cobalt);
+  background: rgba(0, 53, 127, 0.08);
+  padding: 2px 6px;
   border-radius: 2px;
-  background: #eef2f7;
-  color: #334155;
-  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.actores-state-tag.en_transicion {
-  background: #fff7ed;
-  color: #9a3412;
+.actor-card-badge.is-external {
+  color: var(--act-accent-warn);
+  background: var(--act-accent-warn-bg);
 }
 
-/* Pie de vigencia honesto */
-.actores-vigencia-footer {
-  padding: 12px 16px;
-  background: #f5f0ea;
-  border: 1px solid rgba(28, 27, 27, 0.1);
-  border-radius: 3px;
+.actor-card-role {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--act-muted);
+  overflow-wrap: break-word;
+}
+
+.actor-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #5c5752;
+}
+
+/* Banda contextual de vínculos simétricos del actor seleccionado */
+.actor-links-strip {
+  background: #f6f8fc;
+  border: 1px solid rgba(0, 53, 127, 0.18);
+  border-radius: var(--act-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actor-links-strip[hidden] {
+  display: none;
+}
+
+.actor-links-strip-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 0.77rem;
-  color: #4a4745;
+  gap: 8px 16px;
 }
 
-.actores-vigencia-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
+.actor-links-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #00357f;
+  color: var(--act-ink);
+  margin: 0;
+}
+
+.actor-links-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.actor-link-item {
+  background: #ffffff;
+  border: 1px solid rgba(0, 53, 127, 0.14);
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--act-ink);
+  overflow-wrap: break-word;
+}
+
+.actor-link-pair {
+  font-weight: 700;
+  color: var(--act-cobalt);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.actor-link-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #5c5752;
+}
+
+/* Botón limpio "Ver todas" / "Limpiar selección" */
+.actores-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--act-cobalt);
+  background: #ffffff;
+  color: var(--act-cobalt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.actores-reset-btn:hover {
+  background: var(--act-cobalt);
+  color: #ffffff;
+}
+
+.actores-reset-btn:focus-visible {
+  outline: 2px solid var(--act-cobalt-mid);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   BLOQUE 2: LEY VS. PRÁCTICA (ANCHO COMPLETO)
+   ========================================================================== */
+.actores-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.actores-filter-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--act-cobalt);
+  background: var(--act-cobalt-soft);
+  border: 1px solid rgba(0, 53, 127, 0.2);
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+
+.brechas-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brecha-card {
+  background: var(--act-surface);
+  border: 1px solid var(--act-rule);
+  border-radius: var(--act-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: break-word;
+}
+
+.brecha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.brecha-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--act-ink);
+  margin: 0;
+  line-height: 1.28;
+}
+
+.brecha-tema {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--act-cobalt);
+  background: var(--act-cobalt-soft);
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.brecha-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.brecha-col {
+  background: var(--act-paper);
+  border: 1px solid rgba(28, 27, 27, 0.08);
+  border-radius: 3px;
+  padding: 11px 13px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--act-ink);
+  overflow-wrap: break-word;
+}
+
+.brecha-col.is-practica {
+  background: #fffaf5;
+  border-color: rgba(154, 52, 18, 0.16);
+}
+
+.brecha-col-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--act-cobalt);
+  margin-bottom: 5px;
+}
+
+.brecha-col.is-practica .brecha-col-label {
+  color: var(--act-accent-warn);
+}
+
+.brecha-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(28, 27, 27, 0.08);
+  font-size: 0.78rem;
+  color: var(--act-muted);
+}
+
+.brecha-source-link {
+  color: var(--act-cobalt);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.brecha-source-link:hover {
+  color: var(--act-cobalt-mid);
+}
+
+.brecha-source-link:focus-visible {
+  outline: 2px solid var(--act-cobalt-mid);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   BLOQUE 3: ÍNDICE COMPACTO DE LEYES (TABLA RESPONSIVA @CONTAINER)
+   ========================================================================== */
+.leyes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.leyes-search-input {
+  width: min(100%, 380px);
+  padding: 8px 11px;
+  border: 1px solid rgba(28, 27, 27, 0.22);
+  border-radius: 3px;
+  background: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: var(--act-ink);
+  box-sizing: border-box;
+}
+
+.leyes-search-input:focus-visible {
+  outline: 2px solid var(--act-cobalt-mid);
+  outline-offset: 1px;
+  border-color: var(--act-cobalt);
+}
+
+.leyes-count-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--act-muted);
+}
+
+.leyes-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  border: 1px solid var(--act-rule);
+  border-radius: var(--act-radius);
+  background: var(--act-surface);
+  container-type: inline-size;
+}
+
+.leyes-table-wrapper:focus-visible {
+  outline: 2px solid var(--act-cobalt-mid);
+  outline-offset: 2px;
+}
+
+.leyes-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  color: var(--act-ink);
+}
+
+.leyes-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.leyes-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--act-subtle);
+}
+
+.leyes-table th {
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--act-cobalt);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--act-rule);
+}
+
+.leyes-table td,
+.leyes-table tbody th {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(28, 27, 27, 0.07);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.leyes-table tbody th {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--act-ink);
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+}
+
+.leyes-table tbody tr:hover td,
+.leyes-table tbody tr:hover th {
+  background: #f8fafd;
+}
+
+.leyes-table a.bcn-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--act-cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.leyes-table a.bcn-link:hover {
+  color: var(--act-cobalt-mid);
+}
+
+/* Responsivo: apilado en contenedores angostos */
+@container (width < 600px) {
+  .leyes-table,
+  .leyes-table thead,
+  .leyes-table tbody,
+  .leyes-table tr,
+  .leyes-table th,
+  .leyes-table td {
+    display: block;
+  }
+
+  .leyes-table thead {
+    display: none;
+  }
+
+  .leyes-table tbody tr {
+    margin: 10px;
+    border: 1px solid var(--act-rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .leyes-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--act-subtle);
+    border-bottom: 1px solid var(--act-rule);
+  }
+
+  .leyes-table td:nth-child(2)::before {
+    content: "Tema: ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--act-cobalt);
+  }
+
+  .leyes-table td:nth-child(3)::before {
+    content: "Enlace BCN: ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--act-cobalt);
+  }
+}
+
+/* Responsivo en móvil / tablet */
+@media (max-width: 960px) {
+  .actores-columns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brecha-cols {
+    grid-template-columns: 1fr;
+  }
 }

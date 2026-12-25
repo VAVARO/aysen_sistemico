@@ -16,7 +16,7 @@
 
   <!-- D3.js v7.8.5 para el Mapa Interactivo de Hubs y Nodos (versión fijada + fallback sin document.write) -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"
-    integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"
+    integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh"
     crossorigin="anonymous" defer
     onerror="var s=document.createElement('script');s.src='https://d3js.org/d3.v7.min.js';s.onload=function(){if(typeof initOrUpdateD3Map==='function')initOrUpdateD3Map();};document.head.appendChild(s);"></script>
 
@@ -315,10 +315,7 @@
 <script src="js/cabecera_global.js" defer></script>
   <link rel="stylesheet" href="css/apple-design.css">
   <link rel="stylesheet" href="css/glosario_tooltip.css">
-  <link rel="stylesheet" href="css/actores_mapa.css">
-  <script src="data/aysen_normativa_rag.js" defer></script>
   <script src="js/glosario_tooltip.js" defer></script>
-  <script src="js/actores_mapa.js" defer></script>
 </head>
 
 <body id="top" class="min-h-screen flex flex-col selection:bg-primary selection:text-white">
@@ -341,25 +338,20 @@
   <header class="brand-header" id="brandHeader">
     <div class="brand-header-inner">
       <div class="brand-left">
-        <span class="brand-dot"></span>
-        <a href="portal.html" class="brand-author-name" title="Volver a la Portada">Álvaro Contreras Barrios</a>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <a href="index.html" class="brand-author-name" title="Aysén Sistémico — Ir a Indicadores">Aysén Sistémico</a>
       </div>
 
       <div class="brand-right">
         <nav class="brand-nav-pills" aria-label="Navegación principal">
-          <a href="portal.html" class="brand-pill">Portada</a>
-          <a href="sistemas_complejos.html" class="brand-pill">Visualizador de Complejidad</a>
-          <a href="index.html" class="brand-pill active" aria-current="page">Datos de Aysén</a>
-          <a href="laboratorio.html" class="brand-pill">Laboratorio Sistémico</a>
-          <a href="consultor.html" class="brand-pill">Consultor de Datos</a>
-          <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="brand-pill" title="Visitar perfil de LinkedIn de Álvaro Contreras Barrios">
-            <span>LinkedIn</span>
-            <span class="pill-arrow">↗</span>
-          </a>
+          <a href="index.html" class="brand-pill active" aria-current="page">Indicadores</a>
+          <a href="actores.html" class="brand-pill">Actores y Normativa</a>
+          <a href="laboratorio.html" class="brand-pill">Laboratorio</a>
+          <a href="consultor.html" class="brand-pill">Consultor</a>
         </nav>
 
         <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavDrawer" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -375,49 +367,47 @@
     <div class="mobile-nav-panel" id="mobileNavPanel">
       <div class="mobile-nav-header">
         <div class="mobile-nav-brand">
-          <span class="brand-dot"></span>
-          <span class="mobile-nav-author">Álvaro Contreras Barrios</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="mobile-nav-author">Aysén Sistémico</span>
         </div>
         <button class="mobile-nav-close" id="btnMobileClose" aria-label="Cerrar menú de navegación" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-      <div class="mobile-nav-kicker">Plataforma Sistémica de Aysén</div>
+      <div class="mobile-nav-kicker">Navegación principal</div>
       <nav class="mobile-nav-links" aria-label="Navegación móvil">
-        <a href="portal.html" class="mobile-nav-link">
+        <a href="index.html" class="mobile-nav-link active" aria-current="page">
           <span class="mobile-nav-num">01</span>
-          <span class="mobile-nav-text">Portada</span>
-          <span class="mobile-nav-arrow">→</span>
+          <span class="mobile-nav-text">Indicadores</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="sistemas_complejos.html" class="mobile-nav-link">
+        <a href="actores.html" class="mobile-nav-link">
           <span class="mobile-nav-num">02</span>
-          <span class="mobile-nav-text">Visualizador de Complejidad</span>
-          <span class="mobile-nav-arrow">→</span>
-        </a>
-        <a href="index.html" class="mobile-nav-link active">
-          <span class="mobile-nav-num">03</span>
-          <span class="mobile-nav-text">Datos de Aysén</span>
-          <span class="mobile-nav-arrow">→</span>
+          <span class="mobile-nav-text">Actores y Normativa</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
         <a href="laboratorio.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">04</span>
-          <span class="mobile-nav-text">Laboratorio Sistémico</span>
-          <span class="mobile-nav-arrow">→</span>
+          <span class="mobile-nav-num">03</span>
+          <span class="mobile-nav-text">Laboratorio</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
         <a href="consultor.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">05</span>
-          <span class="mobile-nav-text">Consultor de Datos</span>
-          <span class="mobile-nav-arrow">→</span>
-        </a>
-        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">
-          <span class="mobile-nav-num">06</span>
-          <span class="mobile-nav-text">LinkedIn</span>
-          <span class="mobile-nav-arrow">↗</span>
+          <span class="mobile-nav-num">04</span>
+          <span class="mobile-nav-text">Consultor</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
+      <div class="mobile-nav-secondary">
+        <div class="mobile-nav-kicker">Acerca del proyecto</div>
+        <div class="mobile-nav-secondary-list">
+          <a href="portal.html" class="mobile-nav-secondary-link"><span>Portada</span><span aria-hidden="true">→</span></a>
+          <a href="sistemas_complejos.html" class="mobile-nav-secondary-link"><span>Complejidad</span><span aria-hidden="true">→</span></a>
+          <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="mobile-nav-secondary-link"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -428,9 +418,13 @@
         <h1 class="font-serif font-bold tracking-tight text-on-surface leading-[1.2]" style="font-size: 1.75rem; margin-bottom: 6px;">
           Datos y Sistema de <span class="text-primary">Aysén</span>
         </h1>
-        <p class="font-sans text-on-surface/80 leading-relaxed font-normal" style="font-size: 0.92rem; max-width: 780px; margin-bottom: 16px;">
+        <p class="font-sans text-on-surface/80 leading-relaxed font-normal" style="font-size: 0.92rem; max-width: 780px; margin-bottom: 12px;">
           Datos públicos de la Región de Aysén, ordenados en 10 ámbitos y 41 nodos. Haz clic en un ámbito o nodo para ver qué contiene, de dónde viene y sus cifras principales.
         </p>
+        <div id="serviceUpdatesBar" class="service-updates-bar" role="status" aria-live="polite">
+          <span class="service-updates-label">Últimas actualizaciones:</span>
+          <span class="service-updates-detail">datos 27 nov 2026 · leyes BCN 23 dic 2026</span>
+        </div>
       </div>
     </div>
   </section>
@@ -441,27 +435,6 @@
       <div class="flex items-center justify-between overflow-x-auto py-2.5 no-scrollbar gap-2 sm:gap-4">
         
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div class="mode-switcher-bar" role="tablist" aria-label="Vista principal de Datos">
-            <button
-              id="mode-tab-indicadores"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="indicators-panel-group"
-              onclick="switchDataMode('indicadores')"
-              class="mode-switcher-btn"
-            >Indicadores</button>
-            <button
-              id="mode-tab-actores"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="view-actores"
-              onclick="switchDataMode('actores')"
-              class="mode-switcher-btn"
-            >Actores</button>
-          </div>
-
           <div id="indicators-subtabs-bar" class="flex items-center gap-1.5 p-1 bg-surface-alt/90 rounded-sm border border-border-subtle text-xs sm:text-sm font-medium">
             <button 
               id="tab-btn-nodos" 
@@ -699,66 +672,6 @@
         <!-- Renderizado dinámico -->
       </div>
     </div>
-
-    <!-- SECCIÓN: MAPA DE ACTORES Y MARCO NORMATIVO (Carga diferida) -->
-    <section id="view-actores" class="hidden space-y-4" aria-label="Mapa interactivo de actores e instituciones">
-      <div class="flex flex-col gap-1">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-on-surface leading-tight">
-          Actores, Normativa y Brechas en <span class="text-primary">Aysén</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-on-surface/80 max-w-3xl leading-relaxed">
-          Quién decide, financia, otorga permisos o fiscaliza en cada ámbito de la región. Haz clic en cualquier institución o flecha para revisar su rol, indicadores relacionados, brechas entre ley y práctica, y fuentes verificadas en BCN y estudios.
-        </p>
-      </div>
-
-      <!-- Selector de ámbito: Vista regional + 10 Hubs -->
-      <div id="actores-scope-bar" class="actores-scope-bar" role="group" aria-label="Seleccionar ámbito o Hub"></div>
-
-      <!-- Filtros cortos sobre el grafo -->
-      <div id="actores-filter-bar" class="actores-filter-bar">
-        <div id="actores-filter-chips" class="actores-filter-chips" role="group" aria-label="Filtrar relaciones"></div>
-        <label id="toggle-decision-santiago-label" class="santiago-toggle" for="toggle-decision-santiago">
-          <input type="checkbox" id="toggle-decision-santiago" />
-          <span>Decisión en Santiago</span>
-        </label>
-      </div>
-
-      <!-- Grafo + Panel Lateral de 4 Bloques (fuentes siempre visibles) -->
-      <div class="actores-workspace">
-        <div class="actores-graph-card">
-          <div class="actores-graph-head">
-            <h3 id="actores-graph-title" class="actores-graph-title">Vista regional — Actores presentes en múltiples áreas</h3>
-            <span id="actores-graph-meta" class="actores-graph-meta">Cargando...</span>
-          </div>
-          <div class="actores-canvas-wrap">
-            <div id="actores-d3-canvas" style="width:100%;height:100%;"></div>
-            <div class="actores-zoom-controls" aria-label="Controles de zoom del grafo">
-              <button type="button" id="actores-zoom-in" class="actores-zoom-btn" aria-label="Acercar">+</button>
-              <button type="button" id="actores-zoom-out" class="actores-zoom-btn" aria-label="Alejar">−</button>
-              <button type="button" id="actores-zoom-reset" class="actores-zoom-btn" aria-label="Centrar grafo">1:1</button>
-            </div>
-          </div>
-          <div class="actores-legend" aria-label="Leyenda de categorías">
-            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#00357f;"></span>Gobierno y financiamiento</span>
-            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#1d6f8a;"></span>Permisos y regulación</span>
-            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#9a3412;"></span>Fiscalización y control</span>
-            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#2d6a4f;"></span>Territorio y comunidad</span>
-            <span class="actores-legend-item"><span class="actores-legend-dot" style="background:#5b4b8a;"></span>Ciencia y sociedad civil</span>
-            <span class="actores-legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.68rem;">Borde punteado: decisión fuera de Aysén</span>
-          </div>
-        </div>
-
-        <aside id="actores-detail-panel" class="actores-detail-panel" aria-live="polite" aria-label="Detalle del actor o relación seleccionada">
-          <p class="text-sm text-muted">Selecciona un actor o flecha para ver su ficha y fuentes.</p>
-        </aside>
-      </div>
-
-      <!-- Pie de vigencia honesto -->
-      <div id="actores-vigencia-footer" class="actores-vigencia-footer">
-        <span class="actores-vigencia-badge">Actualizado: dic 2026</span>
-        <span>Revisión trimestral automática: leyes vigentes en BCN (102 normas). Revisión semestral asistida: proyectos en trámite. Actualización por hito: estudios académicos, reportes del tercer sector y documentos internos.</span>
-      </div>
-    </section>
 
     <!-- ESTADO VACÍO (Si la búsqueda no da resultados) -->
     <div id="empty-state" class="hidden py-16 text-center max-w-md mx-auto">
@@ -1660,27 +1573,21 @@
     </div>
   </aside>
 
-  <!-- FOOTER EDITORIAL SOBRIO -->
-  <footer class="border-t border-border-subtle bg-white mt-16 py-8">
-    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted" style="box-sizing: border-box; overflow-x: hidden;">
-      
-      <div class="font-serif text-base font-bold text-on-surface flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-primary"></span>
-        Álvaro Contreras Barrios
+  <!-- FOOTER EDITORIAL UNIFICADO -->
+  <footer class="site-secondary-footer mt-16">
+    <div class="site-secondary-footer-inner">
+      <div class="site-footer-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="site-footer-name">Aysén Sistémico</span>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        <span class="site-footer-author">Álvaro Contreras Barrios</span>
       </div>
-
-      <div class="flex items-center gap-6">
-        <button type="button" id="btn-open-glosario" class="glosario-trigger-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
-        <a href="#top" class="inline-flex items-center gap-1 font-mono hover:text-primary transition-colors">
-          <span class="font-mono text-xs">↑</span>
-          <span>Volver arriba</span>
-        </a>
-        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-primary font-semibold hover:underline" title="Visitar perfil de LinkedIn de Álvaro Contreras Barrios">
-          <span>LinkedIn</span>
-          <span class="font-mono text-xs">↗</span>
-        </a>
-      </div>
-
+      <nav class="site-footer-nav" aria-label="Navegación secundaria">
+        <a href="portal.html" class="site-footer-link">Portada</a>
+        <a href="sistemas_complejos.html" class="site-footer-link">Complejidad</a>
+        <button type="button" id="btn-open-glosario" class="site-footer-link site-footer-glossary-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
+        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="site-footer-link" title="Visitar perfil de LinkedIn de Álvaro Contreras Barrios">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </footer>
 
@@ -2426,85 +2333,15 @@
       if (cEl) cEl.textContent = (AppState.data.comunas || []).length;
     }
 
-    // MODO PRINCIPAL DE LA SECCIÓN DE DATOS: INDICADORES (DEFAULT) VS ACTORES
+    // REDIRECCIÓN LIMPIA A PÁGINA DEDICADA actores.html (Sprint 15)
     function switchDataMode(mode) {
-      const isActores = mode === 'actores';
-      const btnInd = document.getElementById('mode-tab-indicadores');
-      const btnAct = document.getElementById('mode-tab-actores');
-      const subtabs = document.getElementById('indicators-subtabs-bar');
-      const controls = document.getElementById('indicators-controls-section');
-      const viewNodos = document.getElementById('view-nodos');
-      const viewComunas = document.getElementById('view-comunas');
-      const viewActores = document.getElementById('view-actores');
-      const emptyState = document.getElementById('empty-state');
-      const counter = document.getElementById('visible-items-counter');
-
-      if (btnInd) btnInd.setAttribute('aria-selected', isActores ? 'false' : 'true');
-      if (btnAct) btnAct.setAttribute('aria-selected', isActores ? 'true' : 'false');
-
-      if (isActores) {
-        if (subtabs) subtabs.classList.add('hidden');
-        if (controls) controls.classList.add('hidden');
-        if (viewNodos) { viewNodos.classList.add('hidden'); viewNodos.classList.remove('block'); }
-        if (viewComunas) { viewComunas.classList.add('hidden'); viewComunas.classList.remove('block'); }
-        if (emptyState) emptyState.classList.add('hidden');
-        if (counter) counter.textContent = '10 Hubs · 109 actores · 102 normas BCN';
-        if (viewActores) viewActores.classList.remove('hidden');
-        if (window.ActoresMapa && typeof window.ActoresMapa.mount === 'function') {
-          window.ActoresMapa.mount();
-        }
-      } else {
-        if (subtabs) subtabs.classList.remove('hidden');
-        if (controls) controls.classList.remove('hidden');
-        if (viewActores) viewActores.classList.add('hidden');
-        switchTab(AppState.activeTab || 'nodos', true);
+      if (mode === 'actores') {
+        window.location.href = 'actores.html';
+        return;
       }
-    }
-
-    // SALTO DESDE UN CHIP DE INDICADOR EN ACTORES HACIA LA PESTAÑA INDICADORES
-    function focusIndicatorFromActores(hubNumero, indicadorText) {
-      const hubId = (window.ActoresMapa && typeof window.ActoresMapa.getHubDataId === 'function')
-        ? window.ActoresMapa.getHubDataId(hubNumero)
-        : 'all';
-      AppState.activeCategoryFilter = hubId || 'all';
-      AppState.activeTab = 'nodos';
-      switchDataMode('indicadores');
-
-      const searchInput = document.getElementById('global-search-input');
-      const rawTerms = String(indicadorText || '')
-        .split(/[\s(),.:;/]+/)
-        .filter(t => t.length >= 4 && !/^(pct|total|valor|sobre|hasta|entre|anual|region|regional|aysen)$/i.test(t));
-
-      const hubNodes = (AppState.data.nodos || []).filter(n => hubId === 'all' || n.hub_id === hubId || n.hub === hubId);
-      let bestNode = null;
-      let bestScore = 0;
-      hubNodes.forEach(n => {
-        const hay = normSearchStr([n.titulo, n.nombre, n.descripcion, n.id, JSON.stringify(n.columnas || n.variables || '')].join(' '));
-        let score = 0;
-        rawTerms.forEach(term => {
-          if (hay.includes(normSearchStr(term))) score++;
-        });
-        if (score > bestScore) { bestScore = score; bestNode = n; }
-      });
-
-      if (searchInput && rawTerms.length && !bestNode) {
-        searchInput.value = rawTerms[0];
-        AppState.searchQuery = rawTerms[0];
-        renderActiveView();
-      } else if (searchInput) {
-        searchInput.value = '';
-        AppState.searchQuery = '';
-        renderActiveView();
-      }
-
-      if (bestNode && typeof openNodeDrawerById === 'function') {
-        setTimeout(() => openNodeDrawerById(bestNode.id), 120);
-      } else if (hubId && hubId !== 'all' && typeof openHubDrawerById === 'function') {
-        setTimeout(() => openHubDrawerById(hubId), 120);
-      }
+      switchTab(AppState.activeTab || 'nodos', true);
     }
     window.switchDataMode = switchDataMode;
-    window.focusIndicatorFromActores = focusIndicatorFromActores;
 
     // CAMBIO DE PESTAÑAS PRINCIPALES (MAPA DE HUBS VS COMUNAS)
     function switchTab(tabId, preserveCategoryFilter = false) {
@@ -4394,7 +4231,15 @@
   </div>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      montarCabecera({ tituloModulo: 'Datos de Aysén', activo: 'index.html' });
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('mode') === 'actores' || window.location.hash === '#actores') {
+        window.location.replace('actores.html');
+        return;
+      }
+      montarCabecera({ tituloModulo: 'Indicadores', activo: 'index.html' });
+      if (window.AysenServiceMeta && typeof window.AysenServiceMeta.mountUpdatesBar === 'function') {
+        window.AysenServiceMeta.mountUpdatesBar('serviceUpdatesBar');
+      }
       const au = window.AYSEN_HUBS_DATA?.meta?.autoUpdate || {};
       const totSrc = au.totalOfficialSources || au.totalSources || 38;
       const totHubs = au.totalHubs || 10;

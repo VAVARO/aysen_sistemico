@@ -5197,9 +5197,114 @@
         outline: none !important;
       }
     }
+
+    /* Sprint 15: Revelación progresiva "Más opciones" y nota metodológica fija */
+    .lab-more-options {
+      margin-top: 0.35rem;
+      border-top: 1px dashed rgba(28, 27, 27, 0.14);
+      padding-top: 0.35rem;
+    }
+
+    .lab-more-options-summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #00357f;
+      padding: 0.2rem 0.35rem;
+      border-radius: 3px;
+      user-select: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lab-more-options-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lab-more-options-summary::before {
+      content: '▸';
+      font-size: 0.72rem;
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    .lab-more-options[open] > .lab-more-options-summary::before {
+      transform: rotate(90deg);
+    }
+
+    .lab-more-options-summary:hover {
+      background: rgba(0, 53, 127, 0.06);
+    }
+
+    .lab-more-options-summary:focus-visible {
+      outline: 2px solid #0059c5;
+      outline-offset: 2px;
+    }
+
+    .lab-more-options-body {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .lab-more-options-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #5c5752;
+      margin-bottom: 0.15rem;
+    }
+
+    .lab-more-options-body .workbench-layout-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .lab-methodological-note {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      padding: 0.42rem 0.9rem;
+      background: rgba(252, 249, 248, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(28, 27, 27, 0.08);
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.73rem;
+      line-height: 1.4;
+      color: #5c5752;
+    }
+
+    .lab-methodological-note strong {
+      font-weight: 500;
+      color: #363432;
+    }
+
+    .lab-modal-method-note {
+      margin-top: 0.35rem;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.73rem;
+      color: #5c5752;
+      padding: 0;
+    }
   </style>
   <script src="js/cabecera_global.js" defer></script>
   <link rel="stylesheet" href="css/apple-design.css">
+  <link rel="stylesheet" href="css/glosario_tooltip.css">
+  <script src="js/glosario_tooltip.js" defer></script>
 </head>
 
 <body>
@@ -5210,26 +5315,20 @@
   <header class="brand-header" id="brandHeader">
     <div class="brand-header-inner">
       <div class="brand-left">
-        <span class="brand-dot"></span>
-        <a href="portal.html" class="brand-author-name" title="Volver a la Portada">Álvaro Contreras Barrios</a>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <a href="index.html" class="brand-author-name" title="Aysén Sistémico — Ir a Indicadores">Aysén Sistémico</a>
       </div>
 
       <div class="brand-right">
         <nav class="brand-nav-pills" aria-label="Navegación principal">
-          <a href="portal.html" class="brand-pill">Portada</a>
-          <a href="sistemas_complejos.html" class="brand-pill">Visualizador de Complejidad</a>
-          <a href="index.html" class="brand-pill">Datos de Aysén</a>
-          <a href="laboratorio.html" class="brand-pill active" aria-current="page">Laboratorio Sistémico</a>
-          <a href="consultor.html" class="brand-pill">Consultor de Datos</a>
-          <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer"
-            class="brand-pill" title="Visitar perfil de LinkedIn de Álvaro Contreras Barrios">
-            <span>LinkedIn</span>
-            <span class="pill-arrow">↗</span>
-          </a>
+          <a href="index.html" class="brand-pill">Indicadores</a>
+          <a href="actores.html" class="brand-pill">Actores y Normativa</a>
+          <a href="laboratorio.html" class="brand-pill active" aria-current="page">Laboratorio</a>
+          <a href="consultor.html" class="brand-pill">Consultor</a>
         </nav>
 
         <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavDrawer" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -5245,49 +5344,47 @@
     <div class="mobile-nav-panel" id="mobileNavPanel">
       <div class="mobile-nav-header">
         <div class="mobile-nav-brand">
-          <span class="brand-dot"></span>
-          <span class="mobile-nav-author">Álvaro Contreras Barrios</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="mobile-nav-author">Aysén Sistémico</span>
         </div>
         <button class="mobile-nav-close" id="btnMobileClose" aria-label="Cerrar menú de navegación" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-      <div class="mobile-nav-kicker">Plataforma Sistémica de Aysén</div>
+      <div class="mobile-nav-kicker">Navegación principal</div>
       <nav class="mobile-nav-links" aria-label="Navegación móvil">
-        <a href="portal.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">01</span>
-          <span class="mobile-nav-text">Portada</span>
-          <span class="mobile-nav-arrow">→</span>
-        </a>
-        <a href="sistemas_complejos.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">02</span>
-          <span class="mobile-nav-text">Visualizador de Complejidad</span>
-          <span class="mobile-nav-arrow">→</span>
-        </a>
         <a href="index.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">03</span>
-          <span class="mobile-nav-text">Datos de Aysén</span>
-          <span class="mobile-nav-arrow">→</span>
+          <span class="mobile-nav-num">01</span>
+          <span class="mobile-nav-text">Indicadores</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="laboratorio.html" class="mobile-nav-link active">
-          <span class="mobile-nav-num">04</span>
-          <span class="mobile-nav-text">Laboratorio Sistémico</span>
-          <span class="mobile-nav-arrow">→</span>
+        <a href="actores.html" class="mobile-nav-link">
+          <span class="mobile-nav-num">02</span>
+          <span class="mobile-nav-text">Actores y Normativa</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="laboratorio.html" class="mobile-nav-link active" aria-current="page">
+          <span class="mobile-nav-num">03</span>
+          <span class="mobile-nav-text">Laboratorio</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
         <a href="consultor.html" class="mobile-nav-link">
-          <span class="mobile-nav-num">05</span>
-          <span class="mobile-nav-text">Consultor de Datos</span>
-          <span class="mobile-nav-arrow">→</span>
-        </a>
-        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">
-          <span class="mobile-nav-num">06</span>
-          <span class="mobile-nav-text">LinkedIn</span>
-          <span class="mobile-nav-arrow">↗</span>
+          <span class="mobile-nav-num">04</span>
+          <span class="mobile-nav-text">Consultor</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
+      <div class="mobile-nav-secondary">
+        <div class="mobile-nav-kicker">Acerca del proyecto</div>
+        <div class="mobile-nav-secondary-list">
+          <a href="portal.html" class="mobile-nav-secondary-link"><span>Portada</span><span aria-hidden="true">→</span></a>
+          <a href="sistemas_complejos.html" class="mobile-nav-secondary-link"><span>Complejidad</span><span aria-hidden="true">→</span></a>
+          <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="mobile-nav-secondary-link"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -5347,15 +5444,6 @@
         </select>
       </div>
 
-      <div style="width: 1px; height: 18px; background: var(--rule-hairline); margin: 0 0.2rem;"></div>
-
-      <div class="workbench-layout-switcher" id="workbenchLayoutSelector" role="group" aria-label="Diseño del Workbench Analítico">
-        <button type="button" class="wb-layout-btn active" data-layout="bento-3" aria-pressed="true" title="Bento Ejecutivo de 3 paneles (1 principal + 2 secundarios)">Bento 3</button>
-        <button type="button" class="wb-layout-btn" data-layout="grid-2x2" aria-pressed="false" title="Cuadrícula uniforme 2x2">2×2</button>
-        <button type="button" class="wb-layout-btn" data-layout="split-1x2" aria-pressed="false" title="Vista dividida 1x2 a altura completa">Split 1×2</button>
-        <button type="button" class="wb-layout-btn" data-layout="focus-1x1" aria-pressed="false" title="Foco analítico 1:1 a ancho completo">Foco 1:1</button>
-      </div>
-
       <!-- Utilidades programáticas / contratos fuera de la barra visual -->
       <div style="display: none !important;" aria-hidden="true">
         <select id="selectCecanPreset">
@@ -5386,6 +5474,12 @@
     </div>
 
     <div class="action-bar-right">
+      <button type="button" class="btn-copy-tech-ref" id="btnCopyTechRefLab" title="Copiar cita técnica estructurada de esta vista">Copiar referencia técnica</button>
+
+      <button type="button" class="btn-action-tool" id="btn-open-glosario" data-open-glosario="" title="Abrir glosario de siglas">
+        <span>Glosario</span>
+      </button>
+
       <button class="btn-action-tool" id="btnOpenHubGallery" style="border-color: #00357f; color: #00357f; font-weight: 600; background: #fcf9f8;" title="Explorar vistas por eje temático y cruces estadísticos">
         <span>Vistas y Cruces</span>
       </button>
@@ -5459,22 +5553,42 @@
               <button type="button" class="field-well-clear-btn" id="btnClearWellY" title="Quitar variable Y" aria-label="Quitar variable Y" style="display:none;">×</button>
             </div>
           </div>
-          <div class="field-well-row">
-            <span class="field-well-axis axis-z" title="Tercera dimensión / Tamaño de burbuja Z">Z</span>
-            <div class="field-well-slot" id="fieldWellZ" data-well="z" tabindex="0" role="button" title="Haz clic para asignar tamaño Z o arrastra una variable aquí">
-              <span class="field-well-slot-text" id="fieldWellZText">Opcional: tamaño Z</span>
-              <button type="button" class="field-well-clear-btn" id="btnClearWellZ" title="Quitar variable Z" aria-label="Quitar variable Z" style="display:none;">×</button>
+          <details id="labMoreOptionsDetails" class="lab-more-options">
+            <summary class="lab-more-options-summary">Más opciones</summary>
+            <div class="lab-more-options-body">
+              <div>
+                <div class="lab-more-options-label">Variable Z (tamaño de burbuja)</div>
+                <div class="field-well-row">
+                  <span class="field-well-axis axis-z" title="Tercera dimensión / Tamaño de burbuja Z">Z</span>
+                  <div class="field-well-slot" id="fieldWellZ" data-well="z" tabindex="0" role="button" title="Haz clic para asignar tamaño Z o arrastra una variable aquí">
+                    <span class="field-well-slot-text" id="fieldWellZText">Opcional: tamaño Z</span>
+                    <button type="button" class="field-well-clear-btn" id="btnClearWellZ" title="Quitar variable Z" aria-label="Quitar variable Z" style="display:none;">×</button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="lab-more-options-label">Escala y exclusión</div>
+                <div class="field-well-scale-row" id="fieldWellScale">
+                  <div class="field-well-scale-group" role="group" aria-label="Escala de la tarjeta activa">
+                    <button type="button" class="field-well-scale-btn active" data-well-scale="raw" title="Valor bruto">123</button>
+                    <button type="button" class="field-well-scale-btn" data-well-scale="pct" title="% Total Regional">% Reg</button>
+                    <button type="button" class="field-well-scale-btn" data-well-scale="zscore" title="Desviaciones estándar Z-Score">Z</button>
+                    <button type="button" class="field-well-scale-btn" data-well-scale="per_capita" title="Por habitante">Per cáp.</button>
+                  </div>
+                  <button type="button" class="field-well-scale-btn" id="btnWellExcludeCoyhaique" title="Excluir o incluir Coyhaique en esta tarjeta">Sin Coy.</button>
+                </div>
+              </div>
+              <div>
+                <div class="lab-more-options-label">Distribución del panel</div>
+                <div class="workbench-layout-switcher" id="workbenchLayoutSelector" role="group" aria-label="Diseño del Workbench Analítico">
+                  <button type="button" class="wb-layout-btn active" data-layout="bento-3" aria-pressed="true" title="Bento Ejecutivo de 3 paneles (1 principal + 2 secundarios)">Bento 3</button>
+                  <button type="button" class="wb-layout-btn" data-layout="grid-2x2" aria-pressed="false" title="Cuadrícula uniforme 2x2">2×2</button>
+                  <button type="button" class="wb-layout-btn" data-layout="split-1x2" aria-pressed="false" title="Vista dividida 1x2 a altura completa">Split 1×2</button>
+                  <button type="button" class="wb-layout-btn" data-layout="focus-1x1" aria-pressed="false" title="Foco analítico 1:1 a ancho completo">Foco 1:1</button>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="field-well-scale-row" id="fieldWellScale">
-            <div class="field-well-scale-group" role="group" aria-label="Escala de la tarjeta activa">
-              <button type="button" class="field-well-scale-btn active" data-well-scale="raw" title="Valor bruto">123</button>
-              <button type="button" class="field-well-scale-btn" data-well-scale="pct" title="% Total Regional">% Reg</button>
-              <button type="button" class="field-well-scale-btn" data-well-scale="zscore" title="Desviaciones estándar Z-Score">Z</button>
-              <button type="button" class="field-well-scale-btn" data-well-scale="per_capita" title="Por habitante">Per cáp.</button>
-            </div>
-            <button type="button" class="field-well-scale-btn" id="btnWellExcludeCoyhaique" title="Excluir o incluir Coyhaique en esta tarjeta">Sin Coy.</button>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -5500,6 +5614,15 @@
 
     <!-- PANEL 2: AYSÉN ANALYTICAL WORKBENCH (Lienzo Fijo 1:1 por defecto + Lienzo 2D opcional) -->
     <main class="studio-canvas-container mode-dashboard-grid layout-bento-3" id="panelLienzo" data-workbench-layout="bento-3" tabindex="0" aria-label="Aysén Analytical Workbench. Tab recorre las ventanas; la tecla ? muestra los atajos.">
+      <!-- Franja editorial única: nota metodológica + últimas actualizaciones -->
+      <div class="lab-methodological-note" id="labMethodologicalNote" role="note">
+        <span><strong>Nota metodológica:</strong> Correlaciones exploratorias calculadas sobre N = 10 comunas; interpretar como asociación territorial, no causalidad.</span>
+        <div id="serviceUpdatesBar" class="service-updates-bar" role="status" aria-live="polite">
+          <span class="service-updates-label">Últimas actualizaciones:</span>
+          <span class="service-updates-detail">datos 27 nov 2026 · leyes BCN 23 dic 2026</span>
+        </div>
+      </div>
+
       <!-- Capa de Conexiones Bézier SVG -->
       <svg class="canvas-connections-svg" id="studioConnectionsSvg"></svg>
 
@@ -5719,9 +5842,9 @@
     <div class="hub-gallery-modal" style="max-width: 1120px;">
       <div class="hub-gallery-header">
         <div>
-          <span class="hub-gallery-kicker">Cuaderno Editorial Austral</span>
           <h2 id="hubGalleryTitle" class="hub-gallery-title">Vistas y Cruces de Aysén</h2>
-          <p class="hub-gallery-subtitle">Explora vistas curadas por eje temático o relaciones estadísticas verificadas entre ejes.</p>
+          <p class="hub-gallery-subtitle">Explora vistas por eje temático o relaciones estadísticas entre ejes.</p>
+          <p class="lab-modal-method-note">Nota metodológica: Correlaciones exploratorias calculadas sobre N = 10 comunas; interpretar como asociación territorial, no causalidad.</p>
         </div>
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <button type="button" class="btn-load-full-hub-dashboard" id="btnLoadFullHubDashboard">
@@ -16083,7 +16206,8 @@
             bodyHtml = `
               <p style="margin:0 0 0.35rem; color:#1c1b1b;">${leadSentence}</p>
               ${comunaNote ? `<p style="margin:0 0 0.35rem; color:#4a4745; padding-left:0.5rem; border-left:2px solid #d6cfc9;">${comunaNote}</p>` : ''}
-              <p style="margin:0; font-family:var(--font-mono); font-size:10.5px; color:#6b6661;">${metricsText}</p>
+              <p style="margin:0 0 0.35rem; font-family:var(--font-mono); font-size:10.5px; color:#6b6661;">${metricsText}</p>
+              <p style="margin:0; font-size:10.5px; color:#4a4745; padding-top:0.28rem; border-top:1px dashed rgba(28,27,27,0.12);">Nota metodológica: Correlaciones exploratorias calculadas sobre N = 10 comunas; interpretar como asociación territorial, no causalidad.</p>
             `;
           } else {
             const vals = (payload.data || []).map(v => Number(v) || 0);
@@ -16133,6 +16257,9 @@
             </div>
             ${bodyHtml}
           `;
+          if (window.GlosarioTooltip && typeof window.GlosarioTooltip.decorateElement === 'function') {
+            window.GlosarioTooltip.decorateElement(panel);
+          }
           const readToggleBtn = document.getElementById(`btnExplainCard-${w.id}`);
           if (readToggleBtn) readToggleBtn.textContent = 'Ocultar lectura ▴';
           const closeBtn = panel.querySelector(`#btnCloseSynth-${w.id}`);
@@ -23494,6 +23621,8 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
       }
 
       async function isLiveLLMConnected() {
+        const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        if (!isLocal) return true; // Producción usa el proxy Cloudflare Worker
         if (window.OmniRouteClient && window.OmniRouteClient.isLiveLLM === true) return true;
         if (typeof fetch !== 'function') return false;
         const cfg = window.OmniRouteClient?.getConfig?.() || {};
@@ -23579,9 +23708,67 @@ Cruce Inter-Hub: ${p.inter_hub_cross?.descripcion || ''}`;
 
     })();
   </script>
+  <footer class="site-secondary-footer is-compact">
+    <div class="site-secondary-footer-inner">
+      <div class="site-footer-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="site-footer-name">Aysén Sistémico</span>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        <span class="site-footer-author">Álvaro Contreras Barrios</span>
+      </div>
+      <nav class="site-footer-nav" aria-label="Navegación secundaria">
+        <a href="portal.html" class="site-footer-link">Portada</a>
+        <a href="sistemas_complejos.html" class="site-footer-link">Complejidad</a>
+        <button type="button" class="site-footer-link site-footer-glossary-btn" data-open-glosario="">Glosario</button>
+        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="site-footer-link">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      montarCabecera({ tituloModulo: 'Laboratorio Sistémico', activo: 'laboratorio.html' });
+      montarCabecera({ tituloModulo: 'Laboratorio', activo: 'laboratorio.html' });
+      if (window.AysenServiceMeta && typeof window.AysenServiceMeta.mountUpdatesBar === 'function') {
+        window.AysenServiceMeta.mountUpdatesBar('serviceUpdatesBar');
+      }
+      var btnRef = document.getElementById('btnCopyTechRefLab');
+      if (btnRef) {
+        btnRef.addEventListener('click', function () {
+          var meta = (window.AysenServiceMeta && window.AysenServiceMeta.getCached)
+            ? window.AysenServiceMeta.getCached()
+            : { dataDateHuman: '27 nov 2026', bcnDateHuman: '23 dic 2026' };
+          var activeTitle = '';
+          var activeTarget = document.getElementById('fieldsWellTargetBadge');
+          if (activeTarget && activeTarget.textContent) activeTitle = activeTarget.textContent.trim();
+          var xTxt = document.getElementById('fieldWellXText');
+          var yTxt = document.getElementById('fieldWellYText');
+          var vars = [];
+          if (xTxt && xTxt.textContent && !/Arrastra o asigna/i.test(xTxt.textContent)) vars.push('X: ' + xTxt.textContent.trim());
+          if (yTxt && yTxt.textContent && !/Opcional/i.test(yTxt.textContent)) vars.push('Y: ' + yTxt.textContent.trim());
+          var slicer = document.getElementById('selectTerritorialSlicer');
+          var terrLabel = (slicer && slicer.options && slicer.selectedIndex >= 0)
+            ? slicer.options[slicer.selectedIndex].text
+            : 'Todas las comunas (10)';
+          var shareUrl = window.location.href;
+          try {
+            if (typeof buildWorkspaceShareUrl === 'function') shareUrl = buildWorkspaceShareUrl();
+          } catch (_) {}
+          var citation = 'Aysén Sistémico — Laboratorio' +
+            (activeTitle ? ' | Vista: ' + activeTitle : '') +
+            (vars.length ? ' | Variables: ' + vars.join(', ') : '') +
+            ' | Territorio: ' + terrLabel +
+            ' | Corte de datos: ' + meta.dataDateHuman + ' (Normativa BCN: ' + meta.bcnDateHuman + ')' +
+            ' | URL: ' + shareUrl;
+          if (window.AysenServiceMeta && typeof window.AysenServiceMeta.copyTextWithFeedback === 'function') {
+            window.AysenServiceMeta.copyTextWithFeedback(btnRef, citation, 'Copiar referencia técnica');
+          }
+        });
+      }
+      if (window.GlosarioTooltip && typeof window.GlosarioTooltip.decorateElement === 'function') {
+        setTimeout(function () {
+          var tree = document.getElementById('variablesTreeContainer');
+          if (tree) window.GlosarioTooltip.decorateElement(tree);
+        }, 600);
+      }
     });
   </script>
   <div id="executiveReportPrintRoot" aria-hidden="true"></div>

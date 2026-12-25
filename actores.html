@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actores y Normativa · Aysén Sistémico</title>
+  <meta name="description" content="Mapa editorial de actores clave de la Región de Aysén, brechas entre ley y práctica con fuentes verificadas, e índice compacto de leyes BCN.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="js/cabecera_global.css">
+  <link rel="stylesheet" href="css/apple-design.css">
+  <link rel="stylesheet" href="css/glosario_tooltip.css">
+  <link rel="stylesheet" href="css/actores_mapa.css">
+
+  <script src="js/cabecera_global.js" defer></script>
+  <script src="js/glosario_tooltip.js" defer></script>
+  <script src="js/actores_mapa.js" defer></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fcf9f8;
+      color: #1c1b1b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main.actores-page {
+      flex: 1 0 auto;
+    }
+    header.brand-header {
+      position: sticky;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- CABECERA GLOBAL UNIFICADA (56px, 4 entradas) -->
+  <header class="brand-header" id="brandHeader">
+    <div class="brand-header-inner">
+      <div class="brand-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <a href="index.html" class="brand-author-name" title="Aysén Sistémico — Ir a Indicadores">Aysén Sistémico</a>
+      </div>
+      <div class="brand-right">
+        <nav class="brand-nav-pills" aria-label="Navegación principal">
+          <a href="index.html" class="brand-pill">Indicadores</a>
+          <a href="actores.html" class="brand-pill active" aria-current="page">Actores y Normativa</a>
+          <a href="laboratorio.html" class="brand-pill">Laboratorio</a>
+          <a href="consultor.html" class="brand-pill">Consultor</a>
+        </nav>
+        <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavDrawer" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CAJÓN DE NAVEGACIÓN MÓVIL UNIVERSAL -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de navegación principal">
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <div class="mobile-nav-header">
+        <div class="mobile-nav-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="mobile-nav-author">Aysén Sistémico</span>
+        </div>
+        <button class="mobile-nav-close" id="btnMobileClose" aria-label="Cerrar menú de navegación" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav-kicker">Navegación principal</div>
+      <nav class="mobile-nav-links" aria-label="Navegación móvil">
+        <a href="index.html" class="mobile-nav-link">
+          <span class="mobile-nav-num">01</span>
+          <span class="mobile-nav-text">Indicadores</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="actores.html" class="mobile-nav-link active" aria-current="page">
+          <span class="mobile-nav-num">02</span>
+          <span class="mobile-nav-text">Actores y Normativa</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="laboratorio.html" class="mobile-nav-link">
+          <span class="mobile-nav-num">03</span>
+          <span class="mobile-nav-text">Laboratorio</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="consultor.html" class="mobile-nav-link">
+          <span class="mobile-nav-num">04</span>
+          <span class="mobile-nav-text">Consultor</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-secondary">
+        <div class="mobile-nav-kicker">Acerca del proyecto</div>
+        <div class="mobile-nav-secondary-list">
+          <a href="portal.html" class="mobile-nav-secondary-link"><span>Portada</span><span aria-hidden="true">→</span></a>
+          <a href="sistemas_complejos.html" class="mobile-nav-secondary-link"><span>Complejidad</span><span aria-hidden="true">→</span></a>
+          <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="mobile-nav-secondary-link"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="actores-page">
+    <section class="actores-hero" aria-labelledby="actores-page-title">
+      <div class="actores-hero-top">
+        <div>
+          <h1 class="actores-title" id="actores-page-title">Actores y Normativa</h1>
+          <p class="actores-lead">
+            Instituciones con injerencia en Aysén, brechas entre la ley y la práctica e índice de normas BCN.
+          </p>
+        </div>
+        <div class="actores-hero-actions">
+          <button type="button" id="btn-open-glosario" class="glosario-trigger-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
+        </div>
+      </div>
+      <div id="serviceUpdatesBar" class="service-updates-bar" role="status" aria-live="polite">
+        <span class="service-updates-label">Últimas actualizaciones:</span>
+        <span class="service-updates-detail">datos 27 nov 2026 · leyes BCN 23 dic 2026</span>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1: MAPA DE ACTORES (3 columnas fijas, 5/5/5 tarjetas) -->
+    <section class="actores-section" id="bloque-mapa-actores" aria-labelledby="titulo-mapa-actores">
+      <div class="actores-section-head">
+        <div>
+          <h2 class="actores-section-title" id="titulo-mapa-actores">Mapa de actores</h2>
+          <p class="actores-section-sub">
+            Selecciona una institución para ver sus vínculos y filtrar las brechas.
+          </p>
+        </div>
+      </div>
+
+      <div id="actores-columns-grid" class="actores-columns-grid" aria-label="Tres columnas de actores de la Región de Aysén">
+        <p class="actores-section-sub">Cargando mapa de actores…</p>
+      </div>
+
+      <div id="actor-links-strip" class="actor-links-strip" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- BLOQUE 2: LEY VS. PRÁCTICA (ancho completo) -->
+    <section class="actores-section" id="bloque-ley-practica" aria-labelledby="titulo-ley-practica">
+      <div class="actores-section-head">
+        <div>
+          <h2 class="actores-section-title" id="titulo-ley-practica">Ley vs. práctica</h2>
+        </div>
+        <div class="actores-filter-status">
+          <span id="brechas-filter-pill" class="actores-filter-pill">15 brechas</span>
+          <button type="button" id="btnVerTodasBrechas" class="actores-reset-btn" hidden>Ver todas</button>
+        </div>
+      </div>
+
+      <div id="brechas-grid" class="brechas-grid" aria-live="polite">
+        <p class="actores-section-sub">Cargando brechas…</p>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: ÍNDICE COMPACTO DE LEYES (BCN) -->
+    <section class="actores-section" id="bloque-indice-leyes" aria-labelledby="titulo-indice-leyes">
+      <div class="actores-section-head">
+        <div>
+          <h2 class="actores-section-title" id="titulo-indice-leyes">Índice de leyes</h2>
+          <p class="actores-section-sub">
+            Normas vigentes aplicables a Aysén con enlace directo a Ley Chile (BCN).
+          </p>
+        </div>
+      </div>
+
+      <div class="leyes-toolbar">
+        <input type="search" id="leyes-search-input" class="leyes-search-input" placeholder="Filtrar por número, nombre o tema…" aria-label="Filtrar índice de leyes">
+        <span id="leyes-count-meta" class="leyes-count-meta">102 normas en BCN</span>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="leyes-table-caption" class="leyes-table-wrapper">
+        <table class="leyes-table">
+          <caption id="leyes-table-caption">Índice compacto de leyes vigentes de la Región de Aysén en Biblioteca del Congreso Nacional (BCN)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ley / Norma</th>
+              <th scope="col">Tema</th>
+              <th scope="col">Enlace BCN</th>
+            </tr>
+          </thead>
+          <tbody id="leyes-table-body">
+            <tr><td colspan="3">Cargando índice de leyes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER EDITORIAL SECUNDARIO -->
+  <footer class="site-secondary-footer">
+    <div class="site-secondary-footer-inner">
+      <div class="site-footer-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="site-footer-name">Aysén Sistémico</span>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        <span class="site-footer-author">Álvaro Contreras Barrios</span>
+      </div>
+      <nav class="site-footer-nav" aria-label="Navegación secundaria">
+        <a href="portal.html" class="site-footer-link">Portada</a>
+        <a href="sistemas_complejos.html" class="site-footer-link">Complejidad</a>
+        <button type="button" class="site-footer-link site-footer-glossary-btn" data-open-glosario="" aria-label="Abrir glosario de siglas">Glosario</button>
+        <a href="https://www.linkedin.com/in/alvarocontrerasbarrios/" target="_blank" rel="noopener noreferrer" class="site-footer-link">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof montarCabecera === 'function') {
+        montarCabecera({ tituloModulo: 'Actores y Normativa', activo: 'actores.html' });
+      }
+      if (window.AysenServiceMeta && typeof window.AysenServiceMeta.mountUpdatesBar === 'function') {
+        window.AysenServiceMeta.mountUpdatesBar('serviceUpdatesBar');
+      }
+      if (window.ActoresMapa && typeof window.ActoresMapa.mount === 'function') {
+        window.ActoresMapa.mount();
+      }
+    });
+  </script>
+</body>
+</html>

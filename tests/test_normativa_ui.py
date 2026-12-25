@@ -121,29 +121,84 @@ class TestNormativaUI(unittest.TestCase):
                 return f.read()
 
         index_html = read_f("index.html")
+        actores_html = read_f("actores.html")
+        laboratorio_html = read_f("laboratorio.html")
         consultor_html = read_f("consultor.html")
         actores_js = read_f("js", "actores_mapa.js")
         actores_css = read_f("css", "actores_mapa.css")
         glosario_js = read_f("js", "glosario_tooltip.js")
         glosario_css = read_f("css", "glosario_tooltip.css")
 
-        # Selector superior Indicadores (default) / Actores en index.html
-        self.assertIn('id="mode-tab-indicadores"', index_html)
-        self.assertIn('id="mode-tab-actores"', index_html)
-        self.assertIn('aria-selected="true"', index_html)
-        self.assertIn('id="view-actores"', index_html)
-        self.assertIn("Decisión en Santiago", index_html)
-        self.assertIn("Actualizado: dic 2026", index_html)
-        self.assertIn("btn-open-glosario", index_html)
-        self.assertIn("btn-open-glosario", consultor_html)
-        self.assertIn("js/glosario_tooltip.js", index_html)
-        self.assertIn("js/glosario_tooltip.js", consultor_html)
-        self.assertIn("js/actores_mapa.js", index_html)
+        # Sprint 15: Actores y Normativa vive en pagina editorial dedicada (3 bloques continuos, sin sub-pestanas)
+        self.assertIn('href="actores.html"', index_html)
+        self.assertIn('id="bloque-mapa-actores"', actores_html)
+        self.assertIn('id="bloque-ley-practica"', actores_html)
+        self.assertIn('id="bloque-indice-leyes"', actores_html)
+        self.assertIn('id="actores-columns-grid"', actores_html)
+        self.assertIn('id="btnVerTodasBrechas"', actores_html)
+        self.assertIn('id="leyes-table-body"', actores_html)
+        self.assertIn("Ver todas", actores_html)
+        self.assertIn("Últimas actualizaciones", actores_html)
+        self.assertNotIn("actores-scope-bar", actores_html)
+        self.assertIn("js/actores_mapa.js", actores_html)
 
-        # Panel lateral de 4 bloques siempre abiertos (sin acordeon <details>)
-        for block_id in ("actores-block-que-hace", "actores-block-indicadores", "actores-block-brechas", "actores-block-fuentes"):
-            self.assertIn(block_id, actores_js)
-        self.assertNotIn("<details", actores_js.lower())
+        # Vista regional equilibrada 5/5/5, actores requeridos, vinculos simetricos sin huerfanos y tildes limpias
+        vr = self.mapa.get("vista_regional", {})
+        cols = vr.get("columnas", [])
+        nodos_reg = vr.get("nodos", [])
+        aristas_reg = vr.get("aristas", [])
+        brechas_reg = vr.get("brechas", [])
+        leyes_reg = vr.get("indice_leyes", [])
+
+        self.assertEqual(len(cols), 3, "Deben existir exactamente 3 columnas")
+        self.assertEqual(len(nodos_reg), 15, "Deben existir exactamente 15 tarjetas (5/5/5)")
+        counts = {}
+        node_ids = set()
+        for n in nodos_reg:
+            counts[n["columna"]] = counts.get(n["columna"], 0) + 1
+            node_ids.add(n["id_canonico"])
+        self.assertEqual(counts, {
+            "estado_servicios": 5,
+            "economia_energia_territorio": 5,
+            "sociedad_conocimiento": 5,
+        })
+
+        names = {n["nombre_corto"] for n in nodos_reg}
+        for req_actor in ("Servicio de Salud Aysén", "SLEP Aysén", "Agua Potable Rural (SSR)", "Sector Energía"):
+            self.assertIn(req_actor, names, f"Falta actor obligatorio: {req_actor}")
+
+        deg = {nid: 0 for nid in node_ids}
+        for e in aristas_reg:
+            self.assertIn(e["origen_canonico"], node_ids)
+            self.assertIn(e["destino_canonico"], node_ids)
+            deg[e["origen_canonico"]] += 1
+            deg[e["destino_canonico"]] += 1
+        self.assertTrue(all(d >= 1 for d in deg.values()), f"Nodos huerfanos detectados: {deg}")
+
+        self.assertGreaterEqual(len(brechas_reg), 12)
+        for g in brechas_reg:
+            self.assertTrue(str(g.get("norma_bcn", {}).get("url_bcn", "")).startswith("https://www.bcn.cl/leychile/"))
+            self.assertTrue(g.get("estudio_fuente", {}).get("titulo"))
+        self.assertEqual(len(leyes_reg), 102)
+
+        # Glosario global cargado en index, actores, laboratorio y consultor
+        for page_name, txt in [
+            ("index.html", index_html),
+            ("actores.html", actores_html),
+            ("laboratorio.html", laboratorio_html),
+            ("consultor.html", consultor_html),
+        ]:
+            self.assertIn("js/glosario_tooltip.js", txt, f"Falta glosario_tooltip.js en {page_name}")
+            self.assertIn("btn-open-glosario", txt, f"Falta boton glosario en {page_name}")
+
+        # Sin tildes faltantes en valores de texto humano de mapa_actores_ui.json (excluyendo URLs y claves)
+        txt_no_urls = re.sub(r'https?://\S+', '', json.dumps(self.mapa, ensure_ascii=False))
+        txt_values_only = re.sub(r'"(practica|anio)"\s*:', '":', txt_no_urls)
+        for bad_word in ("Aysen", "region", "politica", "publica", "gestion", "fiscalizacion", "inversion", "educacion", "energia", "practica"):
+            self.assertIsNone(
+                re.search(r'\b' + bad_word + r'\b', txt_values_only),
+                f"Palabra sin tilde detectada en mapa_actores_ui.json: {bad_word}"
+            )
 
         # Dialog nativo y tooltip WCAG en GlosarioTooltip
         self.assertIn("glosario-dialog", glosario_js)
@@ -157,6 +212,7 @@ class TestNormativaUI(unittest.TestCase):
             ("css/actores_mapa.css", actores_css),
             ("js/glosario_tooltip.js", glosario_js),
             ("js/actores_mapa.js", actores_js),
+            ("actores.html", actores_html),
         ]:
             self.assertNotIn("transition: all", txt, f"transition: all prohibido en {name}")
             self.assertEqual(len(EMOJI_PATTERN.findall(txt)), 0, f"Emojis detectados en {name}")
