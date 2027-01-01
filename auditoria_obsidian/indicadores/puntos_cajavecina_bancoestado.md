@@ -13,7 +13,7 @@ unidad: "puntos"
 en_lexico_oficial: true
 ultimo_estado: "agregada"
 requiere_verificacion: false
-ultima_corrida: "2026-12-15"
+ultima_corrida: "2027-01-01"
 tags:
   - aysen-sistemico
   - respaldo-indicador
@@ -28,7 +28,7 @@ tags:
 - **Unidad**: puntos
 - **Fuente oficial**: Servicio de Impuestos Internos (SII) — Subdirección de Estudios (https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html)
 - **Frecuencia / Modo**: Anual · `curated_fallback`
-- **Última auditoría**: [[corridas/corrida_2026-12-15_head_aprobado_vs_head|Corrida 2026-12-15]] · [[index_auditoria|Índice de Auditoría]]
+- **Última auditoría**: [[corridas/corrida_2027-01-01_head_aprobado_vs_head|Corrida 2027-01-01]] · [[index_auditoria|Índice de Auditoría]]
 
 ## Alertas Activas en esta Corrida
 
@@ -51,6 +51,7 @@ Sin alertas activas en la corrida más reciente.
 
 ## Historial de Corridas
 
+- **2027-01-01** ([[corridas/corrida_2027-01-01_head_aprobado_vs_head|corrida_2027-01-01_head_aprobado_vs_head]]): estado `agregada` · 10 comuna(s) con cambio/registro · alertas: 0.
 - **2026-12-15** ([[corridas/corrida_2026-12-15_head_aprobado_vs_head|corrida_2026-12-15_head_aprobado_vs_head]]): estado `agregada` · 10 comuna(s) con cambio/registro · alertas: 0.
 - **2026-11-26** ([[corridas/corrida_2026-11-26_head_aprobado_vs_head|corrida_2026-11-26_head_aprobado_vs_head]]): estado `eliminada` · 10 comuna(s) con cambio/registro · alertas: 1.
 
