@@ -1,9 +1,9 @@
 {
   "source": "https://datos.gob.cl/api/3/action",
   "query": "finanzas municipales",
-  "fetched_at": "2026-11-02T12:13:33+00:00",
+  "fetched_at": "2027-01-01T17:12:36+00:00",
   "http_status": 200,
-  "packages_found": 3,
+  "packages_found": 8,
   "resources": [
     {
       "package": "pasivos-municipales",
@@ -50,6 +50,83 @@
       "datastore_active": false
     },
     {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "3d07fbd7-a6fa-4865-94f2-ad7827091629",
+      "resource_name": "Información presupuestaria Gastos COVID con Presupuesto Gobierno Central ",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/3d07fbd7-a6fa-4865-94f2-ad7827091629/download/gastos-con-fondos-gobierno-central.xlsx",
+      "datastore_active": true
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "f0fd53b3-c633-48c4-842f-e1a28b466f6a",
+      "resource_name": "Gastos con aportes Gobierno Central COVID julio",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/f0fd53b3-c633-48c4-842f-e1a28b466f6a/download/datos-con-aportes-gobierno-central.xlsx",
+      "datastore_active": false
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "acfbbfe1-061e-424b-a6c3-e7b3909dc1b6",
+      "resource_name": "Gastos con aportes Gobierno Central COVID agosto",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/acfbbfe1-061e-424b-a6c3-e7b3909dc1b6/download/gastos-con-aportes-gobierno-central.xlsx",
+      "datastore_active": true
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "4a70d405-87c6-4f22-8ec3-1372005da30b",
+      "resource_name": "Gastos con aportes Gobierno Central COVID septiembre",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/4a70d405-87c6-4f22-8ec3-1372005da30b/download/gastos-aportes-gob-central.xlsx",
+      "datastore_active": true
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "27089a31-7fbc-4c99-a5d6-bd408ca38550",
+      "resource_name": "Gastos con aportes Gobierno Central COVID octubre",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/27089a31-7fbc-4c99-a5d6-bd408ca38550/download/gastos-con-aporte-gob-central.xlsx",
+      "datastore_active": true
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "5ee0d4da-5d93-49e6-bc87-4d5c96263ede",
+      "resource_name": "Gastos con aportes Gobierno Central COVID noviembre",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/5ee0d4da-5d93-49e6-bc87-4d5c96263ede/download/gastos-con-aportesgob-central.xlsx",
+      "datastore_active": true
+    },
+    {
+      "package": "informacion-gastos-municipales-con-aportes-gobierno-central",
+      "package_title": "Información gastos municipales con aportes Gobierno Central",
+      "organization": "Municipalidad de Peñalolén",
+      "metadata_modified": "2022-02-14T14:53:40.808434",
+      "resource_id": "2adc31ff-b12c-4507-bf60-0cdab7985a4b",
+      "resource_name": "Información de Gastos Covid-19 hasta Octubre 2021",
+      "format": "xlsx",
+      "url": "https://datos.gob.cl/dataset/15cf4bc3-fe40-4327-a709-1c7df783804b/resource/2adc31ff-b12c-4507-bf60-0cdab7985a4b/download/penalolen-octubre-covid-19.xlsx",
+      "datastore_active": false
+    },
+    {
       "package": "nomina-de-patentes-municipales-vigentes-ano-2022",
       "package_title": "NOMINA DE PATENTES MUNICIPALES VIGENTES AÑO 2022",
       "organization": "Municipalidad de Peñalolén",
@@ -70,6 +147,17 @@
       "format": "xls",
       "url": "https://www.sinim.gov.cl/desarrollo_local/datos_municipales2011/2011/Informacion ingresos y gastos municipales.xls",
       "datastore_active": false
+    },
+    {
+      "package": "informe-del-estado-de-avance-del-ejercicio-programatico-presupuestario-3er-trimestre-ano-2025",
+      "package_title": "Informe del Estado de Avance del Ejercicio Programático Presupuestario 3er Trimestre Año 2025",
+      "organization": "Municipalidad de Maule",
+      "metadata_modified": "2026-07-22T00:21:01.277449",
+      "resource_id": "be278bf4-5f27-471c-a062-a6d4d307b1ed",
+      "resource_name": "Informe de ejecucion presupuestaria 3° Trimestre 2025.xls ",
+      "format": "xls",
+      "url": "https://datos.gob.cl/dataset/59181735-9ade-4ba6-bc95-231964ca96f6/resource/be278bf4-5f27-471c-a062-a6d4d307b1ed/download/informe-de-ejecucion-presupuestaria-3-trimestre-2025.xls",
+      "datastore_active": true
     }
   ],
   "aysen_rows": [],
